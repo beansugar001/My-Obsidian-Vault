@@ -1,0 +1,8 @@
+# 已归档的 CY63300 测试报告
+
+完整报告已迁移至 D 盘：
+
+D:\Obsidian\notes\笔记\beansugar\vibe coding\memory\cy63300自动测试日志\reports_20261109_193021\CY63300_I2C_BLACKBOX\32_V93_RAM_EXEC_CANARY_RESULT_20261109.md
+
+原始 SHA256：$(@{source=C:\Users\24796\Documents\组\CY63300_I2C_BLACKBOX\32_V93_RAM_EXEC_CANARY_RESULT_20261109.md; archived=D:\Obsidian\notes\笔记\beansugar\vibe coding\memory\cy63300自动测试日志\reports_20261109_193021\CY63300_I2C_BLACKBOX\32_V93_RAM_EXEC_CANARY_RESULT_20261109.md; bytes=3937; sha256=CE59D31E41E1F3B3DA0CD7CF438919730C6933355F8F2F137033015A64911FD8; category=report}.sha256)
+

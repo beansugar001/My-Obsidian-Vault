@@ -1,0 +1,49 @@
+{
+  "gpio": [
+    "D:\\project\\tools\\xpack-openocd-0.12.0-7\\bin\\openocd.exe",
+    "-s",
+    "D:\\project\\tools\\xpack-openocd-0.12.0-7\\openocd\\scripts",
+    "-c",
+    "gdb port disabled",
+    "-c",
+    "telnet port disabled",
+    "-c",
+    "tcl port disabled",
+    "-f",
+    "interface/stlink.cfg",
+    "-c",
+    "transport select swd",
+    "-f",
+    "target/stm32f1x.cfg",
+    "-c",
+    "stm32f1x.cpu configure -event examine-end {}",
+    "-c",
+    "stm32f1x.cpu configure -work-area-size 0",
+    "-c",
+    "adapter speed 100",
+    "-f",
+    "C:/Users/24796/Documents/组/CY63300_内存安全首轮/live_check/split_20261119_204327_844044/gpio.tcl"
+  ],
+  "tap": [
+    "D:\\project\\tools\\tinyriscv-master\\tools\\openocd\\openocd.exe",
+    "-d3",
+    "-f",
+    "C:/Users/24796/Documents/组/CY63300_内存安全首轮/live_check/split_20261119_204327_844044/defer_examine.cfg",
+    "-c",
+    "source {C:/Users/24796/Documents/组/CY63300_内存安全首轮/live_check/split_20261119_204327_844044/tap.tcl}"
+  ],
+  "main": [
+    "D:\\project\\tools\\tinyriscv-master\\tools\\openocd\\openocd.exe",
+    "-d3",
+    "-f",
+    "C:/Users/24796/Documents/组/CY63300_I2C_BLACKBOX/03_experiments/bbx_v76a_100k.cfg",
+    "-c",
+    "source {C:/Users/24796/Documents/组/CY63300_内存安全首轮/live_check/split_20261119_204327_844044/main.tcl}"
+  ],
+  "observe": [
+    "D:\\python\\python.exe",
+    "C:\\Users\\24796\\Documents\\组\\CY63300_内存安全首轮\\run_board.py",
+    "observe",
+    "--live-check"
+  ]
+}

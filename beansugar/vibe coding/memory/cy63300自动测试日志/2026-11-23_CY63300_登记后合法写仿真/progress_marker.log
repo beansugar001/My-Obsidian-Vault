@@ -1,0 +1,17 @@
+PLM we=1 cpu_addr=70000008 write_data=100002e0 read_data=00000000
+PLM we=1 cpu_addr=7000000c write_data=100002ff read_data=00000000
+PLM we=0 cpu_addr=70000008 write_data=00000000 read_data=100002e0
+PLM we=0 cpu_addr=7000000c write_data=00000000 read_data=100002ff
+PLM we=0 cpu_addr=70000008 write_data=00000000 read_data=100002e0
+BNB part=0 entry=0 base=100002e0 bound=00000000 index_write=1 rd=18
+PLM we=0 cpu_addr=7000000c write_data=00000000 read_data=100002ff
+BNB part=1 entry=0 base=00000000 bound=100002ff index_write=0 rd=0
+STORE pc=000000e4 rs1=18 csr_on=0 ex_tag=1 bnb_en=0 lookup_rs1=0 lookup_valid=0 result_before_edge=1 addr=100002e8 req=1 we=1 before=91929394 data=11223344
+POINTER x18=100002e0 index=0 associated=1 entry_valid=1 state=11 id=1 base=100002e0 bound=100002ff tag=8 check_addr=100002e8
+COMMIT number=1 address=100002e8 ram_word=11223344 bnb_result_after_edge=1
+STORE pc=000000e4 rs1=18 csr_on=1 ex_tag=1 bnb_en=1 lookup_rs1=0 lookup_valid=0 result_before_edge=1 addr=100002e8 req=1 we=1 before=11223344 data=55667788
+POINTER x18=100002e0 index=0 associated=1 entry_valid=1 state=11 id=1 base=100002e0 bound=100002ff tag=8 check_addr=100002e8
+COMMIT number=2 address=100002e8 ram_word=55667788 bnb_result_after_edge=1
+CPU_READBACK plm=100002e0/100002ff csr_off/on/restored=00000000/00000001/00000000 data_off/on=11223344/55667788 progress=00000001 done=53545031 status=00000000 stores=2 commits=2
+PASS
+tb_stack_positive.sv:103: $finish called at 980000 (1ps)

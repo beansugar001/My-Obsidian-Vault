@@ -1,0 +1,8 @@
+# 已归档的 CY63300 测试报告
+
+完整报告已迁移至 D 盘：
+
+D:\Obsidian\notes\笔记\beansugar\vibe coding\memory\cy63300自动测试日志\reports_20261109_193021\CY63300_I2C_BLACKBOX\25_V90_GPIO_PULL_SIGNATURE_RESULT_20261107.md
+
+原始 SHA256：$(@{source=C:\Users\24796\Documents\组\CY63300_I2C_BLACKBOX\25_V90_GPIO_PULL_SIGNATURE_RESULT_20261107.md; archived=D:\Obsidian\notes\笔记\beansugar\vibe coding\memory\cy63300自动测试日志\reports_20261109_193021\CY63300_I2C_BLACKBOX\25_V90_GPIO_PULL_SIGNATURE_RESULT_20261107.md; bytes=3676; sha256=13D947C0791F02121ACEAB11304CDA0CF1B626D6DF04781125712BA526B81C28; category=report}.sha256)
+

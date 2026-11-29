@@ -1,0 +1,129 @@
+
+board.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	2000f437          	lui	s0,0x2000f
+   4:	00040293          	mv	t0,s0
+   8:	04840313          	addi	t1,s0,72 # 2000f048 <__global_pointer$+0x2000d688>
+
+0000000c <clear>:
+   c:	0002a023          	sw	zero,0(t0)
+  10:	00428293          	addi	t0,t0,4
+  14:	fe629ce3          	bne	t0,t1,c <clear>
+  18:	00000b13          	li	s6,0
+  1c:	00000297          	auipc	t0,0x0
+  20:	16428293          	addi	t0,t0,356 # 180 <trap>
+  24:	30529073          	csrw	mtvec,t0
+  28:	434942b7          	lui	t0,0x43494
+  2c:	43028293          	addi	t0,t0,1072 # 43494430 <__global_pointer$+0x43492a70>
+  30:	00542023          	sw	t0,0(s0)
+  34:	fff00293          	li	t0,-1
+  38:	00542623          	sw	t0,12(s0)
+  3c:	1357b2b7          	lui	t0,0x1357b
+  40:	bcd28293          	addi	t0,t0,-1075 # 1357abcd <__global_pointer$+0x1357920d>
+  44:	00542e23          	sw	t0,28(s0)
+  48:	00000013          	nop
+  4c:	00000013          	nop
+  50:	01c42303          	lw	t1,28(s0)
+  54:	00000013          	nop
+  58:	00642a23          	sw	t1,20(s0)
+  5c:	14531863          	bne	t1,t0,1ac <bad>
+  60:	11100893          	li	a7,273
+  64:	11200913          	li	s2,274
+  68:	11300993          	li	s3,275
+  6c:	11400a13          	li	s4,276
+  70:	10100093          	li	ra,257
+  74:	00100b13          	li	s6,1
+  78:	f11022f3          	csrr	t0,mvendorid
+  7c:	00000013          	nop
+  80:	00000013          	nop
+  84:	02542023          	sw	t0,32(s0)
+  88:	00200b13          	li	s6,2
+  8c:	f12022f3          	csrr	t0,marchid
+  90:	00000013          	nop
+  94:	00000013          	nop
+  98:	02542223          	sw	t0,36(s0)
+  9c:	00300b13          	li	s6,3
+  a0:	f13022f3          	csrr	t0,mimpid
+  a4:	00000013          	nop
+  a8:	00000013          	nop
+  ac:	02542423          	sw	t0,40(s0)
+  b0:	00400b13          	li	s6,4
+  b4:	f14022f3          	csrr	t0,mhartid
+  b8:	00000013          	nop
+  bc:	00000013          	nop
+  c0:	02542623          	sw	t0,44(s0)
+  c4:	00500b13          	li	s6,5
+  c8:	301022f3          	csrr	t0,misa
+  cc:	00000013          	nop
+  d0:	00000013          	nop
+  d4:	02542823          	sw	t0,48(s0)
+  d8:	2468c2b7          	lui	t0,0x2468c
+  dc:	cde28293          	addi	t0,t0,-802 # 2468bcde <__global_pointer$+0x2468a31e>
+  e0:	00542e23          	sw	t0,28(s0)
+  e4:	00000013          	nop
+  e8:	00000013          	nop
+  ec:	01c42303          	lw	t1,28(s0)
+  f0:	00000013          	nop
+  f4:	00642c23          	sw	t1,24(s0)
+  f8:	0a531a63          	bne	t1,t0,1ac <bad>
+  fc:	21100893          	li	a7,529
+ 100:	21200913          	li	s2,530
+ 104:	21300993          	li	s3,531
+ 108:	21400a13          	li	s4,532
+ 10c:	20100093          	li	ra,513
+ 110:	00600b13          	li	s6,6
+ 114:	f11022f3          	csrr	t0,mvendorid
+ 118:	00000013          	nop
+ 11c:	00000013          	nop
+ 120:	02542a23          	sw	t0,52(s0)
+ 124:	00700b13          	li	s6,7
+ 128:	f12022f3          	csrr	t0,marchid
+ 12c:	00000013          	nop
+ 130:	00000013          	nop
+ 134:	02542c23          	sw	t0,56(s0)
+ 138:	00800b13          	li	s6,8
+ 13c:	f13022f3          	csrr	t0,mimpid
+ 140:	00000013          	nop
+ 144:	00000013          	nop
+ 148:	02542e23          	sw	t0,60(s0)
+ 14c:	00900b13          	li	s6,9
+ 150:	f14022f3          	csrr	t0,mhartid
+ 154:	00000013          	nop
+ 158:	00000013          	nop
+ 15c:	04542023          	sw	t0,64(s0)
+ 160:	00a00b13          	li	s6,10
+ 164:	301022f3          	csrr	t0,misa
+ 168:	00000013          	nop
+ 16c:	00000013          	nop
+ 170:	04542223          	sw	t0,68(s0)
+ 174:	434942b7          	lui	t0,0x43494
+ 178:	43128293          	addi	t0,t0,1073 # 43494431 <__global_pointer$+0x43492a71>
+ 17c:	0380006f          	j	1b4 <publish>
+
+00000180 <trap>:
+ 180:	342022f3          	csrr	t0,mcause
+ 184:	00000013          	nop
+ 188:	00000013          	nop
+ 18c:	00542623          	sw	t0,12(s0)
+ 190:	341022f3          	csrr	t0,mepc
+ 194:	00000013          	nop
+ 198:	00000013          	nop
+ 19c:	00542823          	sw	t0,16(s0)
+ 1a0:	434942b7          	lui	t0,0x43494
+ 1a4:	44528293          	addi	t0,t0,1093 # 43494445 <__global_pointer$+0x43492a85>
+ 1a8:	00c0006f          	j	1b4 <publish>
+
+000001ac <bad>:
+ 1ac:	434942b7          	lui	t0,0x43494
+ 1b0:	44628293          	addi	t0,t0,1094 # 43494446 <__global_pointer$+0x43492a86>
+
+000001b4 <publish>:
+ 1b4:	01642423          	sw	s6,8(s0)
+ 1b8:	00542223          	sw	t0,4(s0)
+
+000001bc <stop>:
+ 1bc:	0000006f          	j	1bc <stop>

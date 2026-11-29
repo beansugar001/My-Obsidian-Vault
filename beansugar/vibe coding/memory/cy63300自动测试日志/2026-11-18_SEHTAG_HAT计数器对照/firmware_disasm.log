@@ -1,0 +1,149 @@
+
+firmware.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	2000f437          	lui	s0,0x2000f
+   4:	00000297          	auipc	t0,0x0
+   8:	15028293          	addi	t0,t0,336 # 154 <trap_entry>
+   c:	30529073          	csrw	mtvec,t0
+  10:	00000013          	nop
+  14:	00000013          	nop
+  18:	803024f3          	csrr	s1,0x803
+  1c:	fff00913          	li	s2,-1
+  20:	fff00d93          	li	s11,-1
+  24:	0014f293          	andi	t0,s1,1
+  28:	1c029663          	bnez	t0,1f4 <terminal>
+  2c:	00042023          	sw	zero,0(s0) # 2000f000 <__global_pointer$+0x2000d608>
+  30:	fff00a13          	li	s4,-1
+  34:	fff00a93          	li	s5,-1
+  38:	fff00b13          	li	s6,-1
+  3c:	fff00b93          	li	s7,-1
+  40:	fff00c13          	li	s8,-1
+  44:	fff00c93          	li	s9,-1
+  48:	00000e13          	li	t3,0
+  4c:	00000e93          	li	t4,0
+  50:	1badb537          	lui	a0,0x1badb
+  54:	00250513          	addi	a0,a0,2 # 1badb002 <__global_pointer$+0x1bad960a>
+  58:	02000593          	li	a1,32
+  5c:	00100993          	li	s3,1
+  60:	8030e073          	csrsi	0x803,1
+  64:	00000013          	nop
+  68:	00000013          	nop
+  6c:	80302973          	csrr	s2,0x803
+  70:	00000013          	nop
+  74:	00000013          	nop
+  78:	00197293          	andi	t0,s2,1
+  7c:	06028a63          	beqz	t0,f0 <finish>
+  80:	00200993          	li	s3,2
+
+00000084 <scan_start>:
+  84:	7c702a73          	csrr	s4,0x7c7
+  88:	7c502af3          	csrr	s5,0x7c5
+  8c:	00000013          	nop
+  90:	00000013          	nop
+
+00000094 <control_instruction>:
+  94:	00000013          	nop
+  98:	00000013          	nop
+  9c:	00000013          	nop
+  a0:	00300993          	li	s3,3
+  a4:	7c702b73          	csrr	s6,0x7c7
+  a8:	7c502bf3          	csrr	s7,0x7c5
+  ac:	00000013          	nop
+  b0:	00000013          	nop
+  b4:	00400993          	li	s3,4
+  b8:	00000013          	nop
+  bc:	00000013          	nop
+
+000000c0 <candidate_instruction>:
+  c0:	0085950b          	0x85950b
+  c4:	00000013          	nop
+  c8:	00000013          	nop
+  cc:	00500993          	li	s3,5
+  d0:	7c702c73          	csrr	s8,0x7c7
+  d4:	7c502cf3          	csrr	s9,0x7c5
+  d8:	80302df3          	csrr	s11,0x803
+  dc:	00000013          	nop
+  e0:	00000013          	nop
+  e4:	001df293          	andi	t0,s11,1
+  e8:	00028463          	beqz	t0,f0 <finish>
+  ec:	00000993          	li	s3,0
+
+000000f0 <finish>:
+  f0:	80349073          	csrw	0x803,s1
+  f4:	00000013          	nop
+  f8:	00000013          	nop
+  fc:	80302f73          	csrr	t5,0x803
+ 100:	00000013          	nop
+ 104:	00000013          	nop
+ 108:	0e9f1663          	bne	t5,s1,1f4 <terminal>
+ 10c:	01342223          	sw	s3,4(s0)
+ 110:	00942423          	sw	s1,8(s0)
+ 114:	01242623          	sw	s2,12(s0)
+ 118:	01b42823          	sw	s11,16(s0)
+ 11c:	01e42a23          	sw	t5,20(s0)
+ 120:	01442c23          	sw	s4,24(s0)
+ 124:	01542e23          	sw	s5,28(s0)
+ 128:	03642023          	sw	s6,32(s0)
+ 12c:	03742223          	sw	s7,36(s0)
+ 130:	03842423          	sw	s8,40(s0)
+ 134:	03942623          	sw	s9,44(s0)
+ 138:	02a42823          	sw	a0,48(s0)
+ 13c:	03c42a23          	sw	t3,52(s0)
+ 140:	03d42c23          	sw	t4,56(s0)
+ 144:	484152b7          	lui	t0,0x48415
+ 148:	43128293          	addi	t0,t0,1073 # 48415431 <__global_pointer$+0x48413a39>
+ 14c:	00542023          	sw	t0,0(s0)
+ 150:	0180006f          	j	168 <publish_gpio>
+
+00000154 <trap_entry>:
+ 154:	34202e73          	csrr	t3,mcause
+ 158:	34102ef3          	csrr	t4,mepc
+ 15c:	800002b7          	lui	t0,0x80000
+ 160:	0059e9b3          	or	s3,s3,t0
+ 164:	f8dff06f          	j	f0 <finish>
+
+00000168 <publish_gpio>:
+ 168:	40000d37          	lui	s10,0x40000
+ 16c:	200d0d13          	addi	s10,s10,512 # 40000200 <__global_pointer$+0x3fffe808>
+ 170:	40022537          	lui	a0,0x40022
+ 174:	80c52583          	lw	a1,-2036(a0) # 4002180c <__global_pointer$+0x4001fe14>
+ 178:	0015e593          	ori	a1,a1,1
+ 17c:	00000013          	nop
+ 180:	80b52623          	sw	a1,-2036(a0)
+ 184:	00000013          	nop
+ 188:	00000013          	nop
+ 18c:	004d2583          	lw	a1,4(s10)
+ 190:	ffc5f593          	andi	a1,a1,-4
+ 194:	00bd2223          	sw	a1,4(s10)
+ 198:	068d2583          	lw	a1,104(s10)
+ 19c:	fc05f593          	andi	a1,a1,-64
+ 1a0:	06bd2423          	sw	a1,104(s10)
+ 1a4:	06cd2583          	lw	a1,108(s10)
+ 1a8:	ff05f593          	andi	a1,a1,-16
+ 1ac:	06bd2623          	sw	a1,108(s10)
+ 1b0:	000d2583          	lw	a1,0(s10)
+ 1b4:	ffc5f593          	andi	a1,a1,-4
+ 1b8:	00bd2023          	sw	a1,0(s10)
+ 1bc:	058d2583          	lw	a1,88(s10)
+ 1c0:	f3c5f593          	andi	a1,a1,-196
+ 1c4:	0035e593          	ori	a1,a1,3
+ 1c8:	04bd2c23          	sw	a1,88(s10)
+ 1cc:	05cd2583          	lw	a1,92(s10)
+ 1d0:	f3c5f593          	andi	a1,a1,-196
+ 1d4:	0c05e593          	ori	a1,a1,192
+ 1d8:	04bd2e23          	sw	a1,92(s10)
+ 1dc:	004d2583          	lw	a1,4(s10)
+ 1e0:	0015e593          	ori	a1,a1,1
+ 1e4:	00098463          	beqz	s3,1ec <drive_result>
+ 1e8:	0025e593          	ori	a1,a1,2
+
+000001ec <drive_result>:
+ 1ec:	00000013          	nop
+ 1f0:	00bd2223          	sw	a1,4(s10)
+
+000001f4 <terminal>:
+ 1f4:	0000006f          	j	1f4 <terminal>

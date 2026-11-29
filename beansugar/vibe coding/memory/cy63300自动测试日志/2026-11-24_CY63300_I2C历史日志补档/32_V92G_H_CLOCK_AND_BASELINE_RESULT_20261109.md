@@ -1,0 +1,8 @@
+# 已归档的 CY63300 测试报告
+
+完整报告已迁移至 D 盘：
+
+D:\Obsidian\notes\笔记\beansugar\vibe coding\memory\cy63300自动测试日志\reports_20261109_193021\CY63300_I2C_BLACKBOX\32_V92G_H_CLOCK_AND_BASELINE_RESULT_20261109.md
+
+原始 SHA256：$(@{source=C:\Users\24796\Documents\组\CY63300_I2C_BLACKBOX\32_V92G_H_CLOCK_AND_BASELINE_RESULT_20261109.md; archived=D:\Obsidian\notes\笔记\beansugar\vibe coding\memory\cy63300自动测试日志\reports_20261109_193021\CY63300_I2C_BLACKBOX\32_V92G_H_CLOCK_AND_BASELINE_RESULT_20261109.md; bytes=3641; sha256=A809B402AABF0FEE211DAA5185AE537B5C2891C698C1B71F34DD32184978E6C7; category=report}.sha256)
+

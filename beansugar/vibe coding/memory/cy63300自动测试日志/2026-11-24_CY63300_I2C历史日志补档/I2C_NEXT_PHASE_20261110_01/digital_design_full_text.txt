@@ -1,0 +1,7832 @@
+===== PAGE 1 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:52 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+CY63300数字电路设计说明 
+（仅供内部使用） 
+ 
+ 
+ 
+编制： 李新宇 日期： 2025/4/21 
+校对：  日期：  
+审核：  日期：  
+批准：  日期：  
+ 
+ 
+ 
+ 
+ 
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+
+===== PAGE 2 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:53 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 1 / 146 页 
+履历 
+ 
+注：修改日期要注明年月日。 
+  
+履历版
+本号 修改内容 修改人 修改日期 
+V1.0 建立初版 李新宇 2025/4/21 
+V1.1 数模接口：ANA_TEST_SEL增加2bit，BG_TRIM[3:0]更名为
+VREF_0P75_TRIM[3:0]。新增 OSC32K_IREF_TRIM[4:0]、
+VREF_0P8_TRIM[3:0] 、 VREF_0P4_TRIM[3:0] 、
+SYSOSC_FINE_CTRIM<5:0> 、 SYSOSC_IREF_TRIM<4:0> 、
+PORH_TRIM<1:0>、 POR_TRIM<1:0>。OSC增加24M档位，修
+改 boot，ana_trim 寄存器排布。SYSCTRL 中 0x08寄存器
+OSC_CR中osc_trim_sel增加1bit。 
+李新宇 2025/5/6 
+V1.2 增加FLASH NVR读写访问权限，详见3.3.1节 李新宇 2025/5/7 
+V1.3  修改AHB外设偏移地址 李新宇 2025/5/8 
+V1.4 增加efuse模块，外设地址0x40070000。 
+修改 puf 模块，新增 DDPUF 相关寄存器 
+李新宇 2025/5/14 
+v1.5 终版 李新宇  2025/6/4 
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+===== PAGE 3 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:54 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 2 / 146 页 
+目录 
+1、 简介 ....................................................................................................................... 5 
+1.1 目的 ................................................................................................................ 5 
+1.2 预期的读者 .................................................................................................... 5 
+1.3 功能简介 ........................................................................................................ 5 
+1.3.1 主要功能列表 ..................................................................................... 5 
+1.3.2 体系架构 ............................................................................................. 6 
+1.3.3 地址映射 ............................................................................................. 7 
+2、 CPU ......................................................................................................................... 8 
+3、 系统架构说明 ....................................................................................................... 8 
+3.1 Reset ................................................................................................................. 8 
+3.1.1 Chip reset .............................................................................................. 9 
+3.1.2 Peri reset ............................................................................................... 9 
+3.2 Clocks ............................................................................................................... 9 
+3.2.1 CLOCK架构 ......................................................................................... 10 
+3.2.2 CLOCK DOMAIN ................................................................................... 11 
+3.2.3 CLCOK频率 ......................................................................................... 12 
+3.3 MEMORY ........................................................................................................ 12 
+3.3.1 Flash Memory ..................................................................................... 13 
+3.3.1.1 Flash Main Memory ................................................................. 14 
+3.3.1.2 Flash NVR Memory .................................................................. 14 
+3.3.2 DataRAM ............................................................................................. 14 
+3.3.3 CodeRAM .............................................................. 错误!未定义书签。 
+3.3.4 ShareRAM ............................................................. 错误!未定义书签。 
+3.3.5 Peripheral Modules ............................................................................. 14 
+3.4 Interrupts ....................................................................................................... 15 
+3.4.1 ARM CortexM0中断架构 ................................................................... 15 
+3.4.2 中断源分配 ....................................................................................... 15 
+4、 ystem Peripheral .................................................................................................. 17 
+4.1 Clock Management Unit（CMU）Module ...................... 错误!未定义书签。 
+4.1.1 CMU Registers ....................................................... 错误!未定义书签。 
+4.1.2 Peripheral门控（Clock Gate） ............................ 错误!未定义书签。 
+4.2 System timer, SysTick ..................................................................................... 17 
+4.2.1 SysTick Control and Status Register .................................................... 17 
+4.2.2 SysTick Reload Value Register ............................................................. 18 
+4.2.3 SysTick Current Value Register ............................................................ 19 
+4.2.4 SysTick Calibration Value Register ....................................................... 19 
+4.2.5 SysTick usage hints and tips ................................................................ 19 
+4.3 Digital I/O（GPIO） ......................................................... 错误!未定义书签。 
+4.3.1 Data Register - GPIODATA ..................................... 错误!未定义书签。 
+
+===== PAGE 4 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:54 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 3 / 146 页 
+4.3.2 Direction Register - GPIODIR ................................. 错误!未定义书签。 
+4.3.3 Interrupt Enable Register – GPIOIE ....................... 错误!未定义书签。 
+4.4 I2C Slave ........................................................................... 错误!未定义书签。 
+4.4.1 中断说明 ............................................................. 错误!未定义书签。 
+4.4.2 I2C FeedBack DELAY说明 ..................................... 错误!未定义书签。 
+4.5 Global sfr .......................................................................... 错误!未定义书签。 
+4.6 DMA ............................................................................................................... 31 
+4.6.1 简介 ..................................................................... 错误!未定义书签。 
+4.6.2 操作模式 ............................................................. 错误!未定义书签。 
+4.6.2.1 Independent mode .................................... 错误!未定义书签。 
+4.6.2.2 Joint mode ................................................. 错误!未定义书签。 
+4.6.3 功能实现 ............................................................. 错误!未定义书签。 
+4.6.3.1 DMA commands......................................... 错误!未定义书签。 
+4.6.3.2 DMA command lists ................................... 错误!未定义书签。 
+4.6.3.3 Peripheral control .................................................................... 36 
+4.6.3.4 Arbitration .................................................. 错误!未定义书签。 
+4.6.3.5 Tokens ........................................................ 错误!未定义书签。 
+4.6.3.6 Block transfer ............................................. 错误!未定义书签。 
+4.6.3.7 Block scatter gather ................................... 错误!未定义书签。 
+4.6.3.8 Peripheral block transfer ............................ 错误!未定义书签。 
+4.6.3.9 Scheduled channels ................................... 错误!未定义书签。 
+4.6.3.10 Interrupt depth ........................................ 错误!未定义书签。 
+4.6.3.11 Software control of peripheral request ... 错误!未定义书签。 
+4.6.3.12 Multiple processor control....................... 错误!未定义书签。 
+4.6.3.13 AHB timeouts ........................................... 错误!未定义书签。 
+4.6.3.14 Watchdog timer ....................................... 错误!未定义书签。 
+4.6.3.15 Internal Clock gating ................................ 错误!未定义书签。 
+4.6.3.16 Multiple output port control ................... 错误!未定义书签。 
+4.6.3.17 Core 1 clock divider .................................. 错误!未定义书签。 
+4.6.3.18 AHB port mux ........................................... 错误!未定义书签。 
+4.6.3.19 Endianness byte swapping ....................... 错误!未定义书签。 
+4.6.4 配置流程 ............................................................. 错误!未定义书签。 
+4.6.4.1 Configure and start a channel .................... 错误!未定义书签。 
+4.6.4.2 Pause and resume ...................................... 错误!未定义书签。 
+4.6.4.3 Restart ........................................................ 错误!未定义书签。 
+4.6.4.4 Interrupt handling ...................................... 错误!未定义书签。 
+4.6.5 寄存器表 ........................................................................................... 40 
+4.7 AES ................................................................................... 错误!未定义书签。 
+4.8 SHA ................................................................................... 错误!未定义书签。 
+4.9 DES ................................................................................... 错误!未定义书签。 
+4.10 Analog Configuration ..................................................... 错误!未定义书签。 
+
+===== PAGE 5 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:55 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 4 / 146 页 
+4.11 算法模块 ...................................................................... 错误!未定义书签。 
+4.11.1 寄存器描述 ....................................................... 错误!未定义书签。 
+4.11.2 启动算法说明 ................................................... 错误!未定义书签。 
+5、 Boot程序说明 ................................................................................................... 140 
+5.1 Analog模块修调参数 ................................................................................. 140 
+5.2 上电自动搬运数据 .................................................................................... 140 
+5.3 CJ加密模式 ................................................................................................. 142 
+6、 System Interface................................................................................................. 142 
+6.1 IO Port .......................................................................................................... 142 
+6.2 IO 功能复用 ................................................................................................ 144 
+6.3 IO 寄存器表 ................................................................................................ 145 
+7、 模拟模块 ........................................................................................................... 145 
+8、 DEBUG模式 ....................................................................................................... 145 
+9、 附录：加密算法 ............................................................................................... 146 
+9.1 算法设计 .................................................................................................... 146 
+9.2 密钥扩展 .................................................................................................... 146 
+ 
+  
+
+===== PAGE 6 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:55 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 5 / 146 页 
+1、 简介 
+1.1 目的 
+CY63300项目是以MCU （ARM Cortex M0P）为核心的SoC 系统。 
+该项目是使用ARM内核的MCU，采用CortexM0P Core。 
+1.2 预期的读者 
+预期读者包括但不限于：产品经理、设计人员、开发人员和测试人员。 
+1.3 功能简介 
+1.3.1 主要功能列表 
+ 模块名称 性能要求 
+CortexM0P 
+部分 
+低门数处理器特征 
+ARMv6-M Thumb® 指令集. 
+Thumb-2 technology 
+ARMv6-M 24-bit SysTick timer 可选. 
+32 位 硬 件 乘 法 器 。 可 配 置 单 cycle （ high 
+performance）和 32cycle（lower area）。 
+大小端数据存储 
+高灵活度的中断处理 
+低功耗模式， 使用 Wait For Interrupt (WFI), Wait 
+For Event (WFE)指令，中断唤醒 
+ NVIC 特征 
+1, 2, 4, 8, 16, 24, or 32 外部中断输入，每一
+个都有 4 个可配置优先级 
+不可屏蔽中断输入。Non-Maskable Interrupt 
+(NMI) input 
+支持可配置电平触发和边沿触发。 
+可选中断唤醒控制器。 
+ 总线接口 
+single 32-bit AMBA-3 AHB-Lite 系统接口 
+single 32-bit DAP slave port 
+
+===== PAGE 7 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:56 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 6 / 146 页 
+外设部分 I2C 
+支持master/slave模式， i2c时钟分频， 7bit/10bit
+地址等模式 
+ SPI0/SPI1 
+支持 master/slave 模式， spi 时钟分频， CPOL/CPHA
+等模式 
+ GPIO 
+4 组 gpio，可选电平，边沿触发中断，可选中断极
+性 
+ WDT 可产生中断及系统复位 
+ CRC 权值16’H8408,（crc[15:0]=+x^3+x^10+x^15+x^16;） 
+ UART0 波特率可配置的串口通信模块 
+ LPUART 低功耗串口通信模块 
+ ONEWIRE 单线模块 
+ RTC 带数字校准的年月日时分秒计数器 
+ TRNG 随机数模块 
+ HASH 哈希模块 
+ PKE 公用密钥加解密模块 
+ SKE 对称密钥加解密模块 
+ FD\TD\PVD 频率检测\温度检测\电压检测模块 
+ PUF TOP_protect 顶覆防护 
+ 
+1.3.2 体系架构 
+架构图 
+
+===== PAGE 8 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:56 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 7 / 146 页 
+ 
+1.3.3 地址映射 
+CY63300项目中： 
+ 
+Flash： （需要根据自检等软件大小重新规划System memory区大小） 
+256KB： 占用Code区域地址：0x0000_0000 ~ 0x0003_FFFF 
+其中 
+NVR： 0x0004_0000 ~ 0x0004_1FFF 
+System memory：64KB (Bootloader+API+自检等) 
+User flash memory： 192KB 
+ 
+SRAM区： 
+DATARAM(128KB): 占用SRAM区域地址：0x2000_0000 ~ 0x2001_FFFF 
+ 
+Peripheral区： 
+PERIPHERAL:  占用peripheral区域地址：0x4000_0000 ~ 0x4FFF_FFFF 
+ 
+cortex M0+ internal peripheral  区： 
+0xE000_0000 ~ 0xEFFF_FFFF 
+ 
+peripheral列表 
+  外设 基地址 
+
+
+===== PAGE 9 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:57 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 8 / 146 页 
+1 GPIO 0x40000000(APB 0) 
+2 RTC 0x40000800(APB 1) 
+3 IWDG 0x40001000(APB 2) 
+4 WWDG 0x40001400(APB 3) 
+5 TIM 0x40001C00(APB 4) 
+6 I2C 0x40002800(APB 5) 
+7 SPI0 0x40003000(APB 6) 
+8 SPI1 0x40003400(APB 7) 
+9 UART 0x40003C00(APB 8) 
+10 LPUART 0x40004000(APB 9) 
+11 Onewire 0x40004800(APB 10)  
+12 FVT 0x40005000(APB 11)  
+13 random_clk 0x40005800(APB 12)  
+14 DMA 0x40020000(AHB 0) 
+15 ANA_TRIM 0x40021000(AHB 2) 
+16 SYS_CTL 0x40021800(AHB 3) 
+17 FLASH_CTL 0x40022000(AHB 4) 
+18 CRC 0x40022800(AHB 5) 
+19 TRNG 0x40023000(AHB 6) 
+20 HASH 0x40024000(AHB 7) 
+21 PKE 0x40026000(AHB 8) 
+22 SKE 0x40030000(AHB 9) 
+23 PUF 0x40040000(AHB 10)  
+24 CJ_ENC 0x40050000(AHB 11)  
+25 CJ_DEC 0x40060000(AHB 12)  
+26 CJ_EFUSE 0x40070000(AHB 12)  
+ 
+2、 CPU 
+本章介绍 CM0  CPU的寻址模式、操作方法和指令系统。 
+ 
+3、 系统架构说明 
+3.1 Reset 
+RESET_n, 是由POR 模块产生的一个异步的上电复位。 
+系统内部Reset 信号， 由RESET_n和外部RESET PIN异步复位， 通过三级DFF（如
+下图）同步到主时钟的复位方式来满足CDC时序。 
+
+===== PAGE 10 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:57 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 9 / 146 页 
+QQSETCLRD QQSETCLRDQQSETCLRD
+rst_in_nclock
+1 rst_out
+ 
+rst 同步器 
+ 
+CY63300项目整体Reset架构采用分级同步reset， 外设IP均设有独立的soft reset
+供软件使用，来单独复位相应的外设IP。 
+ 
+Reset整体架构如下： 
+ 
+3.1.1 Chip reset 
+Sync（fclk）
+PORRESETnDBGRESETnM0
+PMU
+sys_rstwdt_rst Sync（hclk）hrst_nSync（pclk）prst_nSync（xxx_gclk）xxx_hrst_n
+Sync（xxx_gclk）xxx_prst_n
+FLASH
+boot_donesoftrst
+softrst
+pad_rstn
+PORn
+Sync（dclk）PORn
+RTCCSync（fclk）
+脉冲发生器滤波器RSTPAD
+HRESETnnTRST
+CLKGENSync（rcl）
+hrst_n
+boot
+pad_rstn_ypad_rstn_aall_inter_rst_outall_rst_intop_pro_rst PORnSync（fclk）Key_rstn
+SDEBUGsdebug_mode
+ 
+3.1.2 Peri reset 
+ 
+3.2 Clocks 
+ 
+
+===== PAGE 11 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:58 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 10 / 146 页 
+3.2.1 CLOCK架构 
+系统有2个时钟源，内部高速RCH，内部低速RCL。 
+ 
+ RCH 的主工作频点：16M\32M\48M\60M，修调后的精度1%以内 
+ RCL 的频率为    ：32.768Khz，修调后的精度1%以内 
+总体架构图如下： 
+
+===== PAGE 12 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:58 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 11 / 146 页 
+OSC32KbufMclk_o_tempMclk_to_randomMclk_o_tempClk_randomgateEn_form_randomMclk_o（加扰）
+Mclk2fclkDiv2/../128Fclk_div_oswitchFclk_swbufFclk_oCortexm0_pmugategategate
+DCLKHCLKSCLK
+Div2/4/8PCLK
+Div8stclken
+rstgen
+AHB BUSAPB BRIDGESRAM C
+CORE
+EFC
+gateClk_dataramgateClk_crcgateClk_bootgateClk_efc_reggateClk_trnggateClk_hashgateClk_pkegateClk_skegateClk_puf
+gateClk_rtc_rcl
+gateClk_iwdg_rclgateClk_lpuart_rcl
+gateClk_gpiogateClk_i2cgateClk_rtcgateClk_fvtgateClk_randomgateClk_wdtgateClk_spi1gateClk_uart0gateClk_onewiregateClk_lpuartgateClk_spi
+muxClk_lpuart_rclClk_lpuartLpclk_uart
+gateDivRtc_clk
+mux
+OSCswitch
+ 
+ 
+3.2.2 CLOCK DOMAIN 
+内部CMU模块根据主系统时钟产生各个子模块的时钟，均跟主系统时钟同步。 
+
+===== PAGE 13 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:59 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 12 / 146 页 
+ 
+3.2.3 CLCOK频率 
+内部最大时钟频率如下： 
+clock domain clock name frequency 
+ 
+RCH 60M 
+RCL 32.768K 
+内部时钟频率表 
+ 
+3.3 MEMORY 
+Memory Address range 
+Flash(sys:64KB): 0x0000_0000 ~ 0x0000_FFFF 
+Flash(user: 192KB): 0x0001_0000 ~ 0x0003_FFFF 
+Flash(NVR0:512B): configuration NVR,用户不可读写擦 
+Flash(NVR1:512B):  
+0x0004_0200 ~ 0x0004_03FF（trim 区，cpu 可以擦读写，
+SWD 可以擦读写， BIST 可以擦写读， SDEBUG 可以擦写读）  ，
+需要 boot 加载 
+Flash(NVR2:512B):  
+0x0004_0400 ~ 0x0004_05FF (OTP 区，bist 和 SEBUG 可
+以擦写读，CPU 和 SWD 可以写读，BIST 和 SEBUG 可以擦写
+读用户模式管理（通过花样数据，加载第一个寄存器）， 
+加载用户模式管理寄存器； )。 需要 boot 加载 
+Flash(NVR3:512B): 
+0x0004_0600~ 0x0004_07FF  (存放 UID,只有 bist、
+SDEBUG 可以擦写读,CPU 和 SWD 只读) 
+Flash(NVR4:512B): 
+0x0004_0800 ~ 0x0004_09FF  （ 存 放
+BUS_KEY,RAM_KEY,FALSH_KEY,CPU、 SWD、 SDEBUG 可以擦写，
+BIST 可以擦写读），需要 boot 加载 
+Flash(NVR5:512B): 0x0004_0A00 ~ 0x0004_0BFF 
+Flash(NVR6:512B): 0x0004_0C00 ~ 0x0004_0DFF 
+Flash(NVR7:512B): 0x0004_0E00 ~ 0x0006_0FFF  
+
+===== PAGE 14 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:59 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 13 / 146 页 
+   
+  
+DATARAM(128KB): 0x2000_0000 ~ 0x2001_FFFF 
+ 
+3.3.1 Flash Memory 
+ 
+Flash 空间分配表 
+NO Sector 地址空间 Attribute 说明 
+0 main 0x0000_0000 ~ 0x0000_FFFF   
+1 main 0x0001_0000 ~ 0x0003_FFFF   
+2 NVR1 0x0004_0200 ~ 0x0004_03FF  trim 区， cpu 可以擦读写， SWD
+可以擦读写，BIST 可以擦写
+读，SDEBUG 可以擦写读） ，
+需要 boot 加载 
+3 NVR2 0x0004_0400 ~ 0x0004_05FF   (OTP 区， bist 和 SEBUG 可以擦
+写读，CPU 和 SWD 可以读写，
+BIST 和 SDEBUG 可以擦写读，
+需要定义每种用户的关键字)。  
+需要 boot 加载 
+4 NVR3 0x0004_0600~ 0x0004_07FF    (存放 UID,BIST、SDEBUG 可以
+擦写读,CPU 和 SWD 只读)，不
+需要 boot 加载 
+5 NVR4 0x0004_0800 ~ 0x0004_09FF   （ 存 放
+BUS_KEY,RAM_KEY,FALSH_KEY, 
+CPU、SWD、SDEBUG 可以擦写，
+BIST 可以擦写读） ， 需要 boot
+
+===== PAGE 15 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:59 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 14 / 146 页 
+加载 
+ 
+3.3.1.1 Flash Main Memory 
+Flash 的主扇区头64KB用作system memory， 剩余192KB全部用作 user memory, 具体大小由软件自行分配。
+起始地址是：0x0，结束地址是 0x3FFFF（不包含所有NVR区） 。 
+Flash Memroy 即可以用作存储代码， 也可以存储数据，字或字节查找表可以存储在Flash Memroy 中，在
+使用前无需转存到DataRAM。 
+ 
+3.3.1.2 Flash NVR Memory 
+Flash的NVR0为configuration NVR，用户不可访问。 
+3.3.2 DataRAM 
+DATARAM的大小为128KB 
+3.3.3 Peripheral Modules 
+ 
+NO 外设 基地址 
+1 GPIO 0x40000000(APB 0) 
+2 RTC 0x40000800(APB 1) 
+3 IWDG 0x40001000(APB 2) 
+4 WWDG 0x40001400(APB 3) 
+5 TIM 0x40001C00(APB 4) 
+6 I2C 0x40002800(APB 5) 
+
+
+===== PAGE 16 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:59 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 15 / 146 页 
+7 SPI0 0x40003000(APB 6) 
+8 SPI1 0x40003400(APB 7) 
+9 UART 0x40003C00(APB 8) 
+10 LPUART 0x40004000(APB 9) 
+11 Onewire 0x40004800(APB 10) 
+12 FVT 0x40005000(APB 11) 
+13 clk_random 0x40005800(APB 12) 
+14 DMA 0x40020000(AHB 0) 
+15 ANA_TRIM 0x40021000(AHB 2) 
+15 SYS_CTL 0x00021800(AHB 3) 
+16 FLASH_CTL 0x40022000(AHB 4) 
+17 CRC 0x40022800(AHB 5) 
+18 TRNG 0x40023000(AHB 6) 
+19 HASH 0x40024000(AHB 7) 
+20 PKE 0x40026000(AHB 8) 
+21 SKE 0x40030000(AHB 9) 
+22 PUF 0x40040000(AHB 10) 
+23 CJ_ENC 0x40050000(AHB 11) 
+24 CJ_DEC 0x40060000(AHB 12) 
+ 
+3.4 Interrupts 
+ 
+3.4.1 ARM CortexM0中断架构 
+ 
+3.4.2 中断源分配 
+ 
+
+===== PAGE 17 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:59 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 16 / 146 页 
+Vector Drive Source Comment 
+IRQ[31]   
+IRQ[30]   
+IRQ[29]   
+IRQ[28]   
+IRQ[27]   
+IRQ[26]   
+IRQ[25]   
+IRQ[24]   
+IRQ[23]   
+IRQ[22] CJ_DEC   
+IRQ[21] CJ_ENC  
+IRQ[20] ske  
+IRQ[19] pke  
+IRQ[18] hash  
+IRQ[17] trng  
+IRQ[16] dma  
+IRQ[15] Clk_random  
+IRQ[14] FVT_det  
+IRQ[13] onewire  
+IRQ[12] lpurat  
+IRQ[11] uart  
+IRQ[10] spi1  
+IRQ[9] spi0  
+IRQ[8] i2c   
+IRQ[7] wwdg  
+
+===== PAGE 18 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:59 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 17 / 146 页 
+IRQ[6] rtc  
+IRQ[5] GPIOB_5 GPIOA_5  
+IRQ[4] GPIOB_4 GPIOA_4  
+IRQ[3] GPIOC_3 GPIOB_3 GPIOA_3  
+IRQ[2] GPIOC_2 GPIOB_2 GPIOA_2  
+IRQ[1] GPIOC_1 GPIOB_1 GPIOA_1  
+IRQ[0] GPIOC_0 GPIOB_0 GPIOA_0  
+ 
+4、 system Peripheral 
+4.1 System timer, SysTick 
+CM0P系统内部自带一个systimer，当使能这个timer后，timer开始以事先
+加载的计数值向下计数 
+当计数到0时，COUNTFLAG status bit会被置1，读SYST_CSR寄存器会将其
+清0. 
+写SYST_CVR会清除寄存器，同时会把COUNTFLAG status bit清0，单此操作
+不会触发中断逻辑。读取SYST_CVR为当前time的计数值 
+ 
+注意： 
+当cpu处于debug halt状态时，计数将自动停止 
+ 
+system timer寄存器表如下： 
+（基地址：0xE000E010） 
+Offset Name bit Default 
+Value  
+Attribute Logical Name 
+0x0 SYST_CSR [31:0] 31'h0 RW SysTick Control and 
+Status Register 
+0x4 SYST_RVR [31:0] Unknown RW SysTick Reload Value 
+Register 
+0x8 SYST_CVR [31:0] Unknown RW SysTick Current Value 
+Register 
+0xC SYST_CALIB [31:0] Cal value RO SysTick Calibration Value 
+Register 
+4.1.1 SysTick Control and Status Register 
+
+===== PAGE 19 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:59 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 18 / 146 页 
+0Reserved31 17 16 15 3 2 1 0Reserved 0 0COUNTFLAGCLKSOURCETICKINTENABLE 
+Bits Name Function 
+[31:17]   Reserved 
+[16] COUNTFLAG Returns 1 if timer counted to 0 since the last read 
+of this register. 
+[15:3]   Reserved 
+[2] CLKSOURCE 
+Selects the SysTick timer clock source: 
+0 = 1/8 processor clock 
+1 = processor clock. 
+[1] TICKINT 
+Enables SysTick exception request: 
+0 = counting down to zero does not assert the SysTick 
+exception request 
+1 = counting down to zero to asserts the SysTick 
+exception request. 
+[0] ENABLE 
+Enables the counter: 
+0 = counter disabled 
+1 = counter enabled. 
+ 
+4.1.2 SysTick Reload Value Register 
+SYST_RVR 开始load给 SYST_CVR的值。 
+310RELOADReserved2324
+ 
+Bits Name Function 
+[31:24]   Reserved 
+[23:0] RELOAD 
+Value to load into the SYST_CVR when the counter is 
+enabled and when it reaches 0, see 
+Calculating the RELOAD value. 
+ 
+Calculating the RELOAD value: 
+RELOAD值可以中0x00000001~0x00FFFFFF的任何一个值。 （0值除外，当然也可
+以写入0x00000000，但是将没有任何作用，因为SysTick向下计数，最小是从1
+到0，写0无任何作用。 ）如果你想每100个clock cycle产生一次中断，RELOAD
+值设置为99.（N-1） 
+
+===== PAGE 20 =====
+DESKTOP-0N2VR55
+2025-12-29 14:38:59 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 19 / 146 页 
+ 
+4.1.3 SysTick Current Value Register 
+310CURRENTReserved2324
+ 
+ 
+Bits Name Function 
+[31:24]   Reserved 
+[23:0] CURRENT 
+Reads return the current value of the SysTick counter. 
+A write of any value clears the field to 0, and also 
+clears the SYST_CSR.COUNTFLAG bit to 0. 
+ 
+4.1.4 SysTick Calibration Value Register 
+310TENMSReserved232430SKEWNOREF29
+ 
+Bits Name Function 
+[31] NOREF Reads as one. Indicates that no separate reference clock 
+is provided. 
+[30] SKEW 
+Reads as one. Calibration value for the 10ms inexact timing 
+is not known because TENMS is not known. This can affect 
+the suitability of SysTick as a software real time clock. 
+[29:24]   Reserved 
+[23:0] TENMS Reads as zero. Indicates calibration value is not known. 
+ 
+4.1.5 SysTick usage hints and tips 
+如果timer的clk停止，SYSTick的计数也将停止。 
+SYSTick寄存器只能字操作。 
+SYSTick counter的正确编程顺序如下： 
+1，编程reload值 
+2，清除current值 
+3，编程control和status寄存器 
+
+===== PAGE 21 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:00 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 20 / 146 页 
+4.2 SYSCTRL 
+主要完成对整个芯片的一些基本配置， 比如，clk gate enable；clk divide ratio；flash 
+trimming等等。 
+ 
+说明：该模块中，除了标明的寄存器是上电复位，其他的都是系统复位。 
+下表是寄存器列表： 
+Project 
+Name CJ63300 
+Module 
+Name sysctrl 
+Offset RegName Bit FieldName RW  ResetVal
+ue Description 
+0x000 SYSCTL_CR0 [31:1
+7] Reserved RO  15'b0   
+[16] fault_rst_en RW  1’b0 
+当 RISCV 核发生异常时， 是否允许复位
+操作 
+1：允许 RISCV 核发生异常时，复位系
+统 
+0：不允许 RISCV 核发生异常时，复位
+系统 
+注意： RISCV 版本特有， ARM 版本该位
+域保留 
+[15:1
+0] 
+Reserved RO  6’h0  
+[9] osc_ch_ack RO  1’b0 
+改变时钟频率反馈 
+1：RISCV 核同意改变系统时钟请求 
+0：默认状态 
+注意： RISCV 版本特有， ARM 版本该位
+域保留 
+[8] osc_ch_req RW  1’b0 
+改变时钟频率请求 
+1：发起改变系统时钟请求 
+0：结束改变系统时钟请求 
+注意： RISCV 版本特有， ARM 版本该位
+域保留 
+[7:6] Reserved RO  2’b0  
+[5] osc_clk_sel RO  1’b0 
+FCLK 时钟源选择 
+0:OSC 
+1:OSC 32K 
+[4:2] fclk_div RW  3’b0 
+7: 128 div 
+6: 64 div 
+
+===== PAGE 22 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:00 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 21 / 146 页 
+… 
+1: 2 div 
+0: 1 div 
+[1:0] pclk_div RW  2'b0 
+3: 8 div 
+2: 4 div 
+1: 2 div 
+0: 1 div 
+0x004 SYSCTL_CR1 [31:2]  Reserved RO  30'b0 
+ 
+[1:0] clk_lpuart_sel RW  2’b0 
+3: apb clock 
+2: apb clock 
+0: OSC32K 
+0x008 OSC_CR [31:3]  Reserved RO  29'b0   
+[2:0] osc_trim_sel RW  3’b0 
+4 :60M 
+3 48M 
+2 32M 
+1: 24M 
+0: 16M 
+0x00C PERI_CLKEN 
+[31:2
+9] 
+reserved RO  3’b0  
+[28] cj_efuse_hclken RW 1’b0 
+1: cj_efuse clk enable 
+0: cj_efuse clk disable 
+[27] cj_dec_hclken 
+ 
+RW 
+1’b0 
+1: cj_dec clk enable 
+0: cj_dec clk disable 
+[26] cj_enc_hclken RW  1’B0 
+1: cj_enc clk enable 
+0: cj_enc clk disable 
+[25] puf _hclken RW  1’b0 
+1: puf clk enable 
+0: puf clk disable 
+[24] ske _hclken RW  1’b0 
+1: ske clk enable 
+0: ske clk disable 
+[23] pke _hclken RW  1’b0 
+1: pke clk enable 
+0: pke clk disable 
+[22] hash _hclken RW  1’b0 
+1: hash clk enable 
+0: hash clk disable 
+[21] trng _hclken RW  1’b0 
+1: trng clk enable 
+0: trng clk disable 
+[20] crc_hclken RW  1‘b0 
+1: crc clock enable 
+0: crc clock disable 
+[19] flsc_hclken RW  1‘b0 
+1: flash ctrl clock enable 
+0: flash ctrl clock disable 
+[18] reserved RO  1’b0  
+
+===== PAGE 23 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:00 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 22 / 146 页 
+[17] reserved RO  1’b0  
+[16] dma_hclken RW  1‘b0 
+1: dma clock enable 
+0: dma clock disable 
+[15] reserved RO  1’b0  
+[14] 
+iwdg_osc32k_cl
+ken 
+RW 1’b0 
+1:iwdg 32k clock enable 
+0:iwdg 32k clock disable 
+[13] 
+rtc_osc32k_clke
+n 
+RW 1‘b0 
+1: rtc 32k clock enable 
+0: rtc 32k clock disable 
+[12] clk_random_pcl
+ken 
+RW 1‘b0’ 1: Clk_random clock enable 
+0: Clk_random clock disable 
+[11] fvt_pclken RW  1‘b0’ 
+1: fvt clock enable 
+0: fvt clock disable 
+[10] onewire_pclken RW 1‘b0’ 
+1: onewire clock enable 
+0: onewire clock disable 
+[9] lpuart_pclken RW  1‘b0’ 
+1: lpuart clock enable 
+0: lpuart clock disable 
+[8] uart_pclken RW  1‘b0’ 
+1: uart clock enable 
+0: uart clock disable 
+[7] spi1_pclken RW  1‘b0’ 
+1: spi1 clock enable 
+0: spi1 clock disable 
+[6] spi0_pclken RW  1‘b0’ 1: spi0 clock enable 
+0: spi0 clock disable 
+[5] I2c_pclken RW  1‘b0 
+1: i2c clock enable 
+0: i2c clock disable 
+[4] reserved RO 1’b0  
+[3] wwdg_pclken RW  1‘b0 
+1: wdg1 clock enable 
+0: wdg1 clock disable 
+[2] iwdg_pclken RW  1‘b0 
+1: wdg0 clock enable 
+0: wdg0 clock disable 
+[1] rtc_pclk_en RW  1’b0 
+1: rtc clock enable 
+0: rtc clock disable 
+[0] gpio_pclken RW  1‘b0 
+1: gpio clock enable 
+0: gpio clock disable 
+0x10 PERI_RST 
+[31:2
+9] 
+reserved RO  3’b0  
+[28] cj_efuse_sofrst RW 1’b0 
+1: cj_efuse soft rst enable 
+0: cj_efuse soft rst disable 
+[27] cj_dec_sofrst 
+ 
+RW 
+1’b0 
+1: cj_dec soft rst enable 
+0: cj_dec soft rst disable 
+
+===== PAGE 24 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:00 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 23 / 146 页 
+[26] cj_enc_sofrst RW  1’B0 
+1: cj_enc soft rst enable 
+0: cj_enc soft rst disable 
+[25] puf _sofrst RW  1’b0 
+1: puf soft rst enable 
+0: puf soft rst disable 
+[24] ske _sofrst RW  1’b0 
+1: ske soft rst enable 
+0: ske soft rst disable 
+[23] pke _sofrst RW  1’b0 
+1: pke soft rst enable 
+0: pke soft rst disable 
+[22] hash _sofrst RW  1’b0 
+1: hash soft rst enable 
+0: hash soft rst disable 
+[21] trng _sofrst RW  1’b0 1: trng soft rst enable 
+0: trng soft rst disable 
+[20] crc_sofrst RW  1‘b0 
+1: crc soft rst enable 
+0: crc soft rst disable 
+[19] flsc_sofrst RW  1‘b0 
+1: flash ctrl soft rst enable 
+0: flash ctrl soft rst disable 
+[18] reserved RO  1’b0  
+[17] reserved RO  1’b0  
+[16] dma_sofrst RW  1‘b0 
+1: dma soft rst enable 
+0: dma soft rst disable 
+[15:1
+3] 
+reserved RO  3’b0  
+[12] 
+clk_random_sof
+rst 
+RW 1‘b0’ 
+1: clk_random soft rst enable 
+0: clk_random soft rst disable 
+[11] fvt_sofrst RW  1‘b0’ 1: fvt soft rst enable 
+0: fvt soft rst disable 
+[10] onewire_sofrst RW  1‘b0’ 
+1: onewire soft rst enable 
+0: onewire soft rst disable 
+[9] lpuart_sofrst RW  1‘b0’ 
+1: lpuart soft rst enable 
+0: lpuart soft rst disable 
+[8] uart_sofrst RW  1‘b0’ 
+1: uart soft rst enable 
+0: uart soft rst disable 
+[7] spi1_sofrst RW  1‘b0’ 
+1: spi1 soft rst enable 
+0: spi1 soft rst disable 
+[6] spi0_sofrst RW  1‘b0’ 
+1: spi0 soft rst enable 
+0: spi0 soft rst disable 
+[5] I2c_sofrst RW  1‘b0 
+1: i2c soft rst enable 
+0: i2c soft rst disable 
+[4] reserved RO 1’b0 1: timer soft rst enable 
+
+===== PAGE 25 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:00 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 24 / 146 页 
+0: timer soft rst disable 
+[3] wwdg_sofrst RW  1‘b0 
+1: wwdg soft rst enable 
+0: wwdg soft rst disable 
+[2] iwdg_sofrst RW  1‘b0 
+1: iwdg soft rst enable 
+0: iwdg soft rst disable 
+[1] reserved RO 1’b0 
+1: rtc soft rst enable 
+0: rtc soft rst disable 
+[0] gpio_sofrst RW  1‘b0 1: gpio soft rst enable 
+0: gpio soft rst disable 
+0x14 
+REMAP_CFG 
+（该寄存器是上电
+复位） 
+[31:1] Reserved RO    
+[0] remap_en RW  1’b0 
+1: enable remap 
+0: disable remap 
+If remap_en=1, cpu access 0-0xffff will 
+map to 0x10000-0x3fffff 
+0x18 RTL_KEY_FLAG 
+[31:1] Reserved    
+[0] 
+rtl_key_load_fla
+g 
+RO 1’b0 
+1’b0：已经加载完成 rtl key 
+1’b1：正在加载 rtl key 
+ 
+ 
+ 
+0x1C 
+ 
+ 
+ 
+SELF_CHECK_F
+LAG 
+（该寄存器是上电
+复位） 
+[31:1] Reserved    
+[0] self_check_flag RW 1’b0 
+1’b1: 自检已经通过 
+１’b0: 自检未通过 
+0x20 ENC_CTL 
+[31:2
+2] 
+reserved RO  10’h0  
+[21] Trng_alarm RO  1’b0  
+[20] Trng_rdy RO  1’b0  
+[19] Ske_done RO  1’b0  
+[18] 
+Ske_update_ms
+g RO 1’b0  
+[17:1
+0] 
+reserved WR  8’h0  
+[7] 
+Random clk 
+enable 
+WR 1’b0  
+[6] Hash_endian WR  1’b0  
+[5] Pke_endian WR  1’b0  
+[4] Ske_endian WR  1’b0  
+[3] Trng_endian WR  1’b0  
+
+===== PAGE 26 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:00 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 25 / 146 页 
+[2] 
+Trng_bypass_e
+s 
+WR 1’b0  
+[1] 
+Trng_skip_start
+up 
+WR 1’b0  
+[0] Trng_sclk_sel WR  1’b0  
+0x28 JTAG_EN [31:0]  Jtag_en_reg WO  32’b0 
+First write jtag_en_reg=0xae3847f2 
+Second write jtag_en_reg=0x3716ca98, 
+If these 2 step is within 512 pclk cycles, 
+then 
+ jtag will be connectable again 
+absolutely. 
+This offset only can be seen by chipjet 
+0x2c SYS_IRQ_FLAG [31:8]  reserved RO  24’h0 
+该寄存器仅 RISCV 版本的
+TINY_MASTER（杭电处理器需要改功
+能） 
+  [7] ske_irq RO  1’b0  
+  [6] pke_irq RO  1’b0  
+  [5] hash_irq RO  1’b0  
+  [4] trng_irq RO  1’b0  
+  [3] i2c_int RO  1’b0  
+  [2] rtc_int1 RO  1’b0  
+  [1] gpio_int1 RO  1’b0  
+  [0] gpio_int0 RO  1’b0  
+ 
+4.2.1 RISCV 版本修改系统时钟频率说明（仅RISCV 玄铁E902版本
+需要此设置） 
+RISCV 版本与ARM 系统时钟频率有所区别，RISCV 版本需要软件设计人员先将
+系统时钟频率相关TRIM寄存器修改，然后将SYSCTL_CR0 寄存器osc_ch_req 置
+1。 
+Step1：修改系统时钟频率。 
+Step2：将SYSCTL_CR0 寄存器osc_ch_req 置1  
+4.3 GPIO 
+CY63300 自带3组gpio，每组6个gpio。每个gpio包含1个独立的I/O pins. 每
+一个I/O pins 可独立的配置为 Input 或Output， 或者模拟type。 
+3组gpio分别位于基址0x40000000,0x40000100,0x40000200每组编程接口如下： 
+Name Description Offset Initial  
+Value R/W 
+Access 
+Size/bi
+t 
+
+===== PAGE 27 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:00 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 26 / 146 页 
+gpio_output_data  GPIO output data register 0x00 0x0 R/W 6 
+gpio_direction  GPIO direction register 0x04 0x0 R/W 6 
+gpio_int_sync GPIO sync to pclk 0x2c 0x0 R/W 1 
+gpio_inten  Interrupt enable register 0x30 0x0 R/W 6 
+gpio_intmask  Interrupt mask register 0x34 0x0 R/W 6 
+gpio_inttype_level  Interrupt level register 0x38 0x0 R/W 6 
+gpio_int_polarity  Interrupt polarity register 0x3c 0x0 R/W 6 
+gpio_intstatus  Interrupt status of GPIO 0x40 0x0 R 6 
+gpio_rawintstatus  Raw interrupt status of GPIO 
+(premasking) 
+0x44 0x0 R 6 
+gpio_porta_int_clr  GPIO clear interrupt register 0x4c 0x0 W 6 
+gpio_input_data GPIO input data register 0x50 0x0 R 6 
+Gpio_cs_type GPIO cs type register 0x54 0x0 R/W 6 
+Gpio_osod_type GPIO osod type register 0x58 0x0 R/W 12 
+Gpio_pupd_type GPIO pupd type register 0x5c 0x0 R/W 12 
+Gpio_sr_type GPIO sr type register 0x60 0x0 R/W 6 
+Gpio_dr_type GPIO dr type register 0x64 0x0 R/W 6 
+Gpio_afr1_type GPIO digital AFR type register 0x68 0x0 R/W 18 
+Gpio_afr2_type GPIO analog AFR type register 0x6c 0x0 R/W 12 
+ 
+Gpio_output_data: 
+Address Offset: 0x00 
+Bits  Field Name  Description  Initial 
+value 
+5:0 GPIO Data 
+Register 
+Values written to this register are output on the I/O signals. 
+For GPIO if the corresponding data direction bits for GPIO are set to 
+Output mode and the corresponding control bit for GPIO is set to 
+Software mode. The value read back is equal to the last value written to 
+this register.  
+6’b0 
+ 
+gpio_direction: 
+Address Offset: 0x04 
+
+===== PAGE 28 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:00 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 27 / 146 页 
+Bits  Field Name  Description  Initial 
+value 
+5:0 
+GPIO Data 
+Direction 
+Register 
+Values written to this register independently control the direction of the 
+corresponding data bit in GPIO.  
+0 – Input 1 – Output for each bit 
+6’b0 
+ 
+gpio_int_sync: 
+Address Offset: 0x2c 
+Bits  Field Name  Description  Initial 
+value 
+0 GPIO int sync 
+Register 
+Gpio int sync to pclk 
+0 – async 1 – sync 1’b0 
+ 
+ 
+gpio_inten: 
+Address Offset: 0x30 
+Bits  Field Name  Description  Initial 
+value 
+5:0 Interrupt 
+enable  
+Allows each bit of GPIO to be configured for interrupts. By default the 
+generation of interrupts is disabled. Whenever a 1 is written to a bit of 
+this register, it configures the corresponding bit on GPIO to become an 
+interrupt; otherwise, GPIO operates as a normal GPIO signal. Interrupts 
+are disabled on the corresponding bits of GPIO if the corresponding 
+data direction register is set to Output or if GPIO mode is set to 
+Hardware.  
+0 – Configure GPIO bit as normal GPIO signal  
+1 – Configure GPIO bit as interrupt  
+6’b0 
+ 
+gpio_intmask: 
+Address Offset: 0x34 
+Bits  Field Name  Description  Initial 
+value 
+
+===== PAGE 29 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:01 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 28 / 146 页 
+5:0 Interrupt 
+mask 
+Controls whether an interrupt on GPIO can create an interrupt for the 
+interrupt controller by not masking it. By default, all interrupts bits are 
+unmasked. Whenever a 1 is written to a bit in this register, it masks the 
+interrupt generation capability for this signal; otherwise interrupts are 
+allowed through. The unmasked status can be read as well as the 
+resultant status after masking.  
+0 – Interrupt bits are unmasked (default) 1 – Mask interrupt  
+6’b0 
+ 
+gpio_inttype_level 
+Address Offset: 0x38 
+Bits  Field Name  Description  Initial 
+value 
+5:0 Interrupt level  
+Controls the type of interrupt that can occur on GPIO.  
+Whenever a 0 is written to a bit of this register, it configures the 
+interrupt type to be level-sensitive; otherwise, it is edge-sensitive.  
+0 – Level-sensitive (default) 1 – Edge-sensitive  
+Reset Value:0x0  
+6’b0 
+ 
+gpio_int_polarity: 
+Address Offset: 0x3c 
+Bits  Field Name  Description  Initial 
+value 
+5:0 Interrupt 
+polarity  
+Controls the polarity of edge or level sensitivity that can occur on input 
+of GPIO. Whenever a 0 is written to a bit of this register, it configures 
+the interrupt type to falling-edge or active-low sensitive; otherwise, it is 
+rising-edge or active-high sensitive.  
+0 – Active-low (default) 1 – Active-high  
+6’b0 
+ 
+gpio_intstatus: 
+Address Offset: 0x40 
+Bits  Field Name  Description  Initial 
+value 
+5:0 Interrupt 
+status  
+Interrupt status of GPIO  
+6’b0 
+ 
+gpio_rawintstatus: 
+
+===== PAGE 30 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:01 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 29 / 146 页 
+Address Offset: 0x44 
+Bits  Field Name  Description  Initial 
+value 
+5:0 Raw interrupt 
+status  
+Raw interrupt of status of GPIO (pre-masking bits)  
+6’b0 
+ 
+gpio_int_clr: 
+Address Offset: 0x4c 
+Bits  Field Name  Description  Initial 
+value 
+5:0 Clear interrupt  
+Controls the clearing of edge type interrupts from GPIO. When a 1 is 
+written into a corresponding bit of this register, the interrupt is cleared. 
+All interrupts are cleared when GPIO is not configured for interrupts.  
+0 – No interrupt clear (default) 1 – Clear interrupt  
+6’b0 
+ 
+gpio_input_data: 
+Address Offset: 0x50 
+Bits  Field Name  Description  Initial 
+value 
+5:0 External 
+GPIO 
+When GPIO is configured as Input, then reading this location reads the 
+values on the signal. When the data direction of GPIO is set as Output, 
+reading this location reads the data register for GPIO.  
+6’b0 
+ 
+Gpio_cs_type: 
+Address Offset: 0x54 
+Bits  Field Name  Description  Initial 
+value 
+5:0 GPIO cs type Gpio cmos/schmitt trigger input buf type configure 
+0 – s(default) 1 – c 6’b0 
+ 
+Gpio_osod_type: 
+Address Offset: 0x58 
+Bits  Field Name  Description  Initial 
+value 
+
+===== PAGE 31 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:01 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 30 / 146 页 
+11:6 GPIO os type Gpio open source output type configure 
+1 active 6’b0 
+5:0 GPIO od type Gpio open drain output type configure 
+1 active 6’b0 
+ 
+Gpio_pupd_type 
+Address Offset: 0x5c 
+Bits  Field Name  Description  Initial 
+value 
+11:6 GPIO pu type Gpio pull up type configure 
+1 active 6’b0 
+5:0 GPIO pd type Gpio pull down type configure 
+1 active 6’b0 
+ 
+Gpio_sr_type: 
+Address Offset: 0x60 
+Bits  Field Name  Description  Initial 
+value 
+5:0 GPIO pu type Gpio slew rate type configure 
+0: fast; 1: slow 6’b0 
+ 
+Gpio_dr_type: 
+Address Offset: 0x64 
+Bits  Field Name  Description  Initial 
+value 
+5:0 GPIO pu type Gpio driving strength type configure 
+0: low; 1: high 6’b0 
+ 
+Gpio_AFR1_type: 
+Address Offset: 0x68 
+Bits  Field Name  Description  Initial 
+value 
+
+===== PAGE 32 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:01 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 31 / 146 页 
+17:0 GPIO AFR1 
+type 
+Gpio digital function reuse configure 
+0 – ?(default) 1 – ? 
+2 – ? 3 – ? 5–?6–?7–? 
+18’b0 
+详细复用情况看IO复用章节 
+ 
+Gpio_AFR2_type: 
+Address Offset: 0x6c 
+Bits  Field Name  Description  Initial 
+value 
+11:0 GPIO AFR2 
+type 
+Gpio analog function reuse configure 
+0 – ?(default) 1 – ? 
+2 – ? 3 – ?  
+12’b0 
+详细复用情况看IO复用章节 
+ 
+4.4 DMA 
+4.4.1 架构特性 
+4.4.1.1 架构 
+直接存储器访问（DMA）控制器是一个主控总线系统外设。当通过DMA为
+CPU减轻负担时，DMA用于在存储器映射的外设和/或存储器之间进行可编程的
+数据传输。 
+DMA控制器采用单AHB主控总线架构，包含7个通道，每个通道都专门管
+理来自一个或更多外设的存储器访问请求。DMA包含一个仲裁器， 用于处理DMA
+请求间的优先级。 
+
+===== PAGE 33 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:01 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 32 / 146 页 
+ 
+4.4.1.2 特性 
+DMAV110支持以下几个特性： 
+ 单AHB主控总线； 
+ 外设到存储器、存储器到外设、存储器到存储器以及外设到外设的数据传输； 
+ 访问 （作为源和目标） 片上存储器映射的器件， 例如 Flash、 SRAM、 AHB 和 APB 
+外设； 
+ 所有DMA通道均可单独配置： 
+– 每个通道均与来自外设的 DMA 请求信号或存储器到存储器传输中的软件
+触发信号相关联。由软件来完成配置； 
+– 各请求之间的优先级可用软件编程 （每通道 4 个级别： 非常高、 高、 中、 低） ，
+在软件优先级相同的情况下可以通过硬件决定优先级（例如， 通道 1 请求的
+优先级高于通道 2 请求的优先级） 。 
+– 源和目标的传输大小（字节、半字、字）彼此独立，模拟打包和拆包。源和
+目标的地址必须根据传输数据的大小进行对齐。 
+– 支持外设与存储器之间的双向传输。 
+– 可编程的待传输数据数目： 0 到 2^16-1 
+ 每个通道生成一个中断请求。每个中断请求均因以下三个 DMA 事件中的任意一
+个而引起：传输完成、半传输或传输错误。 
+4.4.1.3 接口 
+DMA接口信号列表 
+信号名 位宽 I/O 描述 存在条
+
+
+===== PAGE 34 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:01 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 33 / 146 页 
+件 
+时钟复位  
+hclk 1 I clk  
+hresetn 1 I reset  
+AHB Slave  
+s_hsel 1 I AHB sel信号  
+s_haddr `DMA_SLV_AW I AHB addr  
+s_hwrite 1 I AHB 传输方向  
+s_htrans 2 I AHB传输类型  
+s_hsize 3 I AHB传输大小  
+s_hwdata `DMA_SLV_DW I AHB写传输数据  
+s_hreadyin 1 I AHB总线 ready信号  
+s_hreadyout 1 O AHB 从机ready信号  
+s_hresp 1 O AHB响应信号  
+s_hrdata `DMA_SLV_DW O AHB读传输数据  
+AHB master  
+m_haddr `DMA_MST_AW O AHB addr  
+m_hwrite 1 O AHB 传输方向  
+m_htrans 2 O AHB传输类型  
+m_hsize 3 O AHB传输大小  
+m_hwdata `DMA_MST_DW O AHB写传输数据  
+m_hburst 3 O AHB突发类型  
+m_hmastlock 1 O AHB主机锁定  
+m_hprot 4 O AHB保护类型  
+m_hreadyin 1 I AHB总线 ready信号  
+m_hreadyout 1 O AHB 从机ready信号  
+m_hresp 1 I AHB响应信号  
+m_hrdata `DMA_MST_DW I AHB读传输数据  
+device   
+dma_req `DMA_CH_NUM* 
+`DMA_CHREQ_NUM 
+I DMA请求信号  
+dma_ack `DMA_CH_NUM* 
+`DMA_CHREQ_NUM 
+I DMA应答信号  
+dma_tc `DMA_CH_NUM* 
+`DMA_CHREQ_NUM 
+O DMA通道传输完成信号  
+dma_last `DMA_CH_NUM* 
+`DMA_CHREQ_NUM 
+O DMA通道剩余最后一个数
+据标志 
+ 
+interrupt  
+dma_int 1 O DMA中断  
+ 
+
+===== PAGE 35 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:01 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 34 / 146 页 
+备注：接口列表内所需参数参见《DMAV100 宏定义配置表》 ，位宽参数如没
+有描述则默认为1bit，存在条件如没有描述则默认为always一直存在； 
+ 
+4.4.2 功能特性 
+4.4.2.1 DMA请求映射 
+DMAV110默认使用DMAMUX映射外设请求。详见《DMAMUXV110用户使
+用说明》 。如果使用DMAMUX映射外设请求，4.2.7所述DMA_CSELR寄存器所有
+位域变为只读，默认值为0。 
+CY63300由于需要DMA外设只有spi0，spi1，cj_enc，cj_dec模块，所以不
+使用内置的外设请求映射，外设请求直接连接到通道的请求。外设与通道分配关
+系如表4-1所示。 
+图4-1 DMA请求映射 
+Channel1 Channel2 Channel3 Channel4 Channel5 Channel6 Channel7 Channel8 
+enc_din_dm
+a_req 
+enc_dout_d
+ma_req 
+dec_din_d
+ma_req 
+dec_dout_d
+ma_req 
+spi0_rx_dm
+a_req 
+spi0_tx_dm
+a_req 
+spi1_rx_dm
+a_req 
+spi1_tx_dm
+a_req 
+ 
+4.4.2.2 DMA传输 
+软件在通道级配置 DMA 控制器， 以便执行块传输， 此类传输由一系列 AHB 
+总线传输组成。DMA 块传输可从外设请求，或在进行存储器到存储器传输时由
+软件触发。 
+触发该事件后，会按照以下步骤进行DMA 传输： 
+1. 外设向 DMA 控制器发送单个 DMA 请求信号。 
+2. DMA 控制器按照与此外设请求相关的通道的优先级来处理该请求。 
+3. 只要 DMA 控制器授权给外设， DMA 控制器就会向外设发送确认信号。 
+4. 外设获得 DMA 控制器的确认信号后，便会立即释放其请求。 
+5. 一旦外设使请求失效， DMA 控制器就会释放确认信号。 
+6. 外设可继续发送请求，再次启动 DMA 传输。 
+不论外设是传输源还是传输目标，都使用请求/应答协议。例如，对于存储
+器到外设传输， 外设通过对 DMA 控制器驱动其单个请求信号来启动传输。 DMA 
+控制器随后读取存储器中的单个数据，并将该数据写入外设。 
+对于给定通道 x， DMA 块传输由以下内容的重复序列组成： 
+ 单次 DMA 传输，其中封装单个数据的两次 AHB 传输（通过 DMA AHB 总线主
+控实现） ： 
+1. 通过内部当前外设/存储器地址寄存器进行寻址， 从外设数据寄存器或存储器
+单元中读取单个数据（字节、半字或字） 。用于首次传输的起始地址是在 
+DMA_CPARx 或 DMA_CMARx 寄存器中编程的外设或存储器基址。 
+
+===== PAGE 36 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:02 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 35 / 146 页 
+2. 通过内部当前外设/存储器地址寄存器进行寻址， 向外设数据寄存器或存储器
+单元中写入单个数据（字节、半字或字） 。用于首次传输的起始地址是在 
+DMA_CPARx 或 DMA_CMARx 寄存器中编程的外设或存储器基址。 
+ 编程的DMA_CNDTRx寄存器在单次传输后递减， 该寄存器包含待传输数据项的剩
+余数目（AHB“先读后写”传输次数） 。 
+重复执行该序列，直至DMA_CNDTRx为空。 
+注：  AHB 主控总线源地址/目标地址必须根据传输至源/目标的单个数据的
+设定大小进行对齐. 
+4.4.2.3 DMA仲裁 
+DMA 仲裁器管理不同通道间的优先级。 
+当仲裁器为某个有效通道 x 授予优先权后（硬件请求或软件触发） ，会发起
+单次 DMA 传输（例如，单个数据的一次 AHB“先读后写”传输） 。随后仲裁器会
+再次对有效通道组进行仲裁，并选择优先级最高的通道。 
+优先级管理分为两个阶段： 
+ 软件：每个通道的优先级均在 DMA_CCRx 寄存器中配置为以下四个不同级别之
+一： 
+– 非常高 
+– 高 
+– 中 
+– 低 
+ 硬件：如果两个请求的软件优先级相同，则索引编号最低的通道优先。例如，通
+道 2 的优先级高于通道 4。 
+当通道x被编程为在存储器到存储器模式下进行块传输时， 在此通道x的各个单
+次DMA传输之间将进行重新仲裁。每当存在其他同时带有有效请求的通道时，
+DMA仲裁器便会自动授权切换到其他有效请求的通道中具有最高优先级的通道，
+此通道的优先级可能低于存储器到存储器通道。 
+ 
+4.4.3 DMA通道 
+4.4.3.1 通道配置流程 
+配置DMA通道x时需要按照以下步骤操作： 
+1. 在 DMA_CPARx 寄存器中设置外设寄存器地址。在外设事件发生后，或在存
+储器到存储器模式下使能通道后， 会将数据从该地址移至存储器或从存储器移至
+该地址。 
+2. 设置 DMA_CMARx 寄存器中的存储器地址。在外设事件发生后，或在存储
+器到存储器模式下使能通道后，会将数据写入存储器或从存储器读取数据。 
+
+===== PAGE 37 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:02 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 36 / 146 页 
+3. 在 DMA_CNDTRx 寄存器中配置待传输的总数据数。每次数据传输后，该值
+都会递减。 
+4. 在 DMA_CCRx 寄存器中配置下列参数： 
+– 通道优先级PL 
+– 数据传输方向DIR（DIR=0时，数据由DMA_CPARx寄存器中的地址搬移至
+DMA_CMARx中的地址，DIR=1时，数据由DMA_CMARx寄存器中的地址搬移至
+DMA_CPARx中的地址） 
+– 循环模式CIRC 
+– 外设和存储器递增模式PINC/MINC 
+– 外设和存储器数据大小PSIZE/MSIZE 
+– 传输完成一半和 /或全部传输完成以及 /或者出现传输错误时的中断使能，
+HTIE/TCIE/TEIE。 
+5. 将 DMA_CCRx 寄存器中的 EN 位置 1 以激活通道。 
+通道在使能后可处理来自此通道所连接外设的任意 DMA 请求，或者启动存储
+器到存储器块传输。 
+注：     通道配置流程的最后两步可合并为对 DMA_CCRx 寄存器进行单次访
+问来配置和使能通道。 
+ 
+4.4.3.2 传输方向 
+DMA_CCRx寄存器的DIR位用于设置传输方向，因此会标识源和目标，这与
+源和目标类型（外设或存储器）无关。 
+ DIR=1通常用于定义存储器到外设的传输。一般而言，如果DIR=1： 
+– 源属性将由DMA_MARx寄存器以及DMA_CCRx寄存器的MSIZE[1:0]
+位域和MINC位定义。 
+– 目标属性由DMA_PARx寄存器以及DMA_CCRx寄存器的PSIZE[1:0]
+位域和PINC定义。 
+ DIR=0通常用于定于外设到存储器的传输。一般而言，如果DIR=0： 
+– 源属性将由DMA_PARx寄存器以及DMA_CCRx寄存器的PSIZE[1:0]
+位域和PINC定义。 
+– 目标属性由DMA_MARx寄存器以及DMA_CCRx寄存器的MSIZE[1:0]
+位域和MINC位定义。 
+ 
+4.4.3.3 传输大小 
+要传输到外设和存储器的单个数据的大小（字节、半字或字）可分别通过
+DMA_CCRx寄存器的PSIZE[1:0]和MSIZE[1:0]位域进行编程。 
+
+===== PAGE 38 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:02 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 37 / 146 页 
+4.4.3.4 指针递增 
+根据DMA_CCRx寄存器的PINC位和MINC位的状态，外设和存储器指针在
+每次传输后可自动递增。 
+如果使能递增模式（PINC或MINC置1） ，则下次传输的地址是前一次传输
+的地址加上1、2或4，具体取决于PSIZE[1:0]和MSIZE[1:0]中设置的数据大小。
+首次传输的地址可在DMA_CPARx和DMA_CMARx寄存器中编程。 在传输过程中，
+这些寄存器将保持初始编程的值。软件无法获得当前传输的地址（位于当前内部
+外设或存储器地址寄存器中） 。 
+ 
+4.4.3.5 循环模式 
+循环模式可用于处理循环缓冲区和连续数据流（例如ADC扫描模式） 。可使
+用DMA_CCRx寄存器中的CIRC位使能此功能。 
+如果将通道x配置为非循环模式(CIRC=0)， 则在最后一次数据传输完成后 （即
+待传输的数据数目到达0后） ，将不处理任何DMA请求。必须禁止DMA通道，
+重新使能后才能将新的待传输数据数据重新加载到DMA_CNDTRx寄存器。 
+在循环模式下（CIRC=1） ，最后一次数据传输完成后，DMA_CNDTRx寄存器
+将自动重新加载初始编程值。当前内部地址寄存器重新加载DMA_CPARx和
+DMA_CMARx寄存器中的值。 
+注：在存储器到存储器模式下，不能使用循环模式。在循环模式（CIRC=1）
+下使能通道前，软件必须将DMA_CCRx寄存器的MEM2MEM位清零。如果循环
+模式已激活，则待传输数据的数据将自动装载为在通道配置阶段设置的初始值，
+并继续响应DMA请求。 
+停止循环传输前， 软件需要在禁止DMA通道前使外设停止生成DMA请求 （例
+如退出ADC扫描模式） 。 
+软件必须在启动/使能传输前，以及在停止循环传输后，明确设定
+DMA_CNDTRx值。 
+ 
+4.4.3.6 设置传输类型 
+存储器到存储器传输：DMA通道在没有外设请求触发的情况下同样可以工
+作。该模式被称为存储器到存储器模式，由软件启动。 
+如果DMA_CCRx寄存器的MEM2MEM位置1，则通道会启动传输。
+DMA_CNDTRx寄存器到达零后，传输停止。 
+注：在循环模式下，不得使用存储器到存储器模式。在存储器到存储器模式
+（MEM2MEM=1）下，使能通道前，软件必须将DMA_CCRx寄存器的CIRC位清
+零。 
+外设到外设传输：将DMA_CPARx和DMA_CMARx寄存器中的地址都配置为
+外设地址，使能通道后，来自外设的硬件请求将触发DMA通道传输。如果两个
+
+===== PAGE 39 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:02 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 38 / 146 页 
+地址对应的外设都未使能DMA模式 （即外设不能发起请求） ， 软件可将DMA_CCRx
+寄存器的MEM2MEM位置1来配置寄存器到寄存器的传输。 
+外设到存储器传输：将DMA_CPARx和DMA_CMARx寄存器中的地址分别配
+置为外设地址和存储器地址，且DIR=0时为外设到存储器传输。需要同时将外设
+配置为DMA模式，由外设发起请求来触发DMA传输。 
+存储器到外设传输：将DMA_CPARx和DMA_CMARx寄存器中的地址分别配
+置为外设地址和存储器地址，且DIR=1时为外设到存储器传输。需要同时将外设
+配置为DMA模式，由外设发起请求来触发DMA传输。 
+ 
+4.4.3.7 DMA数据宽度、对齐和字节序 
+当PINC=MINC=1时，DMA控制器将按照表3-1所述方式进行数据对齐。 
+  表 3-1 DMA源和目标数据对齐方式 
+ 源 端
+口数据
+宽度 
+目标端
+口数据
+宽度 
+待 传
+输 数
+据 数
+目 
+源地址/数据 AHB“ 先读后写” 目标地址/数据 
+8 8 4 
+@0x0/B0 
+@0x1/B1 
+@0x2/B2 
+@0x3/B3 
+1: hrdata=0xXXXXXXB0,hwdata=0xB0B0B0B0  
+2: hrdata=0xXXXXXXB1,hwdata=0xB1B1B1B1 
+3: hrdata=0xXXXXXXB2,hwdata=0xB2B2B2B2 
+4: hrdata=0xXXXXXXB3,hwdata=0xB3B3B3B3 
+@0x0/B0 
+@0x1/B1 
+@0x2/B2 
+@0x3/B3 
+8 16 4 
+@0x0/B0 
+@0x1/B1 
+@0x2/B2 
+@0x3/B3 
+1: hrdata=0xXXXXXXB0,hwdata=0x00B000B0  
+2: hrdata=0xXXXXXXB1,hwdata=0x00B100B1 
+3: hrdata=0xXXXXXXB2,hwdata=0x00B200B2 
+4: hrdata=0xXXXXXXB3,hwdata=00x00B300B3 
+@0x0/00B0 
+@0x2/00B1 
+@0x3/00B2 
+@0x6/00B3 
+8 32 4 
+@0x0/B0 
+@0x1/B1 
+@0x2/B2 
+@0x3/B3 
+1: hrdata=0xXXXXXXB0,hwdata=0x000000B0  
+2: hrdata=0xXXXXXXB1,hwdata=0x000000B1 
+3: hrdata=0xXXXXXXB2,hwdata=0x000000B2 
+4: hrdata=0xXXXXXXB3,hwdata=0x000000B3 
+@0x0/000000B0 
+@0x4/000000B1 
+@0x8/000000B2 
+@0xc/000000B3 
+16 8 4 
+@0x0/B1B0 
+@0x2/B3B2 
+@0x3/B5B4 
+@0x6/B7B6 
+1: hrdata=0xXXXXB1B0,hwdata= 0xB0B0B0B0 
+2: hrdata=0xXXXXB3B2,hwdata= 0xB2B2B2B2 
+3: hrdata=0xXXXXB5B4,hwdata= 0xB4B4B4B4 
+4: hrdata=0xXXXXB7B6,hwdata= 0xB6B6B6B6 
+@0x0/B0 
+@0x1/B2 
+@0x2/B4 
+@0x3/B6 
+16 16 4 
+@0x0/B1B0 
+@0x2/B3B2 
+@0x3/B5B4 
+@0x6/B7B6 
+1: hrdata=0xXXXXB1B0,hwdata= 0xB1B0B1B0 
+2: hrdata=0xXXXXB3B2,hwdata= 0xB3B2B3B2 
+3: hrdata=0xXXXXB5B4,hwdata= 0xB5B4B5B4 
+4: hrdata=0xXXXXB7B6,hwdata= 0xB7B6B7B6 
+@0x0/B1B0 
+@0x2/B3B2 
+@0x3/B5B4 
+@0x6/B7B6 
+16 32 4 
+@0x0/B1B0 
+@0x2/B3B2 
+@0x3/B5B4 
+1: hrdata=0xXXXXB1B0,hwdata= 0x0000B1B0 
+2: hrdata=0xXXXXB3B2,hwdata= 0x0000B3B2 
+3: hrdata=0xXXXXB5B4,hwdata= 0x0000B5B4 
+@0x0/0000B1B0 
+@0x4/0000B3B2 
+@0x8/0000B5B4 
+
+===== PAGE 40 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:02 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 39 / 146 页 
+@0x6/B7B6 4: hrdata=0xXXXXB7B6,hwdata= 0x0000B7B6 @0xc/0000B7B6 
+32 8 4 
+@0x0/B3B2B1B0 
+@0x4/B7B6B5B4 
+@0x8/BBBAB9B8 
+@0xc/BFBEBDBC 
+1: hrdata=0x B3B2B1B0,hwdata= 0xB0B0B0B0 
+2: hrdata=0x B7B6B5B4,hwdata= 0xB4B4B4B4 
+3: hrdata=0x BBBAB9B8,hwdata=0xB8B8B8B8 
+4: hrdata=0x BFBEBDBC,hwdata= 0xBCBCBCBC 
+@0x0/B0 
+@0x1/B4 
+@0x2/B8 
+@0x3/BC 
+32 16 4 
+@0x0/B3B2B1B0 
+@0x4/B7B6B5B4 
+@0x8/BBBAB9B8 
+@0xc/BFBEBDBC 
+1: hrdata=0x B3B2B1B0,hwdata= 0xB1B0B1B0 
+2: hrdata=0x B7B6B5B4,hwdata= 0xB5B4B5B3 
+3: hrdata=0x BBBAB9B8,hwdata=0xB9B8B9B8 
+4: hrdata=0x BFBEBDBC,hwdata= 0xBDBCBDBC 
+@0x0/B1B0 
+@0x2/B5B4 
+@0x3/B9B8 
+@0x6/BDBC 
+32 32 4 @0x0/B3B2B1B0 
+@0x4/B7B6B5B4 
+@0x8/BBBAB9B8 
+@0xc/BFBEBDBC 
+1: hrdata=0x B3B2B1B0,hwdata= 0xB3B2B1B0 
+2: hrdata=0x B7B6B5B4,hwdata= 0xB7B6B5B4 
+3: hrdata=0x BBBAB9B8,hwdata= 0xBBBAB9B8 
+4: hrdata=0x BFBEBDBC,hwdata= 0xBFBEBDBC 
+@0x0/B3B2B1B0 
+@0x4/B7B6B5B4 
+@0x8/BBBAB9B8 
+@0xc/BFBEBDBC 
+ 
+源和目标的数据对齐方式如下： 
+ 源端size等于目标端size：源端数据与目标端数据相同。 
+ 源端size大于目标端size：截取源端数据低位与目标端对齐。 
+ 源端size小于目标端size：源端数据的高位补0与目标端对齐。 
+ 
+如果DMA控制器启动AHB字节或半字写传输，则32位AHB主控数据总线
+hwdata的未使用数据线上将会重复所传输的数据。如下例两个示例所示： 
+ 要写入字节0xB0，DMA控制器会将hwdata总线设为0xB0B0B0B0， 并采用字节数
+据大小（在AHB主控总线中，将HSIZE设为Byte） 。 
+ 要写入半字0xB1B0，DMA控制器会将hwdata总线设为0xB1B0B1B0，并采用半
+字数据大小（在AHB主控总线中，将HSIZE设为HalfWord） 
+ 
+4.4.3.8 DMA错误管理 
+当对保留的地址空间执行读写操作时，将生成DMA传输错误。如果在DMA
+读或写访问过程中生成了DMA传输错误，则硬件会将相应DMA_CCRx寄存器的
+EN位清零，从而自动禁止出错的通道x。 
+DMA_ISR寄存器的IEIFx位置1。如果DMA_CCRx寄存器的TEIE位置1，还
+将产生中断。在DMA_ISR寄存器的IEIFx位清零前，DMA_CCRx寄存器的EN位
+不能再次由软件置1. 
+软件在收到与外设相关的通道出现传输错误的通知后，首先要停止这个在
+DMA模式下的外设，以禁止任何挂起或后续的DMA请求。随后软件可以正常将
+DMA和外设重新配置为DMA模式，以进行新的传输。 
+
+===== PAGE 41 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:02 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 40 / 146 页 
+4.4.4 寄存器描述 
+Base Address Offset : 0x000   (x = 1~7) 
+Name Address Offset Width  Description 
+DMA_ISR 0x000 32  
+DMA_IFCR 0x004 32  
+DMA_CCRx 0x008+0x014*(x-1) 32  
+DMA_CNDTRx 0x00C+0x014*(x-1) 32  
+DMA_CPARx 0x010+0x014*(x-1) 32  
+DMA_CMARx 0x014+0x014*(x-1) 32  
+4.4.4.1 DMA中断寄存器（DMA_ISR） 
+偏移地址：0x00 
+复位值：0x0000 0000 
+每个状态位在软件将DMA_IFCR寄存器中相应的清零位或相应的全局清零位CGIFx置1
+后由硬件清零。 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. Res. Res. Res. TEIF7  HTIF7 TCIF7 GIF7 TEIF6 HTIF6 TCIF6 GIF6 TEIF5 HTIF5 TCIF5 GIF5 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0  
+TEIF4 HTIF4 TCIF4 GIF4 TEIF3 HTIF3 TCIF3 GIF3 TEIF2 HTIF2 TCIF2 GIF2 TEIF1 HTIF1 TCIF1 GIF1
+R R R R R R R R R R R R R R R R  
+ 
+位/位域 名称 复位值 描述 
+31:28 保留 0x0 必须保持复位值 
+ 
+27 TEIF7 0x0 通道 7 的传输错误 (TE) 标志 (transfer error (TE) flag 
+for channel 7) 
+0：无 TE 事件 
+1 ：发生 TE 事件 
+ 
+26 HTIF7 0x0 通道 7 的半传输 (HT) 标志 (half transfer (HT) flag for 
+channel 7) 
+0：无 HT 事件 
+1 ：发生 HT 事件 
+ 
+25 TCIF7 0x0 通道 7 的传输完成 (TC) 标志 (transfer complete (TC) 
+flag for channel 7) 
+0：无 TC 事件 
+1：发生 TC 事件 
+ 
+
+===== PAGE 42 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:03 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 41 / 146 页 
+24 GIF7 0x0 通道 7 的全局中断标志 (global interrupt flag for 
+channel 7) 
+0：无 TE、 HT 或 TC 事件 
+1：发生 TE、 HT 或 TC 事件 
+ 
+23 TEIF6 0x0 通道 6 的传输错误 (TE) 标志 (transfer error (TE) flag 
+for channel 6) 
+0：无 TE 事件 
+1：发生 TE 事件 
+ 
+22 HTIF6 0x0 通道 6 的半传输 (HT) 标志 (half transfer (HT) flag for 
+channel 6) 
+0：无 HT 事件 
+1：发生 HT 事件 
+ 
+21 TCIF6 0x0 通道 6 的传输完成 (TC) 标志 (transfer complete (TC) 
+flag for channel 6) 
+0：无 TC 事件 
+1：发生 TC 事件 
+ 
+20 GIF6 0x0 通道 6 的全局中断标志 (global interrupt flag for 
+channel 6) 
+0：无 TE、 HT 或 TC 事件 
+1：发生 TE、 HT 或 TC 事件 
+ 
+19 TEIF5 0x0 通道 5 的传输错误 (TE) 标志 (transfer error (TE) flag 
+for channel 5) 
+0：无 TE 事件 
+1：发生 TE 事件 
+ 
+18 HTIF5 0x0 通道 5 的半传输 (HT) 标志 (half transfer (HT) flag for 
+channel 5) 
+0：无 HT 事件 
+1：发生 HT 事件 
+ 
+17 TCIF5 0x0 通道 5 的传输完成 (TC) 标志 (transfer complete (TC) 
+flag for channel 5) 
+0：无 TC 事件 
+1：发生 TC 事件 
+ 
+16 GIF5 0x0 通道 5 的全局中断标志 (global interrupt flag for 
+
+===== PAGE 43 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:03 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 42 / 146 页 
+channel 5) 
+0：无 TE、 HT 或 TC 事件 
+1：发生 TE、 HT 或 TC 事件 
+ 
+15 TEIF4 0x0 通道 4 的传输错误 (TE) 标志 (transfer error (TE) flag 
+for channel 4) 
+0：无 TE 事件 
+1：发生 TE 事件 
+ 
+14 HTIF4 0x0 通道 4 的半传输 (HT) 标志 (half transfer (HT) flag for 
+channel 4) 
+0：无 HT 事件 
+1：发生 HT 事件 
+ 
+13 TCIF4 0x0 通道 4 的传输完成 (TC) 标志 (transfer complete (TC) 
+flag for channel 4) 
+0：无 TC 事件 
+1：发生 TC 事件 
+ 
+12 GIF4 0x0 通道 4 的全局中断标志 (global interrupt flag for 
+channel 4) 
+0：无 TE、 HT 或 TC 事件 
+1：发生 TE、 HT 或 TC 事件 
+ 
+11 TEIF3 0x0 通道 3 的传输错误 (TE) 标志 (transfer error (TE) flag 
+for channel 3) 
+0：无 TE 事件 
+1：发生 TE 事件 
+ 
+10 HTIF3 0x0 通道 3 的半传输 (HT) 标志 (half transfer (HT) flag for 
+channel 3) 
+0：无 HT 事件 
+1：发生 HT 事件 
+ 
+9 TCIF3 0x0 通道 3 的传输完成 (TC) 标志 (transfer complete (TC) 
+flag for channel 3) 
+0：无 TC 事件 
+1：发生 TC 事件 
+ 
+8 GIF3 0x0 通道 3 的全局中断标志 (global interrupt flag for 
+channel 3) 
+
+===== PAGE 44 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:03 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 43 / 146 页 
+0：无 TE、 HT 或 TC 事件 
+1：发生 TE、 HT 或 TC 事件 
+ 
+7 TEIF2 0x0 通道 2 的传输错误 (TE) 标志 (transfer error (TE) flag 
+for channel 2) 
+0：无 TE 事件 
+1：发生 TE 事件 
+ 
+6 HTIF2 0x0 通道 2 的半传输 (HT) 标志 (half transfer (HT) flag for 
+channel 2) 
+0：无 HT 事件 
+1：发生 HT 事件 
+ 
+5 TCIF2 0x0 通道 2 的传输完成 (TC) 标志 (transfer complete (TC) 
+flag for channel 2) 
+0：无 TC 事件 
+1：发生 TC 事件 
+ 
+4 GIF2 0x0 通道 2 的全局中断标志 (global interrupt flag for 
+channel 2) 
+0：无 TE、 HT 或 TC 事件 
+1：发生 TE、 HT 或 TC 事件 
+ 
+3 TEIF1 0x0 通道 1 的传输错误 (TE) 标志 (transfer error (TE) flag 
+for channel 1) 
+0：无 TE 事件 
+1：发生 TE 事件 
+ 
+2 HTIF1 0x0 通道 1 的半传输 (HT) 标志 (half transfer (HT) flag for 
+channel 1) 
+0：无 HT 事件 
+1：发生 HT 事件 
+ 
+1 TCIF1 0x0 通道 1 的传输完成 (TC) 标志 (transfer complete (TC) 
+flag for channel 1) 
+0：无 TC 事件 
+1：发生 TC 事件 
+ 
+0 GIF1 0x0 通道 1 的全局中断标志 (global interrupt flag for channel 1) 
+0：无 TE、 HT 或 TC 事件 
+1：发生 TE、 HT 或 TC 事件 
+
+===== PAGE 45 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:03 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 44 / 146 页 
+4.4.4.2 DMA中断标志清零寄存器(DMA_IFCR) 
+偏移地址：0x04 
+复位值：0x0000 0000 
+每个状态位在软件将 DMA_IFCR 寄存器中相应的清零位或相应的全局清零位CGIFx置1
+后由硬件清零。 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. Res. Res. Res. CTEI
+F7 
+CHTI
+F7 
+CTCI
+F7 
+CGIF
+7 
+CTEI
+F6 
+CHTI
+F6 
+CTCI
+F6 
+CGIF
+6 
+CTEI
+F5 
+CHTI
+F5 
+CTCI
+F5 
+CGIF
+5 
+R R R R W W W W W W W W W W W W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0  
+CTEI
+F4 
+CHTI
+F4 
+CTCI
+F4 
+CGIF
+4 
+CTEI
+F3 
+CHTI
+F3 
+CTCI
+F3 
+CGIF
+3 
+CTEI
+F2 
+CHTI
+F2 
+CTCI
+F2 
+CGIF
+2 
+CTEI
+F1 
+CHTI
+F1 
+CTCI
+F1 
+CGIF
+1 
+W W W W W W W W W W W W W W W W  
+ 
+位/位域 名称 复位值 描述 
+31:28 保留 0x0 必须保持复位值 
+ 
+27 CTEIF7 0x0 通道 7 的传输错误标志清零 (transfer error flag clear 
+for channel 7) 
+ 
+26 CHTIF7 0x0 通道 7 的半传输标志清零 (half transfer flag clear for 
+channel 7) 
+ 
+25 CTCIF7 0x0 通道 7 的传输完成标志清零 (transfer complete flag 
+clear for channel 7) 
+ 
+24 CGIF7 0x0 通道 7 的全局中断标志清零 (global interrupt flag clear 
+for channel 7) 
+ 
+23 CTEIF6 0x0 通道 6 的传输错误标志清零 (transfer error flag clear 
+for channel 6) 
+ 
+22 CHTIF6 0x0 通道 6 的半传输标志清零 (half transfer flag clear for 
+channel 6) 
+ 
+21 CTCIF6 0x0 通道 6 的传输完成标志清零 (transfer complete flag 
+clear for channel 6) 
+ 
+20 CGIF6 0x0 通道 6 的全局中断标志清零 (global interrupt flag clear 
+for channel 6) 
+
+===== PAGE 46 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:03 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 45 / 146 页 
+ 
+19 CTEIF5 0x0 通道 5 的传输错误标志清零 (transfer error flag clear 
+for channel 5) 
+ 
+18 CHTIF5 0x0 通道 5 的半传输标志清零 (half transfer flag clear for 
+channel 5) 
+ 
+17 CTCIF5 0x0 通道 5 的传输完成标志清零 (transfer complete flag 
+clear for channel 5) 
+ 
+16 CGIF5 0x0 通道 5 的全局中断标志清零 (global interrupt flag clear 
+for channel 5) 
+ 
+15 CTEIF4 0x0 通道 4 的传输错误标志清零 (transfer error flag clear 
+for channel 4) 
+ 
+14 CHTIF4 0x0 通道 4 的半传输标志清零 (half transfer flag clear for 
+channel 4) 
+ 
+13 CTCIF4 0x0 通道 4 的传输完成标志清零 (transfer complete flag 
+clear for channel 4) 
+ 
+12 CGIF4 0x0 通道 4 的全局中断标志清零 (global interrupt flag clear 
+for channel 4) 
+ 
+11 CTEIF3 0x0 通道 3 的传输错误标志清零 (transfer error flag clear 
+for channel 3) 
+ 
+10 CHTIF3 0x0 通道 3 的半传输标志清零 (half transfer flag clear for 
+channel 3) 
+ 
+9 CTCIF3 0x0 通道 3 的传输完成标志清零 (transfer complete flag 
+clear for channel 3) 
+ 
+8 CGIF3 0x0 通道 3 的全局中断标志清零 (global interrupt flag clear 
+for channel 3) 
+ 
+7 CTEIF2 0x0 通道 2 的传输错误标志清零 (transfer error flag clear 
+for channel 2) 
+ 
+6 CHTIF2 0x0 通道 2 的半传输标志清零 (half transfer flag clear for 
+
+===== PAGE 47 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:03 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 46 / 146 页 
+channel 2) 
+ 
+5 CTCIF2 0x0 通道 2 的传输完成标志清零 (transfer complete flag 
+clear for channel 2) 
+ 
+4 CGIF2 0x0 通道 2 的全局中断标志清零 (global interrupt flag clear 
+for channel 2) 
+ 
+3 CTEIF1 0x0 通道 1 的传输错误标志清零 (transfer error flag clear 
+for channel 1) 
+ 
+2 CHTIF1 0x0 通道 1 的半传输标志清零 (half transfer flag clear for 
+channel 1) 
+ 
+1 CTCIF1 0x0 通道 1 的传输完成标志清零 (transfer complete flag 
+clear for channel 1) 
+ 
+0 CGIF1 0x0 通道 1 的全局中断标志清零 (global interrupt flag clear 
+for channel 1) 
+4.4.4.3 DMA通道x配置寄存器(DMA_CCRx) 
+偏移地址：0x08 + 0x14 * (x-1)，(x = 1到7) 
+复位值：0x0000 0000 
+EN = 1 时，寄存器位域 /位 MEM2MEM、 PL[1:0]、 MSIZE[1:0]、 PSIZE[1:0]、 MINC、 PINC 
+和 DIR 为只读。 
+MEM2MEM 和 CIRC 位的状态不能同时处于高电平。 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0  
+Res. MEM
+2ME
+M 
+PL[1:0] MSIZE[1:0] PSIZE[1:0] MINC  PINC CIRC DIR TEIE  HTIE TCIE EN 
+R R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W
+ 
+位/位域 名称 复位值 描述 
+31:15 保留 0x0 必须保持复位值 
+ 
+14 MEM2MEM 0x0 存储器到存储器模式 (memory-to-memory mode) 
+0：禁止 
+
+===== PAGE 48 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:03 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 47 / 146 页 
+1 ：使能 
+注： 此位由软件置 1 和清零。 
+使能通道 (EN = 1) 后禁止写入。 
+使能通道 (EN = 1) 后为只读。 
+ 
+13:12 PL[1:0] 0x0 优先级 (priority level) 
+00：低 
+01 ：中 
+10：高 
+11 ：非常高 
+注： 此位域由软件置 1 和清零。 
+使能通道 (EN = 1) 后禁止写入。 
+使能通道 (EN = 1) 后为只读。 
+ 
+11:10 MSIZE[1:0] 0x0 存储器大小 (memory size) 
+定义到标识存储器的每次 DMA 传输的数据大小。 
+在存储器到存储器模式下，如果 DIR = 1 ，则该位
+域标识存储器源；如果 DIR = 0，则该位域标识存储
+器目标。 
+在外设到外设模式下，如果 DIR = 1 ，则该位域标
+识外设源；如果 DIR = 0，则该位域标识外设目标。 
+00： 8 位 
+01： 16 位 
+10： 32 位 
+11：保留 
+注： 此位域由软件置 1 和清零。 
+使能通道 (EN = 1) 后禁止写入。 
+使能通道 (EN = 1) 后为只读。 
+ 
+9:8 PSIZE[1:0] 0x0 外设大小 (peripheral size) 
+定义到标识外设的每次 DMA 传输的数据大小。 
+在存储器到存储器模式下，如果 DIR = 1 ，则该位
+域标识存储器目标；如果 DIR = 0，则该位域标识存
+储器源。 
+在外设到外设模式下，如果 DIR = 1 ，则该位域标
+识外设目标；如果 DIR = 0，则该位域标识外设源。 
+00： 8 位 
+01： 16 位 
+10： 32 位 
+11：保留 
+注： 此位域由软件置 1 和清零。 
+
+===== PAGE 49 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:03 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 48 / 146 页 
+使能通道 (EN = 1) 后禁止写入。 
+使能通道 (EN = 1) 后为只读。 
+ 
+7 MINC 0x0 存储器递增模式 (memory increment mode) 
+定义到标识存储器的每次 DMA 传输的递增模式。 
+在存储器到存储器模式下，如果 DIR = 1 ，则该位
+域标识存储器源；如果 DIR = 0，则该位域标识存储
+器目标。 
+在外设到外设模式下，如果 DIR = 1 ，则该位域标
+识外设源；如果 DIR = 0，则该位域标识外设目标。 
+0：禁止 
+1 ：使能 
+注： 此位由软件置 1 和清零。 
+使能通道 (EN = 1) 后禁止写入。 
+使能通道 (EN = 1) 后为只读。 
+ 
+6 PINC  外设递增模式 (peripheral increment mode) 
+定义到标识外设的每次 DMA 传输的递增模式。 
+在存储器到存储器模式下，如果 DIR = 1 ，则该位
+域标识存储器目标；如果 DIR = 0，则该位域标识存
+储器源。 
+在外设到外设模式下，如果 DIR = 1 ，则该位域标
+识外设目标；如果 DIR = 0，则该位域标识外设源。 
+0：禁止 
+1 ：使能 
+注： 此位由软件置 1 和清零。 
+使能通道 (EN = 1) 后禁止写入。 
+使能通道 (EN = 1) 后为只读。 
+ 
+5 CIRC  循环模式 (circular mode) 
+0：禁止 
+1 ：使能 
+注： 此位由软件置 1 和清零。 
+使能通道 (EN = 1) 后禁止写入。 
+使能通道 (EN = 1) 后并非只读。 
+ 
+4 DIR  数据传输方向 (data transfer direction) 
+该位仅在存储器到外设和外设到存储器模式下才能
+置 1 。 
+0：从外设读取 
+– 源属性由 PSIZE 和 PINC 以及 DMA_CPARx 
+
+===== PAGE 50 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:03 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 49 / 146 页 
+寄存器定义。这同样适用于存储器到存储器模式。 
+– 目 标 属 性 由 MSIZE 和  MINC 以 及 
+DMA_CMARx 寄存器定义。这同样适用于外设到外
+设模式。 
+1 ：从存储器读取 
+– 目标属性由 PSIZE 和 PINC 以及 DMA_CPARx 
+寄存器定义。这同样适用于存储器到存储器模式。 
+– 源属性由 MSIZE 和 MINC 以及 DMA_CMARx 
+寄存器定义。这同样适用于外设到外设模式。 
+注： 此位由软件置 1 和清零。 
+使能通道 (EN = 1) 后禁止写入。 
+使能通道 (EN = 1) 后为只读。 
+ 
+3 TEIE  传输错误中断使能 (transfer error interrupt enable) 
+0：禁止 
+1 ：使能 
+注： 此位由软件置 1 和清零。 
+使能通道 (EN = 1) 后禁止写入。 
+使能通道 (EN = 1) 后并非只读。 
+ 
+2 HTIF  半传输中断使能 (half transfer interrupt enable) 
+0：禁止 
+1 ：使能 
+注： 此位由软件置 1 和清零。 
+使能通道 (EN = 1) 后禁止写入。 
+使能通道 (EN = 1) 后并非只读。 
+ 
+1 TCIE  传 输 完 成 中 断 使 能 (transfer complete interrupt 
+enable) 
+0：禁止 
+1 ：使能 
+注： 此位由软件置 1 和清零。 
+使能通道 (EN = 1) 后禁止写入。 
+使能通道 (EN = 1) 后并非只读。 
+ 
+0 EN  通道使能 (channel enable) 
+发生通道传输错误后，该位由硬件清零。在 
+DMA_ISR 寄 存 器 的 TEIFx 位 清 零 （ 通 过 将
+DMA_IFCR 寄存器的 CTEIFx 位置 1 ）前，该位
+不能再次由软件置 1 （通道 x 重新激活）。 
+0：禁止 
+
+===== PAGE 51 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:04 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 50 / 146 页 
+1 ：使能 
+注： 此位由软件置 1 和清零。 
+4.4.4.4 DMA通道x待传输数据数量寄存器(DMA_CNDTRx) 
+偏移地址：0x0C + 0x14 * (x-1)，(x = 1到7) 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0  
+NDT[15:0] 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W
+ 
+位/位域 名称 复位值 描述 
+31:16 保留 0x0 必须保持复位值 
+ 
+15:0 NDT[15:0] 0x0 NDT[15:0] ： 待传输数据数量 (number of data to transfer)
+（ 0 到 216 - 1 ） 
+通道使能后，该位域由硬件更新： 
+– 在每次 DMA“先读后写”传输后，该位域都会递减，
+指示剩余的待传输数据项数目。 
+– 如果通道未处于循环模式 （ DMA_CCRx 寄存器中
+的 CIRC = 0），则在达到设定的待传输数据数目时，
+该位域会保持为零。 
+– 如果通道处于循环模式 (CIRC = 1)， 则在传输完成后
+该位域会自动重新装载之前设定的值。 
+如果该位域为零，则无论通道状态如何（使能或未使
+能），都不会处理任何传输。 
+注： 此位域由软件置 1 和清零。 
+使能通道 (EN = 1) 后禁止写入。 
+使能通道 (EN = 1) 后为只读。 
+4.4.4.5 DMA通道x外设地址寄存器（DMA_CPARx） 
+偏移地址：0x10 + 0x14 * (x-1)，(x = 1到7) 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+PA[31:16] 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0  
+PA[15:0] 
+
+===== PAGE 52 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:04 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 51 / 146 页 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W
+ 
+位/位域 名称 复位值 描述 
+31:0 PA[31:0] 0x0 外设地址 (peripheral address) 
+其中包含读 /写数据的外设数据寄存器的基址。 
+PSIZE[1:0] = 01 （ 16 位）时，忽略 PA[31:0] 的位 0。
+访问将自动对齐到半字地址。 
+PSIZE = 10（ 32 位）时，忽略 PA[31:0] 的位 1 和位 
+0。访问将自动对齐到字地址。 
+在存储器到存储器模式下，如果 DIR = 1 ，则该寄存
+器标识存储器目标地址；如果 DIR = 0， 
+则该寄存器标识存储器源地址。 
+在外设到外设模式下，如果 DIR = 1 ，则该寄存器标
+识外设目标地址；如果 DIR = 0，则该寄 
+存器标识外设源地址。 
+注： 此寄存器由软件置 1 和清零。 
+使能通道 (EN = 1) 后禁止写入。 
+使能通道 (EN = 1) 后并非只读。 
+4.4.4.6 DMA通道x存储器地址寄存器(DMA_CMARx) 
+偏移地址：0x14 + 0x14 * (x-1)，(x = 1到7) 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+MA[31:16] 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0  
+MA15:0] 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W
+ 
+位/位域 名称 复位值 描述 
+31:0 保留 0x0 外设地址 (peripheral address) 
+其中包含读 /写数据的存储器的基址。 
+MSIZE[1:0] = 01 （ 16 位） 时， 忽略 MA[31:0] 的位 0。
+访问将自动对齐到半字地址。 
+MSIZE = 10（ 32 位）时，忽略 MA[31:0] 的位 1 和
+位 0。访问将自动对齐到字地址。 
+在存储器到存储器模式下，如果 DIR = 1 ，则该寄存器
+标识存储器源地址；如果 DIR = 0，则 
+该寄存器标识存储器目标地址。 
+在外设到外设模式下，如果 DIR = 1 ，则该寄存器标识
+
+===== PAGE 53 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:04 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 52 / 146 页 
+外设源地址；如果 DIR = 0，则该寄存 
+器标识外设目标地址。 
+注： 此寄存器由软件置 1 和清零。 
+使能通道 (EN = 1) 后禁止写入。 
+使能通道 (EN = 1) 后并非只读 
+ 
+ 
+4.5 FLASH CTRL 
+4.5.1 架构特性 
+4.5.1.1 架构 
+图 AHB2FLS_GSMC110 MCU整体框图 
+AHB2FLS
+AHBAHB2FLS_BRIDGEwrite_flsread_flsaddr_fls… AHB2FLS_FLC
+AHBAHB2FLS_SLV_AHBIF cfg_wencfg_waddrcfg_wdata… AHB2FLS_REGt_nvst_eraset_prog...
+fls_cebfls_webfls_erase...
+ 
+4.5.2 功能特性 
+4.5.2.1 FLASH编程 
+写操作只能将FLASH内的比特数据由1写为0，故写入数据前应该确保待
+写入的地址内的数据为0xFF。如果写操作是从FLASH内执行，则CPU会
+自动停止取指，硬件自动等待该操作完成。如果该写操作是从RAM内执
+行，则CPU不会停止取指，用户应该主动增加延时等待该操作完成。 
+目前不支持任何状态寄存器指示FLASH的状态。 
+编程操作步骤如下： 
+
+===== PAGE 54 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:04 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 53 / 146 页 
+Step1： 根据目前AHB2FLS的时钟周期， 配置FLS_COMMON，FLS_WRITE1，
+FLS_WRITE2，FLS_WRITE3寄存器，满足编程时序要求。 
+Step2：配置寄存器FLS_CR中rwe_sel=2’b01使能编程。 
+Step3：回读rwe_sel位域确认已经使能编程。 
+Step4：对待写入的目标地址进行Word写操作，触发编程操作。注意：
+关于FLASH地址访问，详见3.1小节。 
+注意：建议用户每次编程前，确认rwe_sel=2’b01。 
+4.5.2.2 FLASH快速编程 
+此模式的目的是缩短整体页（Sector）编程时间，实现原理是一个编程周
+期内对一行数据进行整体编程。 具体一行数据的数量根据不同FLASH类型
+而不同。如果写操作是从FLASH内执行，则即使使能快速编程也会按照正
+常编程操作， 因为CPU在编程操作会后必然会继续取指再进行编程操作。
+如果该写操作是从RAM内执行，则CPU不会从FLASH内取指，可以对
+FLASH进行快速编程，但用户应该主动增加准确延时确保快速编程可行。 
+注意：在行快速编程结束之后，用户必须在总线上发送一个读操作。 
+注意：行快速编程模式下，建议用户发送连续的写操作地址，以提高编程
+速度。 
+快速编程操作步骤如下： 
+Step1： 根据目前AHB2FLS的时钟周期， 配置FLS_COMMON，FLS_WRITE1，
+FLS_WRITE2，FLS_WRITE3寄存器，满足编程时序要求。 
+Step2：配置寄存器FLS_CR中rwe_sel=2’b01和row_pg_en=1位域使能快
+速编程。 
+Step3：回读rwe_sel和row_pg_en位域确认已经使能快速编程。 
+Step4：对FLASH中一行的地址进行编程操作，触发快速编程操作。 
+Step5：对FLASH中一行的地址进行编程操作，触发快速编程操作。 
+注意：建议在编程后或者无编程需求时，将FLS_CR寄存器中row_pg_en
+位域清零。在每次编程前，必须确认rwe_sel=2’b01; 
+4.5.2.3 FLASH页擦除 
+页擦除的步骤如下： 
+Step1： 根据目前AHB2FLS的时钟周期， 配置FLS_COMMON，FLS_ERASE1，
+FLS_ERASE3寄存器，满足擦除扇区（Sector）时序要求。 
+
+===== PAGE 55 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:04 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 54 / 146 页 
+Step2：配置寄存器FLS_CR中ser_en位域使能扇区擦除。 
+Step3：回读ser_en位域确认依据使能扇区擦除。 
+Step4：对待擦除的扇区（Sector）内任意地址进行写入任意数据，触发扇区
+（Sector）擦除。 
+4.5.2.4 FLASH全片擦除 
+全片擦除操作步骤如下： 
+Step1： 根据目前AHB2FLS的时钟周期， 配置FLS_COMMON，FLS_ERASE2，
+FLS_ERASE3寄存器，满足全片擦除时序要求。 
+Step2：配置寄存器FLS_CR中mer_en位域使能全片擦除。 
+Step3：回读mer_en位域确认已经使能全片擦除。 
+Step3：对待擦除的Chip内任意地址进行写入任意数据，触发Chip擦除。
+注意：关于FLASH地址访问，详见3.1小节。 
+Step4：如果想同时擦除NVR扇区与Chip区域，那么不执行Step3，执行
+该Step。向NVR扇区（Sector）内任意地址写入任意数据，触发NVR+Chip
+擦除。注意：关于FLASH地址访问，详见3.1小节。 
+注意：建议在全片擦除后或者无全片擦除需求时，将FLS_CR寄存器中
+mer_en位域清零。 
+4.5.2.5 FLASH读操作  
+读操作允许用户读取FLASH扇区（Sector）内目标地址的数据。读操作无
+需配置寄存器使能位， 但需要用户根据FLASH手册与时钟频率确定寄存器
+FLS_READ中read_cycle读访问延迟。 
+注意：前端工程师应该根据系统启动默认时钟频率与FLASH手册，修改合
+适的read_cycle上电默认值。 
+为了准确读取Flash数据，必须根据时钟频率以及Flash手册Toe配置
+read_cycle等待周期。一般GSMC110nm Flash的Toe≤25ns，下表为等待
+周期与时钟频率的关系。 
+表 4-2 时钟频率对应的等待周期 
+read_cycle位域 时钟频率 等待周期 
+2’b01 小于35M 1 
+2’b10 大于35M且小于60M 2 
+
+===== PAGE 56 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:04 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 55 / 146 页 
+2’b11 大于60M 3 
+11 小于160M 3 
+ 
+需要提高CPU频率时的步骤： 
+Step1：配置read_cycle位域满足提高后的时钟频率 
+Step2：回读read_cycle位域确认设置成功 
+Step3：提高时钟频率 
+需要提高CPU频率时的步骤： 
+Step1：降低时钟频率 
+Step2：配置read_cycle适应新的时钟频率 
+Step3：回读read_cycle位域确认设置成功 
+4.5.3 寄存器描述 
+外设寄存器可支持半字（16位）或字（32位）访问。FLASH时序相
+关寄存器的复位值均为16M时钟下的推荐值。 
+4.5.3.1 FLS_CR寄存器 
+偏移地址：0x00 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+res. 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+res. row_p
+g_en 
+deep_
+stand
+by 
+res rwe_sel 
+R R R R R R R R R R R/W R/W R R R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:6 res. 0x00 保留 
+5 row_pg_en 0x0 对 FLASH 使能行快速编程 
+0:禁止行快速编程 
+1:使能行快速编程 
+4 deep_standby  0x0 Flash Deep Standby 控制 
+
+===== PAGE 57 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:04 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 56 / 146 页 
+0：退出 deep standby 模式 
+1：进入 deep standby 模式 
+3:2 res. 0x0 保留 
+1:0 rwe_sel 0x0 选择 flash 读写擦 
+00: 只读 
+01：flash 写使能，可写可读 
+10：flash sector 擦使能，仅
+可擦 
+11：flash chip 擦使能，仅可
+擦 
+4.5.3.2 FLS_READ寄存器 
+偏移地址：0x04 
+复位值：0x0000 0001 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+Res. read_cycle 
+R R R R R R R R R R R R R R R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:
+2 
+保留 0x00  读为 0，写入无效 
+ 
+1:0 read_cycl
+e 
+0x1 Flash 读访问延迟 
+00:无延迟 
+01:延迟 1 个 cycle 
+10:延迟 2 个 cycle 
+11:延迟 3 个 cycle 
+4.5.3.3 FLS_COMMON寄存器 
+偏移地址：0x08 
+复位值：0x0010 0150 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+t_rw 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+t_nvs 
+
+===== PAGE 58 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:04 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 57 / 146 页 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:16 t_rw 0x10 距离下次编程和擦除最小时间 
+15:0 t_nvs  0x150 编程和擦除留给 WEb 的最小建立时间 
+4.5.3.4 FLS_WRITE1寄存器 
+偏移地址：0x0C 
+复位值：0x0082 0480 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+t_prog 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+t_pgs 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:16 t_prog 0x82  字节编程时间 
+ 
+15:0 t_pgs 0x48
+0 
+编程和擦除留给 WEb 的最小建立时
+间 
+4.5.3.5 FLS_WRITE2寄存器 
+偏移地址：0x10 
+复位值：0x0010 0010 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+t_adh 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+t_ads 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:16 t_adh 0x10 编程时地址和数据保持时间 
+ 
+15:0 t_ads 0x10 编程时地址和数据建立时间 
+4.5.3.6 FLS_WRITE3寄存器 
+
+===== PAGE 59 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:04 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 58 / 146 页 
+偏移地址：0x14 
+复位值：0x0000 0340 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+res 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+t_rcv_pg 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:16 res 0x00 保留  
+ 
+15:0 t_rcv_pg 0x03
+40 
+编程后恢复时间 
+4.5.3.7 FLS_ERASE1寄存器 
+偏移地址：0x18 
+复位值：0x0000 7DFF 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+res t_ser 
+R R R R R R R R R R R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+t_ser 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:22 res 0x00   
+ 
+21:0 t_ser 0x7D
+FF 
+扇区擦除时间 
+4.5.3.8 FLS_ERASE2寄存器 
+偏移地址：0x1C 
+复位值：0x0007 53FF 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+res t_mer 
+R R R R R R R R R R R/W R/W R/W R/W R/W R/W 
+
+===== PAGE 60 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:04 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 59 / 146 页 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+t_mer 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:22 res 0x00  保留 
+ 
+21:0 t_mer 0x75
+3FF 
+chip 擦除时间 
+4.5.3.9 FLS_ERASE3寄存器 
+偏移地址：0x20 
+复位值：0x0CA0 0340 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+t_rcv_mer 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+t_rcv_ser 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:16 t_rcv_mer 0xCA
+0 
+ chip 擦恢复时间 
+ 
+15:0 t_rcv_ser 0x34
+0 
+sector 擦恢复时间 
+4.5.3.10 DUMMY寄存器 
+偏移地址：0xFC 
+复位值：0x0000 0000（待机模式时复位） 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+DUMMY 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+DUMMY 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+
+===== PAGE 61 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:05 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 60 / 146 页 
+31:0 DUMMY 0x00  for hardware internal use 
+ 
+ 
+4.6 ANA_TRIM 
+ 
+该模块中。除了标明了上电复位的，其余的都是系统复位。 
+ 
+关于ram、bus、flash密钥复位说明： 
+cj_mode_ram_key采用的是上电复位，寄存器RAM_KEY采用上电复位 
+ 
+cj_mode_bus_key采用的是上电复位，寄存器BUS_KEY采用上电复位 
+ 
+cj_mode_flash_key采用的是上电复位，寄存器FLS_KEY采用上电复位 
+ 
+Project 
+Name 
+CY63300 
+Offset 
+RegNa
+me 
+Bit FieldName 
+R
+W 
+ResetV
+alue 
+Description 
+0x000 jtag_dis
+able  
+[31
+:0] 
+jtag_disabl
+e 
+R
+O 
+32’h0 
+如果该寄存器值为 0x12345678， 且 NVR2 中的保护等级大于 3 时 jtag 将关闭(初始值上电时
+从 NVR1 word1 里配置) 
+0x004 puf_cpu
+_disable 
+[31
+:0] 
+puf_cpu_di
+sable 
+R
+O 
+32’b0 
+如果该寄存器值为0xc8fdc8fd， CPU将不可访问PUF的寄存器 （初始值上电时从NVR1 word2
+里配置）  
+ 
+0x008 ram_key
+_disable 
+[31
+:0] 
+ram_key_d
+isable 
+R
+O 
+32’b0 
+如果该寄存器值为 0x08ca3ba9， RAM 的秘钥使用 ANA_SFR 中的 RAM_KEY,否则使用 NVR4
+中上电 boot 配置的 RAM_KEY（初始值上电时从 NVR1 word3 里配置）  
+ 
+0x00C bus_key
+_disable 
+[31
+:0] 
+bus_key_di
+sable 
+R
+O 
+32’b0 
+如果该寄存器值为 0x14ad8b3a，AHB 总线加密的秘钥使用 ANA_SFR 中的 BUS_KEY,否则
+使用 NVR4 中上电 boot 配置的 BUS_KEY（初始值上电时从 NVR1 word4 里配置）  
+ 
+0x010 fls_key_
+disable 
+[31
+:0] 
+fls_key_dis
+able 
+R
+O 
+32’b0 
+如果该寄存器值为 0x7d862ca3， FLASH 秘钥使用 ANA_SFR 中的 FLS_KEY,否则使用 NVR4
+中上电 boot 配置的 FLS_KEY（初始值上电时从 NVR1 word5 里配置）  
+ 
+0x014 TEST_C
+R 
+[31
+:23
+] 
+Reserved 
+R
+O 
+9'b0  Reserved  
+[22
+:21
+] 
+PORH_TRI
+M 
+R
+W 
+2’h0 （初始值上电时从 NVR1 word6 里配置） 
+
+===== PAGE 62 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:05 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 61 / 146 页 
+[20
+:19
+] 
+POR_TRI
+M 
+R
+W 
+2’h0 （初始值上电时从 NVR1 word6 里配置） 
+[18
+:16
+] 
+DLEAY_T
+RIM 
+R
+W 
+3’h0 POR 上电延迟（初始值上电时从 NVR1 word6 里配置） 
+[15
+:12
+] 
+VREF_1P0
+_TRIM 
+R
+W 
+4’h0 BG 输出修调（初始值上电时从 NVR1 word6 里配置） 
+[11
+:8] 
+VREF_0P8
+_TRIM 
+R
+W 
+4’h0 BG 输出修调（初始值上电时从 NVR1 word6 里配置） 
+[7:
+4] 
+VREF_0P4
+_TRIM 
+R
+W 
+4’h0 BG 输出修调（初始值上电时从 NVR1 word6 里配置） 
+[3:
+0] 
+VREF_0P7
+5_TRIM 
+R
+W 
+4’h0 BG 输出修调（初始值上电时从 NVR1 word6 里配置） 
+0x018 
+BL_TRI
+M 
+[31
+:29
+] 
+Reserved 
+R
+O 
+3’h0 Reserved 
+[28
+:24
+] 
+OSC32K_
+TRIM 
+R
+W 
+5’h0 模拟 OSC 32K 时钟 TRIM 值，（初始值上电时从 NVR1 word7 里配置） 
+[23
+:17
+] 
+OSC32K_
+CAP_TRIM 
+R
+W 
+7’h0 模拟 OSC 32K 时钟 TRIM 值，（初始值上电时从 NVR1 word7 里配置） 
+[16
+] 
+OSC32K_
+EN 
+R
+W 
+1’b0 模拟 OSC 32K 时钟使能，（初始值上电时从 NVR1 word7 里配置） 
+[15
+:10
+] 
+Reserved 
+R
+O 
+8’h0 Reserved 
+[9] LDO_ENN 
+R
+W 
+1’b0 LDO 使能信号（初始值上电时从 NVR1 word7 里配置） 
+[8] 
+LDOPROT
+_DISABLE 
+R
+W 
+1’b0 默认 0，为 1 将电流保护电路 bypass（初始值上电时从 NVR1 word7 里配置） 
+[7:
+4] 
+LDO_TRIM 
+R
+W 
+4’h0 模拟 LDO TRIM 值，（初始值上电时从 NVR1 word7 里配置） 
+[3:
+0] 
+ANATEST
+_SEL 
+R
+W 
+4’h0 模拟测试需要 （初始值上电时从 NVR1 word7 里配置） 
+0x01c 
+OSC_C
+PTRIM 
+[31
+:25
+] 
+Reserved 
+R
+O 
+7’b0 Reserved 
+
+===== PAGE 63 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:05 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 62 / 146 页 
+[24
+:20
+] 
+OSC_CAP
+TRIM60 
+R
+W 
+5’b0111
+1 
+OSC 时钟 60M 档位选择（初始值上电时从 NVR1 word8 里配置） 
+[19
+:15
+] 
+OSC_CAP
+TRIM48 
+R
+W 
+5’b1011
+1 
+OSC 时钟 48M 档位选择（初始值上电时从 NVR1 word8 里配置） 
+[14
+:10
+] 
+OSC_CAP
+TRIM32 
+R
+W 
+5’b1101
+1 
+OSC 时钟 32M 档位选择（初始值上电时从 NVR1 word8 里配置） 
+[9:
+5] 
+OSC_CAP
+TRIM24 
+R
+W 
+5’b1110
+1 
+OSC 时钟 24M 档位选择（初始值上电时从 NVR1 word8 里配置） 
+[4:
+0] 
+OSC_CAP
+TRIM16 
+R
+W 
+5’b1111
+0 
+OSC 时钟 16M 档位选择（初始值上电时从 NVR1 word8 里配置） 
+0x020 
+OSC_T
+RIM 
+[31
+:28
+] 
+reserved 
+R
+O 
+4’h0  
+[27
+:21
+] 
+OSC_TRI
+M60 
+R
+W 
+7’b0000
+000 
+OSC 在 60M 档位下的修调（初始值上电时从 NVR1 word9 里配置） 
+[20
+:14
+] 
+OSC_TRI
+M48 
+R
+W 
+7’b0000
+000 
+OSC 在 48M 档位下的修调（初始值上电时从 NVR1 word9 里配置） 
+[13
+:7] 
+OSC_TRI
+M32 
+R
+W 
+7’b0000
+000 
+OSC 在 32M 档位下的修调（初始值上电时从 NVR1 word9 里配置） 
+[6:
+0] 
+OSC_TRI
+M24 
+R
+W 
+7’b0000
+000 
+OSC 在 24M 档位下的修调（初始值上电时从 NVR1 word9 里配置） 
+0x024 
+OSC_C
+R 
+[31
+:19
+] 
+Reserved 
+R
+O 
+13’h0 Reserved 
+[18
+:13
+] 
+OSC_FINE
+_TRIM 
+R
+W 
+6’h0 （初始值上电时从 NVR1 word 13 里配置） 
+[12
+:8] 
+OSC_IREF
+_TRIM 
+R
+W 
+5’h0 （初始值上电时从 NVR1 word 13 里配置） 
+[7:
+1 
+OSC_TRI
+M16 
+R
+W 
+7’b0 OSC 在 16M 档位下的修调（初始值上电时从 NVR1 word 13 里配置） 
+[0] OSC_EN 
+R
+W 
+1’b1 （初始值上电时从 NVR1 word 13 里配置） 
+0x028 
+FVT 
+ 
+[31
+:24
+Reserved 
+R
+O 
+8’h0 Reserved 
+
+===== PAGE 64 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:05 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 63 / 146 页 
+] 
+[23
+:20
+] 
+DPGL_T 
+R
+W 
+4’b0 （初始值上电时从 NVR1 word12 里配置） 
+[19
+:16
+] 
+DPGH_T 
+R
+W 
+4’b0 （初始值上电时从 NVR1 word12 里配置） 
+[15
+:12
+] 
+DTH_T 
+R
+W 
+4’b0 （初始值上电时从 NVR1 word12 里配置） 
+[11
+:8] 
+DTL_T 
+R
+W 
+4’b0 （初始值上电时从 NVR1 word12 里配置） 
+[7:
+4] 
+DVH_T 
+R
+W 
+4’b0 （初始值上电时从 NVR1 word12 里配置） 
+[3:
+0] 
+DVL_T 
+R
+W 
+4’b0 （初始值上电时从 NVR1 word12 里配置） 
+0x02C 
+ENCRY
+PT_CR 
+ 
+ 
+[31
+:9] 
+Reserved 
+R
+O 
+23’h0 Reserved 
+8 
+Puf_key_e
+n 
+R
+O 
+1’b0 
+将 puf 输出应用于 ske 安全端口密钥输入的使能信号（初始值上电时从 NVR1 word11 里配
+置） 
+7 
+Puf_read_
+en 
+R
+O 
+1‘b1 Puf 寄存器通过 swd 的读写使能（初始值上电时从 NVR1 word11 里配置） 
+6:5 
+Resistor_a
+rray_sel 
+R
+O 
+2’b11 电阻阵列选择，（初始值上电时从 NVR1 word11 里配置） 
+4 
+Resistor_a
+rray_en 
+R
+O 
+1’b1 电阻阵列使能，（初始值上电时从 NVR1 word11 里配置） 
+3 
+Top_protec
+t_en 
+R
+O 
+1’b1 顶层防护使能，（初始值上电时从 NVR1 word11 里配置） 
+2 
+Cj_mode_b
+us 
+R
+O 
+1’b1 Bus 加密使能，（初始值上电时从 NVR1 word11 里配置） 
+1 
+Cj_mode_r
+am 
+R
+O 
+1’b1 Ram 加密使能，（初始值上电时从 NVR1 word11 里配置） 
+0 
+cj_mode_fl
+ash 
+R
+O 
+1’b0 Flash 加密使能，（初始值上电时从 NVR1 word11 里配置） 
+0x030 
+RAM_K
+EY 
+[31
+:0] 
+cj_mode_r
+am_key 
+W
+O 
+32'hBA
+8844BF 
+ram 加解密密钥，当 ram_key_disable 有效时，该寄存器的值作为内部 RAM 加解密的秘钥 
+
+===== PAGE 65 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:05 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 64 / 146 页 
+0x034 
+BUS_KE
+Y 
+[31
+:0] 
+cj_mode_b
+us_key 
+W
+O 
+32'hAA
+0FCEF
+6 
+bus 加密密钥， 当 bus_key_disable 有效时， 该寄存器的值作为内部 AHB 总线加解密的秘钥 
+      
+0x038 
+FLS_KE
+Y 
+[31
+:0] 
+cj_mode_fl
+ash_key 
+W
+O 
+32'h5F4
+DC38F 
+Flash 加密密钥，当 fls_key_disable 有效时，该寄存器的值作为内部 FLASH 加解密的秘钥 
+0x03C 
+PROTE
+CT_LV 
+[31
+:24
+] 
+Prot_level 
+R
+O 
+8’hff 
+ 
+8'b1111_1111 : prot_level = 3'd0; 
+   8'b1110_1110 : prot_level = 3'd1; 
+   8'b1100_1100 : prot_level = 3'd2; 
+   8'b1000_1000 : prot_level = 3'd3; 
+   8'b0000_0000 : prot_level = 3'd4;  
+（初始值上电时从 NVR1 里配置） 
+[23
+:0] 
+Reserved 
+R
+O 
+24’hffffff  
+0X40 
+（flag1_
+reg） 
+[31
+:0] 
+flag1_reg 
+R
+W 
+32’b0 
+标志 1， Cpu 可读写 
+该寄存器复位是上电复位 
+0X44 
+（flag2_
+reg） 
+[31
+:0] 
+flag2_reg 
+R
+W 
+32’b0 
+标志 2，Cpu 可读写 
+该寄存器复位是上电复位 
+ 
+4.7 CRC 
+4.7.1 架构特性 
+4.7.1.1 架构 
+
+===== PAGE 66 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:05 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 65 / 146 页 
+CRC整体框图 
+crc_sfrcrc_dataproc输入反转输出反转按bit反转按字节反转按字节反转按字节反转拼接成DATA_WIDTH_MAX位宽的数据按字节反转
+data_wrdata_init[DATA_WIDTH_MAX – 1:0]data_result[DATA_WIDTH_MAX – 1:0]
+迭代控制
+寄存器写DR行为
+数据处理控制逻辑数据缓存数据输出
+选择例化
+中间数据缓存
+周期计数器
+d_cal[CYCLE_CAL_NUM – 1:0]d_out[DATA_WIDTH_MAX – 1:0]
+共CYCLE_CAL_NUM个
+cbb_crc.vcrc_core.vCRC计算单元CRC计算单元CRC计算单元CRC计算单元CRC计算单元CRC计算单元
+……
+crcAHB
+……
+系数表MODE4_WIDTH_MAX列DATA_WIDTH_MAX行 CRC值取其中一列CRC计算单元输入数据一列系数按位与输入数据按位异或CRC计算单元输入数据一列系数按位与输入数据按位异或CRC计算单元输入数据一列系数按位与输入数据按位异或CRC计算单元输入数据一列系数按位与结果值按位异或……共MODE4_WIDTH_MAX个
+ 
+CRC分为3大部分：  
+- AHB接口：通过AHB接口与SoC系统连接，用于配置、回读数据和状态寄存器。 
+- 数据调度模块：处理调度软件输入的数据，输出计算结果 
+- CRC计算器：处理来自crc_dataproc的数据，输出计算结果给crc_dataproc 
+ 
+4.7.1.2 特性 
+CJCRCV110支持以下特性： 
+ 支持宏定义选择自定义或固定多项式 
+ 宏定义选择自定义是打开多项式配置开关。在此前提下，若缺省软件配置，则默
+认使用 CRC-32（以太网）多项式：0x4C11DB7，对应表达式为f(x)=x32 + x26 + x23 + 
+x22 + x16 + x12 + x11 + x10 +x8 + x7 + x5 + x4 + x2+ x +1 
+
+
+===== PAGE 67 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:08 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 66 / 146 页 
+ 支持4种可宏定义开关的自定义CRC格式，这4种格式最多可关闭3种（最少
+可只使用一种格式） 。 支持parameter MODE1_WIDTH_MAX、MODE2_WIDTH_MAX、
+MODE3_WIDTH_MAX、MODE4_WIDTH_MAX修改宏定义已打开的CRC格式，若
+parameter缺省，则使用CRC7、CRC8、CRC16、CRC32 
+ 支持硬件或软件可编程CRC初始值 
+ 输入/输出位宽为parameter DATA_WIDTH_MAX位的数据寄存器 
+ 输入缓冲器可避免计算期间发生总线阻塞 
+ 支持parameter CYCLE_CAL_NUM配置单周期可计算bit数，配置范围为
+1~DATA_WIDTH_MAX。若缺省，则默认为单周期可计算8-bit数据。所以对于32
+位数据大小，CRC计算在4个AHB时钟周期（HCLK）内完成 
+ I/O数据的可逆性选项 
+ 
+ 
+4.7.1.3 接口 
+CRC接口信号列表 
+信号名 位宽 I/O 描述 存在条件 
+参数 
+CRC_SLV_AW 32、64 P AHB Slave接口地址位宽  
+CRC_SLV_DW 32、64 P AHB Slave接口数据位宽  
+CRC_POLY_DEF 位 宽 为
+DATA_WIDTH_M
+AX的数据 
+P 当CRC_INIT_EN=0时，本参数作为
+初始值 
+当CRC_INIT_EN=1时，本参数用于
+是初始值的默认值 
+ 
+CRC_INIT_DEF 位 宽 为
+DATA_WIDTH_M
+AX的数据 
+P 当CRC_INIT_EN=0时，本参数作为
+初始值 
+当CRC_INIT_EN=1时，本参数用于
+是初始值的默认值 
+ 
+MODE1_WIDTH_
+MAX 
+1~DATA_WIDTH_
+MAX 
+P 第1种支持的多项式长度 宏 定 义
+CRC_SEL_DE
+F打开 
+MODE2_WIDTH_
+MAX 
+1~DATA_WIDTH_
+MAX 
+P 第2种支持的多项式长度 宏 定 义
+CRC_SEL_DE
+F打开 
+MODE3_WIDTH_
+MAX 
+1~DATA_WIDTH_
+MAX 
+P 第3种支持的多项式长度 宏 定 义
+CRC_SEL_DE
+
+===== PAGE 68 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:08 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 67 / 146 页 
+F打开 
+MODE4_WIDTH_
+MAX 
+1~DATA_WIDTH_
+MAX 
+P 第4种支持的多项式长度  
+DATA_WIDTH_M
+AX 
+≥4 P 支持的最大CRC长度  
+CYCLE_CAL_NUM 1~DATA_WIDTH_
+MAX 
+P 1个hclk能计算的CRC位数  
+时钟复位 
+hclk 1 I AHB复位信号  
+hrst_n 1 I AHB时钟  
+AHB Slave 
+hsel 1 I AHB从机选择  
+haddr CRC_SLV_AW I AHB传输地址  
+hwrite 1 I AHB传输方向  
+htrans 2 I AHB传输类型  
+hsize 3 I AHB传输大小  
+hwdata CRC_SLV_DW I AHB写数据  
+hready 1 I AHB总线就绪  
+hreadyout 1 O AHB从机就绪  
+hresp 1 O AHB从机反馈  
+hrdata CRC_SLV_DW O AHB读数据  
+CRC输入输出 
+     
+     
+ 
+备注：接口列表内所需参数参见《CJCRCV110 宏定义配置表》 ，位宽参数如
+没有描述则默认为1bit，存在条件如没有描述则默认为always一直存在； 
+ 
+4.7.2 功能特性 
+4.7.2.1 CRC框图 
+
+===== PAGE 69 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:08 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 68 / 146 页 
+CRC计算单元框图 
+32位AHB总线
+数据寄存器（输出）
+32位（写访问）
+crc_hclkCRC计算
+数据寄存器（输入）
+32位（读访问）
+ 
+4.7.2.2 CRC内部信号 
+CRC内部输入/输出信号 
+信号名称 信号类型 说明 
+CRC 数字输入 AHB 时钟 
+ 
+4.7.2.3 CRC操作 
+CRC计算单元具有单个32位读/写数据寄存器（CRC_DR） 。它用于输入新数
+据（写访问）和保存之前CRC计算的结果（读访问） 。 
+对数据寄存器的每个写操作都会对之前的CRC值（存储在CRC_DR中）和新
+值再做一次CRC 计算。CRC计算针对整个32位数据字或逐个字节完成，具体取
+决于数据的写入格式。 
+CRC_DR寄存器可按字、右对齐半字和右对齐字节进行访问。对于其他寄存
+器，只允许进行32位访问。 
+计算时间取决于数据宽度： 
+ 32 位数据需要4个AHB时钟周期 
+ 16 位数据需要2个AHB时钟周期 
+ 8 位数据需要1个AHB时钟周期 
+输入缓冲器中可立即写入第二个数据， 无需因之前的CRC计算而等待任何等
+待状态。 
+
+===== PAGE 70 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:08 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 69 / 146 页 
+可动态调整数据大小，从而能最大程度地减少给定字节数的写访问次数。例
+如，对5个字节进行 CRC计算时，可先写入字，然后写入字节。 
+输入数据的顺序可反转，以管理各种数据存放方式（双字/单字/字节，大端
+/小端等等） 。可对8 位、16位和32位数据执行反转操作，具体取决于CRC_CR
+寄存器中的REV_IN[1:0] 位。 
+例如，输入数据0x1A2B3C4D在CRC计算中用作： 
+ 按字节执行位反转的 0x58D43CB2 
+ 按半字执行位反转的 0xD458B23C 
+ 按全字执行位反转的 0xB23CD458 
+通过将CRC_CR寄存器中REV_OUT位置1也可以将输出数据反转。 
+该操作按位进行：例如，输出数据0x11223344将转换为0x22CC4488。 
+使用CRC_CR寄存器中的RESET控制位可将CRC计算器初始化为可编程值 （默
+认值为0xFFFFFFFF） 。 
+可使用CRC_INIT寄存器对CRC初始值进行编程。对CRC_INIT寄存器进行写
+访问时会自动初始化CRC_DR寄存器。 
+CRC_IDR寄存器可用于保存与CRC计算相关的临时值。它不受CRC_CR寄存
+器中的RESET位影响。 
+多项式可编程 
+多项式系数可完全通过CRC_POL寄存器进行编程， 通过编程CRC_CR寄存器
+中的POLYSIZE[1:0]位可将多项式大小配置为7位、8位、16位或32位。不支持
+偶数多项式。 
+如果CRC数据小于32位， 可从CRC_DR寄存器的最低有效位读取CRC的值。 
+为实现可靠的CRC计算，CRC计算期间不能实时更改多项式的值或大小。因
+此，如果正在执行CRC计算，则在更改多项式前，应用程序必须先复位，或者先
+执行CRC_DR读操作。 
+默认的多项式值为CRC-32（以太网）多项式：0x4C11DB7。 
+ 
+4.7.3 CRC寄存器 
+4.7.3.1 CRC数据寄存器（CRC_DR） 
+偏移地址：0x00 
+复位值：0xFFFF FFFF 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+DR[31:16] 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+DR[15:0] 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+
+===== PAGE 71 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:09 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 70 / 146 页 
+位/位域 名称 复位值 描述 
+31:0 DR 0xFFFF 
+FFFF 
+数据寄存器位（Data register bits） 
+该寄存器用于向CRC计算器写入新数据 
+读取寄存器时可读出之前的CRC计算结果 
+如果数据大小小于32位， 则最低有效位可用于写入/
+读取正确值 
+ 
+4.7.3.2 CRC独立数据寄存器（CRC_IDR） 
+偏移地址：0x04 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+IDR[31:16] 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+IDR[15:0] 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:0 IDR 0x0000 
+0000 
+通用的32位数据寄存器位 (General-purpose 32-bit 
+data register bits)  
+这些位可用作四个字节的临时存储单元 
+此寄存器不受CRC_CR寄存器中RESET位产生的CRC
+复位影响 
+ 
+4.7.3.3 CRC控制寄存器（CRC_CR） 
+偏移地址：0x08 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+Res. REV_
+OUT 
+REV_IN[1:0] POLYSIZE[1:0] Res. RESET  
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W Rs 
+ 
+位/位域 名称 复位值 描述 
+31:8 保留 0x000000 读为0，写入无效 
+ 
+
+===== PAGE 72 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:09 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 71 / 146 页 
+7 REV_OUT 0x0 反转输出数据（Reverse output data） 
+该位用于控制输出数据位顺序的反转 
+0：不影响位顺序 
+1：位反转输出格式 
+ 
+6:5 REV_IN 0x0 反转输入数据（Reverse input data） 
+这些位用于控制输入数据位顺序的反转。 
+00：不影响位顺序 
+01：按字节执行位反转 
+10：按半字执行位反转 
+11：按字执行位反转 
+ 
+4:3 POLYSIZE 0x0 多项式大小（Polynomial size） 
+这些位用于控制多项式的大小。 
+00：32 位多项式 
+01：16 位多项式 
+10：8 位多项式 
+11：7 位多项式 
+ 
+2:1 保留 0x0 读为0，写入无效 
+ 
+0 RESET 0x0 RESET 位（RESET bit） 
+此位由软件置1，用于复位CRC计算单元并将数据
+寄存器设置为存储在CRC_INIT寄存器中的值 
+此位只能置1，将由硬件自动进行清零 
+ 
+4.7.3.4 CRC初始值寄存器（CRC_INIT） 
+偏移地址：0x10 
+复位值：0xFFFF FFFF 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+CRC_INIT[31:16] 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+CRC_INIT[15:0] 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:0 CRC_INIT 0xFFFF 
+FFFF 
+可编程CRC初始值（Programmable initial CRC value） 
+此寄存器用于写入CRC初始值 
+ 
+
+===== PAGE 73 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:09 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 72 / 146 页 
+4.7.3.5 CRC多项式寄存器（CRC_POL） 
+偏移地址：0x14 
+复位值：0x04C1 1DB7 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+POL[31:16] 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+POL[15:0] 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:0 POL 0x04C1 
+1DB7 
+可编程多项式（Programmable polynomial） 
+此寄存器用于写入要用于CRC计算的多项式系数 
+如果多项式大小小于32位， 则必须使用最低有效位
+编程正确值 
+4.7.4 软件约束 
+CRC模块无特殊的软件约束，软件工程师应充分阅读以上章节，合理利用
+CRC_CR.RESET，合理访问CRC_DR。 
+由于CRC模块无软件约束， 故第4.7.5节描述的软件配置流程只是建议步骤，
+软件工程师可根据实际情况变更配置流程。 
+4.7.4.1 CRC_CR.RESET 
+合理利用CRC_CR.RESET，根据是否需要使用CRC_INIT中的值去复位CRC计
+算器来写或不写CRC_CR.RESET 
+4.7.4.2 访问CRC_DR 
+合理选择字节、 半字、 字的方式访问CRC_DR。 当写访问CRC_DR的位宽>CRC
+位宽时，一次写访问带入的数据，硬件会自动分解长数据进行迭代运算；当写访
+问CRC_DR的位宽≤CRC位宽时，一次写访问带入的数据，硬件会自动在高位补0
+再送入CRC计算器。 
+ 
+4.7.5 典型使用场景 
+充分了解软件约束后， 可按照以下步骤使用CRC模块。 本章描述的使用场景
+仅是最常见的使用场景，用户可根据实际情况拓展使用场景，不必拘束于以下章
+节。 
+ 
+4.7.5.1 单个数据计算 
+
+===== PAGE 74 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:09 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 73 / 146 页 
+a) 功能说明 
+一个数据对应一个CRC结果。软件在每次写入新数据后，CRC计算器会输出
+一个CRC值。 
+b) 配置流程 
+每个数据单独计算，具体的配置流程如下： 
+步骤一 写入CRC_INIT，配置CRC初始值； 
+步骤二 写入CRC_POL，配置CRC多项式； 
+步骤三 写入配置值CRC_CR.REV_OUT、CRC_CR.REV_IN[1:0]、CRC_CR.POLYSIZE[1:0]，
+配置输入反转、输出反转、CRC位宽； 
+步骤四 写入CRC_CR.RESET，配置CRC复位； 
+步骤五 写入CRC_DR，配置待计算的数据； 
+步骤六 读出CRC_DR，返回结果值 
+如果CRC初始值、 多项式不变， 则步骤一、 步骤二可省略。 如果配置值不变，
+也可省略步骤三。多个数据的单独计算可循环步骤四到步骤六。 
+4.7.5.2 连续计算 
+a) 功能说明 
+多个数据在同个CRC初始值、多项式、反转状态固定的前提下连续写入，
+CRC计算器会连续计算，最终输出一个CRC值。 
+b) 配置流程 
+每个数据单独计算，具体的配置流程如下： 
+步骤一 写入CRC_INIT，配置CRC初始值； 
+步骤二 写入CRC_POL，配置CRC多项式； 
+步骤三 写入配置值CRC_CR.REV_OUT、CRC_CR.REV_IN[1:0]、CRC_CR.POLYSIZE[1:0]，
+配置输入反转、输出反转、CRC位宽； 
+步骤四 写入CRC_CR.RESET，配置CRC复位； 
+步骤五 持续写入CRC_DR，配置待计算的数据； 
+步骤六 读出CRC_DR，返回结果值 
+以上步骤一到步骤四和第6.1章节的步骤一到步骤四完全相同。差异点在于
+步骤五和步骤六，单次计算的情况对应写入一个数据即可读出一个数据，连续计
+算的情况对应持续写入新的数据，软件在写完最后一个数据后的若干个hclk周
+期内（32-bit数据对应4个hclk cycle）方可读出最终的CRC计算结果。但若软件
+想读取中间计算数据，可也通过读CRC_DR实现，不会影响计算器的状态和最终
+
+===== PAGE 75 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:09 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 74 / 146 页 
+计算结果。 
+ 
+ 
+4.8 TNG 
+4.8.1 功能描述（Feature） 
+标准的AHB接口，可复用 
+模块说明： 
+ 兼容AMBA3 AHB-Lite Slave接口，易于系统集成 
+ 符合GM0008-2012设计要求 
+ 支持随机数在线健康监测 
+ 支持中断 
+ 支持关闭TRNG模块以节省功耗 
+ 最简配置大概15K Gates 
+ 从上电到产生随机数最低不超过1ms（50Mhz系统时钟频率下） 
+4.8.2 寄存器列表 
+寄存器名 地址偏移 位宽 描述 属性 复位值 
+TRNG_CR 0x00 11 TRNG 控制寄存器 RW 0x0101_00F1 
+TRNG_MSEL 0x04 1 TRNG 模式选择寄存器 RW 0x0000_0000 
+TRNG_SR 0x08 3 TRNG 状态寄存器 W1C 0x0000_0000 
+TRNG_DR 0x0C 32 TRNG 数据输出寄存器 RO 0x0000_0000 
+TRNG_VERSION 0x10 32 TRNG 版本寄存器 RO 0x0000_0010 
+TRNG_RESEED 0x40 1 TRNG Reseed 控制寄存器 W1S 0x0000_0000 
+TRNG_HT_CR 0x60 4 TRNG 健康检测控制寄存
+器 
+RW 0x0000_0033 
+TRNG_HT_SR 0x70 6 TRNG 健康检测状态寄存RO 0x0000_0000 
+
+===== PAGE 76 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:09 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 75 / 146 页 
+器 
+RO_SRC_EN1 0x80 32 RO 熵源使能寄存器 1 RW 0xFFFF_FFFF 
+RO_SRC_EN2 0x84 32 RO 熵源使能寄存器 2 RW 0xFFFF_FFFF 
+SCLK_FREQ 0x88 2 采样时钟频率配置寄存器 RW 0x0000_0003 
+TERO_CR 0xB0 15 TERO 控制寄存器 RW 0x0700_0F01 
+TERO_THOLD 0xB4 32 TERO 自适应阈值设置寄
+存器 
+RW 0x0000_01F4 
+TERO_CNT[4] 0xC0~0xCC  32 TERO 震荡计数检测寄存
+器 
+R0 0x0000_0000 
+TERO_SR 0xD0  1 TERO 状态寄存器 R0 0x0000_0000 
+TERO_DR 0xD4  32 TERO 数据输出寄存器 R0 0x0000_0000 
+TERO_RCR[4] 0xE0~0xFC  32 TERO 读配置寄存器 R0 0x0000_0000 
+4.8.3 结构框图 
+ 
+4.8.4 接口说明（Interface） 
+ 时钟、复位接口 
+
+
+===== PAGE 77 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:10 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 76 / 146 页 
+ AMBA 3 AHB-Lite slave接口 
+ 中断、报警及控制端口 
+ 测试端口 
+ 
+ 
+4.9 HASH 
+4.9.1  功能描述（Feature） 
+ 内含低功耗哈希算法引擎， 
+ 算法可选支持SHA1、MD5、SM3、SHA2 
+ 硬件支持AHB-DMA 
+ 兼容AMBA3.0 AHB-Lite 
+ 支持硬件字节填充 
+ 可通过配置寄存器支持总线大小端 
+ 支持轮询或者中断方式供上位机查询状态 
+4.9.2 寄存器列表 
+寄存器名 地址偏移 位宽 R/W 描述 
+HASH_LP_CTRL 0x00 1 W1S 哈希控制寄存器 
+复位值： 0x0000_0000 
+HASH_LP_CFG 0x04 6 RW 哈希配置寄存器 
+复位： 0x0001_0000 
+HASH_LP_SR_1 0x08 2 RO 哈希状态寄存器 1 
+复位值： 0x0000_0000 
+HASH_LP_SR_2 0x0C 1 W0C 哈希状态寄存器 2 
+复位值： 0x0000_0000 
+HASH_LP_PCR_LEN 0x20 ~ 0x2C 32 RW 消息长度寄存器 
+
+===== PAGE 78 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:10 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 77 / 146 页 
+复位值： 0x0000_0000 
+HASH_LP_OUT 0x30 ~ 0x6C 32 RO 哈希值输出寄存器 
+复位值： 0x0000_0000 
+HASH_LP_IN 0x70 ~ 0xAC 32 WO 哈希值输入寄存器 
+复位值： 0x0000_0000 
+HASH_LP_VERSION 0xB0 24 RO 版本寄存器 
+复位值： 0xEF6B_0010 
+HASH_LP_MDIN 0x100~ 
+0x17C 
+32 WO 消息输入寄存器 
+复位值： 0x0000_0000 
+DMA_SA 0x180 32 RW DMA源地址寄存器 
+复位值： 0x0000_0000 
+DMA_DA 0x184 32 RW DMA目的地址寄存器 
+复位值： 0x0000_0000 
+4.9.3 结构框图（Feature） 
+ 
+4.9.4 接口说明（Interface） 
+ AHB-Lite slave 配置总线 
+ 时钟、复位、大小端选择及中断 
+ AHB-Lite Master DMA数据总线 
+
+
+===== PAGE 79 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:10 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 78 / 146 页 
+ SRAM接口 
+ 
+4.10 PKE 
+集成供应商IP，标准的AHB接口，可复用 
+寄存器列表 
+寄存器名 地 址 偏 移
+[1][2] 
+位
+宽 
+描述 属性 复位值 
+PKE_CTRL 0x00 32 PKE 控制寄存器 W1S 0x0 
+PKE_CFG   0x04 32 PKE 配置寄存器 RW 0x0002_0000 
+PKE_MC_PTR  0x08 32 PKE 过程入口寄存器 RW 0x0 
+PKE_RISR   0x0C 32 PKE 中断源寄存器 W0C 0x0 
+PKE_IMCR   0x10 32 PKE 中断使能寄存器 RW 0x0 
+PKE_MISR   0x14 32 PKE 中断输出寄存器 RO 0x0 
+PKE_RT_CODE  0x24 32 PKE 返回日志寄存器 RO 0x0 
+RAN_SEED  0x40 32 随机数种子寄存器 RW 0x628a_92e1 
+PKE_EXE_CFG  0x50 32 PKE 运算配置寄存器 RW 0x0000_0015 
+PKE_RC_EN  0x60 32 存储加密使能寄存器 RW 0x0000_0001 
+PKE_RC_KEY  0x64 32 存储加密密钥寄存器 RW 0x0 
+PKE_RC_D_NONCE  
+ 
+0x68 32 存储加密 
+数据临时数寄存器 
+RW 0x0 
+PKE_RC_A_NONCE 0x6C 32 存储加密 
+地址临时数寄存器 
+RW 0x0 
+ VERSION  0xFC 32 PKE 版本寄存器 RO 0xXX97_0010 
+PKE_MEM_A[3]  
+ 
+0x400 – 
+0xE10 
+32 PKE 运算操作数RAM0 RW 0x0 
+PKE_MEM_B[3] 0x1000 – 32 PKE 运算操作数 RAM1 RW 0x0 
+
+===== PAGE 80 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:10 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 79 / 146 页 
+0x1A10 
+4.10.1 功能描述（Feature） 
+特性包括： 
+ 支持模运算 
+ 支持椭圆曲线点运算 
+ 支持大数运算：大数乘法 
+ 支持RAM存储加密，地址加扰 
+配合软件部分可以支持多种公钥算法，包括： 
+ RSA（支持CRT）： 操作数长度512-4096bit，32bit步进 
+ ECC（素数域）： 192、224、256、384和521bit 
+ SM2  
+4.10.2 PKE框图 
+ 
+4.10.3 接口说明（Interface） 
+时钟复位接口 
+AHB-Lite Slave接口 
+中断及控制接口 
+双端口 RAM接口x2 
+ROM接口（该ROM可以使用逻辑进行搭建，该方式下，无ROM接口） 
+ 
+
+
+===== PAGE 81 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:10 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 80 / 146 页 
+4.11 SKE 
+集成供应商IP，标准的AHB接口，可复用 
+寄存器列表 
+寄存器名 地址偏移[1][2] 位宽 描述 属性 复位值 
+SKE_CTRL  0x00 2 SKE 控制寄存器 W1S 0x0000_0000 
+SKE_CFG  0x04 13 SKE 配置寄存器 RW 0x0302_0000 
+SKE_SR1  0x08 4 SKE 状态寄存器1 RO 0x0 
+SKE_SR2  0x0C 2 SKE 状态寄存器 2 W1C 0x0 
+SKE_SP_KEY 0x10 1 SKE 安全端口加载密
+钥使能寄存器 
+WO 0x0，写入任意值
+可以触发安全端
+口密钥加载 
+SKE_AES_CFG  
+ 
+0x60 2 SKE AES 密钥长度配
+置寄存器 
+RW 0x0 
+SKE_IV   0x70-0x7C  32 SKE 初始向量寄存器 WO 0x0 
+SKE_KEY   0x80-0x9C 32 SKE 密钥寄存器 WO 0x0 
+SKE_RNG_SD   0x100-0x120 32 SKE 伪随机种子寄存
+器 
+WO 0x0 
+SKE_RND_CR   0x130 1 SKE 伪随机数控制寄
+存器 
+W1S 0x0 
+SKE_VERSION  0x140 32 SKE 版本寄存器 RO 0x0 
+SKE_DIN   0x200-0x20C 32 SKE 数据输入寄存器 RW 0x0 
+SKE_DOUT   0x210-0x21C 32 SKE 数据输出寄存器 RO 0x0 
+4.11.1 功能描述（Feature） 
+ 算法支持AES-128/192/256、SM4、DES 
+ 模式支持 ECB、CBC、CFB、OFB、CTR 
+ 兼容AHB-Lite slave 
+ 支持大小端选择 
+
+===== PAGE 82 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:11 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 81 / 146 页 
+ 支持CPU模式 
+ 支持中断、轮询供上位机查询状态 
+ 支安全端口输入密钥 
+4.11.2 结构框图 
+ 
+4.11.3 接口说明（Interface） 
+ 时钟复位端口 
+ AHB-Lite Slave 接口 
+ 中断及控制接口 
+ 安全端口 
+ 
+4.12 PUF 
+概述 
+基于PUF IP的身份认证技术对数据加解密技术等进行设计和开发。PUF模块默认CPU可以访问（可通过修
+改nvr1中word2的值来禁止CPU访问） ，可以读其他的寄存器，可以写寄存器。 通过权限等级，可以设置
+PUF寄存器的访问权限（参见3.10.1.1 NVR1（花样数据权限等级）和3.12 boot中的 PUF_read_en，需要同
+时生效才能允许通过swd对puf进行读操作） 。 
+物理不可克隆函数（Physical Unclonable Functions，PUF）电路是一种依赖芯片特征的硬件函数实现电路IP，
+具有唯一性和随机性两项独立的特征，通过对芯片制造过程中必然引入的工艺参数偏差，实现激励信号与
+响应信号唯一对应的函数功能。每个PUF电路制造完成后函数功能确定且唯一，因此，PUF 电路另一个显
+著的特点是具有不可克隆性。PUF电路的上述特性，使其可以用于构建安全芯片，并防御各种攻击。我司
+
+
+===== PAGE 83 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:11 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 82 / 146 页 
+采用宏力的110nm工艺技术，全定制方式设计出了128bit输出的PUF电路。利用标准工艺库的参数漂移偏
+差，可提取16bit，32bit的随机密钥作为芯片的唯一身份ID，并且此ID，每颗芯片具有唯一性，随机性，
+不可窥探性。 
+4.12.1 APUF slice单元的设计 
+采用基于宏力得110nm的标准单元库（STD LIB）物理设计流程方法，对PUF的基本单元进行设计，由于没
+有特殊的器件需要，具有很高的通用性和可移植性。PUF IP设计如下： 
+ 
+4.12.1.1 APUF设计架构 
+DQ01011001C00110C101C1010110C101C1010110C101C1010110C101C10101C10110C1010110C101C1010110C101C1analog DFFRNQA RN
+ 
+设计架构图 
+ 
+ 
+4.12.1.2 APUF设计原理 
+ 
+ 
+实现原理图 
+其中analog DFF的原理图如下： 
+
+
+===== PAGE 84 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:12 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 83 / 146 页 
+ 
+ 
+ 
+ 
+4.12.1.3 APUF layout实现 
+ 
+ 
+ 
+ 
+ 
+4.12.2 DDPUF slice单元的设计 
+4.12.2.1 DDPUF设计架构 
+DQanalog DFFDQdigital DFFCKARNRNRNQ
+ 
+设计架构图 
+ 
+ 
+
+
+===== PAGE 85 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:13 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 84 / 146 页 
+4.12.2.2 DDPUF设计原理 
+ 
+ 
+实现原理图 
+ 
+ 
+ 
+ 
+4.12.2.3 DDPUF layout实现 
+ 
+ 
+ 
+4.12.3 寄存器描述 
+Project Name CY63300 
+Module Name apuf_sfr 
+BASE ADDR 0x4004_0000 
+Addr Width 11 
+Main Clock HCLK 
+Main Resetn HRESETn 
+Version 0.1 
+Offset RegName Bit FieldName RW  ResetValue Description 
+0x000 PUF_TEST_START [31:1] Reserved RO  31'b0 Puf test start, hold one clock 
+[0] start RW  1'b0 
+0x004 PUF_TEST_NUM [31:0] puf_test_num  RW 32'd4096 Puf test total cnt number 
+0x008 PUF_TH 
+[31:16] threshold_h RW 16'd4086 0,1 threshold 
+[15:0] threshold_l RW  16'd10 
+0x00C APUF_DDPUF_SEL [31:1] Reserved RO  31'b0 0: APUF 
+1: DDPUF [0] sel RW  1'b0 
+0x010 APUF_ASTABLE [31:0] value RW  32'b0   
+
+
+===== PAGE 86 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:13 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 85 / 146 页 
+0x014 DDPUF_ASTABLE [31:0] value RW  32'b0   
+0x018 PUF_BUSY 
+[31:1] Reserved RO  31'b0 PUF busy flag 
+[0] busy RO  1'b1 
+0x01C PUF_C_3_0 [31:24]  challenge3 RW  8'b0 APUF challenge 
+32 APUF bit 
+each bit have 8bit challenge 
+[23:16] challenge2 RW  8'b0 
+[15:8] challenge1 RW  8'b0 
+[7:0] challenge0 RW  8'b0 
+0x020 PUF_C_7_4 [31:24]  challenge3 RW  8'b0 APUF challenge 
+32 APUF bit 
+each bit have 8bit challenge 
+[23:16] challenge2 RW  8'b0 
+[15:8] challenge1 RW  8'b0 
+[7:0] challenge0 RW  8'b0 
+0x024 PUF_C_11_8 [31:24]  challenge3 RW  8'b0 APUF challenge 
+32 APUF bit 
+each bit have 8bit challenge 
+[23:16] challenge2 RW  8'b0 
+[15:8] challenge1 RW  8'b0 
+[7:0] challenge0 RW  8'b0 
+0x028 PUF_C_15_12 [31:24]  challenge3 RW  8'b0 APUF challenge 
+32 APUF bit 
+each bit have 8bit challenge 
+[23:16] challenge2 RW  8'b0 
+[15:8] challenge1 RW  8'b0 
+[7:0] challenge0 RW  8'b0 
+0x02C PUF_C_19_16 [31:24]  challenge3 RW  8'b0 APUF challenge 
+32 APUF bit 
+each bit have 8bit challenge 
+[23:16] challenge2 RW  8'b0 
+[15:8] challenge1 RW  8'b0 
+[7:0] challenge0 RW  8'b0 
+0x030 PUF_C_23_20 [31:24]  challenge3 RW  8'b0 APUF challenge 
+32 APUF bit 
+each bit have 8bit challenge 
+[23:16] challenge2 RW  8'b0 
+[15:8] challenge1 RW  8'b0 
+[7:0] challenge0 RW  8'b0 
+0x034 PUF_C_27_24 [31:24]  challenge3 RW  8'b0 APUF challenge 
+32 APUF bit 
+each bit have 8bit challenge 
+[23:16] challenge2 RW  8'b0 
+[15:8] challenge1 RW  8'b0 
+[7:0] challenge0 RW  8'b0 
+0x038 PUF_C_31_28 [31:24]  challenge3 RW  8'b0 APUF challenge 
+32 APUF bit 
+each bit have 8bit challenge 
+[23:16] challenge2 RW  8'b0 
+[15:8] challenge1 RW  8'b0 
+[7:0] challenge0 RW  8'b0 
+0x03C PUF_RESULT_0 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x040 PUF_RESULT_1 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+
+===== PAGE 87 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:14 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 86 / 146 页 
+0x044 PUF_RESULT_2 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x048 PUF_RESULT_3 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x04C PUF_RESULT_4 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x050 PUF_RESULT_5 [31:0] 0_cnt RO  32'b0 total number of 0 in test 
+result 
+0x054 PUF_RESULT_6 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x058 PUF_RESULT_7 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x05C PUF_RESULT_8 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x060 PUF_RESULT_9 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x064 PUF_RESULT_10 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x068 PUF_RESULT_11 [31:0] 0_cnt RO  32'b0 total number of 0 in test 
+result 
+0x06C PUF_RESULT_12 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x070 PUF_RESULT_13 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x074 PUF_RESULT_14 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x078 PUF_RESULT_15 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x07C PUF_RESULT_16 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x080 PUF_RESULT_17 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x084 PUF_RESULT_18 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x088 PUF_RESULT_19 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x08C PUF_RESULT_20 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x090 PUF_RESULT_21 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+
+===== PAGE 88 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:14 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 87 / 146 页 
+0x094 PUF_RESULT_22 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x098 PUF_RESULT_23 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x09C PUF_RESULT_24 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x0A0 PUF_RESULT_25 [31:0] 0_cnt RO  32'b0 total number of 0 in test 
+result 
+0x0A4 PUF_RESULT_26 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x0A8 PUF_RESULT_27 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x0AC PUF_RESULT_28 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x0B0 PUF_RESULT_29 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x0B4 PUF_RESULT_30 [31:0] 0_cnt RO  32'b0 
+total number of 0 in test 
+result 
+0x0B8 PUF_RESULT_31 [31:0] 0_cnt RO  32'b0 total number of 0 in test 
+result 
+ 
+4.13 CJ_ENC 
+4.13.1 接口 
+DMA接口信号列表 
+信号名 位宽 I/O 描述 存在条
+件 
+时钟复位  
+hclk 1 I clk  
+hresetn 1 I reset  
+AHB Slave  
+s_hsel 1 I AHB sel信号  
+s_haddr 32 I AHB addr  
+s_hwrite 1 I AHB 传输方向  
+s_htrans 2 I AHB传输类型  
+s_hsize 3 I AHB传输大小  
+s_hwdata 32 I AHB写传输数据  
+s_hreadyin 1 I AHB总线 ready信号  
+
+===== PAGE 89 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:14 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 88 / 146 页 
+s_hreadyout 1 O AHB 从机ready信号  
+s_hresp 1 O AHB响应信号  
+s_hrdata 32 O AHB读传输数据  
+key  
+cj_enc_key 32 I 加密秘钥  
+cj_enc_sigma 32 I 加密sigma  
+dma req/ack  
+dma_req 1 O dma请求  
+dma_ack 1 I dma应答  
+interrupt  
+cj_enc_int 1 O DMA中断  
+ 
+4.13.2 功能特性 
+支持秘钥及sigma可配置 
+支持dma 
+4.13.3 寄存器描述 
+4.13.3.1 CJ_ENC控制寄存器（CJ_ENC_CR） 
+偏移地址：0x00 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+Res. KEY_I
+P_EN 
+SIGM
+A_SEL 
+KEY_S
+EL 
+DOUT
+_DMA
+_EN 
+DIN_D
+MA_E
+N 
+IE ENC_E
+N 
+R R R R R R R R R R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:7 保留 0x000000 读为0，写入无效 
+ 
+6 KEY_IP_EN 0x0 秘钥变换使能 
+0：禁止秘钥变换 
+1：使能秘钥变换 
+该位仅在CJ_DEC禁止时写入（DEC_EN=0） 
+ 
+
+===== PAGE 90 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:14 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 89 / 146 页 
+5 SIGMA_SEL 0x0 sigma选择 
+0：使用外部输入的sigma 
+1：使用CJ_ENC_SIGMA寄存器中的sigma 
+该位仅在CJ_ENC禁止时写入（ENC_EN=0） 
+4 KEY_SEL 0x0 秘钥选择 
+0：使用模块外部输入的key作为秘钥 
+1：使用CJ_ENC_KEY寄存器中的key作为秘钥 
+该位仅在CJ_ENC禁止时写入（ENC_EN=0） 
+3 DOUT_DMA_EN  0x0 DMA输出数据请求使能 
+0：禁止DMA输出数据请求 
+1：使能DMA输出数据请求 
+2 DIN_DMA_EN 0x0 DMA输入数据请求使能 
+0：禁止DMA输入数据请求 
+1：使能DMA输入数据请求 
+1 IE 0x0 中断使能  
+0：禁止中断 
+1：使能中断  
+注：如果DMA_EN=1，将不会拉起中断。 
+0 ENC_EN 0x0 CJ_ENC模块使能 
+0：禁止CJ_ENC 
+1：使能CJ_ENC 
+ 
+4.13.3.2 CJ_ENC中断状态寄存器（CJ_ENC_ISR） 
+偏移地址：0x04 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+Res. ENC_I
+RQ 
+R R R R R R R R R R R R R R R R 
+ 
+位/位域 名称 复位值 描述 
+31:1 保留 0x000000 读为0，写入无效 
+ 
+0 ENC_IRQ 0x0 CJ_ENC加密完成标志  
+0：加密未完成 
+1：加密完成，用户可从CJ_ENC_DR中读取加密完
+
+===== PAGE 91 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:14 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 90 / 146 页 
+成的32bit数据。  
+注：当CJ_ENC_CR.DMA_EN=1时，解密完成时
+ENC_IRQ不会置1. 
+4.13.3.3 CJ_ENC中断清除寄存器（CJ_ENC_ICR） 
+偏移地址：0x08 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+Res. ENC_I
+RQCF 
+R R R R R R R R R R R R R R R W 
+ 
+位/位域 名称 复位值 描述 
+31:1 保留 0x000000 读为0，写入无效 
+ 
+0 ENC_IRQCF 0x0 ENC_IRQ加密完成标志清零 
+将1写入此位时，CJ_ENC_ISR寄存器中的ENC_IRQ
+标志将清零 
+ 
+4.13.3.4 CJ_ENC数据输入寄存器（CJ_ENC_DIN） 
+偏移地址：0x0C 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+PLAINTEXT 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+PLAINTEXT 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:0 PLAINTEXT 0x000000 待加密明文 
+ 
+ 
+4.13.3.5 CJ_ENC数据输出寄存器（CJ_ENC_DOUT） 
+偏移地址：0x10 
+
+===== PAGE 92 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:15 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 91 / 146 页 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+CIPHERTEXT 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+CIPHERTEXT 
+R R R R R R R R R R R R R R R R 
+ 
+位/位域 名称 复位值 描述 
+31:0 CIPHERTEXT 0x000000 已加密密文输出 
+ 
+4.13.3.6 CJ_ENC秘钥寄存器（CJ_ENC_KEY） 
+偏移地址：0x14 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+KEY 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+KEY 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:0 KEY 0x000000 秘钥 
+该位仅在CJ_ENC_CR.ENC_EN = 0时可写 
+ 
+4.13.3.7 CJ_ENC sigma寄存器（CJ_ENC_SIGMA） 
+偏移地址：0x18 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+SIGMA 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+SIGMA 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:0 SIGMA 0x000000 加密算法sigma 
+
+===== PAGE 93 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:15 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 92 / 146 页 
+该位仅在CJ_ENC_CR.ENC_EN = 0时可写 
+ 
+4.14 CJ_DEC 
+4.14.1 接口 
+DMA接口信号列表 
+信号名 位宽 I/O 描述 存在条
+件 
+时钟复位  
+hclk 1 I clk  
+hresetn 1 I reset  
+AHB Slave  
+s_hsel 1 I AHB sel信号  
+s_haddr 32 I AHB addr  
+s_hwrite 1 I AHB 传输方向  
+s_htrans 2 I AHB传输类型  
+s_hsize 3 I AHB传输大小  
+s_hwdata 32 I AHB写传输数据  
+s_hreadyin 1 I AHB总线 ready信号  
+s_hreadyout 1 O AHB 从机ready信号  
+s_hresp 1 O AHB响应信号  
+s_hrdata 32 O AHB读传输数据  
+key  
+cj_dec_key 32 I 秘钥  
+cj_dec_sigma 32 I sigma  
+dma req/ack  
+dma_req 1 O dma请求  
+dma_ack 1 I dma应答  
+interrupt  
+cj_enc_int 1 O DMA中断  
+ 
+4.14.2 功能特性 
+支持秘钥及sigma可配置 
+支持dma 
+4.14.3 寄存器描述 
+
+===== PAGE 94 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:15 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 93 / 146 页 
+4.14.3.1 CJ_DEC控制寄存器（CJ_DEC_CR） 
+偏移地址：0x00 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+Res. KEY_I
+P_EN 
+SIGM
+A_SEL 
+KEY_S
+EL 
+DOUT
+_DMA
+_EN 
+DIN_D
+MA_E
+N 
+IE ENC_E
+N 
+R R R R R R R R R R/W R/W R/W R/W R/W R/W R/W 
+位/位域 名称 复位值 描述 
+31:7 保留 0x000000 读为0，写入无效 
+ 
+6 KEY_IP_EN 0x0 秘钥变换使能 
+0：禁止秘钥变换 
+1：使能秘钥变换 
+该位仅在CJ_DEC禁止时写入（DEC_EN=0） 
+ 
+5 SIGMA_SEL 0x0 sigma使能 
+0：使用模块外部输入的sigma 
+1：使用CJ_DEC_SIGMA 
+该位仅在CJ_ENC禁止时写入（DEC_EN=0） 
+4 KEY_SEL 0x0 秘钥使能 
+0：使用模块外部输入的key作为加密秘钥 
+1：使用CJ_DEC_KEY作为加密秘钥 
+该位仅在CJ_ENC禁止时写入（DEC_EN=0） 
+3 DOUT_DMA
+_EN 
+0x0 DMA输出数据请求使能 
+0：禁止DMA输出数据请求 
+1：使能DMA输出数据请求 
+2 DIN_DMA_E
+N 
+0x0 DMA输入数据请求使能 
+0：禁止DMA输入数据请求 
+1：使能DMA输入数据请求 
+1 IE 0x0 中断使能  
+0：禁止中断 
+1：使能中断  
+注：如果DMA_EN=1,将不会拉起中断。 
+0 DEC_EN 0x0 CJ_DEC模块使能 
+0：禁止CJ_DEC 
+1：使能CJ_DEC 
+
+===== PAGE 95 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:16 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 94 / 146 页 
+ 
+4.14.3.2 CJ_DEC中断状态寄存器（CJ_DEC_ISR） 
+偏移地址：0x04 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+Res. DEC_I
+RQ 
+R R R R R R R R R R R R R R R R 
+ 
+位/位域 名称 复位值 描述 
+31:1 保留 0x000000 读为0，写入无效 
+ 
+0 DEC_IRQ 0x0 CJ_DEC解密完成标志  
+0：解密未完成 
+1： 解密完成， 用户可从CJ_DEC_DOUT中读取解密
+完成的32bit数据。 
+注：当CJ_DEC_CR.DMA_EN=1时，解密完成时
+DEC_IRQ不会置1. 
+4.14.3.3 CJ_DEC中断清除寄存器（CJ_DEC_ICR） 
+偏移地址：0x08 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+Res. DEC_I
+RQCF 
+R R R R R R R R R R R R R R R W 
+ 
+位/位域 名称 复位值 描述 
+31:1 保留 0x000000 读为0，写入无效 
+ 
+0 DEC_IRQCF 0x0 DEC_IRQ解密完成标志清零 
+将1写入此位时，CJ_DEC_ISR寄存器中的DEC_IRQ
+标志将清零 
+
+===== PAGE 96 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:16 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 95 / 146 页 
+ 
+4.14.3.4 CJ_DEC数据输入寄存器（CJ_DEC_DIN） 
+偏移地址：0x0C 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+CIPHERTEXT 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+CIPHERTEXT 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:0 CIPHERTEXT 0x000000 待解密密文 
+ 
+4.14.3.5 CJ_DEC数据输出寄存器（CJ_DEC_DOUT） 
+偏移地址：0x10 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+PLAINTEXT 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+PLAINTEXT 
+R R R R R R R R R R R R R R R R 
+ 
+位/位域 名称 复位值 描述 
+31:0 PLAINTEXT 0x000000 已解密明文 
+ 
+4.14.3.6 CJ_DEC秘钥寄存器（CJ_DEC_KEY） 
+偏移地址：0x14 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+KEY 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+KEY 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+
+===== PAGE 97 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:16 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 96 / 146 页 
+ 
+位/位域 名称 复位值 描述 
+31:0 KEY 0x000000 秘钥 
+该位仅在CJ_DEC_CR.DEC_EN = 0时可写 
+ 
+ 
+4.14.3.1 CJ_DEC sigma寄存器（CJ_DEC_SIGMA） 
+偏移地址：0x18 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+SIGMA 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+SIGMA 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:0 SIGMA 0x000000 加密算法sigma 
+该位仅在CJ_DEC_CR.DEC_EN = 0时可写 
+ 
+ 
+4.15 CJ_EFUSE 
+4.15.1 接口 
+DMA接口信号列表 
+信号名 位宽 I/O 描述 存在条
+件 
+时钟复位  
+hclk 1 I clk  
+hresetn 1 I reset  
+AHB Slave  
+s_hsel 1 I AHB sel信号  
+s_haddr 32 I AHB addr  
+s_hwrite 1 I AHB 传输方向  
+s_htrans 2 I AHB传输类型  
+s_hsize 3 I AHB传输大小  
+
+===== PAGE 98 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:17 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 97 / 146 页 
+s_hwdata 32 I AHB写传输数据  
+s_hreadyin 1 I AHB总线 ready信号  
+s_hreadyout 1 O AHB 从机ready信号  
+s_hresp 1 O AHB响应信号  
+s_hrdata 32 O AHB读传输数据  
+模拟信号  
+EFUSE_VCC 1 IO  efuse VCC电源  
+PORb 1 I efuse复位信号  
+ 
+4.15.2 功能特性 
+ 
+4.15.3  寄存器描述                                                                                                                             
+寄存器描述 
+4.15.3.1 EFUSE读时序寄存器（EFUSE_READ_TIMING） 
+偏移地址：0x00 
+复位值：0x0000 0104 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+ 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+ t_readi t_read 
+R R R R R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:12 保留 0x000000 读为0，写入无效 
+ 
+11:8 t_readi 0x1 efuse read pulse间隔时间 
+7:0 t_read 0x4 efuse read pulse 时间 
+ 
+4.15.3.2 EFUSE写时序寄存器（EFUSE_PROG_TIMING） 
+偏移地址：0x04 
+复位值：0x0001 0120 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+            t_progi 
+R R R R R R R R R R R R R/W R/W R/W R/W 
+
+===== PAGE 99 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:17 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 98 / 146 页 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+t_prog 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:19 保留 0x0 读为0，写入无效 
+ 
+19:16 t_progi 0x1 efuse prog pulse间隔时间 
+15:0 t_prog 0x120 efuse prog pulse时间 
+ 
+4.15.3.3 EFUSE数据寄存器（EFUSE_DR） 
+偏移地址：0x08 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+DR 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+DR 
+R R R R R R R R R R R R R R R R 
+ 
+位/位域 名称 复位值 描述 
+31:0 DR 0x000000 32位 efuse输出，向此地址进行写操作将启动
+efuse编程，编程结束后efuse输出0xFFFF FFFF。
+且再次编程不会改变efuse的值。  
+注：只有上电复位可以复位此寄存器的值。 
+ 
+ 
+4.16 RTC 
+Rtc模块所有寄存器只能被por，其他复位源无法复位。基本功能如下表： 
+时钟源   或者 RCL 
+基本功能 可计算0-99年之间的秒分时日周月年 
+可自动进行闰年调整 
+可启动可停止 
+具有闹钟功能 
+24小时制 
+具有高精度1Hz方波信号输出 
+可动态读写rtc时间和闹钟时间 
+中断 闹钟中断 
+
+===== PAGE 100 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:17 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 99 / 146 页 
+Calendar algorithm 
+Month has 31 days?day < 31?Month = 12?Month=1Day=1Year++Day++Day=1Month++Month has 30 days?day < 30?Day=1Month++Day++day =2?day < 28?Day++day = 28?Leap year?Day=1Month++day = 29?Day=1Month++YNYYYYYNNNNNYNYDay++YNY
+ 
+Leap year flow chart 
+Year divisible by 400?Year divisible by 100?Year divisible by 4?Is leap yearIs not leap yearIs leap yearIs not leap year 
+校准算法介绍： 
+每1048576（220）个源RCL 时钟周期+/-一个时钟周期，那就是0.954（1000000/220）ppm校准精度。寄存
+器可配范围是1-127，那么对应可调准范围是0.954~+/-121ppm. 220个源时钟周期对应32s，调准时钟平均
+分配到这32s周期内，举例如下： 
+如果配置127: 
+0s 1s 2s 3s … 30s 31s 
+调准3拍 调准4拍 调准4拍 调准4拍 … 调准4拍 调准4拍 
+
+
+===== PAGE 101 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:19 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 100 / 146 页 
+如果配置123: 
+0s 1s 2s 3s … 30s 31s 
+调准3拍 调准4拍 调准4拍 调准4拍 … 调准4拍 - 
+如果配置122: 
+0s 1s 2s 3s … 30s 31s 
+调准3拍 调准4拍 调准4拍 调准4拍 … 调准3拍 - 
+如果配置11: 
+0s 1s 2s 3s … 30s 31s 
+调准3拍 调准4拍 调准4拍 - … - - 
+如果配置6: 
+0s 1s 2s 3s … 30s 31s 
+调准3拍 调准3拍 - - … - - 
+如果配置1: 
+0s 1s 2s 3s … 30s 31s 
+调准1拍 - - - … - - 
+使用者可先测试源时钟精度得出相应误差ppm值，再根据查表填入相应校准值即可，表如下： 
+校准值 近似ppm 一个月内可调
+秒+/- 
+校准值 近似ppm 一个月内可调
+秒+/- 
+0 0 0 64 61 158 
+1 1 2 65 62 161 
+2 2 5 66 63 163 
+3 3 7 67 64 166 
+4 4 10 68 65 168 
+5 5 12 69 66 171 
+6 6 15 70 67 173 
+7 7 17 71 68 176 
+8 8 20 72 69 178 
+9 9 22 73 70 180 
+10 10 25 74 71 183 
+11 10 27 75 72 185 
+12 11 30 76 72 188 
+13 12 32 77 73 190 
+14 13 35 78 74 193 
+15 14 37 79 75 195 
+16 15 40 80 76 198 
+17 16 42 81 77 200 
+18 17 44 82 78 203 
+19 18 47 83 79 205 
+20 19 49 84 80 208 
+
+===== PAGE 102 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:20 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 101 / 146 页 
+21 20 52 85 81 210 
+22 21 54 86 82 213 
+23 22 57 87 83 215 
+24 23 59 88 84 218 
+25 24 62 89 85 220 
+26 25 64 90 86 222 
+27 26 67 91 87 225 
+28 27 69 92 88 227 
+29 28 72 93 89 230 
+30 29 74 94 90 232 
+31 30 77 95 91 235 
+32 31 79 96 92 237 
+33 31 82 97 93 240 
+34 32 84 98 93 242 
+35 33 87 99 94 245 
+36 34 89 100 95 247 
+37 35 91 101 96 250 
+38 36 94 102 97 252 
+39 37 96 103 98 255 
+40 38 99 104 99 257 
+41 39 101 105 100 260 
+42 40 104 106 101 262 
+43 41 106 107 102 264 
+44 42 109 108 103 267 
+45 43 111 109 104 269 
+46 44 114 110 105 272 
+47 45 116 111 106 274 
+48 46 119 112 107 277 
+49 47 121 113 108 279 
+50 48 124 114 109 282 
+51 49 126 115 110 264 
+52 50 129 116 111 287 
+53 51 131 117 112 289 
+54 51 133 118 113 292 
+55 52 136 119 113 294 
+56 53 138 120 114 297 
+57 54 141 121 115 299 
+58 55 143 122 116 302 
+59 56 146 123 117 304 
+
+===== PAGE 103 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:20 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 102 / 146 页 
+60 57 148 124 118 307 
+61 58 151 125 119 309 
+62 59 153 126 120 311 
+63 60 156 127 121 314 
+ 
+ 
+ 
+Project Name CY63300 
+Module Name crc 
+Offset RegName Bit FieldName RW ResetValue Description 
+0x0 prescale 
+[31:16] Reserved RO   
+[15:0] Rtc_prescale RW 15’b0 
+Rtc source clock prescale 
+0:16’hffff div 
+1: 1 div 
+2: 2 div 
+3: 3 div 
+… 
+32768: 32768 div 
+0x4 cr [31:3] Reserved RO 31'b0   
+[2] run RW 1’b0 1:run;0:stop 
+[1] reserved RW 1’b0  
+[0] Clk_sel RW 1’b0 0:RCL; 
+0x8 Int_en [31:1] Reserved RO 31'b0   
+[0] Int_en RW 1'b0 
+0:int disable 
+1:int enable 
+0xc Int_mask [31:1] Reserved RW 31'b0   
+[0] Int_mast RW 1'b0 
+0:int not mask 
+1:int mask 
+0x10 Int_raw 
+[31:1] Reserved RO 31’b0  
+[0] Int_raw RO 1’b0 
+0: int not gen 
+1: int gen 
+0x14 
+ [31:1] Reserved RO 31’b0  
+Int_clr [0] Int_clr WO 1’b0 
+Int clear 
+Note:the least interval time of next alm set is the 
+next second after this int cleared 
+0x18 adjust 
+[31:9] Reserved RO 23’b0  
+[8] Adjust_en RW 1’b0 
+0: adjust disable 
+1: adjust enable 
+
+===== PAGE 104 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:20 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 103 / 146 页 
+[7] Neg_pos RW 1’b0 
+0: neg adjust, for actual rtc clock is faster than 
+32768Hz 
+1: pos adjust, for actual rtc clock is slower than 
+32768Hz 
+[6:0] Rtc_adjust RW 7’b0 The value is for rtc clock source adjustment 
+0x1c Second 
+[31:7] reserved RO   
+[6:4] Second_ten RW 3’b0 Second ten place counter (BCD encode) 
+[3:0] Second_one RW 4’b0 Second one place counter(BCD encode) 
+0x20 minute 
+[31:7] reserved RO   
+[6:4] minute_ten RW 3’b0 minute tens place counter (BCD encode) 
+[3:0] minute_one RW 4’b0 minute one place counter (BCD encode) 
+0x24 hour 
+[31:6] reserved RO   
+[5:4] hour_ten RW 2’b0 
+hour tens place counter (BCD encode) 
+when in 12 hours type: 
+[5]=1: pm; [5]=0:am 
+[3:0] hour_one RW 4’b0 hour one place counter (BCD encode) 
+0x28 Day 
+[31:6] reserved RO   
+[5:4] day_ten RW 2’b0 day tens place counter (BCD encode) 
+[3:0] day_one RW 4’b1 day one place counter (BCD encode) 
+0x2c month 
+[31:5] reserved RO   
+[4] mon_ten RW 1’b0 mon tens place counter (BCD encode) 
+[3:0] mon_one RW 4’b1 mon one place counter(BCD encode) 
+0x30 Year 
+[31:8] reserved RO   
+[7:4] Year_ten RW 4’b0 Year ten place counter(BCD encoder) 
+[3:0] year_one RW 4’b0 Year one place counter(BCD encode) 
+0x34 sec_alm 
+[31:8] reserved RO   
+[7] Sec_alm_mask RW 1’b0 
+When masked, sec_alm will be invalid 
+1: mask 
+0: no mask 
+[6:4] second_ten RW 3’b0 Second tens place alm (BCD encode) 
+[3:0] second_one RW 4’b0 second one place almr (BCD encode) 
+0x38 Min_alm 
+[31:8] reserved RO   
+[7] Min_alm_mask RW 1’b0 
+When masked, min_alm will be invalid 
+1: mask 
+0: no mask 
+[6:4] minute_ten RW 3’b0 minute tens place alm (BCD encode) 
+[3:0] minute_one RW 4’b0 minute one place almr (BCD encode) 
+0x3c Hour_alm 
+[31:7] reserved RO   
+[6] Hour_alm_mask  RW 1’b0 
+When masked, hour_alm will be invalid 
+1: mask 
+
+===== PAGE 105 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:20 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 104 / 146 页 
+0: no mask 
+[5:4] hour_ten RW 2’b0 
+hour tens place alm (BCD encode) 
+when in 12 hours type: 
+[5]=1: pm; [5]=0:am 
+[3:0] hour_one RW 4’b0 hour one place alm (BCD encode) 
+0x40 Day_alm 
+[31:7] reserved RO   
+[6] Day_alm_mask RW 1’b0 
+When masked, day_alm will be invalid 
+1: mask 
+0: no mask 
+[5:4] day_ten RW 2’b0 day tens place alm (BCD encode) 
+[3:0] day_one RW 4’b0 day one place alm (BCD encode) 
+ 
+4.17 IWDG 
+4.17.1 架构特性 
+4.17.1.1 架构 
+IWDG整体框图 
+IWDG_PR IWDG_SRIWDG_RLRIWDG_KRpr_wen_reqpr_wen_ackrlr_wen_req rlr_wen_ackrlr_shadowkclk_divkclk
+iwdg_cntkclk_div
+IWDG_WINRwinr_wen_reqwinr_wen_ackwinr_shadowwinr_shadow值有更新向KR写0xAAAA
+cmp112'h0当iwdg==12'h0,cmp1为1cmp2winr_shadow当iwdg_cnt>winr_shadow,cmp2为1
+iwdg_eniwdg_rst
+pr_wen_reqrlr_wen_reqwinr_wen_req
+iwdg_rst_gen
+iwdg_csr_regfile
+ 
+4.17.1.2 特性 
+IWDG定时器具有以下特性： 
+ 自由运行递减计数器 
+ 时钟由独立RC振荡器提供（可在待机和停止模式下运行） 
+ 复位条件： 
+– 当递减计数器值小于0x000时复位（如果看门狗已经激活） 
+
+===== PAGE 106 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:20 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 105 / 146 页 
+– 在窗口之外重载递减计数器时复位（如果看门狗已经激活） 
+– 输出比较 
+ 
+ 
+4.17.2 功能特性 
+4.17.2.1 窗口选项 
+通过在IWDG窗口寄存器（IWDG_WINR）中设置合适的窗口，IWDG
+也可以用作窗口看门狗。 
+当计数器值大于IWDG窗口寄存器（IWDG_WINR）中存储的值时，如
+果执行重载操作，则会产生复位。 
+IWDG窗口寄存器（IWDG_WINR）的默认值为0x0000 0FFF，因此，
+如果不更新此默认值，将禁止窗口选项。 
+窗口值一经更改，便执行重载操作，以便将递减计数器复位到IWDG
+重载寄存器（IWDG_RLR）值，并方便计算周期数以生成下一次重载。 
+使能窗口选项时配置IWDG 
+1. 通过在IWDG键值寄存器（IWDG_KR）中写入0x0000 CCCC来使能IWDG。 
+2. 通过在IWDG键值寄存器（IWDG_KR）中写入0x0000 5555来使能寄存器访问。 
+3. 通过将IWDG预分频器寄存器（IWDG_PR）编程位0~7中的数值来配置IWDG预
+分频器。 
+4. 对IWDG重载寄存器（IWDG_RLR）进行写操作。 
+5. 等待寄存器更新（IWDG_SR=0x0000 0000）。 
+6. 对IWDG窗口寄存器（IWDG_WINR）进行写操作。这会自动刷新IWDG重载寄存
+器（IWDG_RLR）中的计数器值。 
+注意：当IWDG状态寄存器（IWDG_SR）设置0x0000 0000时，写入
+窗口值允许刷新计数器值为RLR的值。 
+禁止窗口选项时配置IWDG 
+不使用窗口选项时，可按以下步骤配置IWDG： 
+1. 通过在IWDG键值寄存器（IWDG_KR）中写入0x0000 CCCC来使能IWDG。 
+2. 通过在IWDG键值寄存器（IWDG_KR）中写入0x0000 5555来使能寄存器访问。 
+
+===== PAGE 107 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:20 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 106 / 146 页 
+3. 通过将IWDG预分频器寄存器 （IWDG_PR） 编程位0~7中的数值来配置预分频值。 
+4. 对IWDG重载寄存器（IWDG_RLR）进行写操作。 
+5. 等待寄存器更新（IWDG_SR = 0x0000 0000）。 
+刷新计数器值为IWDG_RLR的值（IWDG_KR = 0x0000 AAAA）。 
+4.17.2.2 硬件看门狗 
+如果通过器件选项位使能 “硬件看门狗” 功能， 上电时将自动使能看门狗；
+如果在计数器技术结束前，若软件没有向IWDG键值寄存器（IWDG_KR）
+写入相应的值，或者在窗口内部重载了递减计数器，则系统会产生复位。 
+4.17.2.3 寄存器访问保护 
+IWDG预分频器寄存器（IWDG_PR）、IWDG重载寄存器（IWDG_RLR）和
+IWDG窗口寄存器（IWDG_WINR）具有写访问保护。若要对其进行修改，
+用户必须首要对IWDG键值寄存器（IWDG_KR）写入代码0x0000 5555。
+而写入其他值则会破坏该序列，从而使寄存器访问保护再次生效。这表示
+重载操作（即写入0x0000 AAAA）也会保护写保护功能。 
+4.17.2.4 调试模式 
+当器件进入调试模式时（内核停止），IWDG计数器会根据DBGMCU冻结
+寄存器中相应位的配置选择继续正常工作或者停止工作。 
+ 
+4.17.3 寄存器描述 
+外设寄存器可支持半字（16位）或字（32位）访问。 
+4.17.3.1 IWDG键值寄存器（IWDG_KR） 
+偏移地址：0x00 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+KEY[15:0] 
+W W W W W W W W W W W W W W W W 
+ 
+位/位域 名称 复位值 描述 
+
+===== PAGE 108 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:20 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 107 / 146 页 
+31:
+16 
+保留 0x00  读为 0，写入无效 
+ 
+15:
+0 
+KEY 0x0 键值 （Key value） （只能写， 读为 0x0000） 
+必须每隔一段时间通过软件对这些位写
+入键值 0xAAAA， 否则当计数器计数到 0 时， 看
+门狗会产生复位。 
+写入键值 0x5555 可使能对 IWDG_PR、
+IWDG_RLR 和 IWDG_WINR 寄存器的访问。 
+写入键值 0xCCCC 可启动看门狗（选中硬
+件看门狗选项的情况除外） 。 
+ 
+4.17.3.2 IWDG预分频器寄存器（IWDG_PR） 
+偏移地址：0x04 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+Res. PR[2:0] 
+R R R R R R R R R R R R R R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:
+3 
+保留 0x00  读为 0，写入无效 
+ 
+2:0 PR 0x0 预分频系数（Prescaler divider） 
+这些位受写访问保护。通过软件设置这些
+位来选择计数器时钟的预分频影子。若要更改
+预分频器的分频系数，IWDG 状态寄存器
+（IWDG_SR）的 PVU 位必须为 0。 
+000：4 分频 
+001：8 分频 
+010：16 分频 
+011：32 分频 
+100：64 分频 
+101：128 分频 
+110：256 分频 
+111：256 分频 
+注：只有在 IWDG 状态寄存器（IWDG_SR）
+
+===== PAGE 109 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:20 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 108 / 146 页 
+中的PVU位为0时， 从寄存器读取的值才有效。 
+4.17.3.3 IWDG重载寄存器（IWDG_RLR） 
+偏移地址：0x08 
+复位值：0x0000 0FFF（待机模式时复位） 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+Res. Res. Res. Res. RL[11:0] 
+R R R R R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:
+12 
+保留 0x00  读为 0，写入无效 
+ 
+11:
+0 
+RL 0xff
+f 
+看门狗计数器重载值（Watchdog counter 
+reload value） 
+这些位受写访问保护。这个值由软件设
+置，每次对 IWDG 键值寄存器（IWDG_KR）写入
+值 0xAAAA 时，这个值就会重装到看门狗计数
+器中。之后，看门狗计数器变从该装载的值开
+始递减计数。超时周期由该值和时钟预分频器
+共同决定。 
+如要更改重载值，IWDG 状态寄存器
+（IWDG_SR）中的 RVU 位必须为 0。 
+注：只有在 IWDG 状态寄存器（IWDG_SR）
+中的RVU位为0时， 从寄存器读取的值才有效。 
+4.17.3.4 IWDG状态寄存器（IWDG_SR） 
+偏移地址：0x0C 
+复位值：0x0000 0000（待机模式时复位） 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. 
+R R R R R R R R R R R R R R R R 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. WVU RVU PVU 
+R R R R R R R R R R R R R R R R 
+ 
+
+===== PAGE 110 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:21 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 109 / 146 页 
+位/位域 名称 复位值 描述 
+31:
+3 
+保留 0x00  读为 0，写入无效 
+ 
+2 WVU 0x0 看门狗计数器窗口值更新（Watchdog  
+counter window value update） 
+可通过硬件将该位置1以指示窗口值正在
+更新。当在 VDD 电压域下完成重载值更新操作
+后（需要多大 5 个 LSI 周期） ，会通过硬件将
+此位复位。 
+窗口值只有在 WVU 位为 0 时才可更新。 
+此位只有在通用“窗口”= 1 时才生成。 
+ 
+1 RVU 0x0 看门狗计数器重载值更新（Watchdog  
+counter reload value update） 
+可通过硬件将该位值1以指示重载值正在
+更新。当在 VDD 电压域下完成重载值更新操作
+后(需要多大 5 个 LSI 周期)，会通过硬件将此
+位复位。 
+ 重载值只有在 RVU 位为 0 时才可更新。 
+ 
+0 PVU 0x0 看 门 狗 预 分 频 值 更 新 （ Watchdog  
+prescaler value update） 
+可通过硬件将该位置1以指示预分频值正
+在更新。当在 VDD 电压域下完成预分频器值更
+新操作后（需要多大 5 个 LSI 周期） ，会通过
+硬件将此位复位。 
+预分频器值只有在PVU位为0时才可更新 
+。 
+注意：如果应用使用多个重载值、预分频器值或窗口值，则必须等到RVU
+位被复位后才能更改重载值，等到PVU位被复位后此案更改预分频器值，而且
+必须等到WVU位被复位后才能更改窗口值。但是，在更新预分频器或重载窗口
+值之后，则无需等到RVU、PVU或WVU复位后再继续执行代码（进入低功耗模
+式时除外） 。 
+4.17.3.5 IWDG窗口寄存器（IWDG_WINR） 
+偏移地址：0x10 
+复位值：0x0000 0FFF（待机模式时复位） 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. 
+R R R R R R R R R R R R R R R R 
+
+===== PAGE 111 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:21 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 110 / 146 页 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+Res. Res. Res. Res. WIN[11:0] 
+R R R R R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31:
+12 
+保留 0x00  读为 0，写入无效 
+ 
+11:
+0 
+WIN 0xff
+f 
+看门狗计数器窗口值（Watchdog counter 
+window value） 
+这些位受写访问保护， 它们包含用于与递
+减计数器进行比较的窗口值上限。 为防止发生
+复位， 当递减计数器的值低于窗口寄存器的值
+且大于 0x0 时必须重载。 
+若要更改重载值， 当递减计数器的值低于
+窗口寄存器值且大于 0x0 时必须重载。 
+若要更改重载值，IWDG 状态寄存器
+（IWDG_SR）中的 WVU 位必须为 0。 
+ 
+注意：只有在IWDG状态寄存器（IWDG_SR）中的WVU位为0时，从寄存
+器读取的值才有效。 
+ 
+ 
+4.18 WWDG 
+4.18.1 架构特性 
+4.18.1.1 架构 
+
+===== PAGE 112 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:21 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 111 / 146 页 
+WWDG整体框图 
+CFRSRCRwwdg_csr_regfile
+/4096/2^WDGTBPCLK 7位递减计数器CNTT[6:0]预装载
+回读，cnt=0x40？CMPW[6:0]CNT[6:0]>W[6:0]时，CMP=1写cr寄存器操作T6 WDGAwwdg_rst
+EWIFEWIwwdg_int
+wwdg_rst_gen
+wwdg
+ 
+4.18.1.2 特性 
+ 可编程的自由运行递减计数器 
+ 复位条件 
+– 当递减计数器值小于0x40时复位（如果看门狗已激活） 
+– 在窗口之外重载递减计数器时复位（如果看门狗已激活） 
+ 提前唤醒中断（EWI） ：当递减计数器等0x40时触发（如果已使能且看门狗已激
+活） 
+ 
+4.18.2 功能特性 
+4.18.2.1 功能说明 
+如果激活看门狗（WWDG_CR寄存器中的WDGA位置1） ，则当7位
+递减计数器（T[6:0]）从0x40递减到0x3F（T6已清零）时会引发复位。
+当计数器值大于窗口寄存器中所存储的值时，如果软件重载计数器，则会
+产生复位。 
+应用程序在正常运行过程中必须定期地写入WWDG_CR寄存器以防
+止MCU发生复位。只有当计数器值低于窗口寄存器值且高于0x3F时，才
+能执行此操作。要存储到WWDG_CR寄存器中的值必须介于0xFF和0xC0
+之间。 
+
+===== PAGE 113 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:21 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 112 / 146 页 
+4.18.2.2 使能看门狗 
+当用户选项WWDG_SW选择“软件窗口看门狗”时，看门狗在复位
+后总处于关闭状态。可通过设置WWDG_CR寄存器中的WDGA位来使能
+看门狗，之后除非执行复位操作，否则不能再次关闭。 
+当用户选项WWDG_SW选择“硬件看门狗”时，看门狗在复位后始
+终使能，无法禁止。 
+4.18.2.3 控制递减计数器 
+递减计数器处于自由运行状态，即使禁止看门狗，递减计数器仍继续
+递减计数。当使能看门狗时，必须将T6位置1，以防止立即复位。 
+T[5:0]位包含了看门狗产生复位之前的计时数目：复位前的延时时间
+在一个最小值和一个最大值之间变化， 这是因为写入WWDG_CR寄存器时，
+预分频器的状态是未知的。配置寄存器（WWDG_CFR）包含窗口的上限：
+下图是位防止发生复位， 当递减计数器的值低于窗口寄存器值且大于0x3F
+时必须重载。介绍了窗口看门狗的工作过程。 
+注意： 可使用T6位产生软件复位 （将WDGA位置1并将T6位清0） 。 
+4.18.2.4 看门狗中断高级特性 
+如果在产生实际复位之前必须执行特点的安全操作或数据记录， 则可
+使用提前唤醒中断（EWI） 。通过设置WWDG_CFR寄存器中的EWI位使能
+EWI中断。当递减计数器的值为0x40时，将生成EWI中断。在复位期间
+之前，可以使用相应的中断复位程序（ISR）来触发特点操作（例如通信
+或数据记录） 。 
+在某些应用中，可以使用EWI中断来管理软件系统检查或系统恢复
+功能退化，而不会生成WWDG复位。在这种情况下，相应的中断服务程
+序（ISR）可用来重载WWDG计数器以避免WWDG复位，然后在触发所
+需操作。 
+通过将0写入WWDG_SR寄存器中的EWIF位来清除EWI中断。 
+注意：当由于在更高优先级任务中有系统锁定而无法使用EWI中断
+时，最终会产生WWDG复位。 
+4.18.2.5 如何设置看门狗超时 
+使用下图中的公式来计算WWDG超时。 
+警告：写入WWDG_CR寄存器时，时钟将1写入T6位，以避免生成
+立即复位。 
+
+===== PAGE 114 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:21 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 113 / 146 页 
+图 4-1 WWDG超时示意图 
+ 
+超时值的计算公式如下： 
+ 
+其中： 
+tௐௐ஽ீ ：WWDG超时 
+t௉஼௅௄ ：APB时钟周期，以ms为测量单位 
+4096：对应于内部分频器的值 
+例如， 假设APB频率等于48MHz， 将WDGTB[1:0]设置为3并将T[5:0]
+设置为63: 
+ 
+有关tௐௐ஽ீ 的最小值和最大值，请参见数据手册。 
+ 
+4.18.3 寄存器描述 
+外设寄存器可支持半字（16位）或字（32位）访问。  
+4.18.3.1 控制寄存器（WWDG_CR） 
+
+
+===== PAGE 115 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:22 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 114 / 146 页 
+偏移地址：0x00 
+复位值：0x0000 007F 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+Res. Res. Res. Res. Res. Res. Res. Res. WDGA  T[6:0] 
+R/W R/W R/W R/W R/W R/W R/W R/W R/S R/W R/W R/W R/W R/W R/W R/W 
+ 
+位 / 位
+域 
+名称 复位值 描述 
+31:
+8 
+保留 0x00  读为 0，写入无效 
+ 
+7 WDGA 0x0 激活（Activation bit） 
+此位由软件置 1，只有复位后才有硬件清
+零。当 WDGA=1 时，看门狗可产生复位。 
+0：禁止看门狗 
+1：使能看门狗 
+ 
+6:0 
+ 
+T 0x7F  7 位计数器（MSB 到 LSB） 
+这些位用来存储看门狗计数器的值，每隔
+（4096 x 2ௐ஽ீ்஻ [ଵ:଴]）PCLK 个周期递减一次。
+当它从 0x40 递减到 0x3F（T6 清零）时会产生
+复位。 
+ 
+4.18.3.2 配置寄存器（WWDG_CFR） 
+偏移地址：0x04 
+复位值：0x0000 007F 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+Res. Res. WDGTB[13:11] Res. EWI Res. Res. W[6:0] 
+R/W R/W R/W R/W R/W R/W R/W R/W R/S R/W R/W R/W R/W R/W R/W R/W 
+ 
+位/位域 名称 复位值 描述 
+31: 保留 0x00  读为 0，写入无效 
+
+===== PAGE 116 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:22 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 115 / 146 页 
+14  
+13:
+11 
+WDGTB 0x0 定时器时基（Timer base） 
+可按如下方式修改预分频器的时基： 
+000：CK 计数器时钟 PCLK 分频 1 
+001：CK 计数器时钟 PCLK 分频 2 
+010：CK 计数器时钟 PCLK 分频 4 
+011：CK 计数器时钟 PCLK 分频 8 
+100：CK 计数器时钟 PCLK 分频 16 
+101：CK 计数器时钟 PCLK 分频 32 
+110：CK 计数器时钟 PCLK 分频 64 
+111：CK 计数器时钟 PCLK 分频 128 
+ 
+10 保留 0x0 读为 0，写入无效 
+ 
+9 
+ 
+EWI 0x0 提前唤醒中断 （Early wakeup interrupt） 
+置 1 后，只要计数器值达到 0x40 就会产
+生中断。此中断只有在复位后才由硬件清零。 
+ 
+8:7 保留 0x0 读为 0，写入无效 
+ 
+6:0 W 0x7F  7 位窗口值（7-bit window value） 
+这些位包含用于与递减计数器进行比较
+的窗口值。 
+4.18.3.3 状态寄存器（WWDG_SR） 
+偏移地址：0x08 
+复位值：0x0000 0000 
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 
+Res. 
+R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W R/W 
+15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 
+Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. Res. EWIF 
+R/W R/W R/W R/W R/W R/W R/W R/W R/S R/W R/W R/W R/W R/W R/W RC_W
+0 
+ 
+位/位域 名称 复位值 描述 
+31:
+1 
+保留 0x00  读为 0，写入无效 
+ 
+0 EWIF 0x0 提 前 唤 醒 中 断 标 志 （ Early wakeup 
+
+===== PAGE 117 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:22 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 116 / 146 页 
+interrupt flag） 
+当计数器值达到 0x40 时此位由硬件置 1。
+它必须有软件通过写入 0 来清零。写入 1 不起
+作用。如果不使能中断，此位也会被置 1。 
+                                                                                                                              
+ 
+4.19 I2C 
+4.19.1 MODULE_CTRL 
+Offset:0x0 
+All of sub modules (TX FIFO, RX FIFO, I2C) are controlled by this register. 
+Field Name Default Access Description 
+31: 4  0x0 RO Reserved. 
+3 RX_FIFO_EN 0x0 R/W RX FIFO enable controller. 
+0x0: disable RX FIFO. 
+0x1: enable RX FIFO. 
+2 TX_FIFO_EN 0x0 R/W TX FIFO enable controller. 
+0x0: disable TX FIFO. 
+0x1: enable TX FIFO. 
+1 RESERVED 0x1 RO  
+0 I2C_EN 0x0 R/W 0x0: disable I2C module. 
+0x1: enable I2C module. 
+ 
+4.19.2 TX_FIFO 
+Offset:0x8 
+The TX data is stored in this FIFO, then the I2C will read from this FIFO, and send the data. 
+Field Name Default Access Description 
+31: 16  0x0 RO Reserved. 
+9 RESTART  WO Restart control in master mode 
+8 R/W_CONTROL  WO R/W bit control in master mode 
+1-R;0-W 
+7: 0 TX_DATA  WO Transmitting data 
+ 
+4.19.3 RX_FIFO 
+Offset:0x8 
+If I2C received the data, the I2C will store the data into RX FIFO. 
+Field Name Default Access Description 
+
+===== PAGE 118 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:22 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 117 / 146 页 
+31: 16  0x0 RO Reserved. 
+7: 0 RX_DATA  RO Received data 
+ 
+4.19.4 FIFO_STA 
+Offset:0xc 
+This register lists the FULL or EMTPY data counter status for TX and RX FIFO. 
+Field Name Default Access Description 
+31: 20  0x0 RO Reserved. 
+19: 16 RX_NUM 0x0 RO The counter indicates how many data word is stored 
+in the RX FIFO. 
+15: 12  0x0 RO Reserved. 
+11: 8 TX_NUM 0x0 RO The counter indicates how many data words is stored 
+in the TX FIFO. 
+7: 4  0x0 RO Reserved. 
+3 RX_FULL 0x0 RO 0x0: the TX FIFO is not full. 
+0x1: the RX FIFO is full. 
+2 RX_EMPTY 0x1 RO 0x0: the RX FIFO is not empty. 
+0x1: the RX FIFO is empty 
+1 TX_FULL 0x0 RO 0x0: the TX FIFO is not full 
+0x1: TX FIFO is full 
+0 TX_EMPTY 0x1 RO 0x0: the TX FIFO is not empty. 
+0x1: the TX FIFO is empty 
+ 
+4.19.5 CLK_DIV0 
+Offset:0x10 
+The clock divider register. in I2C mode, the register sets the SCL clock high-period count. 
+Field Name Default Access Description 
+31: 24  0x0 RO Reserved. 
+23: 0 CLK_DIV0 0x20 R/W System clock divided register. 
+I2C: the register sets SCL clock high-period count.  
+FSCL = FPCLK/(CLK_DIV0+CLK_DIV1+2) 
+ 
+4.19.6 CLK_DIV1 
+Offset:0x14 
+the register set the I2C SCL clock low-period count. 
+Field Name Default Access Description 
+31: 24  0x0 RO Reserved. 
+
+===== PAGE 119 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:22 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 118 / 146 页 
+23: 0 CLK_DIV1 0x30 R/W I2C: sets SCL clock low-period counter. 
+ 
+4.19.7 I2C_MODE 
+Offset:0x20 
+The I2C can work in only one mode of two (master or slave) mode. 
+Field Name Default Access Description 
+31: 1  0x0 RO Reserved. 
+0 MS_MODE 0x1 R/W 0x0: I 2CS mode. 
+0x1: I2CM mode. 
+ 
+4.19.8 I2C_ADDR 
+Offset:0x24 
+Both I2CM and I2CS use this register as I2CS address. 
+Field Name Default Access Description 
+31: 10  0x0 RO Reserved. 
+9: 0 I2C_ADDR 0x133 R/W The 10-bit I 2C slave address. 
+Note: when in 7-bit address mode, bit6:bit3 == 4’b1111 or 4’b0000 is for future use. If user configure, it can trigger a AERR 
+interrupt. 
+ 
+4.19.9 I2CM_CTRL 
+Offset:0x28 
+The I2CM will implement I2C protocol in I2CM mode by configure this control register. 
+Field Name Default Access Description 
+31: 5  0 RO Reserved. 
+4 GCALL 0x0 R/W 0x0: the first address is not general call address 
+0x1: the first address is general call address 
+If user want to use the general call address, he has to 
+clear the control bit of ADDR_MODE. 
+3 SBYTE 0x0 R/W 0x0: do not generate START byte. 
+0x1: generate START byte. 
+2 HS_MODE 0x0 R/W High speed mode. 
+1 STOP 0x0 R/W 0: if TX FIFO is empty, the I 2CM holds SCL low. 
+1: if TX FIFO is empty, the I2CM terminates transfer, 
+then generating STOP condition. 
+0 ADDR_MODE 0x0 R/W 0: 7-bit address mode. 
+1: 10-bit address mode. 
+
+===== PAGE 120 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:22 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 119 / 146 页 
+If both of GCALL and ADDR_MODE is set by “1”, 
+I2CM only work in 10-bit I2C address mode. 
+ 
+4.19.10 I2CM_CODE 
+Offset:0x2c 
+The I2C master code is used in high-speed mode. 
+Field Name Default Access Description 
+31: 3  0x0 RO Reserved. 
+2: 0 MCODE 0x1 R/W I 2CM code. 
+ 
+4.19.11 I2CS_CTRL 
+Offset:0x30 
+Many special I2C protocol can be configured by this control register. 
+Field Name Default Access Description 
+31: 1  0x0 RO Reserved. 
+0 GCALL_MODE 0x0 R/W 0x0: receive general call data. 
+0x1: don’t receive the data of general call. 
+ 
+4.19.12 I2C_FM_DIV 
+Offset:0x34 
+The I2C fast mode divisor. this divisor is used in I2C master code and START byte transfer. 
+Field Name Default Access Description 
+31: 8  0x0 RO Reserved. 
+7: 0 I2C_FM_DIV 0x5 R/W The I 2C fast mode divisor. 
+ 
+4.19.13 I2C_HOLD 
+Offset:0x38 
+This register controls the amount of hold time on the SDA signal after a negative of SCL in both master and slave mode. 
+Field Name Default Access Description 
+31: 8  0x0 RO Reserved. 
+7: 0 I2C_HOLD 0x5 R/W The I 2C hold time register. The hold time after SCL 
+fall edge, used in both I2CM and I2CS. 
+TI2C_HOLD = (I2C_HOLD+1)*TPCLK 
+TPCLK: the PCLK period. 
+ 
+4.19.14 I2C_STA 
+
+===== PAGE 121 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:22 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 120 / 146 页 
+Offset:0x3c 
+I2CM and I2CS state of working can be found in this state register. 
+Field Name Default Access Description 
+31: 9  0x0 RO Reserved. 
+8 I2CS_WORK 0x0 RO 1’b0: I 2C slave is idle. 
+1’b1: I2C slave is active. 
+7: 2  0x0 RO Reserved. 
+1 I2CM_DATA 0x0 RO If this bit equal 1’b1 that indicates I2C master is 
+transmitting or receiving data. 
+0 I2CM_WORK 0x0 RO 1’b0: I 2C master is idle. 
+1’b1: I2C master is active. 
+ 
+4.19.15 INTR_CTRL 
+Offset:0x4c 
+This register controls the threshold value for the transmit and receive FIFO memory. 
+Field Name Default Access Description 
+31: 17  0x0 RO Reserved. 
+16 TH_MODE 0x0 R/W 0x1: not less than threshold. 
+0x0: not larger than threshold. 
+15: 10  0x0 RO Reserved. 
+9: 8 RX_FIFO_TH 0x1 R/W RX FIFO threshold level control bits. If the received 
+data in RX FIFO equal the threshold value, an interrupt 
+will be generated. 
+0x1: 4-bye data 
+0x2: 8-byte data 
+0x3: 12-byte data 
+7: 2  0x0 RO Reserved. 
+1: 0 TX_FIFO_TH 0x1 R/W TX FIFO threshold control bits. 
+0x1: 4-byte 
+0x2: 8-byte 
+0x3: 12-byte 
+ 
+4.19.16 INTR_EN 
+Offset:0x50 
+the interrupt can be enable by set the control bit. 
+Field Name Default Access Description 
+31: 19  0x0 RO Reserved. 
+18  0x0 RO Reserved 
+
+===== PAGE 122 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:22 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 121 / 146 页 
+17  0x0 R/W The interrupt enable control bit. 
+0x0: disable the interrupt. 
+0x1: enable the interrupt. 
+16 I2C_AERR_EN 0x0 R/W 
+15 I2CS_GCALL_EN 0x0 R/W 
+14 I2CM_LOSE_ARBI_EN 0x0 R/W 
+13 I2C_NACK_EN 0x0 R/W 
+12 I2C_STOP_EN 0x0 RO 
+11  0x0 RO Reserved 
+10  0x0 RO Reserved 
+9 RX_WERR_EN 0x0 R/W The interrupt enable control bit. 
+0x0: disable the interrupt. 
+0x1: enable the interrupt. 
+8 RX_RERR_EN 0x0 R/W 
+7 RX_FULL_EN 0x0 R/W 
+6 RX_EMPTY_EN 0x0 R/W 
+5 RX_THOLD_EN 0x0 R/W 
+4 TX_WERR_EN 0x0 R/W 
+3 TX_RERR_EN 0x0 R/W 
+2 TX_FULL_EN 0x0 R/W 
+1 TX_EMPTY_EN 0x0 R/W 
+0 TX_THOLD_EN 0x0 R/W 
+ 
+4.19.17 INTR_STA 
+Offset:0x54 
+which interrupt will be found in this register, all the state of the interrupt can be masked. 
+Field Name Default Access Description 
+31: 19  0x0 RO Reserved. 
+18  0x0 RO See “RAW_INTR_STA” on page 35 for a detailed 
+description of these bits. 17  0x0 RO 
+16 I2C_AERR 0x0 RO 
+15 I2CS_GCALL 0x0 RO 
+14 I2CM_LOSE_ARBI 0x0 RO 
+13 I2C_NACK 0x0 RO 
+12 I2C_STOP 0x0 RO 
+11  0x0 RO Reserved. 
+10  0x0 RO Reserved. 
+9 RX_WERR 0x0 RO See “RAW_INTR_STA” on page 35 for a detailed 
+description of these bits. 8 RX_RERR 0x0 RO 
+7 RX_FULL 0x0 RO 
+6 RX_EMPTY 0x0 RO 
+5 RX_THOLD 0x0 RO 
+4 TX_WERR 0x0 RO 
+
+===== PAGE 123 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:22 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 122 / 146 页 
+Field Name Default Access Description 
+3 TX_RERR 0x0 RO 
+2 TX_FULL 0x0 RO 
+1 TX_EMPTY 0x0 RO 
+0 TX_THOLD 0x0 RO 
+ 
+4.19.18 RAW_INTR_STA 
+Offset:0x58 
+The raw of interrupts status register. 
+Field Name Default Access Description 
+31: 19  0x0 RO Reserved. 
+18  0x0 RO Reserved. 
+17  0x0 RO  
+16 RAW_I2C_AERR 0x0 RO If the I2C_ADDR is loaded a reserved address or 
+a special address in 7-bit address mode, the 
+I2CM will generate a interrupt. 
+15 RAW_I2CS_GCALL 0x0 RO When the I2CS received a general call, the 
+interrupt will be generated. 
+14 RAW_I2CM_LOSE_ARBI 0x0 RO When the I2CM loses arbitration, the interrupt 
+will be generated. 
+13 RAW_I2C_NACK 0x0 RO The interrupt will generated either the I2CM or 
+I2CS receives NACK. 
+12 RAW_I2C_STOP 0x0 RO The interrupt will be generated when the I2CM 
+or I2CS finished working before the FSM enter 
+the IDLE state. 
+11  0x0 RO Reserved. 
+10  0x0 RO Reserved. 
+9 RAW_RX_WERR 0x0 RO The interrupt will be generated, when the RX 
+FIFO is written after the RX FIFO is full. 
+8 RAW_RX_RERR 0x0 RO The interrupt will be generated, when the RX 
+FIFO is read after the RX FIFO is empty. 
+7 RAW_RX_FULL 0x0 RO The interrupt will be generated when RX FIFO is 
+full. 
+6 RAW_RX_EMPTY 0x0 RO The interrupt will be generated when RX FIFO is 
+empty. 
+5 RAW_RX_THOLD 0x0 RO TH_MODE = 0 (TH_MODE is field of 
+INTR_CTRL register) 
+The interrupt will be generated, when the RX 
+FIFO depth of data not larger than threshold 
+
+===== PAGE 124 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:22 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 123 / 146 页 
+Field Name Default Access Description 
+value of RX_FIFO_TH (the field in 
+INTR_CTRL register).  
+TH_MODE = 1 
+The interrupt will be generated, when the RX 
+FIFO depth of data not less than threshold value 
+of RX_FIFO_TH. 
+4 RAW_TX_WERR 0x0 RO The interrupt will be generated, when the TX 
+FIFO is written after the TX FIFO is full. 
+3 RAW_TX_RERR 0x0 RO The interrupt will be generated, when the TX 
+FIFO is read after the TX FIFO is empty. 
+2 RAW_TX_FULL 0x0 RO The interrupt will be generated when TX FIFO is 
+full. 
+1 RAW_TX_EMPTY 0x0 RO The interrupt will be generated when TX FIFO is 
+empty. 
+0 RAW_TX_THOLD 0x0 RO TH_MODE = 0 
+The interrupt will be generated, when the TX 
+FIFO depth of data not larger than threshold 
+value of TX_FIFO_TH (the field in 
+INTR_CTRL register). 
+TH_MODE = 1 
+The interrupt will be generated, when the TX 
+FIFO depth of data not less than threshold value 
+of TX_FIFO_TH. 
+ 
+4.19.19 INTR_UNMASK 
+Offset:0x5c 
+the interrupt can be masked by this control register. 
+Field Name Default Access Description 
+31: 19  0x0 RO Reserved. 
+18  0x0 R/W Interrupt unmask register 
+0x0: masked 
+0x1: unmasked. 
+17  0x0 R/W 
+16 I2C_AERR_MASK 0x0 R/W 
+15 I2CS_GCALL_MASK 0x0 R/W 
+14 I2CM_LOSE_ARBI_MASK 0x0 R/W 
+13 I2C_NACK_MASK 0x0 R/W 
+12 I2C_STOP_MASK 0x0 RO 
+11  0x0 RO Reserved. 
+10  0x0 RO Reserved. 
+
+===== PAGE 125 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:22 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 124 / 146 页 
+Field Name Default Access Description 
+9 RX_WERR_MASK 0x0 R/W Interrupt unmask register 
+0x0: masked 
+0x1: unmasked. 
+8 RX_RERR_MASK 0x0 R/W 
+7 RX_FULL_MASK 0x0 R/W 
+6 RX_EMPTY_MASK 0x0 R/W 
+5 RX_THOLD_MASK 0x0 R/W 
+4 TX_WERR_MASK 0x0 R/W 
+3 TX_RERR_MASK 0x0 R/W 
+2 TX_FULL_MASK 0x0 R/W 
+1 TX_EMPTY_MASK 0x0 R/W 
+0 TX_THOLD_MASK 0x0 R/W 
+ 
+4.19.20 INTR_CLR 
+Offset:0x60 
+the control register be use to clear interrupt. 
+Field Name Default Access Description 
+31: 19  0x0 RO Reserved. 
+18  0x0 WO Reserved. 
+17  0x0 WO  
+16 I2C_AERR_CLR 0x0 WO Write 1’b1 to clear the RAW_I2C_AERR 
+interrupt of the RAW_INTR_STA register. 
+15 I2CS_GCALL_CLR 0x0 WO Write 1’b1 to clear the RAW_I2CS_GCALL 
+interrupt of the RAW_INTR_STA register. 
+14 I2CM_LOSE_ARBI_CLR 0x0 WO Write 1’b1 to clear the 
+RAW_I2CM_LOSE_ARBI interrupt of the 
+RAW_INTR_STA register. 
+13 I2C_NACK_CLR 0x0 WO Write 1’b1 to clear the RAW_I2C_NACK 
+interrupt of the RAW_INTR_STA register. 
+12 I2C_STOP_CLR 0x0 WO Write 1’b1 to clear the RAW_I2C_STOP 
+interrupt of the RAW_INTR_STA register. 
+11  0x0 WO Reserved. 
+10  0x0 WO Reserved. 
+9 RX_WERR_CLR 0x0 WO Write 1’b1 to clear the RAW_RX_WERR 
+interrupt of the RAW_INTR_STA register. 
+8 RX_RERR_CLR 0x0 WO Write 1’b1 to clear the RAW_RX_RERR 
+interrupt of the RAW_INTR_STA register. 
+7 RX_FULL_CLR 0x0 WO Write 1’b1 to clear the RAW_RX_FULL 
+interrupt of the RAW_INTR_STA register. 
+6 RX_EMPTY_CLR 0x0 WO Write 1’b1 to clear the RAW_RX_EMPTY 
+
+===== PAGE 126 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:23 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 125 / 146 页 
+Field Name Default Access Description 
+interrupt of the RAW_INTR_STA register. 
+5 RX_THOLD_CLR 0x0 WO Write 1’b1 to clear the RAW_RX_THOLD 
+interrupt of the RAW_INTR_STA register. 
+4 TX_WERR_CLR 0x0 WO Write 1’b1 to clear the RAW_TX_WERR 
+interrupt of the RAW_INTR_STA register. 
+3 TX_RERR_CLR 0x0 WO Write 1’b1 to clear the RAW_TX_RERR 
+interrupt of the RAW_INTR_STA register. 
+2 TX_FULL_CLR 0x0 WO Write 1’b1 to clear the RAW_TX_FULL 
+interrupt of the RAW_INTR_STA register. 
+1 TX_EMPTY_CLR 0x0 WO Write 1’b1 to clear the RAW_TX_EMPTY 
+interrupt of the RAW_INTR_STA register. 
+0 TX_THOLD_CLR 0x0 WO Write 1’b1 to clear the RAW_TX_THOLD 
+interrupt of the RAW_INTR_STA register. 
+ 
+4.20 SPI（SPI0,SPI1） 
+4.20.1 MODULE_CTRL 
+Offset:0x0 
+All of sub modules (TX FIFO, RX FIFO, SPI) are controlled by this register. 
+Field Name Default Access Description 
+31: 4  0x0 RO Reserved. 
+3 RX_FIFO_EN 0x0 R/W RX FIFO enable controller. 
+0x0: disable RX FIFO. 
+0x1: enable RX FIFO. 
+2 TX_FIFO_EN 0x0 R/W TX FIFO enable controller. 
+0x0: disable TX FIFO. 
+0x1: enable TX FIFO. 
+1 RESERVED 0x1 RO  
+0 SPI_EN 0x0 R/W 0x0: disable SPI module. 
+0x1: enable SPI module. 
+ 
+4.20.2 TX_FIFO 
+Offset:0x8 
+The TX data is stored in this FIFO, then the SPI will read from this FIFO, and send the data. 
+Field Name Default  Access Description 
+31: 16  0x0 RO Reserved. 
+15: 0 TX_DATA  WO Transmitting data 
+
+===== PAGE 127 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:23 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 126 / 146 页 
+ 
+4.20.3 RX_FIFO 
+Offset:0x8 
+If I2C received the data, the SPI will store the data into RX FIFO 16x16bits. 
+Field Name Default Access Description 
+31: 16  0x0 RO Reserved. 
+15: 0 RX_DATA  RO Received data 
+ 
+4.20.4 FIFO_STA 
+Offset:0xc 
+This register lists the FULL or EMTPY data counter status for TX and RX FIFO. 
+Field Name Default Access Description 
+31: 20  0x0 RO Reserved. 
+19: 16 RX_NUM 0x0 RO The counter indicates how many data word is stored 
+in the RX FIFO. 
+15: 12  0x0 RO Reserved. 
+11: 8 TX_NUM 0x0 RO The counter indicates how many data words is stored 
+in the TX FIFO. 
+7: 4  0x0 RO Reserved. 
+3 RX_FULL 0x0 RO 0x0: the TX FIFO is not full. 
+0x1: the RX FIFO is full. 
+2 RX_EMPTY 0x1 RO 0x0: the RX FIFO is not empty. 
+0x1: the RX FIFO is empty 
+1 TX_FULL 0x0 RO 0x0: the TX FIFO is not full 
+0x1: TX FIFO is full 
+0 TX_EMPTY 0x1 RO 0x0: the TX FIFO is not empty. 
+0x1: the TX FIFO is empty 
+ 
+4.20.5 CLK_DIV0 
+Offset:0x10 
+The clock divider register. in the SPI mode, the register sets the SCK clock period count. 
+Field Name Default Access Description 
+31: 24  0x0 RO Reserved. 
+23: 0 CLK_DIV0 0x20 R/W System clock divided register. 
+SPI: divider for SCK clock. 
+FSCK = FPCLK/（CLK_DIV0+2), CLK_DIV0 is even value 
+注意：系统时钟60M，作为slave模式，master发送最大sclk不要超过5M。内部有做异步处理需要消耗。 
+
+===== PAGE 128 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:23 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 127 / 146 页 
+最大频率公式为：系统时钟/12。CLK_DIV0最小值为10， 即 CLK_DIV0 大于等于10。 
+4.20.6 SPI_MODE 
+Offset:0x40 
+The SPI master or slave can be selected by write this register. 
+Field Name Default Access Description 
+31: 1  0x0 RO Reserved. 
+0 MS_MODE 0x1 R/W 0x0: SPI slave mode. 
+0x1: SPI master mode. 
+ 
+4.20.7 SPI_CTRL 
+Offset:0x44 
+User can control phase, polarity and data length by this control register. 
+Field Name Default Access Description 
+31: 9  0x0 RO Reserved. 
+8 NSS_TOGGLE 0x0 R/W 0x0: the NSS toggle at end of each data item. 
+0x0: the NSS is not change until the SPI master stop. 
+7 CPOL 0x0 R/W Clock polarity 
+0x0: Inactive state of serial clock is low. 
+0x1: Inactive state of serial clock is high. 
+6 CPHA 0x0 R/W Clock phase 
+0x0: Serial clock toggles in middle of first data bit. 
+0x1: Serial clock toggles at start of first data bit. 
+5: 4 TMOD 0x0 R/W 0x0: Transmit & Receive. 
+0x1: Transmit Only. 
+0x2: Receive Only. 
+0x3: Transmit & Receive. disabled 
+3: 0 DATA_SIZE 0x7 R/W Data frame size. 
+ DATA_SIZE 
+DATA_SIZE value Description 
+0x0 Reserved. If user set this value, it will be replaced by the default value 0x7. 
+0x1 Reserved. If user set this value, it will be replaced by the default value 0x7. 
+0x2 Reserved. If user set this value, it will be replaced by the default value 0x7. 
+0x3 4-bit data length for each transfer. 
+0x4 5-bit data length for each transfer. 
+0x5 6-bit data length for each transfer. 
+0x6 7-bit data length for each transfer. 
+0x7 8-bit data length for each transfer. 
+0x8 9-bit data length for each transfer. 
+
+===== PAGE 129 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:23 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 128 / 146 页 
+0x9 10-bit data length for each transfer. 
+0xA 11-bit data length for each transfer. 
+0xB 12-bit data length for each transfer. 
+0xC 13-bit data length for each transfer. 
+0xD 14-bit data length for each transfer. 
+0xE 15-bit data length for each transfer. 
+0xF 16-bit data length for each transfer. 
+ 
+4.20.8 SPI_STA 
+Offset:0x48 
+The SPI working status can be found in this register. 
+Field Name Default Access Description 
+31: 1  0x0 RO Reserved. 
+0 SPI_WORKING 0x0 RO SPI master or slave is working. 
+ 
+4.20.9 INTR_CTRL 
+Offset:0x4c 
+This register controls the threshold value for the transmit and receive FIFO memory. 
+Field Name Default Access Description 
+31: 17  0x0 RO Reserved. 
+16 TH_MODE 0x0 R/W 0x1: not less than threshold. 
+0x0: not larger than threshold. 
+15: 10  0x0 RO Reserved. 
+9: 8 RX_FIFO_TH 0x1 R/W RX FIFO threshold level control bits. If the received 
+data in RX FIFO equal the threshold value, an interrupt 
+will be generated. 
+0x1: 4-byte data 
+0x2: 8-byte data 
+0x3: 12-byte data 
+7: 2  0x0 RO Reserved. 
+1: 0 TX_FIFO_TH 0x1 R/W TX FIFO threshold control bits. 
+0x1: 4-byte 
+0x2: 8-byte 
+0x3: 12-byte 
+ 
+4.20.10 INTR_EN 
+Offset:0x50 
+
+===== PAGE 130 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:23 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 129 / 146 页 
+the interrupt can be enable by set the control bit. 
+Field Name Default Access Description 
+31: 18  0x0 RO Reserved. 
+17 SPI_STOP_EN 0x0 R/W The interrupt enable control bit. 
+0x0: disable the interrupt. 
+0x1: enable the interrupt. 
+16:10  0x0 RO Reserved. 
+9 RX_WERR_EN 0x0 R/W The interrupt enable control bit. 
+0x0: disable the interrupt. 
+0x1: enable the interrupt. 
+8 RX_RERR_EN 0x0 R/W 
+7 RX_FULL_EN 0x0 R/W 
+6 RX_EMPTY_EN 0x0 R/W 
+5 RX_THOLD_EN 0x0 R/W 
+4 TX_WERR_EN 0x0 R/W 
+3 TX_RERR_EN 0x0 R/W 
+2 TX_FULL_EN 0x0 R/W 
+1 TX_EMPTY_EN 0x0 R/W 
+0 TX_THOLD_EN 0x0 R/W 
+ 
+4.20.11 INTR_STA 
+Offset:0x54 
+which interrupt will be found in this register, all the state of the interrupt can be masked 
+Field Name Default Access Description 
+31: 18  0x0 RO Reserved. 
+17 SPI_STOP 0x0 RO See “RAW_INTR_STA” on page 35 for a detailed 
+description of these bits. 
+16:10   RO Reserved. 
+9 RX_WERR 0x0 RO See “RAW_INTR_STA” on page 35 for a detailed 
+description of these bits. 8 RX_RERR 0x0 RO 
+7 RX_FULL 0x0 RO 
+6 RX_EMPTY 0x0 RO 
+5 RX_THOLD 0x0 RO 
+4 TX_WERR 0x0 RO 
+3 TX_RERR 0x0 RO 
+2 TX_FULL 0x0 RO 
+1 TX_EMPTY 0x0 RO 
+0 TX_THOLD 0x0 RO 
+ 
+4.20.12 RAW_INTR_STA 
+
+===== PAGE 131 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:23 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 130 / 146 页 
+Offset:0x58 
+The raw of interrupts status register. 
+Field Name Default Access Description 
+31: 18  0x0 RO Reserved. 
+17 RAW_SPI_STOP 0x0 RO SPI master: if the TX FIFO is empty, or the RX 
+FIFO is full the interrupt will be generated 
+before the FSM enter the SPIM_IDLE state. 
+SPI slave: the interrupt will be generated after 
+one data transfer. 
+16:10  0x0 RO  
+9 RAW_RX_WERR 0x0 RO The interrupt will be generated, when the RX 
+FIFO is written after the RX FIFO is full. 
+8 RAW_RX_RERR 0x0 RO The interrupt will be generated, when the RX 
+FIFO is read after the RX FIFO is empty. 
+7 RAW_RX_FULL 0x0 RO The interrupt will be generated when RX FIFO is 
+full. 
+6 RAW_RX_EMPTY 0x0 RO The interrupt will be generated when RX FIFO is 
+empty. 
+5 RAW_RX_THOLD 0x0 RO TH_MODE = 0 (TH_MODE is field of 
+INTR_CTRL register) 
+The interrupt will be generated, when the RX 
+FIFO depth of data not larger than threshold 
+value of RX_FIFO_TH (the field in 
+INTR_CTRL register).  
+TH_MODE = 1 
+The interrupt will be generated, when the RX 
+FIFO depth of data not less than threshold value 
+of RX_FIFO_TH. 
+4 RAW_TX_WERR 0x0 RO The interrupt will be generated, when the TX 
+FIFO is written after the TX FIFO is full. 
+3 RAW_TX_RERR 0x0 RO The interrupt will be generated, when the TX 
+FIFO is read after the TX FIFO is empty. 
+2 RAW_TX_FULL 0x0 RO The interrupt will be generated when TX FIFO is 
+full. 
+1 RAW_TX_EMPTY 0x0 RO The interrupt will be generated when TX FIFO is 
+empty. 
+0 RAW_TX_THOLD 0x0 RO TH_MODE = 0 
+The interrupt will be generated, when the TX 
+FIFO depth of data not larger than threshold 
+value of TX_FIFO_TH (the field in 
+
+===== PAGE 132 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:23 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 131 / 146 页 
+Field Name Default Access Description 
+INTR_CTRL register). 
+TH_MODE = 1 
+The interrupt will be generated, when the TX 
+FIFO depth of data not less than threshold value 
+of TX_FIFO_TH. 
+ 
+4.20.13 INTR_UNMASK 
+Offset:0x5c 
+the interrupt can be masked by this control register. 
+Field Name Default Access Description 
+31: 18  0x0 RO Reserved. 
+17 SPI_STOP_MASK 0x0 R/W Interrupt unmask register 
+0x0: masked 
+0x1: unmasked. 
+16:10  0x0 RO Reserved. 
+9 RX_WERR_MASK 0x0 R/W Interrupt unmask register 
+0x0: masked 
+0x1: unmasked. 
+8 RX_RERR_MASK 0x0 R/W 
+7 RX_FULL_MASK 0x0 R/W 
+6 RX_EMPTY_MASK 0x0 R/W 
+5 RX_THOLD_MASK 0x0 R/W 
+4 TX_WERR_MASK 0x0 R/W 
+3 TX_RERR_MASK 0x0 R/W 
+2 TX_FULL_MASK 0x0 R/W 
+1 TX_EMPTY_MASK 0x0 R/W 
+0 TX_THOLD_MASK 0x0 R/W 
+ 
+4.20.14 INTR_CLR 
+Offset:0x60 
+the control register be use to clear interrupt. 
+Field Name Default Access Description 
+31: 18  0x0 RO Reserved. 
+17 SPI_STOP_CLR 0x0 WO Write 1’b1 to clear the RAW_SPI_STOP 
+interrupt of the RAW_INTR_STA register. 
+16:10   RO Reserved. 
+9 RX_WERR_CLR 0x0 WO Write 1’b1 to clear the RAW_RX_WERR 
+interrupt of the RAW_INTR_STA register. 
+8 RX_RERR_CLR 0x0 WO Write 1’b1 to clear the RAW_RX_RERR 
+
+===== PAGE 133 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:23 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 132 / 146 页 
+Field Name Default Access Description 
+interrupt of the RAW_INTR_STA register. 
+7 RX_FULL_CLR 0x0 WO Write 1’b1 to clear the RAW_RX_FULL 
+interrupt of the RAW_INTR_STA register. 
+6 RX_EMPTY_CLR 0x0 WO Write 1’b1 to clear the RAW_RX_EMPTY 
+interrupt of the RAW_INTR_STA register. 
+5 RX_THOLD_CLR 0x0 WO Write 1’b1 to clear the RAW_RX_THOLD 
+interrupt of the RAW_INTR_STA register. 
+4 TX_WERR_CLR 0x0 WO Write 1’b1 to clear the RAW_TX_WERR 
+interrupt of the RAW_INTR_STA register. 
+3 TX_RERR_CLR 0x0 WO Write 1’b1 to clear the RAW_TX_RERR 
+interrupt of the RAW_INTR_STA register. 
+2 TX_FULL_CLR 0x0 WO Write 1’b1 to clear the RAW_TX_FULL 
+interrupt of the RAW_INTR_STA register. 
+1 TX_EMPTY_CLR 0x0 WO Write 1’b1 to clear the RAW_TX_EMPTY 
+interrupt of the RAW_INTR_STA register. 
+0 TX_THOLD_CLR 0x0 WO Write 1’b1 to clear the RAW_TX_THOLD 
+interrupt of the RAW_INTR_STA register. 
+4.20.15 DMA_CTRL 
+Offset:0x64 
+the control register be use to clear interrupt. 
+Field Name Default Access Description 
+31: 2  0x0 RO Reserved. 
+1 rx_dma_en 0x0 RW 接收数据dma请求使能 
+0 tx_dma_en 0x0 RW 发送数据dma请求使能 
+4.20.16 DMA_TH 
+Offset:0x68 
+the control register be use to clear interrupt. 
+Field Name Default Access Description 
+31:2  0x0 RO Reserved. 
+12:8 rx_dma_th 0x8 RW 当rx fifo中的数据个数大于rx_dma_th时，spi
+拉起rx_req 
+7:5  0x0 RO Reserved. 
+4:0 tx_dma_th 0x8 RW 当tx fifo中的数据个数小于rx_dma_th时，spi
+拉起tx_req 
+ 
+4.21 UART 
+
+===== PAGE 134 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:24 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 133 / 146 页 
+如果寄存器BAUD小于16，那么波特率最小分频为16；如果BAUD=17，那么波
+特率分频为17，表示tx发送一拍数据或者rx接收一拍数据需要17拍uart驱动
+时钟周期。 
+LPUART介绍： 
+低功耗LPUART与正常的UART使用起来没区别，编程接口一致。设计LPUART
+的思路是在APB总线接口与UART模块连接之间插入PCLK到LPCLK时钟域的时
+序转换，因此配置LPUART会需要5拍LPCLK周期时间，会比较慢，用于同步。
+软件编程无需等待，此过程由硬件握手保证正确。 
+LPUART使用步骤： 
+1， 配置SYSCTRL.SYSCTL1，选择LPUART驱动时钟，前提是RCL或者 已经可以使用 
+2， 配置SYSCTRL.peri_clken，开启LPUART时钟 
+3， 配置LPUART编程接口（此步比正常UART配置过程慢5拍左右LPCLK周期） 
+ 
+Project Name CY63300 
+BASE ADDR 
+ 
+Offset RegName Bit FieldName RW  ResetValue Description 
+0x000 TX_RX_BUF [31:8]  Reserved RO  24'h0 
+ 
+[7:0] Tx_rx_buf RW  8’b0 
+Tx data buf, write only; 
+Rx data buf, read only 
+0x004 STAT [31:4]  reserved RO  28‘h0 
+ 
+[3]  Rx_buf_overrun RW  1’b0 Rx buf overrun, write 1 to clear 
+[2] Tx_buf_overrun RW  1’b0 Tx buf overrun, write 1 to clear 
+[1] Rx_buf_full RO  1’b0 Rx buf full 
+[0] Tx_buf_full RO  1’b0 Tx buf full 
+0x008 CTRL [31:6]  Reserved RO  26'b0  Reserved 
+[5] Rx_overrun_int_en RW  1’b0 Rx overrun interrupt enable 
+[4] Tx_overrun_int_en RW  1’b0 Tx overrun interrupt enable 
+[3] Rx_int_en RW  1’b0 Rx interrupt enable 
+[2] Tx_int_en RW  1’b0 Tx interrupt enable  
+[1] Rx_en RW  1’b0 Rx enable 
+[0] Tx_en RW  1’b0 Tx enable 
+0x00C INT_STAT [31:4]  Reserved RO  28'b0 Reserved 
+[3] Rx_overrun_int RW  1’b0 Rx overrun interrupt stat, write clear 
+[2] Tx_overrun_int RW  1’b0 Tx overrun interrupt stat, write clear 
+[1] Rx_int RW  1’b0 Rx interrupt, write clear 
+[0] Tx_int RW  1’b0 Tx interrupt, write clear 
+0x010 BAUD [31:20]  Reserved RO  12’b0  Reserved 
+[19:0] bauddiv RW  20’b0 Baud divider 
+注意：在低速时钟下清中断会比较慢，请在中断服务程序内读中断STAT状态，确保中断清掉
+后再退出中断服务程序。 
+
+===== PAGE 135 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:24 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 134 / 146 页 
+ 
+ 
+4.22 Onewire 
+接口： 
+signal  width direction description 
+bus_wen  1 input bus write enable 
+bus_ren  1 input bus read enable 
+bus_adr  BAW* input bus address 
+bus_wdt  BDW input bus write data 
+bus_rdt  BDW output bus read data 
+bus_irq  1 output bus interrupt 
+request status 
+owr_i  OWN input 1-wire bus status 
+owr_e  
+ 
+OWN output 1-wire open 
+collector driver 
+enable 
+owr_p  OWN output 1-wire power 
+enable (strong 
+pull-up) 
+ 
+Address space: 
+address 31..24 23..16 15..8 7..0 
+0 power unused  select control/status 
+1 cdr_o cdr_n 
+ 
+The sockit_own module is designed to be accessible by a 32bit CPU through a single 
+32bit register, if between 1 and 16 (OWN parameter) 1-wire lines are required. If a 
+single line is enough than all but one power and all select bits have no function, and 
+the interface can be compacted into an 8bit control/status register. If implemented 
+(CDR_E=1), there are two 16bit clock divider ratio registers (cdr_n, cdr_o) one for 
+normal and one for overdrive mode. 
+ 
+ 
+Control/status register bits with descriptions: 
+ 
+The control/status register is used to initiate 1-wire cycles and to check their status. 
+ 
+bit description 
+
+===== PAGE 136 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:24 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 135 / 146 页 
+0 
+ 
+dat 
+ 
+write: data transmit request (0 - perform write 0 slot, 1 - perform write 1 or/and 
+read slot)  
+read: data receive status (read value for each 1-wire read slot)  
+read: presence detect status (0 - device presence detected, 1 - no device detected) 
+ 
+1 rst reset pulse request (0 - data cycle, 1 - reset and read presence detect cycle is 
+selected) 
+2 ovd overdrive setting (0 - standard speed, 1 - overdrive speed) 
+3 
+ 
+cyc 
+ 
+write: initiate an 1-wire cycle (0 - no action, 1 - start a new cycle)  
+read: 1-wire cycle status (0 - no cycle in progress, 1 - cycle in progress) 
+4 pwr power supply (0 - normal operation, 1 - supply power over 1-wire) 
+5 / reserved 
+6 irq status of cycle interrupt (set on end of 1-wire cycle, cleared by bus read) 
+7 ien enable cycle interrupt (0 - disabled, 1 - enabled) 
+ 
+4.23 FVT 
+功能描述： 该模块根据温度 （temp） 、 电压 （vd） 、 频率 （freq） 的报警信号 （temp_h、
+temp_l、vd_h、vd_l、freq_h、freq_l）来驱动中断，可以通过对相关寄存器的读
+写进行控制和查看报警中断类型。 
+ 
+方案设计： 
+一、输入输出接口信号： 
+端口名 位宽 方向 描述 
+Pclk 1 IN 模块输入时钟 
+presetn 1 IN 复位信号，低有效 
+Penable 1 IN 总线使能信号 
+Pwrite 1 IN 总线写控制信号 
+Pwdata 32 IN 总线写寄存器数据 
+Paddr 32 IN 总线写寄存器地址 
+Psel 1 IN 总线选择信号 
+prdata 32 OUT 总线读寄存器数据 
+Temp_en 1 OUT 温度报警使能信号，高有效 
+Temp_h 1 IN 温度过高报警信号 
+Temp_l 1 IN 温度过低报警信号 
+vd_en 1 OUT 电压报警使能信号，高有效 
+vd_h 1 IN 电压过高报警信号 
+vd_l 1 IN 电压过低报警信号 
+F_d_in 1 IN 待检测时钟 
+
+===== PAGE 137 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:24 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 136 / 146 页 
+Freq_en 1 OUT 频率报警使能信号，高有效 
+Vd_git_in 1 IN 电压毛刺信号 
+Vd_git_en 1 OUT 电压毛刺报警设能信号，高有
+效 
+Fvt_int 1 OUT 中断信号 
+Temp_hys_en 
+Vd_hys_en 
+Vd_git_clear 
+1 
+1 
+1 
+OUT 
+OUT 
+OUT 
+           
+模拟使用 
+ 
+二、频率检测： 
+频率检测通过对待检测时钟f_d_in进行分频， 分频系数为4800， 检测精度可达到1khz，
+然后检测出分频后待检测时钟的单个周期高电平信号（high_lev） ，接下来利用参考
+时钟pclk对此高电平信号进行打三拍处理，得到pclk时钟域下的待检测时钟高电平
+信号（high_lev_ff3） ，最后在时钟pclk的驱动下对高电平信号（high_lev_ff3）进行计
+数。 将计数结果 （clk_ref_cnt_lat） 与设置的频率检测阈值 （FREQ_H_CNT、FREQ_L_CNT）
+进行比较， 若clk_ref_cnt_lat < FREQ_H_CNT， 则高报警， 若clk_ref_cnt_lat > FREQ_L_CNT ,
+则低报警。频率检测计算公式为：f_d_in = (pclk*4800/2) / clk_ref_cnt_lat 。 
+对于48Mhz的参考时钟，待检测时钟为4-8Mhz，则检测阈值FREQ_H_CNT=14408，
+FREQ_L_CNT=28818。 
+三、电压毛刺检测： 
+电压毛刺检测主要是利用参考时钟对输入进来的方波信号宽度进行测量，宽度设计
+在100ns—1us。 
+定义一个计数器：reg [31:0] cnt 
+首先对方波信号进行打拍：vd_git_in_d1<=vd_git_in; 
+                        Vd_git_in_d2<=vd_git_in_d1; 
+                        Vd_git_in_d3<=vd_git_in_d2; 
+然后对vd_git_in_d3高电平期间进行计数： 
+                        If(vd_git_in_d3) 
+                        Cnt <= cnt +1; 
+在vd_git_in_d3高电平结束时刻取值： 
+                         If(vd_git_in_d3,vd_git_in_d2==2‘b10) 
+                         Cnt_lat <= cnt; 
+通过判断cnt_lat的值与宽度为100ns—1us所对应的cnt值进行比较： 
+                       If （Cnt_lat > vd_git_l_cnt && cnt_lat < vd_git_h_cnt） 
+                       Vd_git_alarm <= 1; 
+四、电压滤波： 
+电压滤波主要是对模拟输入过来的vd_h和vd_L信号做一个判断， 如果这两个信号高
+电平的持续时间达到了预定值vd_lb_cnt（这个值是可配置的） ，那么就认为是有效信
+号，可以产生中断，反之，则认为是无效信号，无法产生中断。 
+ 
+
+===== PAGE 138 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:24 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 137 / 146 页 
+Project Name CY63300 
+Module Name Ftv_dt 
+BASE ADDR 0x4010_0000 
+Addr Width 11 
+Version 0.1 
+Offset RegName Bit FieldName RW  ResetValue Description 
+       
+0x000 Temp_en 
+[31:2] Reserved RO 31’b0  
+[1] Temp_hys_en RW 1’b0 模拟使用 
+[0] Temp alarm enable RW  1’b0 
+1: Temp alarm enable 
+0: Temp alarm disable 
+0x004 Temp_out 
+[31:2] Reserved RO  30’b0  
+[1:0] Temp alarm signal out RO  2’b0 
+10:high alarm 
+01:low alarm 
+0x008 Temp_ctrl 
+[31:2] Reserved RO  31’b0 没有使用 
+[1:0] Temp ctrl RW  1’b0 没有使用 
+0x00c Temp_inten 
+[31:1] Reserved RO  31’b0  
+[0] Temp int enable RW  1’b0 
+1:int enable 
+0:int disable 
+0x010 Temp_intraw_high 
+[31:1] Reserved RO  31’b0  
+[0] Temp int raw high RO  1’b0 Temp int raw high 
+0x014 Temp_intraw_low 
+[31:1] Reserved RO  31’b0  
+[0] Temp int raw low RO  1’b0 Temp int raw low 
+0x018 vd_en 
+[31:2] Reserved RO 31’b0  
+[1] Vd_hys_en RW 1’b0 模拟使用 
+[0] vd alarm enable RW  1’b0 
+0: vd alarm disable 
+1:vd alarm enable 
+0x01c vd_out 
+[31:2] Reserved RO  30’b0  
+[1:0] vd alarm signal out RO  2’b0 
+10:high alarm 
+01:low alarm 
+0x020 vd_ctrl 
+[31:2] Reserved RO  31’b0 没有使用 
+[1:0] vd ctrl RW  1’b0 没有使用 
+0x024 vd_inten 
+[31:1] Reserved RO  31’b0  
+[0] vd int enable RW  1’b0 
+1:int enable 
+0:int disable 
+0x028 vd_intraw_high 
+[31:1] Reserved RO  31’b0  
+[0] vd_intraw_high RO  1’b0 vd int raw high 
+0x02c vd_intraw_low 
+[31:1] Reserved RO  31’b0  
+[0] vd_intraw_low RO  1’b0 vd int raw low 
+0x030 Freq_en [31:1]  Reserved RO 31’b0  
+
+===== PAGE 139 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:25 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 138 / 146 页 
+[0] Freq alarm enable RW  1’b0 
+1:Freq alarm enable 
+0: Freq alarm disable 
+0x034 Freq_out 
+[31:2] Reserved RO  30’b0  
+[1:0] Freq alarm signal out RO  2’b0 
+10:high alarm 
+01:low alarm 
+0x038 Freq_ctrl 
+[31:2] Reserved RO  31’b0  
+[1:0] Freq ctrl RW  1’b0  
+0x03c Freq_inten 
+[31:1] Reserved RO  31’b0  
+[0] Freq int enable RW  1’b0 
+1:int enable 
+0:int disable 
+0x040 Freq_intraw_high 
+[31:1] Reserved RO  31’b0  
+[0] Freq_intraw_high RO  1’b0 Freq_intraw_high 
+0x044 Freq_intraw_low 
+[31:1] Reserved RO  31’b0  
+[0] Freq_intraw_low RO  1’b0 Freq_intraw_low 
+0x048 Int_clr 
+[31:1] Reserved RO  31’b0  
+[0] int clr RW  1’b0 
+1: clear int 
+0: no clear int 
+ 
+0x04c 
+ 
+Int_flag 
+[31:7] Reserved RO  25’b0  
+[6] Vd git int flag RO  1’b0 
+Read 1: vd git int type is alarm 
+     0:vd git int type is no alarm 
+[5] Temp int high flag RO  1’b0 
+Read 1: Temp int type is high 
+     0:Temp int type isn’t high 
+[4] Temp int low flag RO  1’b0 
+Read 1: Temp int type is low 
+     0:Temp int type isn’t low 
+[3] vd int high flag RO  1’b0 
+Read 1: vd int type is high 
+     0:vd int type isn’t high 
+[2] vd int low flag RO  1’b0 
+Read 1: vd int type is low 
+     0:vd int type isn’t low 
+[1] Freq int high flag RO  1’b0 
+Read 1:freq int type is high 
+     0:freq int type isn’t high 
+[0] Freq int low flag RO  1’b0 
+Read 1:freq int type is low 
+     0:freq int type isn’t low 
+ 
+0x050 
+Int_flagclr [31:7]  Reserved RO  25’b0  
+
+===== PAGE 140 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:25 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 139 / 146 页 
+ 
+[6] Vd git int flag clear RW  1’b0 
+Write 1: vd git int clear 0 
+     0: vd git int no clear 0 
+[5] Temp int high flag clear RW  1’b0 
+Write 1:Temp int high clear 0 
+     0:Temp int high no clear 0 
+[4] Temp int low flag clear RW  1’b0 
+Write 1:Temp int low clear 0 
+     0:Temp int low no clear 0 
+[3] vd int high flag clear RW  1’b0 
+Write 1:vd int high clear 0 
+     0:vd int high no clear 0 
+[2] vd int low flag clear RW  1’b0 
+Write 1:vd int low clear 0 
+     0:vd int low no clear 0 
+[1] Freq int high flag clear RW  1’b0 
+Write 1:freq int high clear 0 
+     0:freq int high no clear 0 
+[0] Freq int low flag clear RW  1’b0 
+Write 1:freq int low clear 0 
+     0:freq int low no clrar 0 
+0x054 Freq_h_cnt [31:0] Freq high alarm threshold RW 32’d14408 Freq high alarm threshold 
+0x058 Freq_l_cnt [31:0]  Freq low alarm threshold RW 32’d28818 Freq low alarm threshold 
+0x05c clk_ref_cnt [31:0]  Freq detector cnt value RO 32’d0 Freq detector cnt value 
+0x060 vd_git_en 
+[31:2] Reserved RO 31’b0  
+[1] Vd_git_clear RW 1’b1 模拟使用 
+[0] Vd git alarm enable RW  1’b0 
+1:vd git alarm enable 
+0: vd git alarm disable 
+0x064 vd_git_out 
+[31:2] Reserved RO  31b0  
+[1:0] Vd git alarm signal out RO  1b0 
+1: alarm 
+0:no alarm 
+0x068 vd_git_inten 
+[31:1] Reserved RO  31’b0  
+[0] vd git int enanle RW  1’b0 
+1:int enable 
+0:int disable 
+0x06c vd_git_intraw 
+[31:1] Reserved RO  31’b0  
+[0] Vd git intraw RO  1’b0 Vd git int raw 
+0x070 vd_git_h_cnt [31:0] Vd_git high alarm threshold RW  Vd_git high alarm threshold 
+0x074 vd_git_l_cnt [31:0]  Vd git low alarm threshold RW  Vd git low alarm threshold 
+0x078 vd_git_cnt [31:0]  Vd_git cnt value RO  32’d0 Vd_git cnt value 
+0x07c Vd_lb_cnt [31:0]  Vd lb cnt value WO  32’b0 Vd lb threshold 
+ 
+4.24 random_clk 
+功能描述： 上电复位后，LFSR和模式选择寄存器会被置于初始值状态，此时模
+式为rc mode：00，LFSR不会做移位操作，输出信号clock_en始终为
+1，中断信号始终为0。 
+
+===== PAGE 141 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:25 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 140 / 146 页 
+          CPU 配置rc_seed寄存器可以配置随机种子，配置rc_mode寄存器可
+以配置输出模式，只有在输出模式配置为非0，LFSR才会开始移位操
+作，从而输出随机的clock_en信号。当LFSR出现全0状态时，中断
+信号irq会被拉高，指示LFSR错误状态，此时需要重新配置非全0随
+机种子， 或者进行复位操作。CPU可以通过总线访问中断寄存器rc_irq
+来查看。 
+          当随机种子rc_seed被配置为全0时，会在总线地址写数据时，将
+rc_seed配置为32’b1;保证整个LFSR状态非全0。 
+ 
+Project Name CY63300 
+Module Name Random_clock 
+BASE ADDR  
+Addr Width 11 
+Version 0.1 
+Offset RegName Bit FieldName RW  ResetValue Description 
+       
+0x000 Rc_seed [31:0] Rc_seed WO  32’b0 该寄存器用来设置 32 位随机种子 
+0x004 Rc_mode 
+[31:2] Reserved RO  30’b0 保留位 
+[1:0] Rc_mode RW  2’b00 
+该寄存器用来选择 clock en 的输出模式 
+00：输出时钟长周期没有 gate 状态 
+01：输出时钟长周期平均有 1/32 时间 gate 状态 
+10：输出时钟长周期平均有 1/16 时间 gate 状态 
+11：输出时钟长周期平均有 1/8 时间 gate 状态 
+0x008 Rc_irq 
+[31:1] Reserved RO  31’b0 保留位 
+[0] Irq RO  1’b0 
+该寄存器用来指示 LFSR 的状态 
+0：LFSR 非全零状态，未产生中断 
+1：LFSR 全零状态，产生中断 
+ 
+ 
+5、 Boot程序说明 
+5.1 Analog模块修调参数 
+5.2 上电自动搬运数据 
+NVR1数据分配表 
+word0 word1 word2 word3 word4 
+
+===== PAGE 142 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:26 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 141 / 146 页 
+word1~word12 配
+置总使能标志： 
+只有当此地址数
+据为特定值
+(32'h5a5aa5a5
+或
+32'ha5a55a5a) 
+时,硬件才会在上
+电 boot 时自动将
+word1~word12 的
+配置值写到对应
+修调寄存器. 
+Bit[31:0]: 
+jtag_disable 
+当此地址为特定值
+0x12345678时，且
+NVR2中的保护等级大
+于 3 时禁止 JTAG 
+ 
+Bit [31:0]: 
+puf_cpu_disable 
+当此地址为特定值
+0xc8fdc8fd时，禁止 CPU 访
+问 PUF 
+Bit [31:0]: 
+boot_ram_key_d
+isable 
+当此地址为特定
+值0x08ca3ba9
+时，ram_key 使
+用 ANN_TRIM 中
+的值，否侧使用
+NVR4 中存储的
+ram_key 
+Bit [31:0]: 
+boot_bus_key_
+disable 
+当此地址为特
+定值
+0x14ad8b3a
+时，bus_key 使
+用 ANN_TRIM 中
+的值， 否侧使用
+NVR4 中存储的
+bus_key 
+word5 word6 word7 word8 Word9 
+Bit [31:0]: 
+boot_fls_key_disab
+le 
+当此地址为特定值
+0x7d862ca3时，
+fls_key 使用
+ANN_TRIM 中的值，否
+侧使用NVR4中存储的
+fls_key 
+Bit[31:24] : 
+cpu_sel,当
+Bit[31:24] = 0x5a
+时，选择 tiny_riscv 
+核，否则选择玄铁
+e902 核。仅 RISCV 版
+本支持该位域。 
+Bit[22:21]:porh_tr
+im 
+Bit[20:19]:por_tri
+m 
+Bit[18:16]:delay_t
+rim 
+Bit[15:12]:vref_1p
+0_trim 
+Bit[11:8]:vref_0p8
+_trim 
+Bit[7:4]:vref_0p4_
+trim 
+Bit[3:0]:vref_0p75
+_trim 
+ 
+ 
+Bit[28:24]: 
+osc32k_iref_trim 
+Bit[23:17]: 
+osc32k_cptrim 
+Bit[16]:osc32k_en 
+bit[9]:ldo_enn 
+bit[8]: ldo_bypass_dg 
+Bit[7:4]:ldo_trim 
+Bit[3:0]: 
+anatest0_sel 
+ 
+Bit [24:20]: 
+osc_cptrim60 
+Bit [19:15]: 
+osc_cptrim48 
+Bit [14:10]: 
+osc_cptrim32 
+Bit [9:5]: 
+osc_cptrim24 
+Bit [4:0]: 
+osc_cptrim16 
+ 
+ 
+Bit [27:21]: 
+osc_trim60 
+Bit [20:14]: 
+osc_trim48 
+Bit [13:7]: 
+osc_trim32 
+Bit [6:0]: 
+osc_trim24 
+注： osc_trim16
+从 word13 加载 
+ 
+word10 word11 word12 word13 Word14 
+加密使能标志b： 
+只有当此地址数
+据为特定值
+Bit[8]:puf_key_en 
+Bit[7]:puf_read_en 
+Bit[6:5]:resistor_
+Bit[23:20]:DPGL_T 
+Bit[19:16]:DPGH_T 
+Bit[15:12]:DTH_L 
+Bit [18:13]: 
+osc_fine_trim 
+Bit [12:8]: 
+保留 
+ 
+
+===== PAGE 143 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:26 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 142 / 146 页 
+(32'h5a5aa5a5
+或
+32'ha5a55a5a) 
+时,硬件才会在上
+电 boot 时加载
+word11 
+array_sel 
+Bit[4]:resistor_ar
+ray_en 
+Bit[3]:top_protect
+_en 
+Bit[2]:cj_mode_bus 
+Bit[1]:cj_mode_ram 
+Bit[0]:cj_mode_fla
+sh 
+Bit[11:8]:DTL_T 
+Bit[7:4]:DVH_T 
+Bit[3:0]:DVL_T 
+osc_iref_trim 
+Bit [7:1]: 
+osc_trim16 
+Bit [0]: 
+osc_en 
+ 
+a：主程序不要修改 NVR1 区数据。 
+b：具体加密算法见附录 2 
+NVR2数据分配表 
+word0 
+用户权限花样数据：  
+【31:24】： 
+1111_1111: prot_level=0,最高保护等级 
+1110_1110: prot_level=1,  
+1100_1100: prot_level=2,  
+1000_1000: prot_level=3, （此时关闭 puf 权限） 
+0000_0000: prot_level=4, （此时关闭ｓｗｄ） 
+其他： prot_level=7 
+ 
+NVR4数据分配表 
+word0 word1 word2 word3 word4 
+Bit[31:0]: 
+ram_key 
+Bit[31:0]: 
+bus_key 
+Bit [31:0]: 
+flash_key 
+保留 保留 
+ 
+5.3 CJ加密模式 
+6、 System Interface 
+6.1 IO Port 
+下表列出了芯片的IO Port: 
+Port 
+Num 
+Port 
+Name Type pull up/down Description PAD 
+Type 
+
+===== PAGE 144 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:26 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 143 / 146 页 
+1 VDDH  － 电源 3.0v~5.5V  
+2 GND  － 电源地  
+3 NRST   复位  
+4 VDD     
+4 VPP 
+特殊pad 
+支持12V高
+压 
+- Flash VPP （0-12V）  
+5 PAD0 I/O 可选 通用GPIO（和其他功能接口
+MUX） 
+ 
+6 PAD1 I/O 可选 通用GPIO（和其他功能接口
+MUX） 
+ 
+7 PAD2 I/O 可选 通用GPIO（和其他功能接口
+MUX） 
+ 
+8 PAD3 I/O 可选 通用GPIO（和其他功能接口
+MUX） 
+ 
+9 PAD4 I/O Up   （reset 上拉） 通用GPIO（和其他功能接口
+MUX） 
+ 
+10 PAD5 I/O Down （reset 下拉） 通用GPIO（和其他功能接口
+MUX） 
+ 
+11 PAD6 I/O 可选 通用GPIO（和其他功能接口
+MUX） 
+ 
+12 PAD7 I/O 可选 通用GPIO（和其他功能接口
+MUX） 
+ 
+13 PAD8 I/O 可选 通用GPIO（和其他功能接口
+MUX） 
+ 
+14 PAD9 I/O 可选 通用GPIO（和其他功能接口
+MUX） 
+ 
+15 PAD10 I/O 可选 通用GPIO（和其他功能接口
+MUX） 
+ 
+16 PAD11 I/O 可选 通用GPIO（和其他功能接口
+MUX） 
+ 
+17 PAD12 I/O 可选 通用GPIO（和其他功能接口
+MUX） 
+ 
+18 PAD13 I/O 可选 通用GPIO（和其他功能接口
+MUX） 
+ 
+19 PAD14 I/O 可选 通用GPIO（和其他功能接口  
+
+===== PAGE 145 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:26 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 144 / 146 页 
+MUX） 
+20 PAD15 I/O 可选 通用GPIO（和其他功能接口
+MUX） 
+ 
+ 
+6.2 IO 功能复用 
+ 
+端口 复用function 复用debug功能 复用flash bist 
+    
+    
+数字管脚复用关系如下表： 
+每组gpio第一个pad由Gpiox_afr1_type[2:0]控制，第二个pad由Gpiox_afr1_type[5:3]控制，以此类推，第
+六个pad由Gpiox_afr1_type[17:15]控制。 
+寄 存
+器 
+复用function（ARM版本） 复用bist 复用
+sdebug 
+pin 0 1 2 3 4 5 6 7   
+Pad0  I2c_scl (i)） Uart0_tx （o） LpUart_tx
+（o） 
+Rtc_1hz_clk
+（o） 
+F_D（频率检测）(i) Gpioa[0] Trng_Ro_clk0 Bistda sdebug_sd
+a 
+Pad1  I2c_sda(io) Uart0_rx(i) LpUart_rx(i) - F_D（频率检测）(i) Gpioa[1] Trng_Ro_clk1 Bisttck sdebug_scl 
+Pad2 Gpioa[2] OneWire io) PG TH TL VH VL Trng_Ro_clk2 -  
+Pad3  F_D（频率检测）
+(i) 
+Rtc_1hz_clk
+（o） 
+- Gpioa[3] Trng_Ro_o
+ut0 
+Trng_
+Ro_ou
+t1 
+Trng_Ro_
+out2 
+-  
+Pad4 Swdio I2c_scl(i) Uart0_tx（o） LpUart_tx(o) Rtc_1hz_clk
+（o） 
+- Gpioa[4] Trng_Ro_clk3 -  
+Pad5 swclk I2c_sda(io) Uart0_rx(i) LpUart_rx(i) Rtc_1hz_clk
+（o） 
+- Gpioa[5] Trng_Ro_
+out3 
+-  
+Pad6 Gpiob[0] LpUart_tx（o） I2c_scl(i) Uart0_tx F_D(i)  - - -  
+Pad7 Gpiob[1] LpUart_rx(i) I2c_sda(io) Uart0_rx(i) F_D(i) - - - -  
+Pad8 Gpiob[2] Spi0_miso(io) Spi1_miso(io) I2c_scl(io) Uart0_tx LpUart_tx（o） - - -  
+Pad9 Gpiob[3] Spi0_mosi(io) Spi1_mosi(io) I2c_sda(io) Uart0_rx(i) LpUart_rx(i) - - -  
+Pad10 Gpiob[4] Spi0_sck(io) Spi1_sck(io) I2c_scl(i) Uart0_tx LpUart_tx - - -  
+Pad11 Gpiob[5] Spi0_nss(io) Spi1_nss(io) I2c_sda(io) Uart0_rx(i) LpUart_rx(i)   -  
+Pad12 Gpioc[0] Spi0_miso(io) Spi1_miso(io) I2c_scl(i) Uart0_tx LpUart_tx（o） - - -  
+Pad13 Gpioc[1] Spi0_mosi(io) Spi1_mosi(io) I2c_sda(io) Uart0_rx(i) LpUart_rx(i) - - -  
+Pad14 Gpioc[2] Spi0_sck(io) Spi1_sck(io) I2c_scl(i) Uart0_tx（o） LpUart_tx（o） - - -  
+Pad15 Gpioc[3] Spi0_nss(io) Spi1_nss(io) I2c_sda(io) Uart0_rx(i) LpUart_rx(i) - - -  
+
+===== PAGE 146 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:27 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 145 / 146 页 
+ 
+寄 存
+器 
+复用function（RISCV版本） 复用bist 复用
+sdebug 
+pin 0 1 2 3 4 5 6 7   
+Pad0 jtag_tdi I2c_scl (i)） Uart0_tx （o） LpUart_tx
+（o） 
+Rtc_1hz_clk
+（o） 
+F_D（频率检测）(i) Gpioa[0] Trng_Ro_clk0 Bistda sdebug_sd
+a 
+Pad1  I2c_sda(io) Uart0_rx(i) LpUart_rx(i) - F_D（频率检测）(i) Gpioa[1] Trng_Ro_clk1 Bisttck sdebug_scl 
+Pad2 Gpioa[2] OneWire io) PG TH TL VH VL Trng_Ro_clk2 -  
+Pad3 jtag_tms F_D（频率检测）
+(i) 
+Rtc_1hz_clk
+（o） 
+- Gpioa[3] Trng_Ro_o
+ut0 
+Trng_
+Ro_ou
+t1 
+Trng_Ro_
+out2 
+-  
+Pad4 Swdio I2c_scl(i) Uart0_tx（o） LpUart_tx(o) Rtc_1hz_clk
+（o） 
+- Gpioa[4] Trng_Ro_clk3 -  
+Pad5 swclk I2c_sda(io) Uart0_rx(i) LpUart_rx(i) Rtc_1hz_clk
+（o） 
+- Gpioa[5] Trng_Ro_
+out3 
+-  
+Pad6 jtag_tdo LpUart_tx（o） I2c_scl(i) Uart0_tx F_D(i) Gpiob[0] - - -  
+Pad7 Gpiob[1] LpUart_rx(i) I2c_sda(io) Uart0_rx(i) F_D(i) - - - -  
+Pad8 Gpiob[2] Spi0_miso(io) Spi1_miso(io) I2c_scl(io) Uart0_tx LpUart_tx（o） - - -  
+Pad9 Gpiob[3] Spi0_mosi(io) Spi1_mosi(io) I2c_sda(io) Uart0_rx(i) LpUart_rx(i) - - -  
+Pad10 Gpiob[4] Spi0_sck(io) Spi1_sck(io) I2c_scl(i) Uart0_tx LpUart_tx - - -  
+Pad11 Gpiob[5] Spi0_nss(io) Spi1_nss(io) I2c_sda(io) Uart0_rx(i) LpUart_rx(i)   -  
+Pad12 Gpioc[0] Spi0_miso(io) Spi1_miso(io) I2c_scl(i) Uart0_tx LpUart_tx（o） - - -  
+Pad13 Gpioc[1] Spi0_mosi(io) Spi1_mosi(io) I2c_sda(io) Uart0_rx(i) LpUart_rx(i) - - -  
+Pad14 Gpioc[2] Spi0_sck(io) Spi1_sck(io) I2c_scl(i) Uart0_tx（o） LpUart_tx（o） - - -  
+Pad15 Gpioc[3] Spi0_nss(io) Spi1_nss(io) I2c_sda(io) Uart0_rx(i) LpUart_rx(i) - - -  
+ 
+注意：如果一个IP同时复用在多个pad上，pad编号小的复用优先级高。”-”表
+示无效复用，状态未知。 
+ 
+产品需求：8脚封装：VDDH\GND\ OneWire\UART\I2C 复用 
+   20 脚封装：OneWire\2路UART\I2C\２路SPI 
+ 
+6.3 IO 寄存器表 
+7、 模拟模块 
+8、 DEBUG模式 
+
+===== PAGE 147 =====
+DESKTOP-0N2VR55
+2025-12-29 14:39:27 shawlo&刘天翔
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷内部文件
+杭州旗捷科技股份有限公司 
+Hangzhou Chipjet Technology Co.,Ltd 
+HZQJ-YF-PC-002-04-01  版本：A0 
+文件只限在杭州旗捷科技股份有限公司内部使用，未经公司许可不得擅自出版、复印。 
+第 146 / 146 页 
+9、 附录：加密算法 
+9.1 算法设计 
+ 
+ 

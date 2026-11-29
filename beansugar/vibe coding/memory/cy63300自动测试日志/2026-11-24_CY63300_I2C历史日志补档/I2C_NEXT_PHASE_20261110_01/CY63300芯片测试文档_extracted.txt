@@ -1,0 +1,472 @@
+CY63300 芯片测试文档
+主要依据：CY63300与 63300材料中的 Keil 工程资料以及电路设计文档
+烧录程序FLM的部分如下所示：
+选择keil的文件夹
+进入arm的flash文件夹，将63300的FLM烧录程序放入
+右键进入项目设置后，按上图流程添加63300芯片的烧录程序，之后连接成功后就可以进行程序的烧录了
+1. 工程总体结构
+CY63300.zip 是一个可直接由 Keil µVision 打开的工程快照，核心文件位于 CY63300/ 目录。
+目录/文件
+作用
+Chip.uvprojx / Chip.uvoptx
+Keil 工程与目标配置
+Device/
+器件头文件、启动文件、系统时钟、SysTick/Delay、异常/中断声明
+Device_lib/inc
+外设驱动头文件
+Device_lib/src
+外设驱动实现
+CMSIS/
+Cortex-M CMSIS 头文件
+main.c
+基础 GPIO 测试样例；
+IIC_Master.c
+当前连续 I2C Master 示例；
+IIC_Slave.c
+当前 I2C Slave 示例；
+Security/
+secure boot、Flash 编程、自检、公共安全模块等
+Objects/ / Listings/
+Keil 编译输出、map、build log 等
+CJ6300.sct
+自定义 scatter 文件，包含程序区、RAM 区、安全数据区/耗材数据区布局
+使用核心为ARM cortex M0plus
+1.1 在 Keil 中切换 Master / Slave / main
+工程快照中 User 组的 IncludeInBuild 状态为：main.c = 0、IIC_Master.c = 0、IIC_Slave.c = 1。因此当前 Rebuild 默认构建 Slave。
+在 Project 窗口右键目标源文件，选择 Options for File。
+需要参与编译的文件勾选 Include in Target Build；不需要的 main 文件取消勾选。
+同一 Target 中只能保留一个有效 main()，否则会产生 multiple definition/重复入口问题。
+切换 Master/Slave 后执行 Rebuild，并确认 Build Log 中实际编译的是目标文件。
+2. 启动、系统时钟与延时
+启动流程由 startup_cj32l01xx.s 建立向量表并在 Reset_Handler 中依次调用 SystemInit() 与 C 库 __main，最终进入用户 main()。
+启动流程（概念）
+Reset_Handler  -> SystemInit()  -> SetSysClock()  -> __main  -> main()
+2.1 当前系统时钟配置
+Device/system_cj32l01xx.h 当前使能 SYSCLK_FREQ_32MHz 宏，但该宏的值定义为 60000000；对应 system_cj32l01xx.c 中 SystemCoreClock 最终为 60 MHz，并在 SetSysClock() 中选择 HSI 的 60 MHz 路径。
+注意：这里的宏名“SYSCLK_FREQ_32MHz”和实际数值 60 MHz 不一致，属于工程命名遗留。后续不要仅根据宏名判断实际主频，应以宏值、SetSysClock() 与寄存器配置为准。
+3. 外设时钟（RCC/SYSCTRL）
+绝大多数外设在访问寄存器前必须打开对应时钟。工程通过 PeriCLK_Cmd(PCLK_t, ENABLE/DISABLE) 操作 SYSCTRL 外设时钟使能。
+枚举
+位
+常见用途
+GPIO_PCLK
+bit0
+GPIOA/B/C/D
+I2C_PCLK
+bit5
+I2C
+SPI0_PCLK
+bit6
+SPI0
+SPI1_PCLK
+bit7
+SPI1
+UART_PCLK
+bit8
+UART0
+LPUART_PCLK
+bit9
+低功耗 UART
+ONEWIRE_PCLK
+bit10
+OneWire
+FVT_PCLK
+bit11
+FVT
+典型用法
+PeriCLK_Cmd(GPIO_PCLK, ENABLE);   /* GPIO before GPIO_Init */PeriCLK_Cmd(I2C_PCLK,  ENABLE);   /* I2C_MasterInit/SlaveInit内部也会开启 */
+4. GPIO 使用方法
+GPIO 驱动由 cj32l01xx_gpio.h/.c 提供。每个 GPIO 组使用 6 bit 引脚掩码 GPIO_Pin_0~GPIO_Pin_5。GPIO_Init() 同时设置上下拉、开漏/开源、驱动能力、速度和方向；GPIO_AlternateFunction() 单独设置数字或模拟复用。
+4.1 GPIO 模式
+模式
+宏值
+含义
+GPIO_Mode_Out_PP
+0x1
+推挽输出
+GPIO_Mode_Out_OD
+0x3
+开漏输出
+GPIO_Mode_Out_OS
+0x5
+开源输出
+GPIO_Mode_IPU
+0x10
+输入上拉
+GPIO_Mode_IPD
+0x8
+输入下拉
+GPIO_Mode_IN_FLOATING
+0x0
+浮空输入
+4.2 GPIO 关键寄存器与地址
+对象
+地址/偏移
+用途
+GPIOA base
+0x40000000
+GPIO A
+GPIOB base
+0x40000100
+GPIO B
+ODR
++0x00
+输出数据寄存器
+DIR
++0x04
+方向
+IDR
++0x50
+输入数据
+CS
++0x54
+输入 buffer 类型配置；不是“软件控制选择”
+OSOD
++0x58
+开源/开漏
+PUPD
++0x5C
+上拉/下拉
+SPEED
++0x60
+速度
+DRIVE
++0x64
+驱动能力
+AF_DG
++0x68
+数字复用
+AF_ANA
++0x6C
+模拟复用
+注意：GPIO_Init() 不会自动替你选择目标 PAD 的复用功能。要让外设或 GPIO 真正出现在 PAD 上，必须同时配置 AF_DG。实际复用号必须以目标芯片版本的 PAD MUX 表为准。
+4.3 GPIO 输出模板
+GPIO 推挽输出模板
+GPIO_InitTypedef io;PeriCLK_Cmd(GPIO_PCLK, ENABLE);/* 先选正确的数字复用功能，func 按 PAD MUX 表填写 */GPIO_AlternateFunction(GPIOA, GPIO_Pin_3, 4, GPIO_Digital);io.GPIO_Pin   = GPIO_Pin_3;io.GPIO_Mode  = GPIO_Mode_Out_PP;io.GPIO_Drive = GPIO_Dr_High;io.GPIO_Speed = GPIO_Sr_Slow;GPIO_Init(GPIOA, &io);GPIO_WriteBits(GPIOA, GPIO_Pin_3, 1);GPIO_WriteBits(GPIOA, GPIO_Pin_3, 0);
+4.4 当前已用到的 PAD 复用（补充设计资料）
+PAD
+GPIO
+当前用途
+数字复用值
+PAD0
+GPIOA0
+GPIO
+5（设计资料；工程 main.c 中的 6 不建议直接照搬）
+PAD1
+GPIOA1
+GPIO
+5
+PAD3
+GPIOA3
+LED2/GPIO
+4
+PAD8
+GPIOB2
+I2C SCL
+3
+PAD9
+GPIOB3
+I2C SDA
+3
+说明：该表是“工程 + 设计资料 + 本次实测”的补充内容。若换芯片版本、封装或流片版本，务必重新核对 PAD MUX 表。复用表在电路设计文档最后，使用ARM架构复用
+5. I²C 驱动与已验证使用方式
+工程驱动位于 Device_lib/inc/cj32l01xx_i2c.h 与 Device_lib/src/cj32l01xx_i2c.c，支持 Master/Slave、7/10 bit 地址、FS/HS、FIFO、阈值与中断。TX/RX FIFO 深度宏均为 16。
+5.1 I²C 寄存器映射
+寄存器
+地址
+说明
+MD_CTR
+0x40002800
+模块、TX FIFO、RX FIFO 使能
+FIFO
+0x40002808
+TX 写 / RX 读
+FIFO_SR
+0x4000280C
+FIFO empty/full、TX_NUM、RX_NUM
+CLK_DIV0
+0x40002810
+SCL high 分频
+CLK_DIV1
+0x40002814
+SCL low 分频
+MODE
+0x40002820
+0 Slave / 1 Master
+ADDR
+0x40002824
+地址
+MCTR
+0x40002828
+Master 控制，含 STOP_MODE 等
+SCTR
+0x40002830
+Slave 控制
+HOLD
+0x40002838
+数据保持
+SR
+0x4000283C
+Master/Slave 工作状态
+RISR
+0x40002858
+RAW 中断状态
+ICR
+0x40002860
+RAW 中断清除
+5.2 状态位与调试含义
+观察值
+含义
+SR bit0 / I2CM_Work
+Master active
+SR bit1 / I2CM_Data
+Master 正在收发数据
+SR bit8 / I2CS_Work
+Slave active
+FIFO_SR = 0x05
+TX_EMPTY=1 且 RX_EMPTY=1；空闲/已被读空时常见
+FIFO_SR[11:8]
+TX_NUM
+FIFO_SR[19:16]
+RX_NUM
+RISR bit12
+STOP raw
+RISR bit13
+NACK
+RISR bit14
+Master arbitration lost
+RISR bit16
+Address Error
+5.3 Master 初始化
+本工程已验证的 Master 初始化核心
+I2CM_InitTypedef cfg;/* PAD8=PB2/SCL, PAD9=PB3/SDA，均 AF3，Master 使用开漏 *//* GPIO 初始化略 */cfg.CLK_Div_H = 1000;cfg.CLK_Div_L = 1000;cfg.HOLD      = 5;cfg.GCALL     = GCALL_DIS;cfg.SBYTE     = SBYTE_DIS;cfg.HS_MODE   = HSMODE_DIS;cfg.STOP_MODE = SCL_L;cfg.ADDR_MODE = ADDR_7bits;I2C_MasterInit(&cfg);I2C_SetAddr(0x50);I2C_Cmd(ENABLE);
+实测结论：当前工程与实测使用 0x50 作为 ADDR 寄存器值，Master/Slave 两端保持一致即可。不要在没有设计依据时自行左移成 0xA0。
+5.4 Master 发送一字节：关键 STOP 时序
+这是本次调试最重要的结论。STOP_MODE=SCL_L 时，TX FIFO 变空后硬件会保持 SCL Low；此时 I2CM_DATA 不一定自行清零。因此不能等待 DATA=0 后再发 STOP。正确流程是等待 TX_NUM=0 后立即 I2C_GenerateStop()，再等待 I2CM_WORK=0。
+Master 单字节写的核心状态机（简化版）
+/* 新事务前恢复 STOP_MODE=SCL_L */M0_I2C->MCTR &= ~I2C_STOP_Msk;I2C_WrByte(data);/* 等待：曾进入 DATA 且 TX_NUM == 0 */while (1) {    u32 sr = M0_I2C->SR;    u32 tx_num = (M0_I2C->FIFO_SR >> 8) & 0x0F;    if ((sr & I2CM_Data) && tx_num == 0)        break;}I2C_GenerateStop();/* 等 Master 返回 idle */while (M0_I2C->SR & I2CM_Work) {    ;}
+注意：曾经的错误写法是：TX_NUM=0 后还等待 I2CM_DATA=0。实测会卡在 SR=0x03，因为 SCL_L 模式正等待软件发 STOP。
+5.5 Slave 初始化与接收
+Slave 接收核心
+I2CS_InitTypedef cfg;/* PAD8/PAD9 在 Slave 侧保持输入方向，同时设置 OSOD 并切 AF3 */cfg.ADDR  = 0x50;cfg.GCALL = GCALL_DIS;cfg.HOLD  = 5;I2C_SlaveInit(&cfg);I2C_Cmd(ENABLE);while (1) {    while (I2C_GetFIFOStat(I2C_FIFO_RX_NUM) != 0) {        u8 rx = I2C_RdByte();        /* 处理 rx */    }}
+实测结论：Slave 侧 PAD8/PAD9 不应按普通 GPIO 推挽输出使用。本次实测使用 DIR=0、OSOD[3:2]=1、AF_DG 对应 AF3，最终可连续接收 Master 的 0xA5/0x5A。
+5.6 已实测通过的连续通信
+验证现象
+Master:  0xA5 -> STOP -> delay -> 0x5A -> STOP -> delay -> ...Slave :  rx_count 持续增长，rx_data 在 0xA5 / 0x5A 间交替
+Master 端建议 Watch
+Slave 端建议 Watch
+g_i2c_tx_count
+g_i2c_rx_count
+g_i2c_tx_data
+g_i2c_rx_data
+g_i2c_last_result
+g_i2c_slave_sr
+g_i2c_nack_count
+g_i2c_slave_fifo_sr
+g_i2c_timeout_count
+g_i2c_slave_risr
+6. 驱动库覆盖范围
+CY63300.zip 中 Device_lib 已包含下列模块的源码/头文件。本文仅对当前工程中已经实际编译或重点检查过的 GPIO/RCC/I2C 做深入说明，其余模块建议按相同方法从头文件结构体和 .c 实现入手。
+类别
+工程中可见驱动
+基础外设
+GPIO、RCC、I2C、SPI、UART、RTC、WDT、Flash、CRC、LPM、LPPWM、PVD
+模拟/测试
+ADC、AFE、CMP、SINK、TEMP、TIM、FVT
+安全/密码
+TRNG、HASH、PKE、SKE、PUF、CJENC/CJDEC 相关寄存器/模块
+启动/安全工程
+BOOT、secureboot、自检、Flash 编程、security_data 等
+说明：源码树中存在并不等于当前 Target 已链接。新增外设时需要同时：加入 .c 文件、确认头文件路径、开启对应时钟、配置 PAD 复用、检查中断向量/IRQ。
+7. 推荐的寄存器级调试方法
+CY63300 的调试应尽量把“软件变量”和“原始寄存器”分开观察。软件变量可能因为暂停时机、代码尚未刷新或标志已被清除而误导判断。
+调试对象
+Watch 表达式
+用途
+GPIOA ODR
+*(unsigned int *)0x40000000
+GPIOA 输出
+GPIOA DIR
+*(unsigned int *)0x40000004
+GPIOA 方向
+GPIOA AF_DG
+*(unsigned int *)0x40000068
+GPIOA 数字复用
+GPIOB DIR
+*(unsigned int *)0x40000104
+PAD8/PAD9 方向
+GPIOB OSOD
+*(unsigned int *)0x40000158
+I2C 开漏属性
+GPIOB PUPD
+*(unsigned int *)0x4000015C
+I2C 上拉
+GPIOB AF_DG
+*(unsigned int *)0x40000168
+PAD8/PAD9 AF
+I2C MD_CTR
+*(unsigned int *)0x40002800
+模块/FIFO enable
+I2C FIFO_SR
+*(unsigned int *)0x4000280C
+TX_NUM/RX_NUM/empty/full
+I2C MODE
+*(unsigned int *)0x40002820
+Master/Slave
+I2C ADDR
+*(unsigned int *)0x40002824
+地址
+I2C MCTR
+*(unsigned int *)0x40002828
+Master 控制
+I2C SR
+*(unsigned int *)0x4000283C
+工作状态
+I2C RISR
+*(unsigned int *)0x40002858
+RAW 中断
+SYSCTRL PCLK_EN
+*(unsigned int *)0x4002180C
+外设时钟使能
+7.1 “粘滞变量”抓瞬态
+对于 I2CM_WORK/I2CM_DATA/RISR 这类短暂状态，不要只在暂停后读最终值。建议循环中用 OR 或计数方式保存“曾经出现过”的状态。
+捕获瞬态状态
+g_seen_sr   |= M0_I2C->SR;g_seen_risr |= M0_I2C->RISR;if (M0_I2C->SR & I2CM_Data)    g_seen_data = 1;
+8. 已验证配置清单
+8.1 I²C Master（PAD8/PAD9）
+GPIOB2/B3 作为 I2C SCL/SDA，数字复用 AF3。
+Master 侧 GPIOB2/B3 采用开漏属性，并配置上拉。
+I2C MODE=1，ADDR=0x50，MD_CTR=0x0F。
+STOP_MODE=SCL_L。
+发送后等待 TX_NUM=0，再调用 I2C_GenerateStop()，最后等待 I2CM_WORK=0。
+连续发送 0xA5/0x5A 时，g_i2c_tx_count 持续增加。
+8.2 I²C Slave（PAD8/PAD9）
+GPIOB2/B3 DIR 保持 0，OSOD bit2/3 置位，AF3。
+I2C MODE=0，ADDR=0x50，MD_CTR=0x0F。
+轮询 RX_NUM，I2C_RdByte() 读取数据。
+连续通信中 g_i2c_rx_count 持续增加，g_i2c_rx_data 在 0xA5/0x5A 之间变化。
+9. 已知风险与版本注意事项
+PAD 复用表对功能成败非常关键，且工程样例中的复用号可能与当前设计文档不一致；不要只抄历史示例。
+GPIO 的 IDR 在输出模式下不一定代表 PAD 实际电平；调试物理线电平应结合方向和设计文档定义。
+I2C RAW STOP 在轮询中可能不易捕获，不建议把 RAW_STOP 作为唯一“发送成功”判据；当前实测以 TX FIFO 已消费 + Master 返回 idle 为主。
+SysTick Delay 与循环 Delay 不能混用同名不同原型。
+当前项目中编译器为 ArmClang 6.22，老式 pragma/attribute 需要做兼容性清理。
+Security 目录与 CJ6300.sct 中存在专用数据区。修改 scatter 前应确认 secure boot、密钥/耗材数据的布局要求。
+10. 快速模板
+10.1 新增一个普通 GPIO 输出
+GPIO_InitTypedef io;PeriCLK_Cmd(GPIO_PCLK, ENABLE);GPIO_AlternateFunction(GPIOx, pin, func, GPIO_Digital);io.GPIO_Pin = pin;io.GPIO_Mode = GPIO_Mode_Out_PP;io.GPIO_Drive = GPIO_Dr_High;io.GPIO_Speed = GPIO_Sr_Slow;GPIO_Init(GPIOx, &io);GPIO_WriteBits(GPIOx, pin, 1);
+10.2 新增一个驱动模块
+把 Device_lib/src/xxx.c 加入 Keil 对应 Group。
+包含 Device_lib/inc/xxx.h。
+核对 PCLK 枚举并开启时钟。
+如果外设使用 PAD，按 MUX 表配置 GPIO_AlternateFunction。
+先读取寄存器确认初始化生效，再执行收发。
+需要中断时确认 startup 向量中的 IRQ handler 名称和驱动中的 NVIC 配置一致。
+附录 A：本工程建议优先阅读的源码
+文件
+阅读重点
+Device/cj32l01xx.h
+外设结构体、寄存器偏移、基地址、位宏
+Device/system_cj32l01xx.h/.c
+系统主频宏、SystemCoreClock、SystemInit
+Device/sys.h/.c
+SysTick、Delay、printf 重定向、MPU 辅助
+Device_lib/inc/cj32l01xx_rcc.h
+PCLK/HCLK 枚举与时钟 API
+Device_lib/inc/cj32l01xx_gpio.h
+GPIO 模式、Pin、API
+Device_lib/src/cj32l01xx_gpio.c
+GPIO_Init 与 AlternateFunction 的真实写寄存器方式
+Device_lib/inc/cj32l01xx_i2c.h
+I2C 配置结构体、状态位、FIFO/中断枚举
+Device_lib/src/cj32l01xx_i2c.c
+Master/Slave init、FIFO 读写、GenerateStop
+IIC_Master.c
+当前连续 Master 实测逻辑
+IIC_Slave.c
+当前 Slave 接收与 GPIO 响应逻辑
+CJ6300.sct
+ROM/RAM/安全数据区布局
+Objects/Chip.build_log.htm
+实际编译器版本、警告、参与编译文件
+附录 B：63300材料压缩包内容说明
+本附录专门说明 63300材料的内容及其与本文前述 GPIO/I²C 工程的关系。该压缩包共包含 865 个归档条目，其中主体是三套 CY63300 Secure Firmware 工程，另包含一份《CY63300升级流程.docx》。三套工程根目录均带 README，但 README 内容为空，因此理解该资料包应以 USER/、SECURITY/、DRIVER_LIB/、DEVICE/、COMMON/ 的源码和升级流程文档为准。
+B.1 压缩包总体结构
+路径/项目
+主要内容
+63300材料/cod/CY63300_SecureFw_cs_common_chip/
+通用/耗材侧 Secure Firmware 分支。USER/main.c 以 SPI Slave 形式运行；SECURITY/SRC/dev_common_chip.c 负责命令处理、安全 API 以及最终升级数据解密、SM2 验签、Flash 擦写与回读校验。
+63300材料/cod/CY63300_SecureFw_cs_master/
+Master/主控侧分支。USER/main.c 初始化 48 MHz、Delay、SecureBoot，并调用 Master_Main()；dev_master.c 实现证书获取与校验、随机挑战认证、SM2 密钥协商、SM4 加密、分块下发和升级结果轮询。
+63300材料/cod/CY63300_SecureFw_cs_secu_chip/
+安全/加密芯片侧分支。USER/main.c 以 SPI Slave 形式运行；dev_sec_chip.c 负责主控命令处理、与耗材侧协议交互、白名单校验、第二段密钥协商、二次加密传输及结果回传。
+63300材料/CY63300升级流程.docx
+系统级说明文档，描述主控、加密芯片、耗材芯片之间的信任关系、设备证书、随机挑战、两段会话密钥、升级包签名验证、写入及结果回传。
+工程关系说明： 这三套分支不是三个完全不同的 SDK。经归档内容比对，三套工程中的 DRIVER_LIB/src/cj32l01xx_gpio.c、cj32l01xx_i2c.c、DEVICE/cj32l01xx.h 和 COMMON/sys.c 内容一致；差异主要集中在 USER/ 与 SECURITY/ 的角色应用逻辑。因此调 GPIO/I²C 底层时可以把三者看作同一驱动基线，但做升级协议时必须选择正确角色分支。
+B.2 三套 Secure Firmware 的公共目录
+目录
+说明
+CMSIS/
+Cortex-M0/M0+ CMSIS 编译器与核心头文件。
+COMMON/
+公共系统层，包含 sys.c/sys.h；可见 Delay_init、时钟切换及公共系统支持代码。
+DEVICE/
+芯片级定义与启动代码：cj32l01xx.h、cj32l01xx_conf.h、startup_cj32l01xx.s、bootloader_cj32l01xx.s、system_cj32l01xx.c、IRQ 文件等。
+DRIVER_LIB/inc + src/
+外设驱动库。除 GPIO/RCC/I2C 外，还包含 boot、CRC、Flash、LPM/LPPWM、PVD、RTC、SPI、UART、WDT，以及 ADC/AFE/CMP/SINK/TEMP/TIM 等源文件；同时包含 FVT、HASH、OneWire、PKE、PUF、SKE、TRNG 等安全/加速模块。
+DEBUG/OSR/
+密码算法实现与测试。包含 hash/HMAC、SHA-256、SM3、ECDH、ECDSA、RSA、SM2、对称密码模式、TRNG，以及相应 crypto_test、自测代码；还保留 driver.rar 和裁剪移植后的驱动包。
+HARDWARE/
+板级辅助代码；当前归档中主要可见 LCD/lcd.c、lcd.H 等。
+SECURITY/
+与角色相关的安全协议和设备逻辑。三个分支分别出现 dev_common_chip.c、dev_master.c、dev_sec_chip.c，并共用 secureboot、自检、通信、安全数据等模块。
+USER/
+应用入口与 Keil 工程文件。包含 main.c、bootloader.c、fw_cs_master.uvprojx/.uvoptx、JLinkSettings、scatter/link 输出以及不同用途的 main_* 测试入口。
+B.3 三个角色分支的实际入口与职责
+Master 分支（CY63300_SecureFw_cs_master）
+USER/main.c 的当前启用路径先切换到 HSI48M、初始化 Delay 和 SecureBoot，然后循环调用 Master_Main()。Master_Main() 的源码流程可以概括为：
+读取加密芯片设备证书 cert_dev，并检查证书字段、有效期、发行者及 SM2 签名。
+通过 TRNG 生成随机挑战，将挑战值与 UID 绑定，由设备私钥签名，再用证书中的设备公钥验证响应。
+执行 SM2 密钥协商，得到主控—加密芯片会话密钥 K_hd，并校验双方确认值。
+使用 K_hd 对 INK_DATA_SIZE 数据执行 SM4 加密，再以 256 Byte 为上限分块 Cmd_Store 下发。
+写入版本信息，发送 Cmd_Update，并轮询加密芯片返回的最终升级状态。
+安全芯片分支（CY63300_SecureFw_cs_secu_chip）
+该分支的 USER/main.c 初始化 48 MHz 和 Delay 后进入 ComSpiSlaveInit() + SpiDeviceLoop()。dev_sec_chip.c 的 Func_Update() 负责把主控侧数据继续转发到耗材侧，源码中可见以下步骤：
+从安全工作区取得 K_hd，先用 SM4 解密主控发来的升级数据。
+读取耗材侧公钥并与本地 storage_consumable_pubkey 白名单逐项匹配；未匹配直接返回 InvalidPubKey。
+获取耗材 UID，与耗材侧执行第二段 SM2 密钥协商，得到 K_dc。
+使用 K_dc 重新加密升级数据，并通过耗材侧命令接口分块 Store，随后等待耗材侧升级结果。
+Common/耗材侧分支（CY63300_SecureFw_cs_common_chip）
+该分支同样以 SPI Slave 方式等待上级命令。dev_common_chip.c 的 Func_Update() 是最终数据落盘位置，源码中可见：
+使用 K_dc 对升级数据执行 SM4 解密。
+使用内置 pub_sign 对升级数据末尾的 64 Byte SM2 签名进行验证。
+验签通过后先更新版本信息，再擦除并写入有效业务数据区。
+写入后逐字节回读比较；任一步骤失败均返回带来源/步骤的错误码。
+B.4 《CY63300升级流程》中的系统级信息
+63300材料中附带的《CY63300升级流程.docx》把上述三类固件放到一个完整升级设备中描述。其主要术语和链路应作为理解 SECURITY 源码的背景，而不是简单当作外设驱动说明。
+概念
+资料中的定义/作用
+CJ_CA / cert_dev
+设备身份信任链。CA 私钥仅用于受控签发；主控持有 pub_CA，用于验证加密芯片 cert_dev，并从证书中取得 UID_dev 与 pub_dev。
+随机挑战
+主控生成 R_chal，加密芯片用 priv_dev 对挑战与 UID 的绑定消息签名，主控用 pub_dev 验证，用于证明设备持有对应私钥。
+K_hd
+主控与加密芯片通过 SM2 密钥协商获得的 128-bit SM4 会话密钥，只用于该段会话传输。
+pub_common 白名单 / K_dc
+加密芯片先校验耗材公钥是否在允许列表中，再与耗材芯片协商第二个 128-bit SM4 会话密钥 K_dc。
+升级包签名
+升级资料描述当前 inkdata 固定为 10,000 Byte：前 9,936 Byte 为有效载荷，末尾 64 Byte 为 CJ_SIGN 对载荷产生的 SM2 签名。耗材侧验签成功后只写入前 9,936 Byte。
+结果回传
+耗材侧完成验签、擦写和回读后返回状态；加密芯片再转发给主控，形成耗材芯片 → 加密芯片 → 主控的分级结果链路。
+B.5 63300材料与当前 GPIO/I²C bring-up 工程如何配合使用
+做 GPIO、I²C、UART、SPI 等单外设 bring-up 时，优先沿用本文前述 CY63300的最小工程，便于减少 SecureBoot、协议状态机和固定数据区对调试的干扰。
+需要确认寄存器结构、GPIO/I²C 驱动 API 或底层实现时，可用 63300材料三套分支中的 DEVICE/ 与 DRIVER_LIB/ 交叉核对；本次比对表明关键 GPIO/I²C 驱动在三个角色分支中一致。
+开发完整升级产品时，应从角色正确的 Secure Firmware 分支进入，不要把 master、secu_chip、common_chip 的 SECURITY/USER 文件混在同一 Target 中。
+SECURITY/ 和 USER/Objects/scatter 相关文件涉及安全数据、升级工作区、证书/密钥/业务数据布局。修改链接脚本、Flash 区间或安全数据地址前，应先核对 secureboot、security_data 和升级流程的固定区域要求。
+资料包中的 README 为空，且部分源码注释存在编码乱码；遇到歧义时应优先看函数实现、宏、寄存器访问和《CY63300升级流程》的明确步骤，不应仅凭文件名猜测行为。
+B.6 推荐阅读顺序
+先看 USER/main.c，确认当前角色真正执行哪个入口，以及系统时钟、Delay、SecureBoot/SPI 初始化路径。
+再看 SECURITY/SRC/dev_master.c、dev_sec_chip.c、dev_common_chip.c，理解三类角色的命令状态机、认证、密钥协商和升级处理。
+随后结合 SECURITY/SRC/secureboot.c、self_check.c、security_data*.c、COMMON/sys.c 与 DEVICE/，确认启动、自检、安全数据、系统时钟和芯片寄存器定义。
+需要追底层接口时查看 DRIVER_LIB/；需要验证密码算法或移植行为时再进入 DEBUG/OSR/crypto_test/ 与 self-test。
+最后阅读 CY63300升级流程.docx，把源码函数映射回整机信任链、K_hd/K_dc 会话密钥链、升级包签名和结果回传业务流程。

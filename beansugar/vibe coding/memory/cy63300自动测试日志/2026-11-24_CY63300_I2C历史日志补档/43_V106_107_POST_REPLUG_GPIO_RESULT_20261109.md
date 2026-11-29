@@ -1,0 +1,8 @@
+# 已归档的 CY63300 测试报告
+
+完整报告已迁移至 D 盘：
+
+D:\Obsidian\notes\笔记\beansugar\vibe coding\memory\cy63300自动测试日志\reports_20261109_193021\CY63300_I2C_BLACKBOX\43_V106_107_POST_REPLUG_GPIO_RESULT_20261109.md
+
+原始 SHA256：$(@{source=C:\Users\24796\Documents\组\CY63300_I2C_BLACKBOX\43_V106_107_POST_REPLUG_GPIO_RESULT_20261109.md; archived=D:\Obsidian\notes\笔记\beansugar\vibe coding\memory\cy63300自动测试日志\reports_20261109_193021\CY63300_I2C_BLACKBOX\43_V106_107_POST_REPLUG_GPIO_RESULT_20261109.md; bytes=2539; sha256=23B14A382777BD8A9EEA7D6D141D6A6F5DED2AA84C8C2284E33E59E29EBDCFB5; category=report}.sha256)
+

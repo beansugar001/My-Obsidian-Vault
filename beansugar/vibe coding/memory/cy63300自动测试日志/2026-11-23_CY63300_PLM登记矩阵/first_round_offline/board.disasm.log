@@ -1,0 +1,161 @@
+
+board.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	2000f437          	lui	s0,0x2000f
+   4:	803022f3          	csrr	t0,0x803
+   8:	00000013          	nop
+   c:	18029263          	bnez	t0,190 <stop>
+  10:	00042023          	sw	zero,0(s0) # 2000f000 <__global_pointer$+0x2000d610>
+  14:	01040a13          	addi	s4,s0,16
+  18:	00000c13          	li	s8,0
+  1c:	00000b13          	li	s6,0
+  20:	00000d93          	li	s11,0
+  24:	00000297          	auipc	t0,0x0
+  28:	1a028293          	addi	t0,t0,416 # 1c4 <trap>
+  2c:	30529073          	csrw	mtvec,t0
+  30:	800024f3          	csrr	s1,0x800
+  34:	00000013          	nop
+  38:	00942223          	sw	s1,4(s0)
+  3c:	700002b7          	lui	t0,0x70000
+  40:	14549063          	bne	s1,t0,180 <finish>
+  44:	20020bb7          	lui	s7,0x20020
+  48:	ee0b8b93          	addi	s7,s7,-288 # 2001fee0 <__global_pointer$+0x2001e4f0>
+  4c:	11223337          	lui	t1,0x11223
+  50:	34430313          	addi	t1,t1,836 # 11223344 <__global_pointer$+0x11221954>
+  54:	006ba223          	sw	t1,4(s7)
+  58:	004ba283          	lw	t0,4(s7)
+  5c:	00000013          	nop
+  60:	00542423          	sw	t0,8(s0)
+  64:	10629e63          	bne	t0,t1,180 <finish>
+
+00000068 <test_case>:
+  68:	00000b13          	li	s6,0
+  6c:	001c7613          	andi	a2,s8,1
+  70:	00461293          	slli	t0,a2,0x4
+  74:	005b8933          	add	s2,s7,t0
+  78:	00f90993          	addi	s3,s2,15
+  7c:	00361293          	slli	t0,a2,0x3
+  80:	700004b7          	lui	s1,0x70000
+  84:	005484b3          	add	s1,s1,t0
+  88:	0004a683          	lw	a3,0(s1) # 70000000 <__global_pointer$+0x6fffe610>
+  8c:	0044a703          	lw	a4,4(s1)
+  90:	00000013          	nop
+  94:	00e6e2b3          	or	t0,a3,a4
+  98:	10029a63          	bnez	t0,1ac <nonempty>
+  9c:	001c5e13          	srli	t3,s8,0x1
+  a0:	001e7e13          	andi	t3,t3,1
+  a4:	803e1073          	csrw	0x803,t3
+  a8:	00000013          	nop
+  ac:	80302cf3          	csrr	s9,0x803
+  b0:	00000013          	nop
+  b4:	11cc9063          	bne	s9,t3,1b4 <csr_mismatch>
+  b8:	00100b13          	li	s6,1
+  bc:	004c7293          	andi	t0,s8,4
+  c0:	00029a63          	bnez	t0,d4 <upper_first>
+  c4:	0126007b          	0x126007b
+  c8:	0cc000ef          	jal	ra,194 <gap>
+  cc:	4136007b          	0x4136007b
+  d0:	0100006f          	j	e0 <read_result>
+
+000000d4 <upper_first>:
+  d4:	4136007b          	0x4136007b
+  d8:	0bc000ef          	jal	ra,194 <gap>
+  dc:	0126007b          	0x126007b
+
+000000e0 <read_result>:
+  e0:	0b4000ef          	jal	ra,194 <gap>
+  e4:	80301073          	csrw	0x803,zero
+  e8:	00000013          	nop
+  ec:	0004a683          	lw	a3,0(s1)
+  f0:	0044a703          	lw	a4,4(s1)
+  f4:	00000013          	nop
+  f8:	00400d93          	li	s11,4
+
+000000fc <record>:
+  fc:	01ba2023          	sw	s11,0(s4)
+ 100:	019a2223          	sw	s9,4(s4)
+ 104:	00da2423          	sw	a3,8(s4)
+ 108:	00ea2623          	sw	a4,12(s4)
+ 10c:	fff00313          	li	t1,-1
+ 110:	006a2823          	sw	t1,16(s4)
+ 114:	006a2a23          	sw	t1,20(s4)
+ 118:	000b1863          	bnez	s6,128 <cleanup>
+ 11c:	00200293          	li	t0,2
+ 120:	045d8863          	beq	s11,t0,170 <advance>
+ 124:	05c0006f          	j	180 <finish>
+
+00000128 <cleanup>:
+ 128:	00200b13          	li	s6,2
+ 12c:	803e1073          	csrw	0x803,t3
+ 130:	00000013          	nop
+ 134:	0006007b          	0x6007b
+ 138:	00000013          	nop
+ 13c:	4006007b          	0x4006007b
+ 140:	00000013          	nop
+ 144:	80301073          	csrw	0x803,zero
+ 148:	00000013          	nop
+ 14c:	0004a783          	lw	a5,0(s1)
+ 150:	0044a803          	lw	a6,4(s1)
+ 154:	00000013          	nop
+ 158:	00fa2823          	sw	a5,16(s4)
+ 15c:	010a2a23          	sw	a6,20(s4)
+ 160:	0107e2b3          	or	t0,a5,a6
+ 164:	00029e63          	bnez	t0,180 <finish>
+ 168:	00400293          	li	t0,4
+ 16c:	005d9a63          	bne	s11,t0,180 <finish>
+
+00000170 <advance>:
+ 170:	001c0c13          	addi	s8,s8,1
+ 174:	018a0a13          	addi	s4,s4,24
+ 178:	010c3293          	sltiu	t0,s8,16
+ 17c:	ee0296e3          	bnez	t0,68 <test_case>
+
+00000180 <finish>:
+ 180:	01842623          	sw	s8,12(s0)
+ 184:	504c52b7          	lui	t0,0x504c5
+ 188:	d5828293          	addi	t0,t0,-680 # 504c4d58 <__global_pointer$+0x504c3368>
+ 18c:	00542023          	sw	t0,0(s0)
+
+00000190 <stop>:
+ 190:	0000006f          	j	190 <stop>
+
+00000194 <gap>:
+ 194:	008c7293          	andi	t0,s8,8
+ 198:	00028863          	beqz	t0,1a8 <gap_done>
+ 19c:	10000293          	li	t0,256
+
+000001a0 <wait_gap>:
+ 1a0:	fff28293          	addi	t0,t0,-1
+ 1a4:	fe029ee3          	bnez	t0,1a0 <wait_gap>
+
+000001a8 <gap_done>:
+ 1a8:	00008067          	ret
+
+000001ac <nonempty>:
+ 1ac:	00100d93          	li	s11,1
+ 1b0:	f4dff06f          	j	fc <record>
+
+000001b4 <csr_mismatch>:
+ 1b4:	80301073          	csrw	0x803,zero
+ 1b8:	00000013          	nop
+ 1bc:	00200d93          	li	s11,2
+ 1c0:	f3dff06f          	j	fc <record>
+
+000001c4 <trap>:
+ 1c4:	80301073          	csrw	0x803,zero
+ 1c8:	00000013          	nop
+ 1cc:	34202cf3          	csrr	s9,mcause
+ 1d0:	00000013          	nop
+ 1d4:	00300d93          	li	s11,3
+ 1d8:	00100293          	li	t0,1
+ 1dc:	005b1463          	bne	s6,t0,1e4 <terminal_trap>
+ 1e0:	f1dff06f          	j	fc <record>
+
+000001e4 <terminal_trap>:
+ 1e4:	01ba2023          	sw	s11,0(s4)
+ 1e8:	019a2223          	sw	s9,4(s4)
+ 1ec:	f95ff06f          	j	180 <finish>

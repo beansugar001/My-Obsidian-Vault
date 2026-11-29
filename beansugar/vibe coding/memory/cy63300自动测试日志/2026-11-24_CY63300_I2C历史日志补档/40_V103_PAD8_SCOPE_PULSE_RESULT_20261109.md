@@ -1,0 +1,8 @@
+# 已归档的 CY63300 测试报告
+
+完整报告已迁移至 D 盘：
+
+D:\Obsidian\notes\笔记\beansugar\vibe coding\memory\cy63300自动测试日志\reports_20261109_193021\CY63300_I2C_BLACKBOX\40_V103_PAD8_SCOPE_PULSE_RESULT_20261109.md
+
+原始 SHA256：$(@{source=C:\Users\24796\Documents\组\CY63300_I2C_BLACKBOX\40_V103_PAD8_SCOPE_PULSE_RESULT_20261109.md; archived=D:\Obsidian\notes\笔记\beansugar\vibe coding\memory\cy63300自动测试日志\reports_20261109_193021\CY63300_I2C_BLACKBOX\40_V103_PAD8_SCOPE_PULSE_RESULT_20261109.md; bytes=2622; sha256=CD8DE9484F6FDA2FA59C296A0D2863F2C35F27C6CE13E772D1FD0D31F06302C8; category=report}.sha256)
+

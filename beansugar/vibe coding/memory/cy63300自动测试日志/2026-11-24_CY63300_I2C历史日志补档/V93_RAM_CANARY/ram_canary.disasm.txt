@@ -1,0 +1,16 @@
+
+ram_canary.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+20008000 <_start>:
+20008000:	2000f2b7          	lui	t0,0x2000f
+20008004:	4d425337          	lui	t1,0x4d425
+20008008:	f5830313          	addi	t1,t1,-168 # 4d424f58 <_start+0x2d41cf58>
+2000800c:	0062a023          	sw	t1,0(t0) # 2000f000 <_start+0x7000>
+20008010:	0000d337          	lui	t1,0xd
+20008014:	afe30313          	addi	t1,t1,-1282 # cafe <_start-0x1fffb502>
+20008018:	0062a223          	sw	t1,4(t0)
+2000801c:	0ff0000f          	fence
+20008020:	0000006f          	j	20008020 <_start+0x20>

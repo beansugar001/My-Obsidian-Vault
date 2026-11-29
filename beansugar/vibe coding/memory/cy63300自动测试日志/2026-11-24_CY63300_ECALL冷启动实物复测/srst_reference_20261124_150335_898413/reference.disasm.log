@@ -1,0 +1,153 @@
+
+reference.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	10000437          	lui	s0,0x10000
+   4:	00040293          	mv	t0,s0
+   8:	04040313          	addi	t1,s0,64 # 10000040 <__global_pointer$+0xfffe670>
+
+0000000c <init_record>:
+   c:	0002a023          	sw	zero,0(t0)
+  10:	00428293          	addi	t0,t0,4
+  14:	fe629ce3          	bne	t0,t1,c <init_record>
+  18:	454342b7          	lui	t0,0x45434
+  1c:	13028293          	addi	t0,t0,304 # 45434130 <__global_pointer$+0x45432760>
+  20:	00542023          	sw	t0,0(s0)
+  24:	00000a13          	li	s4,0
+  28:	00000497          	auipc	s1,0x0
+  2c:	07c48493          	addi	s1,s1,124 # a4 <ecall_site>
+  30:	00000917          	auipc	s2,0x0
+  34:	07890913          	addi	s2,s2,120 # a8 <return_site>
+  38:	00000997          	auipc	s3,0x0
+  3c:	09898993          	addi	s3,s3,152 # d0 <trap_entry>
+  40:	00942423          	sw	s1,8(s0)
+  44:	01242623          	sw	s2,12(s0)
+  48:	01342823          	sw	s3,16(s0)
+  4c:	30599073          	csrw	mtvec,s3
+  50:	00000013          	nop
+  54:	00000013          	nop
+  58:	305022f3          	csrr	t0,mtvec
+  5c:	00000013          	nop
+  60:	00000013          	nop
+  64:	00542a23          	sw	t0,20(s0)
+  68:	11329263          	bne	t0,s3,16c <vector_failed>
+  6c:	112232b7          	lui	t0,0x11223
+  70:	34428293          	addi	t0,t0,836 # 11223344 <__global_pointer$+0x11221974>
+  74:	02542c23          	sw	t0,56(s0)
+  78:	00000013          	nop
+  7c:	00000013          	nop
+  80:	03842303          	lw	t1,56(s0)
+  84:	00000013          	nop
+  88:	02642e23          	sw	t1,60(s0)
+  8c:	0e629663          	bne	t0,t1,178 <ram_failed>
+  90:	00100a13          	li	s4,1
+  94:	03442a23          	sw	s4,52(s0)
+
+00000098 <trigger_anchor>:
+  98:	00000f17          	auipc	t5,0x0
+  9c:	00000013          	nop
+  a0:	00000013          	nop
+
+000000a4 <ecall_site>:
+  a4:	00000073          	ecall
+
+000000a8 <return_site>:
+  a8:	00000f97          	auipc	t6,0x0
+  ac:	00000013          	nop
+  b0:	03f42823          	sw	t6,48(s0)
+  b4:	00200293          	li	t0,2
+  b8:	0a5a1463          	bne	s4,t0,160 <return_failed>
+  bc:	0b2f9263          	bne	t6,s2,160 <return_failed>
+  c0:	454342b7          	lui	t0,0x45434
+  c4:	13128293          	addi	t0,t0,305 # 45434131 <__global_pointer$+0x45432761>
+  c8:	0f40006f          	j	1bc <publish>
+  cc:	00000013          	nop
+
+000000d0 <trap_entry>:
+  d0:	00000f97          	auipc	t6,0x0
+  d4:	00000013          	nop
+  d8:	00100293          	li	t0,1
+  dc:	0c5a1c63          	bne	s4,t0,1b4 <nested>
+  e0:	00300a13          	li	s4,3
+  e4:	03442a23          	sw	s4,52(s0)
+  e8:	01f42c23          	sw	t6,24(s0)
+  ec:	00cf0e93          	addi	t4,t5,12 # a4 <ecall_site>
+  f0:	01d42e23          	sw	t4,28(s0)
+  f4:	34202373          	csrr	t1,mcause
+  f8:	00000013          	nop
+  fc:	02642023          	sw	t1,32(s0)
+ 100:	341023f3          	csrr	t2,mepc
+ 104:	00000013          	nop
+ 108:	02742223          	sw	t2,36(s0)
+ 10c:	34102e73          	csrr	t3,mepc
+ 110:	00000013          	nop
+ 114:	03c42423          	sw	t3,40(s0)
+ 118:	00b00293          	li	t0,11
+ 11c:	06531463          	bne	t1,t0,184 <cause_failed>
+ 120:	073f9863          	bne	t6,s3,190 <anchor_failed>
+ 124:	069e9663          	bne	t4,s1,190 <anchor_failed>
+ 128:	06939a63          	bne	t2,s1,19c <epc_failed>
+ 12c:	069e1863          	bne	t3,s1,19c <epc_failed>
+ 130:	34191073          	csrw	mepc,s2
+ 134:	00000013          	nop
+ 138:	00000013          	nop
+ 13c:	341022f3          	csrr	t0,mepc
+ 140:	00000013          	nop
+ 144:	02542623          	sw	t0,44(s0)
+ 148:	07229063          	bne	t0,s2,1a8 <write_failed>
+ 14c:	00200a13          	li	s4,2
+ 150:	03442a23          	sw	s4,52(s0)
+ 154:	00000013          	nop
+ 158:	00000013          	nop
+ 15c:	30200073          	mret
+
+00000160 <return_failed>:
+ 160:	454342b7          	lui	t0,0x45434
+ 164:	1e528293          	addi	t0,t0,485 # 454341e5 <__global_pointer$+0x45432815>
+ 168:	0540006f          	j	1bc <publish>
+
+0000016c <vector_failed>:
+ 16c:	454342b7          	lui	t0,0x45434
+ 170:	1e128293          	addi	t0,t0,481 # 454341e1 <__global_pointer$+0x45432811>
+ 174:	0480006f          	j	1bc <publish>
+
+00000178 <ram_failed>:
+ 178:	454342b7          	lui	t0,0x45434
+ 17c:	1e228293          	addi	t0,t0,482 # 454341e2 <__global_pointer$+0x45432812>
+ 180:	03c0006f          	j	1bc <publish>
+
+00000184 <cause_failed>:
+ 184:	454342b7          	lui	t0,0x45434
+ 188:	1e328293          	addi	t0,t0,483 # 454341e3 <__global_pointer$+0x45432813>
+ 18c:	0300006f          	j	1bc <publish>
+
+00000190 <anchor_failed>:
+ 190:	454342b7          	lui	t0,0x45434
+ 194:	1e428293          	addi	t0,t0,484 # 454341e4 <__global_pointer$+0x45432814>
+ 198:	0240006f          	j	1bc <publish>
+
+0000019c <epc_failed>:
+ 19c:	454342b7          	lui	t0,0x45434
+ 1a0:	1e628293          	addi	t0,t0,486 # 454341e6 <__global_pointer$+0x45432816>
+ 1a4:	0180006f          	j	1bc <publish>
+
+000001a8 <write_failed>:
+ 1a8:	454342b7          	lui	t0,0x45434
+ 1ac:	1e728293          	addi	t0,t0,487 # 454341e7 <__global_pointer$+0x45432817>
+ 1b0:	00c0006f          	j	1bc <publish>
+
+000001b4 <nested>:
+ 1b4:	454342b7          	lui	t0,0x45434
+ 1b8:	1e828293          	addi	t0,t0,488 # 454341e8 <__global_pointer$+0x45432818>
+
+000001bc <publish>:
+ 1bc:	00542223          	sw	t0,4(s0)
+
+000001c0 <stop>:
+ 1c0:	0000006f          	j	1c0 <stop>
+ 1c4:	00000013          	nop
+ 1c8:	00000013          	nop
+ 1cc:	00000013          	nop

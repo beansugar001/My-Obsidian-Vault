@@ -1,0 +1,51 @@
+
+firmware.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	2000f437          	lui	s0,0x2000f
+   4:	00000013          	nop
+   8:	00000013          	nop
+   c:	00042823          	sw	zero,16(s0) # 2000f010 <__global_pointer$+0x2000d768>
+  10:	534552b7          	lui	t0,0x53455
+  14:	83128293          	addi	t0,t0,-1999 # 53454831 <__global_pointer$+0x53452f89>
+  18:	00000013          	nop
+  1c:	00542023          	sw	t0,0(s0)
+  20:	fff00293          	li	t0,-1
+  24:	00000013          	nop
+  28:	00542223          	sw	t0,4(s0)
+  2c:	00042423          	sw	zero,8(s0)
+  30:	00042623          	sw	zero,12(s0)
+  34:	00000297          	auipc	t0,0x0
+  38:	04428293          	addi	t0,t0,68 # 78 <trap_entry>
+  3c:	00000013          	nop
+  40:	00000013          	nop
+  44:	30529073          	csrw	mtvec,t0
+  48:	00000013          	nop
+  4c:	00000013          	nop
+  50:	803022f3          	csrr	t0,0x803
+  54:	00000013          	nop
+  58:	00000013          	nop
+  5c:	00542223          	sw	t0,4(s0)
+  60:	534562b7          	lui	t0,0x53456
+  64:	00d28293          	addi	t0,t0,13 # 5345600d <__global_pointer$+0x53454765>
+  68:	00000013          	nop
+  6c:	00000013          	nop
+  70:	00542823          	sw	t0,16(s0)
+  74:	0000006f          	j	74 <_start+0x74>
+
+00000078 <trap_entry>:
+  78:	342022f3          	csrr	t0,mcause
+  7c:	34102373          	csrr	t1,mepc
+  80:	00000013          	nop
+  84:	00000013          	nop
+  88:	00542423          	sw	t0,8(s0)
+  8c:	00642623          	sw	t1,12(s0)
+  90:	534602b7          	lui	t0,0x53460
+  94:	a1128293          	addi	t0,t0,-1519 # 5345fa11 <__global_pointer$+0x5345e169>
+  98:	00000013          	nop
+  9c:	00000013          	nop
+  a0:	00542823          	sw	t0,16(s0)
+  a4:	0000006f          	j	a4 <trap_entry+0x2c>

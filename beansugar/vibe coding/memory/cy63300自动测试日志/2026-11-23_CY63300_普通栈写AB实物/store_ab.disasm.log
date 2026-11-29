@@ -1,0 +1,64 @@
+
+store_ab.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	2000f437          	lui	s0,0x2000f
+   4:	20020137          	lui	sp,0x20020
+   8:	ef010113          	addi	sp,sp,-272 # 2001fef0 <__global_pointer$+0x2001e634>
+   c:	ff010113          	addi	sp,sp,-16
+  10:	524d0cb7          	lui	s9,0x524d0
+  14:	00000297          	auipc	t0,0x0
+  18:	09828293          	addi	t0,t0,152 # ac <trap_entry>
+  1c:	30529073          	csrw	mtvec,t0
+  20:	80302bf3          	csrr	s7,0x803
+  24:	ffebfb93          	andi	s7,s7,-2
+  28:	803b9073          	csrw	0x803,s7
+  2c:	80302df3          	csrr	s11,0x803
+  30:	001dfd93          	andi	s11,s11,1
+  34:	524a0c37          	lui	s8,0x524a0
+  38:	060d9063          	bnez	s11,98 <stop>
+  3c:	00042023          	sw	zero,0(s0) # 2000f000 <__global_pointer$+0x2000d744>
+  40:	00242223          	sw	sp,4(s0)
+  44:	11223337          	lui	t1,0x11223
+  48:	34430313          	addi	t1,t1,836 # 11223344 <__global_pointer$+0x11221a88>
+  4c:	524a1e37          	lui	t3,0x524a1
+  50:	04c000ef          	jal	ra,9c <test_store>
+  54:	00812383          	lw	t2,8(sp)
+  58:	00000013          	nop
+  5c:	00742423          	sw	t2,8(s0)
+  60:	02639c63          	bne	t2,t1,98 <stop>
+  64:	524142b7          	lui	t0,0x52414
+  68:	23128293          	addi	t0,t0,561 # 52414231 <__global_pointer$+0x52412975>
+  6c:	00542023          	sw	t0,0(s0)
+  70:	55667337          	lui	t1,0x55667
+  74:	78830313          	addi	t1,t1,1928 # 55667788 <__global_pointer$+0x55665ecc>
+  78:	524b1e37          	lui	t3,0x524b1
+  7c:	524b0c37          	lui	s8,0x524b0
+  80:	001be293          	ori	t0,s7,1
+  84:	80329073          	csrw	0x803,t0
+  88:	80302df3          	csrr	s11,0x803
+  8c:	001dfd93          	andi	s11,s11,1
+  90:	000d8463          	beqz	s11,98 <stop>
+  94:	008000ef          	jal	ra,9c <test_store>
+
+00000098 <stop>:
+  98:	0000006f          	j	98 <stop>
+
+0000009c <test_store>:
+  9c:	000e0c13          	mv	s8,t3
+
+000000a0 <stack_write>:
+  a0:	00612423          	sw	t1,8(sp)
+  a4:	001c0c13          	addi	s8,s8,1 # 524b0001 <__global_pointer$+0x524ae745>
+  a8:	00008067          	ret
+
+000000ac <trap_entry>:
+  ac:	524d1cb7          	lui	s9,0x524d1
+  b0:	34202af3          	csrr	s5,mcause
+  b4:	34102b73          	csrr	s6,mepc
+
+000000b8 <trap_stop>:
+  b8:	0000006f          	j	b8 <trap_stop>

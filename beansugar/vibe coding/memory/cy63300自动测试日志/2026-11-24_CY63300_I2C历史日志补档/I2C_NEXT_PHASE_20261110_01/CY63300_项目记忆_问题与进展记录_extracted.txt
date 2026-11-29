@@ -1,0 +1,669 @@
+CY63300
+项目记忆与问题追踪档案
+GPIO / PAD 复用 / I²C Master-Slave / LED2 / 安全固件工程
+版本：项目记忆 V1.0
+整理日期：2026-11-09
+覆盖聊天记录：约 2026-09-24 起的 GPIO、I²C、LED2 联调，以及后续工程资料整理
+文档用途：作为后续继续开发 CY63300 时的项目上下文备忘录。记录已经确认的事实、实测结果、曾经出现的错误、未解决问题、工程约束和下一步建议。后续对话应优先读取本文件及用户提供的源码/原理图，不应重新猜测已经确认过的结论。
+重要边界：本文件不是芯片官方规格书，也不把所有聊天中的推测当成事实。凡标注“已验证”的内容有源码、芯片设计文档或用户 Watch/实物现象支撑；标注“待确认”的内容不能直接作为修改依据。
+0. 一页式项目状态
+项目项
+当前结论 / 状态
+短期目标
+在 CY63300 的 I²C Slave 收到 Master 命令后，直接用 GPIO 控制 Slave 板上的 LED2，让通信结果从 Debug 变量变化变成肉眼可见的硬件响应。
+I²C 物理引脚
+Master PAD8/PAD9 与 Slave PAD8/PAD9 在 PCB 上直接相连；两端必须继续使用 PAD8/PAD9，不得擅自改到 PAD0/PAD1 或其他 PAD。
+PAD8/PAD9 映射
+PAD8 = GPIOB2 / SCL，PAD9 = GPIOB3 / SDA；按数字复用 AF3 配置。芯片设计文档表格支持该映射。
+I²C 连续收发
+已验证：Master 连续发送 0xA5、0x5A；Slave 的 g_i2c_rx_count 持续增加，g_i2c_rx_data 在 0xA5/0x5A 之间变化。用户已确认可以反复接收到两种数据。
+Master 状态机
+已找到并修正关键卡死点：STOP_MODE=SCL_L 时 TX FIFO 空后，不能先等待 I2CM_DATA 清零；应在确认 DATA 曾出现且 TX_NUM=0 后立即 GenerateStop，再等待 I2CM_WORK 清零。
+Slave 数据处理
+RX FIFO 轮询读取路径已工作。FIFO_SR=0x05 常见于 FIFO 已空，不代表通信失败。
+LED2
+尚未解决：Debug 中接收数据持续变化，但实体 LED2 仍一直亮。当前代码按 PA3/PAD3、AF4、低电平点亮的假设控制，实际引脚/极性/板级网络仍需核对。
+仪器限制
+用户明确说明没有万用表。后续不能把“用万用表测电压”作为必要步骤；应优先用 Watch、代码自检和肉眼 LED 现象推进。
+后续节奏
+用户明确要求不再回到单纯连通性测试，按当前进度处理 Master/Slave 功能与 LED2 响应。
+0.1 后续协作必须遵守的约束
+Master 和 Slave 的 I²C 都使用 PAD8/PAD9，因为 PCB 已将两端对应 PAD 直接连接。
+不要反复要求做“连通测试”；连续接收 0xA5/0x5A 已经证明 I²C 数据路径能够工作。
+不要建议用户使用万用表；用户明确没有万用表。
+用户需要完整、可直接替换的 Master/Slave 文件时，必须给出完整代码，并且 API 名称必须与其 SDK 头文件一致。
+不要把推测写成结论；遇到引脚、LED 极性、寄存器语义等问题，优先核对用户上传的压缩包、芯片设计 PDF、PCB/原理图。
+用户希望按当前节奏推进：先把 Slave 收到的命令可靠地反映到 LED2，再考虑更大范围的安全升级业务流程。
+0.2 当前工作状态
+已经完成：GPIO PAD0 复用问题已定位；I²C PAD8/PAD9 连续发送与接收已验证；Master STOP 时序卡死问题已定位并修正；0xA5/0x5A 的调试显示问题已解释。
+仍在进行：LED2 实体状态没有随接收数据变化。需要把软件收到数据、PA3 GPIO 输出寄存器变化、PAD3 复用、板级 LED2 网络和 LED 极性逐项对应起来。
+1. 项目目标与系统分层
+本聊天中实际上存在两个层次的工作。第一层是当前板级 bring-up：用一颗 CY63300 作为 I²C Master，另一颗作为 I²C Slave，经 PAD8/PAD9 交换测试字节，并由 Slave 驱动 LED2。第二层是完整产品固件：结合 63300材料压缩包中的三套 Secure Firmware 工程和《CY63300升级流程.docx》，理解主控、加密芯片、耗材芯片之间的认证、密钥协商、升级数据传输和写入校验。两层不能混为一谈。
+层次
+目标
+当前进度
+板级最小功能
+Master → Slave 传送命令；Slave 收到命令后驱动 LED2。
+I²C 连续收发已通过；LED2 未通过。
+外设与工程基础
+GPIO、PAD 复用、RCC、I²C、Keil 工程构建和寄存器调试。
+已检查关键源码、寄存器定义和设计文档。
+完整安全升级
+设备证书认证、随机挑战、两段 SM2 密钥协商、SM4 分段加密、耗材验签和 Flash 写入。
+压缩包中有工程和升级流程资料；本次 I²C 测试尚未实现或验证该整套流程。
+2. 已提供资料与使用优先级
+资料
+已知内容 / 作用
+使用原则
+CY63300.zip（第一个压缩包）
+Keil 工程 Chip.uvprojx、main.c、IIC_Master.c、IIC_Slave.c、Device、Device_lib、CMSIS、Security、CJ6300.sct、Objects/Build Log。
+当前 GPIO/I²C 调试的首要源码依据；函数是否存在、寄存器结构和工程编译状态以这里为准。
+63300材料(6).rar（63300材料压缩包）
+865 个成员；含 cs_common_chip、cs_master、cs_secu_chip 三套 Secure Firmware 工程、驱动库、密码算法库、应用源码、二进制产物及《CY63300升级流程.docx》。
+完整安全固件与升级业务流程的补充主资料；不能只把它当成一份普通驱动库。
+数字设计文档(4).pdf
+芯片 PAD 复用表、GPIO 寄存器定义、GPIO 输出/输入语义、I²C 寄存器定义。
+用于确认 PAD AF 号和寄存器含义，优先级高于未经核对的示例注释。
+PCB / 原理图工程（.epro2）
+用户提供的板级设计文件；用户明确说明 Master PAD8/9 与 Slave PAD8/9 直接相连。
+板级网络连接必须以实际工程为准；LED2 具体网络和极性尚需重新核实。
+Watch 截图
+GPIO、I²C 寄存器、Master/Slave 软件变量的初始化值、发送后值和接收计数。
+作为本次实测证据；需要结合暂停时机判断瞬态寄存器。
+编译日志文本
+出现过 I2C_GenerateStart / I2C_Master_Send 未声明错误，以及多个兼容性 warning。
+这些是某些中间版本的编译记录；不能和 ZIP 内最终 Build Log 混为一谈。
+《CY63300芯片使用文档_工程版》V1.0 / V1.1
+前期整理的工程使用文档。
+可作索引；遇到细节冲突时回到原始源码、设计 PDF 和当前实测。
+资料关系：CY63300.zip 负责回答“当前这份工程如何初始化 GPIO/I²C、怎样编译和调试”；63300材料负责回答“完整 Secure Firmware 如何分角色实现设备身份认证、密钥协商、升级包加密/验签和数据写入”。后续要把两套资料分层引用，不要将安全升级流程误认为已经在当前 I²C 测试工程中跑通。
+3. PCB 约束与 PAD 复用基线
+3.1 已确认的 I²C 走线约束
+用户明确说明：Master 的 PAD8、PAD9 在 PCB 上直接与 Slave 的 PAD8、PAD9 相连。因此本项目当前通信必须保持两端使用同一组 PAD8/PAD9。此前讨论过切换其他 PAD 的可能性，但已经被 PCB 走线约束排除。
+封装 PAD
+GPIO 组/位
+I²C 信号
+数字 AF
+备注
+PAD8
+GPIOB2
+I2C_SCL
+AF3
+Master / Slave 两端使用同一 PAD。
+PAD9
+GPIOB3
+I2C_SDA
+AF3
+Master / Slave 两端使用同一 PAD。
+PAD0
+GPIOA0
+GPIOA[0]
+AF5
+曾用于 GPIO 单脚输出排查，不是当前 I²C 总线。
+PAD1
+GPIOA1
+GPIOA[1]
+AF5
+曾用于 GPIO / 早期测试配置，不是当前 I²C 总线。
+PAD3
+GPIOA3
+GPIOA[3]
+AF4
+当前 LED2 控制代码采用的映射；实体 LED2 仍未成功响应，需核对板级网络。
+数字设计文档第 144/146 页的 PAD 复用表说明，每组 GPIO 的第一个 PAD 使用 Gpiox_afr1_type[2:0]，后续 PAD 依次使用每 3 bit 的字段。PAD8 对应 GPIOB[2]，其 I²C_SCL 位于 AF3；PAD9 对应 GPIOB[3]，其 I²C_SDA 位于 AF3。PAD3 的 GPIOA[3] 位于 AF4；PAD0 的 GPIOA[0] 位于 AF5。
+3.2 关键寄存器地址
+寄存器 / 表达式
+地址
+含义
+GPIOA ODR
+0x40000000
+GPIOA 输出数据。
+GPIOA DIR
+0x40000004
+GPIOA 方向；对应 bit=1 为输出。
+GPIOA IDR
+0x40000050
+GPIOA 输入数据；输出方向时按设计文档语义读回数据寄存器。
+GPIOA CS
+0x40000054
+输入 buffer 类型选择：0=Schmitt 默认，1=CMOS。
+GPIOA OSOD
+0x40000058
+GPIOA 开漏/开源配置。
+GPIOA PUPD
+0x4000005C
+GPIOA 上拉/下拉配置。
+GPIOA SPEED
+0x40000060
+GPIOA 输出速度配置。
+GPIOA DRIVE
+0x40000064
+GPIOA 驱动能力配置。
+GPIOA AF_DG
+0x40000068
+GPIOA 数字 PAD 复用；每个 PAD 3 bit。
+GPIOB DIR
+0x40000104
+GPIOB 方向；PB2/PB3 对应 PAD8/PAD9。
+GPIOB OSOD
+0x40000158
+GPIOB 开漏/开源配置。
+GPIOB PUPD
+0x4000015C
+GPIOB 上拉/下拉配置。
+GPIOB AF_DG
+0x40000168
+GPIOB 数字 PAD 复用；PB2/PB3 的 AF 字段分别位于 [8:6]、[11:9]。
+SYSCTRL PCLK_EN
+0x4002180C
+外设时钟使能；截图中 0x21 表示 GPIO 和 I²C 时钟位均为 1。
+4. GPIO / PAD0 问题的排查过程与结论
+4.1 最初现象
+最初用 GPIOA0 驱动 PAD0，代码设置 GPIO_PCLK、PA0 推挽输出、Drive High、Speed Slow，并写 ODR=1。Watch 中曾看到：PCLK_EN=1、DIR=1、ODR=1、AF_DG=0、OSOD=0、DRIVE=1、SPEED=1、IDR=5。虽然软件寄存器看起来已经配置，但 PAD0 没有按预期输出。
+PeriCLK_Cmd(GPIO_PCLK, ENABLE);GPIO_InitStructure.GPIO_Pin   = GPIO_Pin_0;GPIO_InitStructure.GPIO_Mode  = GPIO_Mode_Out_PP;GPIO_InitStructure.GPIO_Drive = GPIO_Dr_High;GPIO_InitStructure.GPIO_Speed = GPIO_Sr_Slow;GPIO_Init(GPIOA, &GPIO_InitStructure);GPIOA->ODR = 1;
+4.2 根因：GPIO_Init 不负责 PAD 复用
+检查 Device_lib/src/cj32l01xx_gpio.c 后确认：GPIO_Init() 只改 PUPD、OSOD、DRIVE、SPEED、DIR，不会自动设置 AF_DG。GPIO_AlternateFunction() 才负责把数字复用功能写入 AF_DG。因此，DIR=1、ODR=1 只说明 GPIO 控制器内部方向和输出数据寄存器已经设置，不能证明 PAD 已选到 GPIO 功能。
+根据数字设计文档 PAD0 复用表，PAD0 选择 GPIOA[0] 要把 AF_DG[2:0] 配成 5。后续 Watch 中 AF_DG=5，说明 GPIOA0 的数字复用字段已经改到正确值。
+/* PAD0 -> GPIOA0：按芯片 PAD MUX 表选择 AF5 */GPIO_AlternateFunction(GPIOA,                       GPIO_Pin_0,                       5,                       GPIO_Digital);
+需要记住：PAD MUX 必须按封装 PAD 表确认，不能按通用 MCU 的习惯猜 AF 编号。当前工程 main.c 里 PAD0 使用 AF6，但芯片设计文档对应 GPIOA[0] 的值是 AF5；该 main.c 示例不能作为 PAD0 复用号的权威依据。
+4.3 Gpio_cs_type / GPIOx->CS 的语义纠正
+曾经把 GPIO 输出数据描述中的 “corresponding control bit ... Software mode” 与 CS 寄存器联系起来。继续查数字设计文档后确认，这种对应关系没有依据。GPIOx->CS（偏移 0x54）是输入缓冲器类型配置：0 为 Schmitt（默认），1 为 CMOS。它不是 GPIO 软件/硬件控制选择位。SDK 的 GPIO 示例中，对 PA1 输入配置有设置 CS 的代码，而 PA0 输出测试并不需要把 CS 改为 1。
+结论：当前 PAD0 输出测试不应为了“软件模式”而强行设置 CS。CS 只按输入 buffer 类型需求配置；对当前 PA0 输出验证，默认 CS=0 可以保持。
+4.4 IDR=5 不能证明 PAD0 物理电平
+设计文档说明：当 GPIO 方向为 Output 时，读取输入数据寄存器位置读回的是 GPIO 数据寄存器值。因此在 DIR=1 时观察到 IDR=5，并不能直接证明芯片封装 PAD 上实际电压就是高电平。它可能只是输出数据寄存器的回读。
+本次 PAD0 排查留下的通用经验：调试 PAD 输出时，至少要同时确认外设时钟、DIR、ODR、AF_DG、OSOD/PUPD 和 PAD MUX；不能把 IDR 的输出模式读回当作外部电平测量。
+5. I²C Master / Slave 联调全过程
+5.1 初期问题：Slave 收不到数据
+最初 Slave 初始化完成后，主循环中的 RX FIFO、STOP、NACK 等条件都不满足，程序表现为空转。Watch 里常见 g_i2c_rx_count=0、g_i2c_rx_data=0x00、g_i2c_slave_sr=0、g_i2c_slave_fifo_sr=0x05、g_i2c_slave_risr=0。此时 RX FIFO 没有数据，Slave 的处理分支自然不会进入。
+早期 Master 发送后也出现 timeout，调试变量曾显示 g_i2c_last_result=0xFFFFFFFE（按 int 解释为 -2），或 Master 阶段变量到达 0xE3 / 0xE6。不能仅凭 Slave 条件不满足就断定 Slave 代码错；需要先看 Master 是否真的完成一帧事务。
+5.2 引脚最终统一到 PAD8/PAD9
+用户随后明确指出 PCB 上 Master PAD8、PAD9 与 Slave PAD8、PAD9 是直接连接的，所以两端只能统一使用这两个 PAD。按芯片复用表，PAD8=GPIOB2/SCL、PAD9=GPIOB3/SDA，数字复用 AF3。
+端点
+PB2 / PAD8
+PB3 / PAD9
+说明
+Master
+GPIOB2，AF3，开漏输出
+GPIOB3，AF3，开漏输出
+主机控制 SCL/SDA，GPIO 侧设置开漏属性。
+Slave
+GPIOB2，AF3，输入方向
+GPIOB3，AF3，输入方向
+从机 PAD 方向保持输入，OSOD 位设置开漏属性，交由 I²C 外设功能控制。
+当前 IIC_Master.c 和 IIC_Slave.c 都保留了早期 PAD0/PAD1 的 AF5 配置段，同时也配置 PB2/PB3 AF3。PAD0/PAD1 与当前 PAD8/PAD9 I²C 物理链路无关；后续整理完整代码时应删除这些无关配置，避免误导，但不能改动 PAD8/PAD9 的实际配置。
+5.3 Master 卡死的关键原因：STOP 时序
+Master 初始化采用 STOP_MODE=SCL_L。该模式下，TX FIFO 数据发完、TX_NUM 变成 0 后，硬件可能继续保持 SCL Low，等待软件发 STOP。于是 I2CM_DATA 状态不一定自行清零。此前的状态机错误地先等待 I2CM_DATA=0，再调用 I2C_GenerateStop()，造成逻辑死锁或超时。
+调试中曾捕获到 SR=0x03：bit0 I2CM_Work=1，bit1 I2CM_Data=1；同时 TX_NUM 已经从 1 变成 0，FIFO_SR 最终为 0x05。该组合正好说明：Master 仍处于工作/数据状态，但 TX FIFO 已经空了。此时等待 DATA 清零是错误的，因为 STOP 尚未发出。
+调试量
+观察值 / 含义
+结论
+g_master_seen_sr
+0x00000003
+曾经观察到 I2CM_WORK 和 I2CM_DATA 同时为 1。
+g_master_seen_work
+1
+Master 确实进入过工作状态。
+g_master_seen_data
+1
+Master 确实进入过数据阶段。
+g_master_txnum_max / last
+最大 1，最后 0
+一个字节已经从 TX FIFO 消费。
+g_master_sr_final
+0 或 3，取决于停止时机
+最终暂停值可能错过瞬态；需结合 sticky 变量。
+g_master_fifo_final
+0x05
+TX_EMPTY 与 RX_EMPTY 均为 1，FIFO 已空。
+g_master_risr_final
+0
+暂停时 RAW 状态为 0；不能据此否定此前发生过事务。
+g_i2c_last_result
+0xFFFFFFFE / 0xFFFFFFFC 等中间值
+-2 表示发送等待超时；-4 表示 STOP/返回空闲等待超时。
+5.4 修正后的 Master 单字节事务顺序
+正确顺序是：清理上一次 STOP 位和错误中断 → 写入 TX FIFO → 在轮询中记录 DATA 曾出现 → 等 TX_NUM=0 → 立即 GenerateStop → 等 I2CM_WORK=0 → 记录发送成功。不要在 GenerateStop 之前等待 I2CM_DATA 清零。
+/* 新事务前清除 STOP 位 */M0_I2C->MCTR &= ~I2C_STOP_Msk;/* 写入一个字节 */I2C_WrByte(data);/* 等待曾进入 DATA 且 TX FIFO 已被消费 */while (timeout--) {    u32 sr = M0_I2C->SR;    u32 tx_num = (M0_I2C->FIFO_SR >> 8) & 0x0F;    if (sr & I2CM_Data)        seen_data = 1;    if (seen_data && (tx_num == 0))        break;}/* 关键：不要等 DATA 清零，直接发 STOP */I2C_GenerateStop();/* 等待 Master 退出工作状态 */while (M0_I2C->SR & I2CM_Work) {    /* timeout guard required in production */}
+核心修正：TX_NUM=0 是“FIFO 已被消费”的条件；I2CM_DATA=0 是“Master 数据阶段已经退出”的条件。STOP_MODE=SCL_L 时，退出 DATA 可能依赖软件先发 STOP，因此两者不能颠倒。
+5.5 Master / Slave 初始化参数与地址
+项目
+Master 当前源码参数
+Slave 当前源码参数
+PAD
+PB2/PB3，即 PAD8/PAD9
+PB2/PB3，即 PAD8/PAD9
+AF
+AF3
+AF3
+GPIO 电气属性
+开漏输出，Drive High，Speed Fast
+DIR 输入，OSOD 置开漏，PUPD 配置按当前源码
+地址
+I2C_SetAddr(0x50)
+I2CS_InitTypedef.ADDR=0x50
+General Call
+GCALL_DIS
+GCALL_DIS
+HOLD
+5
+5
+Master 分频
+源码快照为 CLK_Div_H=1000、CLK_Div_L=1000
+不适用
+STOP_MODE
+SCL_L
+不适用
+地址模式
+ADDR_7bits
+使用相同的 7-bit 地址设置
+I²C 地址当前统一使用 0x50。不要在没有依据时把 0x50 左移成 0xA0；本工程 API 的 I2C_SetAddr(0x50) 和 Slave ADDR=0x50 是两端一致的配置。
+注意版本一致性：CY63300.zip 中当前 IIC_Master.c 快照的分频参数是 1000/1000，按驱动实现会写入寄存器 999/999；部分用户 Watch 截图中 CLK_DIV0/CLK_DIV1 显示 0x0F/0x23。说明截图对应的运行版本可能与 ZIP 快照不完全相同，后续修改时必须确认下载的 AXF/源码确实来自当前正在查看的文件。不要把不同版本的寄存器快照混成一个“标准值”。
+5.6 Slave 接收处理
+Slave 初始化完成后，主循环通过 I2C_GetFIFOStat(I2C_FIFO_RX_NUM) 检查 RX FIFO 中是否有字节；只要 RX_NUM 非零，就调用 I2C_RdByte() 取出数据，写入 g_i2c_rx_data，并将 g_i2c_rx_count 加一。之后根据字节值处理命令。
+while (I2C_GetFIFOStat(I2C_FIFO_RX_NUM) != 0) {    rx = I2C_RdByte();    g_i2c_rx_data = rx;    g_i2c_rx_count++;    if (rx == 0xA5) {        /* 当前设计意图：LED2 ON */    } else if (rx == 0x5A) {        /* 当前设计意图：LED2 OFF */    }}
+STOP、NACK、Address Error 分支通过 I2C_GetRawIntStat() 检查，并使用 I2C_IntClr() 清除。曾出现 g_i2c_stop_count=0，但 RX_COUNT 已经增加、RX_DATA 正确变化的情况；这说明 STOP 计数不是当前接收成功的唯一依据，RAW 状态可能短暂且会受轮询/清除时机影响。
+5.7 已验证的连续通信结果
+观测项
+用户提供的结果
+说明
+Master g_i2c_tx_count
+连续发送后达到 5，持续变化
+Master 发送循环在运行。
+Master g_i2c_tx_data
+0xA5 / 0x5A 交替
+当前发送数据变量正常更新。
+Master g_i2c_last_result
+修正后观察到 0
+一次发送返回成功。
+Slave g_i2c_rx_count
+先到 1，随后到 9，持续增加
+Slave 已连续接收多个字节。
+Slave g_i2c_rx_data
+先 0xA5，后 0x5A，反复变化
+数据内容与 Master 测试序列一致。
+Slave g_i2c_slave_fifo_sr
+常见 0x05
+RX FIFO 被读空后的正常状态。
+阶段性结论：I²C 的 PAD8/PAD9 连接、Master 发送和 Slave 接收已经通过软件变量与寄存器 Watch 得到验证。下一步应在这个已通过的基线上解决 LED2，不需要重新退回单纯连通性测试。
+5.8 Watch 中 0xA5 后面的问号
+调试器把 u8/unsigned char 同时按十六进制和字符方式显示。0x5A 对应可打印 ASCII 字符 'Z'；0xA5 不是普通 ASCII 可打印字符，调试器可能显示 '?' 或替代字符。因此 Watch 显示“0xA5 '?'”并不表示多收到一个问号，也不是额外数据字节。真正的数据仍是数值 0xA5。
+5.9 I²C 状态位和 FIFO 状态解释
+字段 / 位
+含义
+调试提示
+I2CM_Work = bit0
+Master 工作状态
+1 表示 Master 处于活动过程；等待空闲时通常等它变 0。
+I2CM_Data = bit1
+Master 数据阶段状态
+STOP_MODE=SCL_L 时 TX FIFO 空后仍可能为 1，必须先发 STOP。
+I2CS_Work = bit8
+Slave 工作状态
+是 Slave 活动状态的瞬态观察值。
+FIFO_SR bit0
+TX_EMPTY
+1 表示 TX FIFO 空。
+FIFO_SR bit1
+TX_FULL
+1 表示 TX FIFO 满。
+FIFO_SR bit2
+RX_EMPTY
+1 表示 RX FIFO 空。
+FIFO_SR bit3
+RX_FULL
+1 表示 RX FIFO 满。
+FIFO_SR[11:8]
+TX_NUM
+Master 发送流程关注该字段是否降为 0。
+FIFO_SR[19:16]
+RX_NUM
+Slave 轮询接收关注该字段是否非零。
+RISR bit12/13/14/16
+STOP / NACK / Master arbitration lost / Address Error
+RAW 位可能是瞬态，不要只靠暂停后的最终值判断整次事务。
+6. LED2 控制：当前唯一主要未解决问题
+6.1 当前设计意图与代码行为
+当前 IIC_Slave.c 中 LED2 控制采用 GPIO 直接寄存器操作，没有调用 LED2_On()/LED2_Off() 之类封装函数。代码将 PAD3 映射到 GPIOA3，按 PAD MUX 表选 AF4；PA3 配置为推挽输出、Drive High、Speed Slow。初始化先把 ODR bit3 置 1，并把 g_led2_state 设为 0。
+/* 初始化阶段：PA3 作为 GPIO 输出，先设置为高电平 */GPIOA->ODR |= GPIO_Pin_3;GPIO_InitStructure.GPIO_Pin   = GPIO_Pin_3;GPIO_InitStructure.GPIO_Mode  = GPIO_Mode_Out_PP;GPIO_InitStructure.GPIO_Drive = GPIO_Dr_High;GPIO_InitStructure.GPIO_Speed = GPIO_Sr_Slow;GPIO_Init(GPIOA, &GPIO_InitStructure);GPIO_AlternateFunction(GPIOA,                       GPIO_Pin_3,                       4,                       GPIO_Digital);/* 当前代码假设 LED 为低电平点亮 */if (rx == 0xA5) {    GPIOA->ODR &= ~GPIO_Pin_3;  /* PA3=0，LED2 ON */    g_led2_state = 1;} else if (rx == 0x5A) {    GPIOA->ODR |= GPIO_Pin_3;   /* PA3=1，LED2 OFF */    g_led2_state = 0;}
+PAD3→GPIOA3→AF4 的数字复用关系由设计文档支持。但“PA3=0 一定点亮 LED2”仍是代码采用的板级极性假设，必须以实际原理图/PCB 网络为准。
+6.2 已观察到的现象
+Slave 的 g_i2c_rx_count 持续增加，g_i2c_rx_data 能在 0xA5 和 0x5A 之间变化。
+软件已经按 0xA5 清 PA3 ODR bit3、按 0x5A 置 PA3 ODR bit3。
+用户观察到实体 LED2 仍然一直亮着，没有跟随数据切换。
+因此问题不再是 I²C 没收到数据；问题范围缩小到 Slave 的 LED GPIO 控制链或板级 LED 连接/极性。
+目前没有通过万用表测量 PAD3 实际电压；用户明确没有万用表，后续排查不能依赖万用表。
+6.3 目前不能直接下结论的地方
+项目
+当前状态
+不能擅自断言的内容
+PA3 是否是 LED2 控制网
+源码按 PA3 控制；设计 PDF 支持 PAD3=GPIOA3 AF4；仍需与原理图实际 LED2 网络逐项对应。
+不能仅凭代码注释认定实体 LED2 一定接 PA3。
+LED2 有效电平
+代码假设低电平点亮、高电平熄灭。
+不能在未核对原理图前认定 LED 必然低有效。
+PA3 AF/DIR/ODR 是否实际变化
+代码逻辑有写 ODR，但尚未提供与 LED 常亮同一时刻的完整 PA3 Watch 对照。
+不能只看 g_led2_state 就认定 PAD3 已变化。
+LED2 常亮根因
+尚未定位。
+可能是 PAD/网络不匹配、AF/DIR 未生效、极性相反、初始化顺序或板级硬件连接问题；目前都只是待验证方向。
+6.4 不使用万用表的下一步排查顺序
+先让 PA3 脱离 I²C 接收逻辑，做慢速、独立的 GPIO 翻转（例如高电平保持约 500 ms、低电平保持约 500 ms）。这不是重新测 I²C 连通性，而是单独确认 LED GPIO 控制路径。
+在 Watch 中同时观察 GPIOA DIR、AF_DG、ODR：DIR bit3 应为 1；AF_DG[11:9] 应为 4；ODR bit3 应随软件高低电平变化。PCLK_EN bit0 应保持开启。
+如果 ODR bit3 变化而 LED2 不变化，优先回到原理图/PCB 查 LED2 的真实网络名、串联电阻、LED 极性和实际连接的 MCU PAD；不能继续盲目改 I²C 代码。
+如果独立翻转能让 LED2 变化，再把相同的 GPIO 写操作放回 RX 分支，检查 0xA5 / 0x5A 是否分别进入分支，以及是否被其他代码覆盖 ODR。
+确认极性后再决定 0xA5 是点亮还是熄灭；如果 LED 为高有效，就交换高低电平动作。
+特别提醒：LED2 调试时必须同时看“接收变量”和“PA3 的硬件寄存器”。g_led2_state 只是软件变量；它变化并不等价于 PAD3 输出已生效。
+7. Keil 工程、编译和代码版本问题
+7.1 CY63300.zip 工程快照配置
+配置项
+压缩包中的值 / 状态
+工程
+Chip.uvprojx，Target 1
+Device / CPU
+ARMCM0P / Cortex-M0+
+工程声明 IROM
+0x00000000，长度 0x00040000
+工程声明 IRAM
+0x20000000，长度 0x00020000
+Include Path
+.\Device; .\CMSIS; .\Device_lib\inc; .\Device_lib\src
+输出目录
+.\Objects\
+Listing 目录
+.\Listings\
+当前 IncludeInBuild
+main.c=0；IIC_Master.c=0；IIC_Slave.c=1。即当前快照默认构建 Slave。
+构建要求
+切换 Master / Slave 时只保留一个有效 main()；切换后 Rebuild 并确认 Build Log 编译的是预期文件。
+7.2 两种编译记录必须区分
+CY63300.zip 内 Objects/Chip.build_log.htm 的最后一次构建记录为 0 Error(s)、30 Warning(s)，并显示 Program Size。它说明压缩包内保存的那次构建是成功链接的。
+另有聊天中用户粘贴的中间版本编译日志，出现过以下真正的编译错误：
+IIC_Master.c 调用 I2C_GenerateStart()，但头文件没有声明该函数；当前 SDK 公开了 I2C_GenerateStop()，没有 I2C_GenerateStart()。
+IIC_Master.c 调用 I2C_Master_Send()，但项目中并无该 API；当前示例中的单字节发送辅助函数名是 static int I2C_Master_SendByte(u8 data)。
+因此，后续生成代码不能凭通用 I²C 库经验创造 API 名称。必须先查当前 cj32l01xx_i2c.h 和 cj32l01xx_i2c.c，按实际函数原型调用。当前驱动的关键函数包括 I2C_MasterInit、I2C_SlaveInit、I2C_Cmd、I2C_SetAddr、I2C_WrByte、I2C_RdByte、I2C_GetFIFOStat、I2C_GetRawIntStat、I2C_IntClr、I2C_GenerateStop。
+7.3 常见 warning / 兼容性问题
+警告 / 风险
+原因与处理
+unknown pragma ignored
+源码保留了旧编译器 pragma；ArmClang 6.22 不识别部分写法。需要逐项确认是否影响功能，再做条件编译或清理。
+non-portable include path
+cj32l01xx_spi.h 中 include 写作 cj32L01xx.h，与磁盘文件 cj32l01xx.h 大小写不一致；统一大小写。
+unknown attribute 'at'
+cj6300_onewire.h 使用 __attribute__((at(0x40080000)))，ArmClang 对老式绝对地址属性不兼容；若变量实际使用，应迁移到 scatter/section 方案。
+unused parameter / unused function
+驱动或系统文件中存在未使用参数/函数，通常不是当前 I²C 功能失败的直接原因，但可整理。
+Delay_ms conflicting types / undefined symbol
+Device/sys.c 的 SysTick Delay_ms(u16) 与根目录 delay.c 的循环 Delay_ms(u32) 可能产生原型冲突或链接重复；工程应统一只保留一套实现。
+multiple main / duplicate symbol
+main.c、IIC_Master.c、IIC_Slave.c 都可能定义 main；一个 Target 只能编译其中一个。
+7.4 Scatter 与内存布局风险
+CJ6300.sct 中的分区比工程属性页声明更细。源码注释说明该 scatter 是为了在 bootloader / app、安全数据、耗材数据之间分区。主要区域如下：
+区域
+起始地址
+长度
+用途
+LR_IROM1 / ER_IROM1
+0x00000000
+0x00020000
+主程序区。
+RW_IRAM1
+0x20000000
+0x00010000
+普通 RW/ZI RAM。
+RW_IRAM2
+0x2001F800
+0x00000800
+SRAM_CODE 特殊 RAM 代码区。
+LR_SEC_ZONE / ER_SEC_DATA
+0x00030000
+0x00000800
+安全数据专用区。
+LR_INK_ZONE / ER_INK_DATA
+0x00030800
+0x0000F800
+耗材数据专用区。
+风险：不要为了普通 GPIO/I²C 调试随意改 CJ6300.sct。安全数据区和耗材数据区可能承载密钥或业务数据；改动前必须确认 secure boot、Flash 布局和量产数据结构。
+8. 63300材料压缩包：完整安全固件项目背景
+63300材料(6).rar 共列出 865 个成员。其价值不仅是多一份 GPIO/I²C 驱动，而是包含三套 Secure Firmware 工程、密码算法实现、应用流程、Flash/boot 相关代码和《CY63300升级流程.docx》。后续做完整产品固件时，必须把这部分作为重要资料来源。
+8.1 三套工程与目录
+工程目录
+定位（按工程命名）
+主要内容
+CY63300_SecureFw_cs_common_chip
+common_chip 版本
+CMSIS、COMMON、DEVICE、DRIVER_LIB、DEBUG/OSR、SECURITY、USER、LCD 硬件支持、Keil 工程及输出文件。
+CY63300_SecureFw_cs_master
+master 版本
+同一芯片底层驱动体系，包含主控/认证/存储/测试相关 main 源文件和安全算法库。
+CY63300_SecureFw_cs_secu_chip
+secu_chip 版本
+安全芯片侧工程，包含本地测试、测试 main、证书/SM2/SM4 等相关应用代码。
+三个工程中可以看到重复的 CMSIS、DEVICE 和 DRIVER_LIB 结构。此前对 GPIO 源码进行比较时，三个版本的 GPIO 驱动实现相同；但这不代表三个工程的 main、业务协议、密钥材料或安全策略完全相同。移植时必须比较具体文件，不要只因为驱动同名就覆盖整个工程。
+压缩包中可见的目录模块包括：CMSIS（内核支持）、COMMON（公共系统/基础代码）、DEVICE（器件头文件、启动和系统文件）、DRIVER_LIB（外设驱动）、DEBUG/OSR（密码算法 HAL、算法库、算法测试）、HARDWARE（例如 LCD）、SECURITY（设备业务与安全流程）、USER（Keil 工程、main、bootloader、对象文件和产物）。
+8.2 安全升级系统角色与信任边界
+压缩包内《CY63300升级流程.docx》（文档日期 2026-08-06）描述的系统由厂内信任域、升级设备和客户现场组成。系统角色包括 CJ_CA、CJ_SIGN、主控、加密芯片和耗材芯片。证书认证与升级包签名是两条不同的信任链：cert_dev 用于确认加密芯片设备身份；pub_SIGN 验证升级载荷来源与完整性；pub_common 白名单用于限制允许接入的耗材密钥组。
+角色 / 材料
+职责
+CJ_CA / priv_CA / pub_CA
+设备身份根信任。priv_CA 只在受控离线签发环境使用；pub_CA 固化在需要验证 cert_dev 的主控或芯片中。
+CJ_SIGN / priv_SIGN / pub_SIGN
+升级数据签名体系。priv_SIGN 离线签名升级载荷；pub_SIGN 固化在耗材芯片，用于验证升级包签名。
+主控 priv_host / pub_host
+与加密芯片建立第一段 SM2 会话密钥 K_hd；主控还负责屏幕交互、版本/型号选择、证书验证、数据发送和结果查询。
+加密芯片 priv_dev / pub_dev / UID_dev / cert_dev
+安全芯片身份材料。priv_dev 由安全芯片保护，pub_dev 与 UID_dev 进入证书；承担设备身份响应和两段密钥协商相关工作。
+加密芯片 pub_common 白名单
+限制可升级耗材的公钥集合；收到耗材 pub_common 后先比对白名单，不匹配则拒绝后续密钥协商。
+耗材 priv_common / pub_common
+耗材芯片密钥组，用于与加密芯片建立第二段 SM2 会话密钥 K_dc。
+K_hd / K_dc
+分别保护主控—加密芯片、加密芯片—耗材芯片两个通信段的单次会话密钥；不是长期存储密钥。
+8.3 升级包结构与两段传输流程
+步骤
+流程说明
+1. 厂内初始化
+CJ_CA 生成 CA 密钥；为加密芯片生成/配置 priv_dev、pub_dev、UID_dev，签发 cert_dev；写入允许升级的 pub_common 白名单。
+2. 主控准备
+主控固化 pub_CA，准备 priv_host/pub_host，导入经审核的 inkdata 升级包。
+3. 升级包格式
+升级包固定 10,000 字节：前 9,936 字节为有效载荷，末尾 64 字节为 CJ_SIGN 用 priv_SIGN 生成的 SM2 签名。
+4. 设备身份认证
+主控通过 SPI 获取 cert_dev，验证证书字段和签名；生成 256 位随机挑战 R_chal 并发送给加密芯片。
+5. 随机挑战应答
+加密芯片使用 priv_dev 对 R_chal 与 UID_dev 绑定后的消息签名；主控用 cert_dev 中 pub_dev 验签，防止只重放静态证书。
+6. 第一段协商 K_hd
+主控与加密芯片交换临时公钥并进行 SM2 密钥协商/确认，得到 128 位 SM4 会话密钥 K_hd。
+7. 主控到加密芯片
+主控使用 K_hd 对 10,000 字节 inkdata 做 SM4 加密，经 Cmd_Store 分段发送；加密芯片使用 K_hd 解密。
+8. 耗材公钥白名单
+加密芯片从耗材获取 pub_common，与本地白名单比对；不匹配时中止。
+9. 第二段协商 K_dc
+加密芯片与耗材芯片交换临时公钥并执行 SM2 密钥协商/确认，得到 128 位 SM4 会话密钥 K_dc。
+10. 加密芯片到耗材
+加密芯片使用 K_dc 对 inkdata 再次 SM4 加密，经 SPI 分段发送；耗材芯片解密并检查长度/状态。
+11. 耗材验签
+耗材用内置 pub_SIGN 验证前 9,936 字节对应的 64 字节 SM2 签名；验签失败不得擦除或写入业务数据区。
+12. 写入与回读
+验签成功后，耗材擦除原业务数据区，写入前 9,936 字节，并逐字节回读比较；末尾 64 字节签名不写入业务数据区。
+13. 结果回传
+耗材结果 → 加密芯片 → 主控 → 串口屏，形成两级状态回传。只有写入并回读一致才报告成功。
+8.4 安全资料中的风险与限制
+设备证书静态重放本身可能通过静态验签，因此还需要随机挑战与 priv_dev 签名来证明当前设备持有对应私钥。
+升级包签名保护载荷来源和完整性；SM4 会话密钥保护传输机密性，两者作用不同，不能相互替代。
+《CY63300升级流程.docx》写明当前合法升级包允许再次使用；若要禁止固件降级或升级包重放，需要增加版本策略/证书验证等机制，不能假定签名自动实现防回滚。
+耗材 priv_common 泄露会影响对应密钥组，应从升级设备白名单撤销对应 pub_common 并切换密钥组。
+资料指出：如果业务数据区和 CJmodel 密钥同时被攻破，仍存在原始明文泄露的残余风险。
+当前项目边界：上述内容来自 63300材料中的升级流程文档和工程结构，是完整产品安全架构背景；本聊天已实测通过的只是两颗芯片之间的 I²C 测试字节收发，并未证明证书、SM2、SM4、SPI 升级和 Flash 写入流程已经在当前测试板上完整运行。
+9. 后续代码修改必须遵守的源码事实
+9.1 GPIO 驱动行为
+GPIO_Init() 修改 PUPD、OSOD、DRIVE、SPEED、DIR；它不设置 AF_DG，也不修改 CS。
+GPIO_AlternateFunction() 才会按每个 Pin 的 3-bit 字段写 AF_DG（数字功能）或 AF_ANA（模拟功能）。
+GPIO_WriteBits()、GPIO_SetBits()、GPIO_ResetBits()、GPIO_ToggleBits() 最终操作 ODR。用户要求 LED2 代码直接用 GPIO 寄存器时，可直接操作 GPIOA->ODR，但必须确认 DIR 和 AF_DG。
+GPIO_Pin_0=0x01、GPIO_Pin_1=0x02、GPIO_Pin_2=0x04、GPIO_Pin_3=0x08、GPIO_Pin_4=0x10、GPIO_Pin_5=0x20。每组 GPIO 有 6 个引脚。
+GPIO_Mode_Out_PP=0x1、GPIO_Mode_Out_OD=0x3、GPIO_Mode_Out_OS=0x5、GPIO_Mode_IN_FLOATING=0、GPIO_Mode_IPU=0x10、GPIO_Mode_IPD=0x8。
+9.2 I²C 驱动 API 边界
+API
+用途 / 注意
+I2C_MasterInit()
+初始化 Master；内部开启 I2C_PCLK，配置分频、MCTR、HOLD、MD_CTR、MODE。
+I2C_SlaveInit()
+初始化 Slave；内部开启 I2C_PCLK，设置 ADDR、HOLD、MD_CTR、SCTR、MODE。
+I2C_SetAddr(0x50)
+设置 7-bit 地址；本工程 Master / Slave 两端地址保持 0x50。
+I2C_Cmd(ENABLE)
+使能 I²C 外设。
+I2C_WrByte(data)
+将一个字节写入 TX FIFO；驱动会等待 FIFO 非满。
+I2C_RdByte()
+从 RX FIFO 读一个字节。
+I2C_GetFIFOStat(I2C_FIFO_TX_NUM/RX_NUM)
+返回 TX_NUM / RX_NUM 数量。
+I2C_GetRawIntStat()
+读取 RAW 中断状态；可能是瞬态。
+I2C_IntClr()
+清除中断状态。
+I2C_GenerateStop()
+发送 STOP；当前 Master 时序修正的关键 API。
+I2C_GenerateStart()
+当前头文件没有该 API 声明；不要调用。
+I2C_Master_Send()
+当前头文件没有该 API 声明；工程中的单字节 helper 是 I2C_Master_SendByte()。
+10. 当前未解决问题与推荐推进顺序
+优先级
+工作项
+完成标准
+P0
+独立验证 PA3/LED2 GPIO 输出，不依赖 I²C。
+在不接收 I²C 数据的情况下，LED2 能按慢速 GPIO 高低电平翻转；Watch 中 DIR/AF_DG/ODR 同步符合预期。
+P0
+核对 LED2 的原理图网络和极性。
+确认 LED2 真实连接的 CY63300 PAD/网络名、串联电阻和有效电平，不再靠注释猜测。
+P1
+把 PA3 控制重新接回 Slave RX 分支。
+0xA5 / 0x5A 分别触发相反 LED 状态；g_i2c_rx_count 持续增加且 LED 可见变化。
+P1
+整理 Master / Slave 完整源文件。
+去除无关 PAD0/PAD1 配置；保留 PAD8/PAD9 AF3；保留正确 STOP 时序；一个 Target 只编译一个 main。
+P2
+锁定可复现的工程版本。
+源码、编译 AXF、下载固件和 Watch 截图对应同一次 Build；记录实际 CLK_DIV0/1 值。
+P3
+从 63300材料中选取后续安全升级功能。
+先确定当前板上的芯片角色、SPI/通信链路和密钥烧录方案，再逐步集成证书、SM2、SM4 和耗材写入流程。
+推荐推进原则：先冻结已经通过的 I²C 基线，不要为了 LED2 问题改 Master/Slave 通信状态机；先让 PA3 单独翻转，再把 GPIO 动作接回收到 0xA5/0x5A 的分支。若独立 GPIO 翻转失败，排查范围在 GPIO/PAD/板级网络；若独立翻转成功而 RX 分支失败，排查范围才回到命令分支、代码覆盖或状态映射。
+11. 常用 Watch 表达式清单
+表达式
+用途 / 期望观察
+*(unsigned int *)0x4002180C
+SYSCTRL PCLK_EN；GPIO/I²C 时钟位。此前观察 0x21。
+*(unsigned int *)0x40000004
+GPIOA DIR；PA3 输出时 bit3 应为 1。
+*(unsigned int *)0x40000000
+GPIOA ODR；PA3 控制看 bit3（0x08）。
+(*(unsigned int *)0x40000068 >> 9) & 7
+GPIOA AF_DG 中 PAD3/PA3 的 AF 字段；按设计表应为 4。
+*(unsigned int *)0x40000104
+GPIOB DIR；PB2/PB3 对应 PAD8/PAD9。
+*(unsigned int *)0x40000158
+GPIOB OSOD；检查 PB2/PB3 开漏配置。
+*(unsigned int *)0x4000015C
+GPIOB PUPD；检查 PB2/PB3 上拉/下拉配置。
+*(unsigned int *)0x40000168
+GPIOB AF_DG；PB2/PB3 对应 AF3 字段。
+*(unsigned int *)0x40002800
+I²C MD_CTR。
+*(unsigned int *)0x4000280C
+I²C FIFO_SR；TX_NUM/RX_NUM 和 empty/full。
+*(unsigned int *)0x40002820
+I²C MODE；1=Master，0=Slave。
+*(unsigned int *)0x40002824
+I²C ADDR；本工程使用 0x50。
+*(unsigned int *)0x40002828
+I²C MCTR；Master STOP_MODE / STOP 控制。
+*(unsigned int *)0x4000283C
+I²C SR；I2CM_WORK / I2CM_DATA / I2CS_WORK。
+*(unsigned int *)0x40002858
+I²C RISR；STOP/NACK/ARBI/A_ERR 等 RAW 状态。
+软件变量建议：Master 观察 g_i2c_tx_count、g_i2c_tx_data、g_i2c_last_result、g_i2c_timeout_count、g_i2c_nack_count、g_master_stage、g_master_seen_work、g_master_seen_data、g_master_txnum_max、g_master_txnum_last、g_master_sr_final、g_master_fifo_final、g_master_risr_final。Slave 观察 g_i2c_rx_count、g_i2c_rx_data、g_i2c_slave_sr、g_i2c_slave_fifo_sr、g_i2c_slave_risr、g_i2c_stop_count、g_i2c_nack_count、g_i2c_error_count、g_led2_state。
+12. 聊天问题时间线（便于后续接手）
+阶段
+用户现象 / 需求
+排查结果 / 当前结论
+GPIO 初始阶段
+PA0 输出寄存器写入正确，但 PAD0 没有预期输出。
+发现只初始化 GPIO 方向和 ODR 不够；PAD0 GPIOA0 需要 AF5。
+CS 寄存器讨论
+询问 Gpio_cs_type / GPIOx->CS。
+确认 CS 是输入 buffer CMOS/Schmitt 类型，不是软件控制选择位。
+I²C 接线约束
+Master PAD8/9 与 Slave PAD8/9 在 PCB 直接相连。
+最终固定两端都使用 PAD8/PAD9，即 PB2/PB3 AF3。
+Slave 空转
+Slave 初始化后所有条件不满足，RX_COUNT 不增长。
+当时 RX FIFO 为空；先检查 Master 发送是否真正完成。
+Master 超时
+Master last_result 出现 0xFFFFFFFE，stage 出现 E3/E6；SR 有 0x03，TX_NUM 已归零。
+STOP_MODE=SCL_L 下错误等待 DATA 清零；应 TX_NUM=0 后先发 STOP。
+Master 修正
+按新时序再次运行。
+Master last_result 曾变为 0，tx_count 增长，事务完成。
+Slave 接收成功
+Slave rx_count 从 0 变 1，再到 9；rx_data 为 A5/5A。
+用户确认可以反复接收 A5 和 5A，连续通信成立。
+字符问号
+Watch 显示 0xA5 '?'。
+是调试器把字节同时按字符显示，0xA5 不可打印；不是额外字节。
+LED2 联动
+希望接收变化反映到实体 LED2，不只看 Debug。
+改用 GPIO 直接操作 PA3 ODR；用户反馈实体 LED2 仍一直亮。
+当前阶段
+要求把本聊天遇到的问题整理成项目记忆。
+当前核心待办是 LED2 GPIO/板级映射和极性；I²C 连续收发不再作为主要问题。
+13. 已纠正的误区与后续不要重复的做法
+不要把 GPIO_Init() 当作自动完成 PAD MUX 的函数；AF_DG 需要单独设置。
+不要把 Gpio_cs_type / CS 解释为 Software mode 控制位；它是输入缓冲器类型。
+不要用输出模式下 IDR 的读数证明 PAD 的实际电压。
+不要在 STOP_MODE=SCL_L 时等 I2CM_DATA 清零后才 GenerateStop；正确顺序是 TX_NUM=0 后先 STOP。
+不要把 FIFO_SR=0x05 误判为 Slave 没有收到数据；它可能只是 RX FIFO 已被软件读空。
+不要仅凭 RISR 暂停后的 0 值否认此前发生过 STOP 或数据事务；RAW 位可能是瞬态。
+不要把 Watch 中 0xA5 后面的问号解释为额外数据；这是字符列显示。
+不要将 0x50 地址随意左移成 0xA0；当前驱动调用和两端配置均使用 0x50。
+不要调用当前 SDK 中不存在的 I2C_GenerateStart() 或 I2C_Master_Send()。
+不要把“连续收发成功”直接等同于“LED2 控制成功”；这是两个不同验证层。
+不要因为代码注释写 LED2 就认定 PA3 网络与实体 LED2 一定相连；必须核对板级网络。
+不要建议用户使用万用表；应通过寄存器 Watch、独立 GPIO 翻转和现有原理图推进。
+14. 后续查源码的优先入口
+文件 / 路径
+优先查看内容
+CY63300/Chip.uvprojx
+Target 配置、IncludeInBuild、Include Path、Device、CPU。
+CY63300/main.c
+GPIO 单脚测试；注意其中 PAD0 AF6 与设计文档 AF5 的冲突。
+CY63300/IIC_Master.c
+Master GPIO、I²C 初始化、单字节发送状态机、STOP 时序、连续 A5/5A。
+CY63300/IIC_Slave.c
+Slave GPIO、I²C 初始化、RX FIFO 轮询、PA3/LED2 控制。
+CY63300/Device/cj32l01xx.h
+GPIO/I²C 结构体、寄存器偏移、基地址、位定义。
+CY63300/Device_lib/inc/cj32l01xx_gpio.h
+GPIO Pin、Mode、Drive、Speed、函数声明。
+CY63300/Device_lib/src/cj32l01xx_gpio.c
+GPIO_Init、GPIO_WriteBits、GPIO_AlternateFunction 的真实寄存器写法。
+CY63300/Device_lib/inc/cj32l01xx_i2c.h
+I²C 配置结构、状态位、FIFO/中断枚举、API 声明。
+CY63300/Device_lib/src/cj32l01xx_i2c.c
+MasterInit、SlaveInit、FIFO 读写、GenerateStop 的实现。
+CY63300/CJ6300.sct
+程序区、RAM 区、安全数据区、耗材数据区。
+63300材料/cod/CY63300_SecureFw_cs_*/
+三套安全固件工程的 DEVICE、DRIVER_LIB、SECURITY、USER。
+63300材料/CY63300升级流程.docx
+系统角色、证书、随机挑战、K_hd/K_dc、SM4、升级包验签和写入流程。
+15. 新对话接续时可直接使用的项目摘要
+我们正在调试 CY63300 双芯片 I²C Master/Slave。PCB 已将 Master PAD8/PAD9 直接连到 Slave PAD8/PAD9，因此两端必须使用 PAD8/PAD9：PAD8=GPIOB2/SCL，PAD9=GPIOB3/SDA，数字 AF3。I²C 地址两端均为 0x50。连续通信已验证：Master 反复发送 0xA5、0x5A，Slave 的 g_i2c_rx_count 持续增加，g_i2c_rx_data 在两值间变化。Master 的关键修正是 STOP_MODE=SCL_L 时，TX_NUM=0 后立即 I2C_GenerateStop()，不要先等待 I2CM_DATA 清零；随后等待 I2CM_WORK=0。
+当前唯一主要未解决问题是 LED2：Slave 收到数据后，代码直接操作 GPIOA->ODR bit3（PA3/PAD3，AF4），假设 0xA5 拉低点亮、0x5A 拉高熄灭，但实体 LED2 仍一直亮。用户没有万用表，不能建议用万用表；也不希望重新做连通性测试。下一步应先独立慢速翻转 PA3，并在 Watch 同时确认 GPIOA DIR bit3=1、AF_DG[11:9]=4、ODR bit3 翻转，再核对原理图中 LED2 的真实网络和有效电平。
+源码注意：当前 CY63300.zip 的 Keil Target 1 默认 main.c=不编译、IIC_Master.c=不编译、IIC_Slave.c=编译；切换 Master/Slave 时只允许一个 main() 参与构建。当前 SDK 没有 I2C_GenerateStart() 和 I2C_Master_Send() 这两个 API。GPIO_Init() 不设置 AF_DG；GPIO_AlternateFunction() 才设置复用。GPIOx->CS 是输入 buffer CMOS/Schmitt 类型，不是 Software mode。
+更大的产品背景：63300材料(6).rar 含 cs_common_chip、cs_master、cs_secu_chip 三套安全固件工程和《CY63300升级流程.docx》。完整升级架构包含 CJ_CA/cert_dev 设备认证、256-bit 随机挑战、SM2 两段密钥协商得到 K_hd/K_dc、SM4 分段加密、pub_common 白名单、耗材端 pub_SIGN 验签、9,936 字节载荷写入和 64 字节签名校验、Flash 写入回读以及结果回传。该完整安全升级流程是后续产品功能背景，不等于当前 I²C 测试已实现。
+记忆保存说明：本文件是可下载、可在后续新对话重新上传的外部项目记忆。当前 ChatGPT 账号的 Memory 功能处于关闭状态，因此不能把这些内容直接写入账号长期记忆；如希望启用跨会话记忆，可在 Settings → Personalization → Memory 中开启。

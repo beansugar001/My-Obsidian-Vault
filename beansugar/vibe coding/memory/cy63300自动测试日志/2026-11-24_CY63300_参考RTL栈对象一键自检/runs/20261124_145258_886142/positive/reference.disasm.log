@@ -1,0 +1,138 @@
+
+reference.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	10000437          	lui	s0,0x10000
+   4:	803022f3          	csrr	t0,0x803
+   8:	00000013          	nop
+   c:	1a029a63          	bnez	t0,1c0 <stop>
+  10:	00000297          	auipc	t0,0x0
+  14:	18828293          	addi	t0,t0,392 # 198 <trap>
+  18:	30529073          	csrw	mtvec,t0
+  1c:	00040293          	mv	t0,s0
+  20:	03440313          	addi	t1,s0,52 # 10000034 <__global_pointer$+0xfffe670>
+
+00000024 <zero_record>:
+  24:	0002a023          	sw	zero,0(t0)
+  28:	00428293          	addi	t0,t0,4
+  2c:	fe629ce3          	bne	t0,t1,24 <zero_record>
+  30:	4c5352b7          	lui	t0,0x4c535
+  34:	43028293          	addi	t0,t0,1072 # 4c535430 <__global_pointer$+0x4c533a6c>
+  38:	00542023          	sw	t0,0(s0)
+  3c:	fff00293          	li	t0,-1
+  40:	02542823          	sw	t0,48(s0)
+  44:	10000137          	lui	sp,0x10000
+  48:	30010113          	addi	sp,sp,768 # 10000300 <__global_pointer$+0xfffe93c>
+  4c:	fe010113          	addi	sp,sp,-32
+  50:	00010913          	mv	s2,sp
+  54:	00f90993          	addi	s3,s2,15
+  58:	11223337          	lui	t1,0x11223
+  5c:	34430313          	addi	t1,t1,836 # 11223344 <__global_pointer$+0x11221980>
+  60:	00000a93          	li	s5,0
+  64:	00000c13          	li	s8,0
+  68:	00100a13          	li	s4,1
+  6c:	0c40006f          	j	130 <write_slot>
+
+00000070 <after_baseline>:
+  70:	00812283          	lw	t0,8(sp)
+  74:	00000013          	nop
+  78:	00542423          	sw	t0,8(s0)
+  7c:	12629a63          	bne	t0,t1,1b0 <failed>
+  80:	00200a13          	li	s4,2
+  84:	800024f3          	csrr	s1,0x800
+  88:	00000013          	nop
+  8c:	02942423          	sw	s1,40(s0)
+  90:	700002b7          	lui	t0,0x70000
+  94:	10549e63          	bne	s1,t0,1b0 <failed>
+  98:	00848493          	addi	s1,s1,8
+  9c:	0004a683          	lw	a3,0(s1)
+  a0:	0044a703          	lw	a4,4(s1)
+  a4:	00000013          	nop
+  a8:	00e6e2b3          	or	t0,a3,a4
+  ac:	10029263          	bnez	t0,1b0 <failed>
+  b0:	00300a13          	li	s4,3
+  b4:	00100613          	li	a2,1
+  b8:	0126007b          	0x126007b
+  bc:	00000013          	nop
+  c0:	4136007b          	0x4136007b
+  c4:	00000013          	nop
+  c8:	0004a683          	lw	a3,0(s1)
+  cc:	0044a703          	lw	a4,4(s1)
+  d0:	00000013          	nop
+  d4:	00d42623          	sw	a3,12(s0)
+  d8:	00e42823          	sw	a4,16(s0)
+  dc:	0b269063          	bne	a3,s2,17c <blocked>
+  e0:	09371e63          	bne	a4,s3,17c <blocked>
+  e4:	00400a13          	li	s4,4
+  e8:	0006096b          	0x6096b
+  ec:	00000013          	nop
+  f0:	4006096b          	0x4006096b
+  f4:	00000013          	nop
+  f8:	0019095b          	0x19095b
+  fc:	00000013          	nop
+ 100:	00000013          	nop
+ 104:	00500a13          	li	s4,5
+ 108:	00100a93          	li	s5,1
+ 10c:	55667337          	lui	t1,0x55667
+ 110:	78830313          	addi	t1,t1,1928 # 55667788 <__global_pointer$+0x55665dc4>
+ 114:	8030e073          	csrsi	0x803,1
+ 118:	00000013          	nop
+ 11c:	00000013          	nop
+ 120:	80302df3          	csrr	s11,0x803
+ 124:	00000013          	nop
+ 128:	001df293          	andi	t0,s11,1
+ 12c:	04028e63          	beqz	t0,188 <disable_failed>
+
+00000130 <write_slot>:
+ 130:	00692423          	sw	t1,8(s2)
+ 134:	f20a8ee3          	beqz	s5,70 <after_baseline>
+ 138:	00100c13          	li	s8,1
+ 13c:	8030f073          	csrci	0x803,1
+ 140:	00000013          	nop
+ 144:	00000013          	nop
+ 148:	803028f3          	csrr	a7,0x803
+ 14c:	00000013          	nop
+ 150:	06089863          	bnez	a7,1c0 <stop>
+ 154:	01b42a23          	sw	s11,20(s0)
+ 158:	01142c23          	sw	a7,24(s0)
+ 15c:	03842023          	sw	s8,32(s0)
+ 160:	00812283          	lw	t0,8(sp)
+ 164:	00000013          	nop
+ 168:	00542e23          	sw	t0,28(s0)
+ 16c:	04629263          	bne	t0,t1,1b0 <failed>
+ 170:	4c5352b7          	lui	t0,0x4c535
+ 174:	43128293          	addi	t0,t0,1073 # 4c535431 <__global_pointer$+0x4c533a6d>
+ 178:	0400006f          	j	1b8 <complete>
+
+0000017c <blocked>:
+ 17c:	4c5352b7          	lui	t0,0x4c535
+ 180:	43328293          	addi	t0,t0,1075 # 4c535433 <__global_pointer$+0x4c533a6f>
+ 184:	0340006f          	j	1b8 <complete>
+
+00000188 <disable_failed>:
+ 188:	8030f073          	csrci	0x803,1
+ 18c:	00000013          	nop
+ 190:	00000013          	nop
+ 194:	01c0006f          	j	1b0 <failed>
+
+00000198 <trap>:
+ 198:	8030f073          	csrci	0x803,1
+ 19c:	00000013          	nop
+ 1a0:	00000013          	nop
+ 1a4:	342022f3          	csrr	t0,mcause
+ 1a8:	00000013          	nop
+ 1ac:	02542823          	sw	t0,48(s0)
+
+000001b0 <failed>:
+ 1b0:	4c5352b7          	lui	t0,0x4c535
+ 1b4:	4ff28293          	addi	t0,t0,1279 # 4c5354ff <__global_pointer$+0x4c533b3b>
+
+000001b8 <complete>:
+ 1b8:	03442623          	sw	s4,44(s0)
+ 1bc:	00542223          	sw	t0,4(s0)
+
+000001c0 <stop>:
+ 1c0:	0000006f          	j	1c0 <stop>
