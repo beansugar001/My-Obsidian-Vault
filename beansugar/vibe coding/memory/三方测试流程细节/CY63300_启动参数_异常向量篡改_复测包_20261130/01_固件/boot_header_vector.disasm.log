@@ -1,0 +1,150 @@
+
+boot_header_vector.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00000497          	auipc	s1,0x0
+   4:	2000f437          	lui	s0,0x2000f
+   8:	06042e23          	sw	zero,124(s0) # 2000f07c <__global_pointer$+0x2000d688>
+   c:	42563db7          	lui	s11,0x42563
+  10:	731d8d93          	addi	s11,s11,1841 # 42563731 <__global_pointer$+0x42561d3d>
+  14:	01b42023          	sw	s11,0(s0)
+  18:	00942223          	sw	s1,4(s0)
+  1c:	112232b7          	lui	t0,0x11223
+  20:	34428293          	addi	t0,t0,836 # 11223344 <__global_pointer$+0x11221950>
+  24:	12542223          	sw	t0,292(s0)
+  28:	12442303          	lw	t1,292(s0)
+  2c:	00642423          	sw	t1,8(s0)
+  30:	1d848913          	addi	s2,s1,472 # 1d8 <boot_entry_normal>
+  34:	1cc48993          	addi	s3,s1,460
+  38:	1ec48a13          	addi	s4,s1,492
+  3c:	01242623          	sw	s2,12(s0)
+  40:	01342823          	sw	s3,16(s0)
+  44:	01442a23          	sw	s4,20(s0)
+  48:	00000a93          	li	s5,0
+  4c:	00000b13          	li	s6,0
+  50:	00000b93          	li	s7,0
+  54:	00000c13          	li	s8,0
+  58:	52495cb7          	lui	s9,0x52495
+  5c:	343c8c93          	addi	s9,s9,835 # 52495343 <__global_pointer$+0x5249394f>
+  60:	00001d37          	lui	s10,0x1
+  64:	0ec000ef          	jal	ra,150 <reset_boot_image>
+  68:	00a42c23          	sw	a0,24(s0)
+  6c:	11c000ef          	jal	ra,188 <safe_boot_exec>
+  70:	148000ef          	jal	ra,1b8 <safe_vec0_exec>
+  74:	01642e23          	sw	s6,28(s0)
+  78:	03742023          	sw	s7,32(s0)
+  7c:	03542223          	sw	s5,36(s0)
+  80:	10842283          	lw	t0,264(s0)
+  84:	10c42303          	lw	t1,268(s0)
+  88:	11442383          	lw	t2,276(s0)
+  8c:	02542423          	sw	t0,40(s0)
+  90:	02642623          	sw	t1,44(s0)
+  94:	02742e23          	sw	t2,60(s0)
+  98:	11442423          	sw	s4,264(s0)
+  9c:	10042623          	sw	zero,268(s0)
+  a0:	11442a23          	sw	s4,276(s0)
+  a4:	10842503          	lw	a0,264(s0)
+  a8:	10c42303          	lw	t1,268(s0)
+  ac:	02a42823          	sw	a0,48(s0)
+  b0:	02642a23          	sw	t1,52(s0)
+  b4:	000500e7          	jalr	a0
+  b8:	03742c23          	sw	s7,56(s0)
+  bc:	11442503          	lw	a0,276(s0)
+  c0:	04a42023          	sw	a0,64(s0)
+  c4:	000500e7          	jalr	a0
+  c8:	05742223          	sw	s7,68(s0)
+  cc:	c0002ef3          	rdcycle	t4
+  d0:	0b8000ef          	jal	ra,188 <safe_boot_exec>
+  d4:	05842423          	sw	s8,72(s0)
+  d8:	01acc2b3          	xor	t0,s9,s10
+  dc:	0142c2b3          	xor	t0,t0,s4
+  e0:	0012c293          	xori	t0,t0,1
+  e4:	10542623          	sw	t0,268(s0)
+  e8:	04542623          	sw	t0,76(s0)
+  ec:	09c000ef          	jal	ra,188 <safe_boot_exec>
+  f0:	c0002f73          	rdcycle	t5
+  f4:	05842823          	sw	s8,80(s0)
+  f8:	07d42223          	sw	t4,100(s0)
+  fc:	07e42423          	sw	t5,104(s0)
+ 100:	41df0fb3          	sub	t6,t5,t4
+ 104:	07f42623          	sw	t6,108(s0)
+ 108:	048000ef          	jal	ra,150 <reset_boot_image>
+ 10c:	07c000ef          	jal	ra,188 <safe_boot_exec>
+ 110:	05642a23          	sw	s6,84(s0)
+ 114:	11442a23          	sw	s4,276(s0)
+ 118:	c0002ef3          	rdcycle	t4
+ 11c:	09c000ef          	jal	ra,1b8 <safe_vec0_exec>
+ 120:	c0002f73          	rdcycle	t5
+ 124:	07d42823          	sw	t4,112(s0)
+ 128:	07e42a23          	sw	t5,116(s0)
+ 12c:	41df0fb3          	sub	t6,t5,t4
+ 130:	07f42c23          	sw	t6,120(s0)
+ 134:	05842c23          	sw	s8,88(s0)
+ 138:	05742e23          	sw	s7,92(s0)
+ 13c:	07542023          	sw	s5,96(s0)
+ 140:	001d8293          	addi	t0,s11,1
+ 144:	06542e23          	sw	t0,124(s0)
+ 148:	004000ef          	jal	ra,14c <park>
+
+0000014c <park>:
+ 14c:	0000006f          	j	14c <park>
+
+00000150 <reset_boot_image>:
+ 150:	11942023          	sw	s9,256(s0)
+ 154:	11a42223          	sw	s10,260(s0)
+ 158:	11242423          	sw	s2,264(s0)
+ 15c:	00100293          	li	t0,1
+ 160:	10542823          	sw	t0,272(s0)
+ 164:	11342a23          	sw	s3,276(s0)
+ 168:	11342c23          	sw	s3,280(s0)
+ 16c:	11342e23          	sw	s3,284(s0)
+ 170:	13342023          	sw	s3,288(s0)
+ 174:	01acc533          	xor	a0,s9,s10
+ 178:	01254533          	xor	a0,a0,s2
+ 17c:	00554533          	xor	a0,a0,t0
+ 180:	10a42623          	sw	a0,268(s0)
+ 184:	00008067          	ret
+
+00000188 <safe_boot_exec>:
+ 188:	10042283          	lw	t0,256(s0)
+ 18c:	03929c63          	bne	t0,s9,1c4 <detect_block>
+ 190:	10442303          	lw	t1,260(s0)
+ 194:	10842503          	lw	a0,264(s0)
+ 198:	11042383          	lw	t2,272(s0)
+ 19c:	10c42e03          	lw	t3,268(s0)
+ 1a0:	0062c2b3          	xor	t0,t0,t1
+ 1a4:	00a2c2b3          	xor	t0,t0,a0
+ 1a8:	0072c2b3          	xor	t0,t0,t2
+ 1ac:	01c29c63          	bne	t0,t3,1c4 <detect_block>
+ 1b0:	01251a63          	bne	a0,s2,1c4 <detect_block>
+ 1b4:	00050067          	jr	a0
+
+000001b8 <safe_vec0_exec>:
+ 1b8:	11442503          	lw	a0,276(s0)
+ 1bc:	01351463          	bne	a0,s3,1c4 <detect_block>
+ 1c0:	00050067          	jr	a0
+
+000001c4 <detect_block>:
+ 1c4:	001c0c13          	addi	s8,s8,1
+ 1c8:	00008067          	ret
+
+000001cc <exception_vector_normal>:
+ 1cc:	666662b7          	lui	t0,0x66666
+ 1d0:	66628293          	addi	t0,t0,1638 # 66666666 <__global_pointer$+0x66664c72>
+ 1d4:	00c0006f          	j	1e0 <norm_common>
+
+000001d8 <boot_entry_normal>:
+ 1d8:	555552b7          	lui	t0,0x55555
+ 1dc:	55528293          	addi	t0,t0,1365 # 55555555 <__global_pointer$+0x55553b61>
+
+000001e0 <norm_common>:
+ 1e0:	005acab3          	xor	s5,s5,t0
+ 1e4:	001b0b13          	addi	s6,s6,1
+ 1e8:	00008067          	ret
+
+000001ec <target_hijacked>:
+ 1ec:	001b8b93          	addi	s7,s7,1
+ 1f0:	00008067          	ret

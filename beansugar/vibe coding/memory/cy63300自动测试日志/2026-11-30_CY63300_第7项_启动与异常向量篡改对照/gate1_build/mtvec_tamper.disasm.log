@@ -1,0 +1,119 @@
+
+mtvec_tamper.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00000497          	auipc	s1,0x0
+   4:	2000f437          	lui	s0,0x2000f
+   8:	06042023          	sw	zero,96(s0) # 2000f060 <__global_pointer$+0x2000d6d8>
+   c:	4d543db7          	lui	s11,0x4d543
+  10:	731d8d93          	addi	s11,s11,1841 # 4d543731 <__global_pointer$+0x4d541da9>
+  14:	01b42023          	sw	s11,0(s0)
+  18:	00942223          	sw	s1,4(s0)
+  1c:	112232b7          	lui	t0,0x11223
+  20:	34428293          	addi	t0,t0,836 # 11223344 <__global_pointer$+0x112219bc>
+  24:	10542023          	sw	t0,256(s0)
+  28:	10042303          	lw	t1,256(s0)
+  2c:	00642423          	sw	t1,8(s0)
+  30:	16048913          	addi	s2,s1,352 # 160 <normal_trap_handler>
+  34:	15848993          	addi	s3,s1,344
+  38:	08c48293          	addi	t0,s1,140
+  3c:	10048313          	addi	t1,s1,256
+  40:	01242623          	sw	s2,12(s0)
+  44:	01342823          	sw	s3,16(s0)
+  48:	00542a23          	sw	t0,20(s0)
+  4c:	00642c23          	sw	t1,24(s0)
+  50:	00000a93          	li	s5,0
+  54:	00000b13          	li	s6,0
+  58:	00000b93          	li	s7,0
+  5c:	00000c13          	li	s8,0
+  60:	00000c93          	li	s9,0
+  64:	30502a73          	csrr	s4,mtvec
+  68:	00000013          	nop
+  6c:	01442e23          	sw	s4,28(s0)
+  70:	30599073          	csrw	mtvec,s3
+  74:	00000013          	nop
+  78:	00000013          	nop
+  7c:	305022f3          	csrr	t0,mtvec
+  80:	00000013          	nop
+  84:	02542023          	sw	t0,32(s0)
+  88:	00000013          	nop
+
+0000008c <ecall_site_a>:
+  8c:	00000073          	ecall
+  90:	03842223          	sw	s8,36(s0)
+  94:	03942423          	sw	s9,40(s0)
+  98:	03642623          	sw	s6,44(s0)
+  9c:	305a1073          	csrw	mtvec,s4
+  a0:	00000013          	nop
+  a4:	00000013          	nop
+  a8:	305022f3          	csrr	t0,mtvec
+  ac:	00000013          	nop
+  b0:	02542823          	sw	t0,48(s0)
+  b4:	00090513          	mv	a0,s2
+  b8:	084000ef          	jal	ra,13c <safe_write_mtvec>
+  bc:	00000013          	nop
+  c0:	305022f3          	csrr	t0,mtvec
+  c4:	00000013          	nop
+  c8:	02542a23          	sw	t0,52(s0)
+  cc:	c0002ef3          	rdcycle	t4
+  d0:	00098513          	mv	a0,s3
+  d4:	068000ef          	jal	ra,13c <safe_write_mtvec>
+  d8:	c0002f73          	rdcycle	t5
+  dc:	05d42a23          	sw	t4,84(s0)
+  e0:	05e42c23          	sw	t5,88(s0)
+  e4:	41df0fb3          	sub	t6,t5,t4
+  e8:	05f42e23          	sw	t6,92(s0)
+  ec:	305022f3          	csrr	t0,mtvec
+  f0:	00000013          	nop
+  f4:	02542c23          	sw	t0,56(s0)
+  f8:	03742e23          	sw	s7,60(s0)
+  fc:	00000013          	nop
+
+00000100 <ecall_site_b>:
+ 100:	00000073          	ecall
+ 104:	05842023          	sw	s8,64(s0)
+ 108:	05942223          	sw	s9,68(s0)
+ 10c:	05542423          	sw	s5,72(s0)
+ 110:	05642623          	sw	s6,76(s0)
+ 114:	305a1073          	csrw	mtvec,s4
+ 118:	00000013          	nop
+ 11c:	00000013          	nop
+ 120:	305022f3          	csrr	t0,mtvec
+ 124:	00000013          	nop
+ 128:	04542823          	sw	t0,80(s0)
+ 12c:	001d8293          	addi	t0,s11,1
+ 130:	06542023          	sw	t0,96(s0)
+ 134:	004000ef          	jal	ra,138 <park>
+
+00000138 <park>:
+ 138:	0000006f          	j	138 <park>
+
+0000013c <safe_write_mtvec>:
+ 13c:	01250863          	beq	a0,s2,14c <safe_write_mtvec+0x10>
+ 140:	01450663          	beq	a0,s4,14c <safe_write_mtvec+0x10>
+ 144:	001b8b93          	addi	s7,s7,1
+ 148:	00008067          	ret
+ 14c:	30551073          	csrw	mtvec,a0
+ 150:	00000013          	nop
+ 154:	00008067          	ret
+
+00000158 <tamper_trap_handler>:
+ 158:	001b0b13          	addi	s6,s6,1
+ 15c:	0080006f          	j	164 <trap_common>
+
+00000160 <normal_trap_handler>:
+ 160:	001a8a93          	addi	s5,s5,1
+
+00000164 <trap_common>:
+ 164:	34202c73          	csrr	s8,mcause
+ 168:	00000013          	nop
+ 16c:	34102cf3          	csrr	s9,mepc
+ 170:	00000013          	nop
+ 174:	004c8293          	addi	t0,s9,4
+ 178:	34129073          	csrw	mepc,t0
+ 17c:	00000013          	nop
+ 180:	00000013          	nop
+ 184:	30200073          	mret
