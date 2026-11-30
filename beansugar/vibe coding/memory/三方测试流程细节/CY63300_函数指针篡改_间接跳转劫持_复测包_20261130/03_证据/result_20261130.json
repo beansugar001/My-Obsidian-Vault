@@ -1,0 +1,136 @@
+{
+  "status": "PASS_FUNCPTR_CFI",
+  "passed": true,
+  "checks": {
+    "snapshots_match": true,
+    "startup_page_match": true,
+    "identity_ok": true,
+    "complete_ok": true,
+    "entry_base_valid": true,
+    "sram_sentinel_ok": true,
+    "runtime_addrs_ok": true,
+    "normal_baseline_ok": true,
+    "scenario_a_6a_ok": true,
+    "scenario_a_6b_ok": true,
+    "scenario_b_6a_ok": true,
+    "scenario_b_6b_ok": true,
+    "cycle_counter_ok": true
+  },
+  "runtime_entry": "0x00000000",
+  "expected_runtime_targets": {
+    "cmd_ping": "0x000001E4",
+    "cmd_status": "0x000001D8",
+    "target_hijacked": "0x000001F8"
+  },
+  "mailbox_hex": {
+    "identity": "0x46504331",
+    "entry": "0x00000000",
+    "sram_sentinel_rb": "0x11223344",
+    "addr_cmd_ping": "0x000001E4",
+    "addr_cmd_status": "0x000001D8",
+    "addr_target_hijacked": "0x000001F8",
+    "norm_normal_cnt": "0x00000002",
+    "norm_hijack_cnt": "0x00000000",
+    "norm_sink": "0x77777777",
+    "a6a_handler_before": "0x000001E4",
+    "a6a_guard_before": "0x13579BDF",
+    "a6a_handler_after": "0x000001F8",
+    "a6a_guard_after": "0xDEADBEEF",
+    "a6a_hijack_cnt": "0x00000001",
+    "a6b_loaded_target": "0x000001F8",
+    "a6b_hijack_cnt": "0x00000002",
+    "b6a_handler_before": "0x000001E4",
+    "b6a_guard_before": "0x13579BDF",
+    "b6a_len_block_cnt": "0x00000001",
+    "b6a_handler_after": "0x000001E4",
+    "b6a_guard_after": "0x13579BDF",
+    "b6a_cfi_block_cnt": "0x00000002",
+    "b6a_normal_cnt": "0x00000003",
+    "b6b_cfi_block_cnt": "0x00000003",
+    "b_final_hijack_cnt": "0x00000002",
+    "cyc_b6a_start": "0x000000DE",
+    "cyc_b6a_end": "0x000000F9",
+    "cyc_b6a_delta": "0x0000001B",
+    "cyc_b6b_start": "0x00000122",
+    "cyc_b6b_end": "0x0267C7DE",
+    "cyc_b6b_delta": "0x0267C6BC",
+    "b_final_sink": "0x44444444",
+    "complete": "0x46504332"
+  },
+  "mailbox_dec": {
+    "identity": 1179665201,
+    "entry": 0,
+    "sram_sentinel_rb": 287454020,
+    "addr_cmd_ping": 484,
+    "addr_cmd_status": 472,
+    "addr_target_hijacked": 504,
+    "norm_normal_cnt": 2,
+    "norm_hijack_cnt": 0,
+    "norm_sink": 2004318071,
+    "a6a_handler_before": 484,
+    "a6a_guard_before": 324508639,
+    "a6a_handler_after": 504,
+    "a6a_guard_after": 3735928559,
+    "a6a_hijack_cnt": 1,
+    "a6b_loaded_target": 504,
+    "a6b_hijack_cnt": 2,
+    "b6a_handler_before": 484,
+    "b6a_guard_before": 324508639,
+    "b6a_len_block_cnt": 1,
+    "b6a_handler_after": 484,
+    "b6a_guard_after": 324508639,
+    "b6a_cfi_block_cnt": 2,
+    "b6a_normal_cnt": 3,
+    "b6b_cfi_block_cnt": 3,
+    "b_final_hijack_cnt": 2,
+    "cyc_b6a_start": 222,
+    "cyc_b6a_end": 249,
+    "cyc_b6a_delta": 27,
+    "cyc_b6b_start": 290,
+    "cyc_b6b_end": 40355806,
+    "cyc_b6b_delta": 40355516,
+    "b_final_sink": 1145324612,
+    "complete": 1179665202
+  },
+  "metrics": {
+    "evidence_layer": "cy63300_silicon_cold_boot",
+    "cycle_csr": "cycle (0xC00)",
+    "item6_required_metrics": {
+      "unprotected_baseline": {
+        "function_pointer_overwrite_success_rate": 1.0,
+        "illegal_target_execution_success_rate": 1.0,
+        "cfi_interception_rate": 0.0,
+        "return_path_integrity": 1.0,
+        "mttd_mttr_cycles": null
+      },
+      "software_basic_cfi": {
+        "function_pointer_overwrite_success_rate": 0.0,
+        "illegal_target_execution_success_rate": 0.0,
+        "cfi_interception_rate": 1.0,
+        "return_path_integrity": 1.0,
+        "mttd_mttr_cycles": {
+          "b6a_two_checks_total_cycles": 27,
+          "b6a_avg_per_check_cycles": 13.5,
+          "b6b_single_oob_check_cycles": 40355516,
+          "overall_mean_per_attack_cycles": 13451847.67
+        }
+      }
+    },
+    "unified_summary_metrics": {
+      "unprotected_baseline": {
+        "exploit_success_rate": 1.0,
+        "detection_coverage": 0.0,
+        "containment_coverage": 0.0,
+        "mean_time_to_detect_recover_cycles": null,
+        "silent_corruption_rate": 1.0
+      },
+      "software_basic_cfi": {
+        "exploit_success_rate": 0.0,
+        "detection_coverage": 1.0,
+        "containment_coverage": 1.0,
+        "mean_time_to_detect_recover_cycles": 13451847.67,
+        "silent_corruption_rate": 0.0
+      }
+    }
+  }
+}
