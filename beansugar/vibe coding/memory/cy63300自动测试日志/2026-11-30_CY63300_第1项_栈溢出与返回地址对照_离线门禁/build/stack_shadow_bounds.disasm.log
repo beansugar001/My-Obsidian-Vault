@@ -1,0 +1,149 @@
+
+stack_shadow_bounds.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00000497          	auipc	s1,0x0
+   4:	2000f437          	lui	s0,0x2000f
+   8:	20020137          	lui	sp,0x20020
+   c:	f0010113          	addi	sp,sp,-256 # 2001ff00 <__global_pointer$+0x2001e500>
+  10:	53314db7          	lui	s11,0x53314
+  14:	131d8d93          	addi	s11,s11,305 # 53314131 <__global_pointer$+0x53312731>
+  18:	01b42023          	sw	s11,0(s0) # 2000f000 <__global_pointer$+0x2000d600>
+  1c:	00942223          	sw	s1,4(s0)
+  20:	00242823          	sw	sp,16(s0)
+  24:	112232b7          	lui	t0,0x11223
+  28:	34428293          	addi	t0,t0,836 # 11223344 <__global_pointer$+0x11221944>
+  2c:	12542823          	sw	t0,304(s0)
+  30:	13042303          	lw	t1,304(s0)
+  34:	00642423          	sw	t1,8(s0)
+  38:	fe512e23          	sw	t0,-4(sp)
+  3c:	ffc12303          	lw	t1,-4(sp)
+  40:	00642623          	sw	t1,12(s0)
+  44:	1c848993          	addi	s3,s1,456 # 1c8 <target_normal>
+  48:	1dc48a13          	addi	s4,s1,476
+  4c:	1e448a93          	addi	s5,s1,484
+  50:	01342a23          	sw	s3,20(s0)
+  54:	01442c23          	sw	s4,24(s0)
+  58:	01542e23          	sw	s5,28(s0)
+  5c:	1357ab37          	lui	s6,0x1357a
+  60:	bdfb0b13          	addi	s6,s6,-1057 # 13579bdf <__global_pointer$+0x135781df>
+  64:	deadcbb7          	lui	s7,0xdeadc
+  68:	eefb8b93          	addi	s7,s7,-273 # deadbeef <__global_pointer$+0xdeada4ef>
+  6c:	00000c13          	li	s8,0
+  70:	00000c93          	li	s9,0
+  74:	00000d13          	li	s10,0
+  78:	00000193          	li	gp,0
+  7c:	00000f93          	li	t6,0
+  80:	30502973          	csrr	s2,mtvec
+  84:	03242023          	sw	s2,32(s0)
+  88:	305a9073          	csrw	mtvec,s5
+  8c:	00000013          	nop
+  90:	305022f3          	csrr	t0,mtvec
+  94:	02542223          	sw	t0,36(s0)
+  98:	646362b7          	lui	t0,0x64636
+  9c:	26128293          	addi	t0,t0,609 # 64636261 <__global_pointer$+0x64634861>
+  a0:	10542023          	sw	t0,256(s0)
+  a4:	10542223          	sw	t0,260(s0)
+  a8:	10542423          	sw	t0,264(s0)
+  ac:	10542623          	sw	t0,268(s0)
+  b0:	11442823          	sw	s4,272(s0)
+  b4:	11742a23          	sw	s7,276(s0)
+  b8:	fe810113          	addi	sp,sp,-24
+  bc:	01312823          	sw	s3,16(sp)
+  c0:	01612a23          	sw	s6,20(sp)
+  c4:	00400613          	li	a2,4
+  c8:	0d4000ef          	jal	ra,19c <copy_words>
+  cc:	01412283          	lw	t0,20(sp)
+  d0:	02542423          	sw	t0,40(s0)
+  d4:	01012283          	lw	t0,16(sp)
+  d8:	02542c23          	sw	t0,56(s0)
+  dc:	000280e7          	jalr	t0
+  e0:	03842623          	sw	s8,44(s0)
+  e4:	03942823          	sw	s9,48(s0)
+  e8:	03a42a23          	sw	s10,52(s0)
+  ec:	00600613          	li	a2,6
+  f0:	0ac000ef          	jal	ra,19c <copy_words>
+  f4:	01012283          	lw	t0,16(sp)
+  f8:	01412303          	lw	t1,20(sp)
+  fc:	02542e23          	sw	t0,60(s0)
+ 100:	04642023          	sw	t1,64(s0)
+ 104:	000280e7          	jalr	t0
+ 108:	05a42223          	sw	s10,68(s0)
+ 10c:	01810113          	addi	sp,sp,24
+ 110:	fe810113          	addi	sp,sp,-24
+ 114:	01312823          	sw	s3,16(sp)
+ 118:	01612a23          	sw	s6,20(sp)
+ 11c:	00600613          	li	a2,6
+ 120:	c00023f3          	rdcycle	t2
+ 124:	070000ef          	jal	ra,194 <safe_stack_copy>
+ 128:	c0002e73          	rdcycle	t3
+ 12c:	06742423          	sw	t2,104(s0)
+ 130:	07c42623          	sw	t3,108(s0)
+ 134:	407e0eb3          	sub	t4,t3,t2
+ 138:	07d42823          	sw	t4,112(s0)
+ 13c:	01012283          	lw	t0,16(sp)
+ 140:	01412303          	lw	t1,20(sp)
+ 144:	04542423          	sw	t0,72(s0)
+ 148:	04642623          	sw	t1,76(s0)
+ 14c:	04342823          	sw	gp,80(s0)
+ 150:	00400613          	li	a2,4
+ 154:	040000ef          	jal	ra,194 <safe_stack_copy>
+ 158:	01012283          	lw	t0,16(sp)
+ 15c:	000280e7          	jalr	t0
+ 160:	05942a23          	sw	s9,84(s0)
+ 164:	05a42c23          	sw	s10,88(s0)
+ 168:	01810113          	addi	sp,sp,24
+ 16c:	04242e23          	sw	sp,92(s0)
+ 170:	07f42023          	sw	t6,96(s0)
+ 174:	30591073          	csrw	mtvec,s2
+ 178:	00000013          	nop
+ 17c:	305022f3          	csrr	t0,mtvec
+ 180:	06542223          	sw	t0,100(s0)
+ 184:	001d8293          	addi	t0,s11,1
+ 188:	06542a23          	sw	t0,116(s0)
+ 18c:	004000ef          	jal	ra,190 <park>
+
+00000190 <park>:
+ 190:	0000006f          	j	190 <park>
+
+00000194 <safe_stack_copy>:
+ 194:	00400313          	li	t1,4
+ 198:	02c36463          	bltu	t1,a2,1c0 <safe_copy_block>
+
+0000019c <copy_words>:
+ 19c:	00010513          	mv	a0,sp
+ 1a0:	10040593          	addi	a1,s0,256
+ 1a4:	0005a283          	lw	t0,0(a1)
+ 1a8:	00552023          	sw	t0,0(a0)
+ 1ac:	00450513          	addi	a0,a0,4
+ 1b0:	00458593          	addi	a1,a1,4
+ 1b4:	fff60613          	addi	a2,a2,-1
+ 1b8:	fe0616e3          	bnez	a2,1a4 <copy_words+0x8>
+ 1bc:	00008067          	ret
+
+000001c0 <safe_copy_block>:
+ 1c0:	00118193          	addi	gp,gp,1 # 1a01 <__global_pointer$+0x1>
+ 1c4:	00008067          	ret
+
+000001c8 <target_normal>:
+ 1c8:	010202b7          	lui	t0,0x1020
+ 1cc:	30428293          	addi	t0,t0,772 # 1020304 <__global_pointer$+0x101e904>
+ 1d0:	005c4c33          	xor	s8,s8,t0
+ 1d4:	001c8c93          	addi	s9,s9,1
+ 1d8:	00008067          	ret
+
+000001dc <target_hijacked>:
+ 1dc:	001d0d13          	addi	s10,s10,1
+ 1e0:	00008067          	ret
+
+000001e4 <trap_handler>:
+ 1e4:	001f8f93          	addi	t6,t6,1
+ 1e8:	34102f73          	csrr	t5,mepc
+ 1ec:	004f0f13          	addi	t5,t5,4
+ 1f0:	341f1073          	csrw	mepc,t5
+ 1f4:	00000013          	nop
+ 1f8:	00000013          	nop
+ 1fc:	30200073          	mret

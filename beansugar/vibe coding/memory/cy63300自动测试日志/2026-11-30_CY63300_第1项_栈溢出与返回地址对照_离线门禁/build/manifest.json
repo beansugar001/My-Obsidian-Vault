@@ -1,0 +1,140 @@
+{
+  "item": "CY63300_item1_stack_overflow",
+  "layout_strategy": "dual_single_page (2 x <=512 B: stack_shadow_bounds.S + stack_real_ra_canary.S)",
+  "scope": "gate1_offline_only; dual-RTL verified with 128 KiB SRAM (sp=0x2001FF00); jal ra, park verified; no board access",
+  "testbench_sha256": "36812b05332cea8637630070748897f3d7f6bc637b9c22f3779837933e808194",
+  "runner_sha256": "0c295b8e0be826472bb49ac76edcffb6ee1e298e9acae3b1b53cd4a3bb03022b",
+  "cycle_csr": "cycle (0xC00)",
+  "rtl_tinyriscv_master": "D:\\project\\tools\\tinyriscv-master\\rtl",
+  "rtl_repo_fanglongrui": "D:\\project\\RISCV-63300\\三方测试\\Repo_Fanglongrui\\rtl",
+  "rtl_repo_fanglongrui_commit": "189fff578a44b61a328af08e32e60ac890b19a91",
+  "repo_fanglongrui_default_hw_stack_trap_observed": false,
+  "simulation": "PASS",
+  "images": {
+    "shadow": {
+      "stem": "stack_shadow_bounds",
+      "source": "stack_shadow_bounds.S",
+      "candidate_name": "candidate_stack_shadow_bounds.bin",
+      "code_bytes": 512,
+      "instruction_count": 128,
+      "page_bytes": 512,
+      "page_sha256": "5a1f8de4aebad47997a47210e5f8f98927b6ac9137faadd7aaa378ba757e0f3d",
+      "binary_sha256": "5a1f8de4aebad47997a47210e5f8f98927b6ac9137faadd7aaa378ba757e0f3d",
+      "source_sha256": "b7f903de771dde9dc362acc7c4ff25b29bb6a55b9fa2f6802233a81bbd0fc126",
+      "forbidden_subword_count": 0,
+      "first_instruction_hex": "97040000",
+      "jal_ra_park_guard": {
+        "addr": "0x18C",
+        "word": "0x004000EF",
+        "park_addr": "0x190",
+        "park_word": "0x0000006F",
+        "verified": true
+      },
+      "labels": {
+        "_start": 0,
+        "target_normal": 456,
+        "target_hijacked": 476,
+        "trap_handler": 484,
+        "park": 400
+      },
+      "auipc_relocation_checks": {
+        "0x00000000": {
+          "target_normal": "0x000001C8",
+          "target_hijacked": "0x000001DC",
+          "trap_handler": "0x000001E4"
+        },
+        "0x00080000": {
+          "target_normal": "0x000801C8",
+          "target_hijacked": "0x000801DC",
+          "trap_handler": "0x000801E4"
+        },
+        "0x00100000": {
+          "target_normal": "0x001001C8",
+          "target_hijacked": "0x001001DC",
+          "trap_handler": "0x001001E4"
+        }
+      },
+      "dual_rtl_functional_equal": true,
+      "dual_rtl_ra_equals_park": true,
+      "cycle_comparison": {
+        "cyc_b1a_start": {
+          "tinyriscv_master": 178,
+          "repo_fanglongrui": 178,
+          "equal": true
+        },
+        "cyc_b1a_end": {
+          "tinyriscv_master": 190,
+          "repo_fanglongrui": 190,
+          "equal": true
+        },
+        "cyc_b1a_delta": {
+          "tinyriscv_master": 12,
+          "repo_fanglongrui": 12,
+          "equal": true
+        }
+      }
+    },
+    "canary": {
+      "stem": "stack_real_ra_canary",
+      "source": "stack_real_ra_canary.S",
+      "candidate_name": "candidate_stack_real_ra_canary.bin",
+      "code_bytes": 492,
+      "instruction_count": 123,
+      "page_bytes": 512,
+      "page_sha256": "1e56ec2fb2dbbb69460fd204ce9b8571fb55610591a2210784eaa7afd93fb4f1",
+      "binary_sha256": "83a6f163509f92643969a567ec99498f22d3768b76953ab15ab3109063965ab1",
+      "source_sha256": "3bc841ee59455f8b6852af5859f484fa235f811a940357209a66e7bb568d704b",
+      "forbidden_subword_count": 0,
+      "first_instruction_hex": "97040000",
+      "jal_ra_park_guard": {
+        "addr": "0x10C",
+        "word": "0x004000EF",
+        "park_addr": "0x110",
+        "park_word": "0x0000006F",
+        "verified": true
+      },
+      "labels": {
+        "_start": 0,
+        "after_normal_callee": 180,
+        "after_vuln_callee": 200,
+        "after_safe_callee": 212,
+        "target_hijacked_ret": 456,
+        "trap_handler": 464,
+        "park": 272
+      },
+      "auipc_relocation_checks": {
+        "0x00000000": {
+          "target_hijacked_ret": "0x000001C8",
+          "trap_handler": "0x000001D0"
+        },
+        "0x00080000": {
+          "target_hijacked_ret": "0x000801C8",
+          "trap_handler": "0x000801D0"
+        },
+        "0x00100000": {
+          "target_hijacked_ret": "0x001001C8",
+          "trap_handler": "0x001001D0"
+        }
+      },
+      "dual_rtl_functional_equal": true,
+      "dual_rtl_ra_equals_park": true,
+      "cycle_comparison": {
+        "cyc_b1b_start": {
+          "tinyriscv_master": 241,
+          "repo_fanglongrui": 241,
+          "equal": true
+        },
+        "cyc_b1b_end": {
+          "tinyriscv_master": 253,
+          "repo_fanglongrui": 253,
+          "equal": true
+        },
+        "cyc_b1b_delta": {
+          "tinyriscv_master": 12,
+          "repo_fanglongrui": 12,
+          "equal": true
+        }
+      }
+    }
+  }
+}
