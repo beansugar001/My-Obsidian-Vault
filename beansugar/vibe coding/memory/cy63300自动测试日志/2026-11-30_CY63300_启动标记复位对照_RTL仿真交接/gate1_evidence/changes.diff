@@ -1,0 +1,92 @@
+--- boot_marker.S.before
++++ boot_marker.S
+@@ -4,7 +4,7 @@
+ .option norelax
+ 
+ #ifndef BOOT_DELAY
+-#define BOOT_DELAY 0x1000000
++#define BOOT_DELAY 0x40000
+ #endif
+ 
+ #define MAILBOX 0x2000f000
+--- run_boot_marker.py.before
++++ run_boot_marker.py
+@@ -2,10 +2,13 @@
+ 
+ import argparse
+ from datetime import datetime
++import json
++import ntpath
+ import os
+ from pathlib import Path
+ import re
+ import struct
++import subprocess
+ import sys
+ 
+ sys.dont_write_bytecode = True
+@@ -17,6 +20,53 @@
+ 
+ cold.ROOT = HERE / "board_runs"
+ SIM_RTL = Path("D:/project/tools/tinyriscv-master/rtl")
++
++
++def require_probe_idle(allow_stm32_capture=False):
++    query = (
++        "[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); "
++        "@(Get-CimInstance Win32_Process -ErrorAction Stop | "
++        "Where-Object { $_.Name -match '(?i)openocd|pyocd|probe-rs|gdb' } | "
++        "Select-Object ProcessId,Name,ExecutablePath,CommandLine) | ConvertTo-Json -Compress"
++    )
++    try:
++        result = subprocess.run(
++            ["powershell", "-NoProfile", "-Command", query],
++            capture_output=True, text=True, encoding="utf-8", check=True, timeout=20,
++        )
++        processes = json.loads(result.stdout.strip() or "[]")
++    except (OSError, subprocess.SubprocessError, ValueError) as error:
++        raise RuntimeError("Cannot verify debug process ownership") from error
++    if isinstance(processes, dict):
++        processes = [processes]
++    if not isinstance(processes, list):
++        raise RuntimeError("Unexpected debug process snapshot")
++    print("PROBE_PROCESS_SNAPSHOT=" + json.dumps(processes, ensure_ascii=True), flush=True)
++    expected = ntpath.normcase(ntpath.normpath(
++        "D:/project/tools/xpack-openocd-0.12.0-7/bin/openocd.exe"
++    ))
++    for process in processes:
++        if not isinstance(process, dict):
++            raise RuntimeError("Invalid debug process record")
++        name = (process.get("Name") or "").casefold()
++        executable = ntpath.normcase(ntpath.normpath(process.get("ExecutablePath") or ""))
++        command = (process.get("CommandLine") or "").replace("\\", "/").casefold()
++        forbidden = re.search(
++            r'cmsis[-_]dap|bbx_v76a_100k\.cfg|'
++            r'(?:^|[/\s{"])cy63300[^/\s}"]*\.(?:cfg|tcl)(?=[\s}"]|$)',
++            command,
++        )
++        stm32 = re.search(
++            r'(?:^|[/\s{"])stm32_boot_capture\.tcl(?=[\s}"]|$)|'
++            r'(?:^|[/\s"])stlink(?:-v2)?\.cfg(?=[\s}"]|$)',
++            command,
++        )
++        if (not allow_stm32_capture or name != "openocd.exe" or executable != expected
++                or not command or forbidden or not stm32):
++            raise RuntimeError(
++                f"Conflicting or unidentified debug process PID={process.get('ProcessId')} "
++                f"name={name} executable={executable}"
++            )
+ 
+ 
+ def build():
+@@ -132,8 +182,10 @@
+         if not (run / "program_verified.json").is_file() or not (run / "restore_pending.json").is_file():
+             raise RuntimeError("No verified marker image in this run")
+         if args.action == "no_reset_control":
++            require_probe_idle(allow_stm32_capture=True)
+             cold.board.run_ocd(run / "no_reset_control", 'echo "Q_NO_RESET_CONTROL"\necho "Q_DONE"')
+         elif args.action == "assert_srst":
++            require_probe_idle(allow_stm32_capture=True)
+             cold.board.run_ocd(run / "assert_srst", """
+     reset_config srst_only srst_nogate
+     echo "Q_SRST_REQUESTED"

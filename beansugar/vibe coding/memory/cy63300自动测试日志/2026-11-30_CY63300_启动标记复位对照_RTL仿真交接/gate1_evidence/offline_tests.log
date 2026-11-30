@@ -1,0 +1,39 @@
+test_both_parallel_branches_stop_before_launch (__main__.ProbeGuardTests) ... test_conflicts_rejected (__main__.ProbeGuardTests) ... ok
+test_empty_is_idle (__main__.ProbeGuardTests) ... ok
+test_known_stm32_collectors_allowed (__main__.ProbeGuardTests) ... ok
+test_serial_mode_rejects_known_stm32 (__main__.ProbeGuardTests) ... ok
+test_snapshot_errors_fail_closed (__main__.ProbeGuardTests) ... ok
+test_existing_negative_controls (__main__.TraceTests) ... ok
+test_invalid_capture_controls (__main__.TraceTests) ... ok
+test_invalid_cli_still_saves_result (__main__.TraceTests) ... ERROR
+test_no_reset_stays_high (__main__.TraceTests) ... ok
+test_short_delay_cold_manual_srst (__main__.TraceTests) ... ok
+
+======================================================================
+ERROR: test_both_parallel_branches_stop_before_launch (__main__.ProbeGuardTests) (action='no_reset_control')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\24796\Documents\组\CY63300_内存安全首轮\stack_registration_capture_20261124\ecall_baseline\boot_marker\round2_gate1_20261130_150048_359\test_round2_offline.py", line 93, in test_both_parallel_branches_stop_before_launch
+    with self.subTest(action=action), patch.object(sys, "argv", ["runner", action, "build", "run"]), +                 patch.object(marker, "verified", return_value=(bytes(512), 0x114)), +                 patch.object(marker.cold, "existing_run", return_value=(Path("run"), None, None, None)), +                 patch.object(Path, "is_file", return_value=True), +                 patch.object(marker, "require_probe_idle", side_effect=RuntimeError("conflict")) as guard, +                 patch.object(marker.cold.board, "run_ocd") as launch:
+TypeError: bad operand type for unary +: '_patch'
+
+======================================================================
+ERROR: test_both_parallel_branches_stop_before_launch (__main__.ProbeGuardTests) (action='assert_srst')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\24796\Documents\组\CY63300_内存安全首轮\stack_registration_capture_20261124\ecall_baseline\boot_marker\round2_gate1_20261130_150048_359\test_round2_offline.py", line 93, in test_both_parallel_branches_stop_before_launch
+    with self.subTest(action=action), patch.object(sys, "argv", ["runner", action, "build", "run"]), +                 patch.object(marker, "verified", return_value=(bytes(512), 0x114)), +                 patch.object(marker.cold, "existing_run", return_value=(Path("run"), None, None, None)), +                 patch.object(Path, "is_file", return_value=True), +                 patch.object(marker, "require_probe_idle", side_effect=RuntimeError("conflict")) as guard, +                 patch.object(marker.cold.board, "run_ocd") as launch:
+TypeError: bad operand type for unary +: '_patch'
+
+======================================================================
+ERROR: test_invalid_cli_still_saves_result (__main__.TraceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\24796\Documents\组\CY63300_内存安全首轮\stack_registration_capture_20261124\ecall_baseline\boot_marker\round2_gate1_20261130_150048_359\test_round2_offline.py", line 156, in test_invalid_cli_still_saves_result
+    with patch.object(sys, "argv", ["analyze", str(self.log), "cold"]), +             redirect_stdout(io.StringIO()), self.assertRaises(SystemExit) as stopped:
+TypeError: bad operand type for unary +: 'redirect_stdout'
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.112s
+
+FAILED (errors=3)
