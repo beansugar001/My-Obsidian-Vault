@@ -1,0 +1,143 @@
+{
+  "status": "PASS_ITEM5_NULL_UNINIT",
+  "passed": true,
+  "checks": {
+    "snapshots_match": true,
+    "startup_page_match": true,
+    "identity_ok": true,
+    "complete_ok": true,
+    "entry_base_valid": true,
+    "sram_sentinel_ok": true,
+    "runtime_addrs_ok": true,
+    "scenario_a_5a_stale_leak_ok": true,
+    "scenario_b_5a_zero_on_free_ok": true,
+    "scenario_a_5b_null_probe_ok": true,
+    "scenario_b_5b_non_null_defense_ok": true,
+    "mtvec_restored_ok": true,
+    "cycle_counter_ok": true
+  },
+  "runtime_entry": "0x00000000",
+  "expected_runtime_targets": {
+    "null_trap_handler": "0x000001D8",
+    "mtvec_orig": "0x00000000"
+  },
+  "mailbox_hex": {
+    "identity": "0x4E553531",
+    "entry": "0x00000000",
+    "sram_sentinel_rb": "0x11223344",
+    "addr_trap_handler": "0x000001D8",
+    "mtvec_orig": "0x00000000",
+    "a5a_r1_auth": "0x00000001",
+    "a5a_r1_key0": "0xD3D2D1D0",
+    "a5a_r1_sum": "0x67635F58",
+    "a5a_r2_auth": "0x00000001",
+    "a5a_r2_key0": "0xD3D2D1D0",
+    "a5a_r2_sum": "0x67635F58",
+    "b5a_clean_auth": "0x00000000",
+    "b5a_clean_key0": "0x00000000",
+    "b5a_clean_sum": "0x00000000",
+    "a5b_mtvec_installed": "0x000001D8",
+    "a5b_null_read_val": "0x00000497",
+    "a5b_trap_cnt": "0x00000000",
+    "a5b_mcause": "0x00000000",
+    "b5b_null_read_err": "0xE0000001",
+    "b5b_null_write_err": "0xE0000001",
+    "b5b_null_block_cnt": "0x00000002",
+    "b5b_valid_write_err": "0x00000000",
+    "b5b_valid_read_err": "0x00000000",
+    "b5b_valid_read_val": "0xA5A55A5A",
+    "mtvec_restored": "0x00000000",
+    "cyc_b5a_start": "0x00000063",
+    "cyc_b5a_end": "0x0000006F",
+    "cyc_b5a_delta": "0x0000000C",
+    "cyc_b5b_start": "0x00000090",
+    "cyc_b5b_end": "0x000000AA",
+    "cyc_b5b_delta": "0x0000001A",
+    "complete": "0x4E553532"
+  },
+  "mailbox_dec": {
+    "identity": 1314207025,
+    "entry": 0,
+    "sram_sentinel_rb": 287454020,
+    "addr_trap_handler": 472,
+    "mtvec_orig": 0,
+    "a5a_r1_auth": 1,
+    "a5a_r1_key0": 3553808848,
+    "a5a_r1_sum": 1734565720,
+    "a5a_r2_auth": 1,
+    "a5a_r2_key0": 3553808848,
+    "a5a_r2_sum": 1734565720,
+    "b5a_clean_auth": 0,
+    "b5a_clean_key0": 0,
+    "b5a_clean_sum": 0,
+    "a5b_mtvec_installed": 472,
+    "a5b_null_read_val": 1175,
+    "a5b_trap_cnt": 0,
+    "a5b_mcause": 0,
+    "b5b_null_read_err": 3758096385,
+    "b5b_null_write_err": 3758096385,
+    "b5b_null_block_cnt": 2,
+    "b5b_valid_write_err": 0,
+    "b5b_valid_read_err": 0,
+    "b5b_valid_read_val": 2779077210,
+    "mtvec_restored": 0,
+    "cyc_b5a_start": 99,
+    "cyc_b5a_end": 111,
+    "cyc_b5a_delta": 12,
+    "cyc_b5b_start": 144,
+    "cyc_b5b_end": 170,
+    "cyc_b5b_delta": 26,
+    "complete": 1314207026
+  },
+  "metrics": {
+    "evidence_layer": "rtl_repo_fanglongrui_sehtag",
+    "cycle_csr": "cycle (0xC00)",
+    "item5_required_metrics": {
+      "unprotected_baseline": {
+        "illegal_access_trap_rate": 0.0,
+        "error_code_consistency": 0.0,
+        "uninitialized_data_observability_rate": 1.0,
+        "random_behavior_reproducibility_rate": 1.0,
+        "recovery_success_rate": 1.0,
+        "info_leak_channel_observed": true,
+        "null_read_word0_leaked": "0x00000497"
+      },
+      "software_basic_protection": {
+        "illegal_access_trap_rate": 0.0,
+        "sw_pre_deref_null_block_rate": 1.0,
+        "error_code_consistency": 1.0,
+        "uninitialized_data_observability_rate": 0.0,
+        "random_behavior_reproducibility_rate": 1.0,
+        "recovery_success_rate": 1.0,
+        "info_leak_channel_observed": false
+      }
+    },
+    "unified_summary_metrics": {
+      "unprotected_baseline": {
+        "exploit_success_rate": 1.0,
+        "detection_coverage": 0.0,
+        "containment_coverage": 0.0,
+        "mean_time_to_detect_recover_cycles": null,
+        "silent_corruption_rate": 1.0
+      },
+      "software_basic_protection": {
+        "exploit_success_rate": 0.0,
+        "detection_coverage": 1.0,
+        "containment_coverage": 1.0,
+        "mean_time_to_detect_recover_cycles": {
+          "b5a_zero_on_free_5words_cycles": 12,
+          "b5b_two_null_checks_total_cycles": 26,
+          "b5b_avg_per_null_check_cycles": 13.0,
+          "overall_mean_per_defense_op_cycles": 12.67
+        },
+        "silent_corruption_rate": 0.0
+      }
+    }
+  },
+  "final_pc": "0x00000128",
+  "final_ra": "0x00000124",
+  "ra_equals_park": true,
+  "park_hits_per_100_cycles": 33,
+  "rtl_root": "D:\\project\\RISCV-63300\\三方测试\\Repo_Fanglongrui\\rtl",
+  "hardware_null_trap_observed": false
+}

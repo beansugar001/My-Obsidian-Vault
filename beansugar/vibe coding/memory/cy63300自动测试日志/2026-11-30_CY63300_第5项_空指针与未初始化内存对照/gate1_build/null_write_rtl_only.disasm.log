@@ -1,0 +1,59 @@
+
+null_write_rtl_only.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00000497          	auipc	s1,0x0
+   4:	2000f437          	lui	s0,0x2000f
+   8:	02042223          	sw	zero,36(s0) # 2000f024 <__global_pointer$+0x2000d764>
+   c:	4e573db7          	lui	s11,0x4e573
+  10:	531d8d93          	addi	s11,s11,1329 # 4e573531 <__global_pointer$+0x4e571c71>
+  14:	01b42023          	sw	s11,0(s0)
+  18:	00942223          	sw	s1,4(s0)
+  1c:	09848913          	addi	s2,s1,152 # 98 <trap_handler>
+  20:	00000b13          	li	s6,0
+  24:	00000b93          	li	s7,0
+  28:	30502a73          	csrr	s4,mtvec
+  2c:	00000013          	nop
+  30:	30591073          	csrw	mtvec,s2
+  34:	00000013          	nop
+  38:	00000013          	nop
+  3c:	00002283          	lw	t0,0(zero) # 0 <_start>
+  40:	00542423          	sw	t0,8(s0)
+  44:	a5a56337          	lui	t1,0xa5a56
+  48:	a5a30313          	addi	t1,t1,-1446 # a5a55a5a <__global_pointer$+0xa5a5419a>
+  4c:	00000013          	nop
+  50:	00602023          	sw	t1,0(zero) # 0 <_start>
+  54:	00000013          	nop
+  58:	00002383          	lw	t2,0(zero) # 0 <_start>
+  5c:	00742623          	sw	t2,12(s0)
+  60:	01642823          	sw	s6,16(s0)
+  64:	01742a23          	sw	s7,20(s0)
+  68:	01442c23          	sw	s4,24(s0)
+  6c:	305a1073          	csrw	mtvec,s4
+  70:	00000013          	nop
+  74:	00000013          	nop
+  78:	305022f3          	csrr	t0,mtvec
+  7c:	00000013          	nop
+  80:	00542e23          	sw	t0,28(s0)
+  84:	03242023          	sw	s2,32(s0)
+  88:	001d8293          	addi	t0,s11,1
+  8c:	02542223          	sw	t0,36(s0)
+  90:	004000ef          	jal	ra,94 <park>
+
+00000094 <park>:
+  94:	0000006f          	j	94 <park>
+
+00000098 <trap_handler>:
+  98:	001b0b13          	addi	s6,s6,1
+  9c:	34202bf3          	csrr	s7,mcause
+  a0:	00000013          	nop
+  a4:	341022f3          	csrr	t0,mepc
+  a8:	00000013          	nop
+  ac:	00428293          	addi	t0,t0,4
+  b0:	34129073          	csrw	mepc,t0
+  b4:	00000013          	nop
+  b8:	00000013          	nop
+  bc:	30200073          	mret

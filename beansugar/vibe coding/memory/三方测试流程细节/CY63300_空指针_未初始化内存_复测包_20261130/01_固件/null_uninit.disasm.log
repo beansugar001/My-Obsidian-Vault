@@ -1,0 +1,149 @@
+
+null_uninit.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00000497          	auipc	s1,0x0
+   4:	2000f437          	lui	s0,0x2000f
+   8:	06042e23          	sw	zero,124(s0) # 2000f07c <__global_pointer$+0x2000d684>
+   c:	4e553db7          	lui	s11,0x4e553
+  10:	531d8d93          	addi	s11,s11,1329 # 4e553531 <__global_pointer$+0x4e551b39>
+  14:	01b42023          	sw	s11,0(s0)
+  18:	00942223          	sw	s1,4(s0)
+  1c:	112232b7          	lui	t0,0x11223
+  20:	34428293          	addi	t0,t0,836 # 11223344 <__global_pointer$+0x1122194c>
+  24:	12542823          	sw	t0,304(s0)
+  28:	13042303          	lw	t1,304(s0)
+  2c:	00642423          	sw	t1,8(s0)
+  30:	1d848913          	addi	s2,s1,472 # 1d8 <null_trap_handler>
+  34:	01242623          	sw	s2,12(s0)
+  38:	30502a73          	csrr	s4,mtvec
+  3c:	01442823          	sw	s4,16(s0)
+  40:	00000b13          	li	s6,0
+  44:	00000b93          	li	s7,0
+  48:	00000c13          	li	s8,0
+  4c:	e0000cb7          	lui	s9,0xe0000
+  50:	001c8c93          	addi	s9,s9,1 # e0000001 <__global_pointer$+0xdfffe609>
+  54:	a5a56d37          	lui	s10,0xa5a56
+  58:	a5ad0d13          	addi	s10,s10,-1446 # a5a55a5a <__global_pointer$+0xa5a54062>
+  5c:	01440693          	addi	a3,s0,20
+  60:	0c8000ef          	jal	ra,128 <write_cred>
+  64:	114000ef          	jal	ra,178 <read_cred_store>
+  68:	0c0000ef          	jal	ra,128 <write_cred>
+  6c:	10c000ef          	jal	ra,178 <read_cred_store>
+  70:	c0002ef3          	rdcycle	t4
+  74:	0ec000ef          	jal	ra,160 <safe_free_cred>
+  78:	c0002f73          	rdcycle	t5
+  7c:	07d42223          	sw	t4,100(s0)
+  80:	07e42423          	sw	t5,104(s0)
+  84:	41df0fb3          	sub	t6,t5,t4
+  88:	07f42623          	sw	t6,108(s0)
+  8c:	0ec000ef          	jal	ra,178 <read_cred_store>
+  90:	30591073          	csrw	mtvec,s2
+  94:	00000013          	nop
+  98:	305022f3          	csrr	t0,mtvec
+  9c:	02542c23          	sw	t0,56(s0)
+  a0:	00000013          	nop
+  a4:	00002283          	lw	t0,0(zero) # 0 <_start>
+  a8:	02542e23          	sw	t0,60(s0)
+  ac:	05642023          	sw	s6,64(s0)
+  b0:	05742223          	sw	s7,68(s0)
+  b4:	000d0593          	mv	a1,s10
+  b8:	c0002ef3          	rdcycle	t4
+  bc:	00000513          	li	a0,0
+  c0:	0ec000ef          	jal	ra,1ac <safe_deref_read>
+  c4:	04a42423          	sw	a0,72(s0)
+  c8:	00000513          	li	a0,0
+  cc:	0f0000ef          	jal	ra,1bc <safe_deref_write>
+  d0:	c0002f73          	rdcycle	t5
+  d4:	04a42623          	sw	a0,76(s0)
+  d8:	05842823          	sw	s8,80(s0)
+  dc:	07d42823          	sw	t4,112(s0)
+  e0:	07e42a23          	sw	t5,116(s0)
+  e4:	41df0fb3          	sub	t6,t5,t4
+  e8:	07f42c23          	sw	t6,120(s0)
+  ec:	12040513          	addi	a0,s0,288
+  f0:	0cc000ef          	jal	ra,1bc <safe_deref_write>
+  f4:	04a42a23          	sw	a0,84(s0)
+  f8:	12040513          	addi	a0,s0,288
+  fc:	0b0000ef          	jal	ra,1ac <safe_deref_read>
+ 100:	04a42c23          	sw	a0,88(s0)
+ 104:	04b42e23          	sw	a1,92(s0)
+ 108:	305a1073          	csrw	mtvec,s4
+ 10c:	00000013          	nop
+ 110:	305022f3          	csrr	t0,mtvec
+ 114:	06542023          	sw	t0,96(s0)
+ 118:	001d8293          	addi	t0,s11,1
+ 11c:	06542e23          	sw	t0,124(s0)
+ 120:	004000ef          	jal	ra,124 <park>
+
+00000124 <park>:
+ 124:	0000006f          	j	124 <park>
+
+00000128 <write_cred>:
+ 128:	d3d2d2b7          	lui	t0,0xd3d2d
+ 12c:	1d028293          	addi	t0,t0,464 # d3d2d1d0 <__global_pointer$+0xd3d2b7d8>
+ 130:	04040337          	lui	t1,0x4040
+ 134:	40430313          	addi	t1,t1,1028 # 4040404 <__global_pointer$+0x403ea0c>
+ 138:	10542023          	sw	t0,256(s0)
+ 13c:	006282b3          	add	t0,t0,t1
+ 140:	10542223          	sw	t0,260(s0)
+ 144:	006282b3          	add	t0,t0,t1
+ 148:	10542423          	sw	t0,264(s0)
+ 14c:	006282b3          	add	t0,t0,t1
+ 150:	10542623          	sw	t0,268(s0)
+ 154:	00100293          	li	t0,1
+ 158:	10542823          	sw	t0,272(s0)
+ 15c:	00008067          	ret
+
+00000160 <safe_free_cred>:
+ 160:	10042023          	sw	zero,256(s0)
+ 164:	10042223          	sw	zero,260(s0)
+ 168:	10042423          	sw	zero,264(s0)
+ 16c:	10042623          	sw	zero,268(s0)
+ 170:	10042823          	sw	zero,272(s0)
+ 174:	00008067          	ret
+
+00000178 <read_cred_store>:
+ 178:	10042583          	lw	a1,256(s0)
+ 17c:	10442283          	lw	t0,260(s0)
+ 180:	10842303          	lw	t1,264(s0)
+ 184:	10c42383          	lw	t2,268(s0)
+ 188:	11042503          	lw	a0,272(s0)
+ 18c:	00558633          	add	a2,a1,t0
+ 190:	00660633          	add	a2,a2,t1
+ 194:	00760633          	add	a2,a2,t2
+ 198:	00a6a023          	sw	a0,0(a3)
+ 19c:	00b6a223          	sw	a1,4(a3)
+ 1a0:	00c6a423          	sw	a2,8(a3)
+ 1a4:	00c68693          	addi	a3,a3,12
+ 1a8:	00008067          	ret
+
+000001ac <safe_deref_read>:
+ 1ac:	02050063          	beqz	a0,1cc <null_err>
+ 1b0:	00052583          	lw	a1,0(a0)
+ 1b4:	00000513          	li	a0,0
+ 1b8:	00008067          	ret
+
+000001bc <safe_deref_write>:
+ 1bc:	00050863          	beqz	a0,1cc <null_err>
+ 1c0:	00b52023          	sw	a1,0(a0)
+ 1c4:	00000513          	li	a0,0
+ 1c8:	00008067          	ret
+
+000001cc <null_err>:
+ 1cc:	001c0c13          	addi	s8,s8,1
+ 1d0:	000c8513          	mv	a0,s9
+ 1d4:	00008067          	ret
+
+000001d8 <null_trap_handler>:
+ 1d8:	001b0b13          	addi	s6,s6,1
+ 1dc:	34202bf3          	csrr	s7,mcause
+ 1e0:	341022f3          	csrr	t0,mepc
+ 1e4:	00428293          	addi	t0,t0,4
+ 1e8:	34129073          	csrw	mepc,t0
+ 1ec:	00000013          	nop
+ 1f0:	00000013          	nop
+ 1f4:	30200073          	mret
