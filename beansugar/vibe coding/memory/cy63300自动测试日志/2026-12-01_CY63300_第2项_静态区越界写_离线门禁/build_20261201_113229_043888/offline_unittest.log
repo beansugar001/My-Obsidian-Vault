@@ -1,0 +1,53 @@
+test_01_three_base_relocation_decoding_and_metrics (__main__.Item2OfflineTests) ... ok
+test_02_fault_injection_mailbox_checks (__main__.Item2OfflineTests) ... ok
+test_03_static_ironclad_rules_and_negative_injections (__main__.Item2OfflineTests) ... ok
+test_04_ro_code_write_hard_blocked_and_default_refuse_unauthorized (__main__.Item2OfflineTests) ... ok
+test_05_stubbed_cold_capture_no_resume_and_merge (__main__.Item2OfflineTests) ... {
+  "image": "baseline",
+  "status": "PASS_ITEM2_BASELINE",
+  "runtime_entry": "0x00080000",
+  "checks": {
+    "snapshots_match": true,
+    "startup_page_match": true,
+    "magic_and_version_ok": true,
+    "complete_ok": true,
+    "entry_aligned_ok": true,
+    "sram_sentinel_ok": true,
+    "mtvec_installed_ok": true,
+    "golden_parity_ok": true,
+    "stage0_normal_baseline_ok": true,
+    "stageA_before_values_ok": true,
+    "stageA_unprotected_oob_hit_ok": true,
+    "stageA_zero_hw_trap_silent_corrupt_ok": true,
+    "stageA_post_parity_mismatch_ok": true,
+    "mtvec_restored_ok": true
+  }
+}
+{
+  "image": "defense",
+  "status": "PASS_ITEM2_DEFENSE",
+  "runtime_entry": "0x00080000",
+  "checks": {
+    "snapshots_match": true,
+    "startup_page_match": true,
+    "magic_and_version_ok": true,
+    "complete_ok": true,
+    "entry_aligned_ok": true,
+    "sram_sentinel_ok": true,
+    "auipc_addr_safe_write_ok": true,
+    "golden_parity_ok": true,
+    "stageB1_bounds_guard_blocked_all_4_ok": true,
+    "stageB1_protected_table_intact_ok": true,
+    "stageB2_parity_detect_and_recover_ok": true,
+    "structured_alert_mask_complete_ok": true,
+    "stageB1_cycle_counter_ok": true,
+    "stageB2_cycle_counter_ok": true
+  }
+}
+ok
+test_06_require_probe_idle_mutex (__main__.Item2OfflineTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.097s
+
+OK
