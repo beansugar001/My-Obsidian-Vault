@@ -1,0 +1,116 @@
+--- stack_real_ra_canary.S (Rev1 / 20261130_202412_363008)
++++ stack_real_ra_canary.S (Rev2 / 20261201_100306_790437)
+@@ -1,14 +1,19 @@
+-/* CY63300 Memory Safety Item 1 — Image 2 (<=512 B single page):
++/* CY63300 Memory Safety Item 1 — Image 2 (Rev2, <=512 B single page):
+  * 1b: Real callee active stack frame `saved_ra` overflow -> hardware `ret` control-flow hijack
+  *     vs Software stack canary + shadow return address epilogue defense.
+  *
++ * Rev2 hardening (pure offline Gate 1 re-verification):
++ *   1. Clear [29] complete slot at `_start` right after setting mailbox base `s0`.
++ *   2. Remove `tp (x4)` and `jr tp` completely; use callee-saved `s3` + standard `mv ra, s3; ret` (0x00008067).
++ *   3. Relocate `park_entry: jal ra, park` + 3x `0x0000006F` (`park`, `park+4`, `park+8`) to the very end
++ *      of the image after `trap_handler` so speculative fetches at park+4/park+8 cannot enter any function.
++ *
+  * Silicon redlines:
+- *   - RV32IM, .option norvc, .option norelax, <=512 B
++ *   - RV32IM, .option norvc, .option norelax, <=512 B (128 insts = 512 B)
+  *   - ZERO sub-word loads/stores (no sb/sh/lb/lh/lbu/lhu)
+  *   - 0x000: `auipc s1, 0` (3-base AUIPC relocation: 0x0 / 0x80000 / 0x100000)
+  *   - Real stack sp = 0x2001FF00, mailbox s0 = 0x2000F000 (30 words = 120 B)
+  *   - Physical mtvec trap counter installed & restored before exit
+- *   - Mandatory `jal ra, park` (0x004000EF) immediately before `park: j park` (0x0000006F)
+  */
+ 
+     .option norvc
+@@ -19,6 +24,7 @@
+ _start:
+     auipc s1, 0                     # 0x000: capture runtime entry base
+     lui   s0, 0x2000f               # mailbox base = 0x2000F000
++    sw    zero, 116(s0)             # clear [29] complete slot immediately on entry
+     lui   sp, 0x20020
+     addi  sp, sp, -256              # sp = 0x2001FF00 (matches V2C baseline)
+ 
+@@ -106,7 +112,7 @@
+     sw    t4, 112(s0)               # [28] cyc_b1b_delta
+ 
+     # ------------------------------------------------------------------
+-    # Restore mtvec, record sp_final / hw_trap_cnt / complete, jal ra, park
++    # Restore mtvec, record sp_final / hw_trap_cnt / complete, jump to tail park
+     # ------------------------------------------------------------------
+     sw    sp,  92(s0)               # [23] sp_final == 0x2001FF00
+     sw    t6,  96(s0)               # [24] hw_trap_cnt == 0
+@@ -116,14 +122,11 @@
+     sw    t0, 100(s0)               # [25] mtvec_restored == mtvec_orig
+     addi  t0, s11, 1                # complete = 0x53314232 ("S1B2")
+     sw    t0, 116(s0)               # [29] complete
+-    jal   ra, park                  # mandatory 0x004000EF guard
+-
+-park:
+-    j     park                      # 0x0000006F
++    j     park_entry
+ 
+ vuln_stack_callee:                  # a2=nwords (4 legal / 6 overflow), a3=log_ptr
+     addi  sp, sp, -24
+-    mv    tp, ra                    # backup safe return addr for hijacked handler
++    mv    s3, ra                    # backup safe return addr in s3 (no tp/x4)
+     sw    ra, 16(sp)                # real saved_ra on active stack
+     sw    s6, 20(sp)                # frame_cookie = MAGIC_OK
+     sw    ra, 0(a3)                 # log ra_before
+@@ -133,11 +136,11 @@
+     sw    ra, 4(a3)                 # log ra_after
+     sw    t1, 8(a3)                 # log cookie_after
+     addi  sp, sp, 24
+-    ret                             # REAL hardware `ret` (clean or hijacked!)
++    ret                             # REAL hardware `ret` (0x00008067)
+ 
+ safe_stack_callee:
+     addi  sp, sp, -24
+-    mv    tp, ra                    # shadow return address register
++    mv    s3, ra                    # shadow return address register (s3)
+     sw    ra, 16(sp)
+     sw    s6, 20(sp)
+     li    a2, 6                     # simulate bypass tampering 16(sp) & 20(sp)
+@@ -148,18 +151,18 @@
+     mv    t4, zero
+     beq   t0, s6, 1f
+     ori   t4, t4, 1                 # bit0: cookie mismatch
+-1:  beq   t1, tp, 2f
++1:  beq   t1, s3, 2f
+     ori   t4, t4, 2                 # bit1: shadow_ra mismatch
+ 2:  mv    ra, t1
+     beqz  t4, 3f
+     addi  gp, gp, 1                 # block_cnt++
+-    mv    ra, tp                    # recover safe shadow_ra before ret
++    mv    ra, s3                    # recover safe shadow_ra before ret
+ 3:  rdcycle t3                      # --- end timed epilogue defense ---
+     sw    t1, 72(s0)                # [18] b1b_ra_tampered == target_hijacked_ret
+     sw    t0, 76(s0)                # [19] b1b_cookie_tampered == 0xDEADBEEF
+     sw    t4, 80(s0)                # [20] b1b_detect_flags == 3
+     addi  sp, sp, 24
+-    ret                             # safely returns to after_safe_callee!
++    ret                             # standard `ret` (0x00008067) -> after_safe_callee
+ 
+ copy_words:                         # copies a2 words from (s0+0x100) -> sp
+     mv    a0, sp
+@@ -174,7 +177,8 @@
+ 
+ target_hijacked_ret:
+     addi  s10, s10, 1               # real_ra_hijack_cnt++
+-    jalr  zero, tp, 0               # safely return to after_vuln_callee
++    mv    ra, s3                    # restore safe return addr to x1/ra
++    ret                             # standard `ret` (0x00008067) -> after_vuln_callee
+ 
+     .balign 4
+ trap_handler:
+@@ -185,3 +189,10 @@
+     nop
+     nop
+     mret
++
++park_entry:
++    jal   ra, park                  # 0x004000EF: lock ra == park
++park:
++    j     .                         # 0x0000006F (j park)
++    j     .                         # 0x0000006F (pipeline speculative fetch pad +4)
++    j     .                         # 0x0000006F (pipeline speculative fetch pad +8)
