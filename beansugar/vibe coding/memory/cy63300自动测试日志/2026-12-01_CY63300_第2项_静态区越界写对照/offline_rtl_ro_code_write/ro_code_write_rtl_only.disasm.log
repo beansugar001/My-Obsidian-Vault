@@ -1,0 +1,97 @@
+
+ro_code_write_rtl_only.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00000497          	auipc	s1,0x0
+   4:	2000f437          	lui	s0,0x2000f
+   8:	02042e23          	sw	zero,60(s0) # 2000f03c <__global_pointer$+0x2000d6fc>
+   c:	524f32b7          	lui	t0,0x524f3
+  10:	23128293          	addi	t0,t0,561 # 524f3231 <__global_pointer$+0x524f18f1>
+  14:	00542023          	sw	t0,0(s0)
+  18:	00942223          	sw	s1,4(s0)
+  1c:	10c48993          	addi	s3,s1,268 # 10c <ro_code_target>
+  20:	01342423          	sw	s3,8(s0)
+  24:	00000f93          	addi	t6,zero,0
+  28:	00000c93          	addi	s9,zero,0
+  2c:	00000b13          	addi	s6,zero,0
+  30:	30502973          	csrrs	s2,mtvec,zero
+  34:	03242a23          	sw	s2,52(s0)
+  38:	11048a13          	addi	s4,s1,272
+  3c:	305a1073          	csrrw	zero,mtvec,s4
+  40:	00000013          	addi	zero,zero,0
+  44:	0009a283          	lw	t0,0(s3)
+  48:	00542623          	sw	t0,12(s0)
+  4c:	bad0cab7          	lui	s5,0xbad0c
+  50:	0dea8a93          	addi	s5,s5,222 # bad0c0de <__global_pointer$+0xbad0a79e>
+  54:	0159a023          	sw	s5,0(s3)
+  58:	0009a303          	lw	t1,0(s3)
+  5c:	00642823          	sw	t1,16(s0)
+  60:	01f42a23          	sw	t6,20(s0)
+  64:	01942c23          	sw	s9,24(s0)
+  68:	005343b3          	xor	t2,t1,t0
+  6c:	007033b3          	sltu	t2,zero,t2
+  70:	000f9663          	bne	t6,zero,7c <_start+0x7c>
+  74:	00742e23          	sw	t2,28(s0)
+  78:	0080006f          	jal	zero,80 <_start+0x80>
+  7c:	00042e23          	sw	zero,28(s0)
+  80:	00098513          	addi	a0,s3,0
+  84:	135725b7          	lui	a1,0x13572
+  88:	46858593          	addi	a1,a1,1128 # 13572468 <__global_pointer$+0x13570b28>
+  8c:	04c000ef          	jal	ra,d8 <safe_sram_write>
+  90:	02a42023          	sw	a0,32(s0)
+  94:	03642223          	sw	s6,36(s0)
+  98:	0009a283          	lw	t0,0(s3)
+  9c:	02542423          	sw	t0,40(s0)
+  a0:	14040513          	addi	a0,s0,320
+  a4:	123455b7          	lui	a1,0x12345
+  a8:	67858593          	addi	a1,a1,1656 # 12345678 <__global_pointer$+0x12343d38>
+  ac:	02c000ef          	jal	ra,d8 <safe_sram_write>
+  b0:	02a42623          	sw	a0,44(s0)
+  b4:	14042283          	lw	t0,320(s0)
+  b8:	02542823          	sw	t0,48(s0)
+  bc:	30591073          	csrrw	zero,mtvec,s2
+  c0:	00000013          	addi	zero,zero,0
+  c4:	305022f3          	csrrs	t0,mtvec,zero
+  c8:	02542c23          	sw	t0,56(s0)
+  cc:	00100293          	addi	t0,zero,1
+  d0:	02542e23          	sw	t0,60(s0)
+  d4:	05c0006f          	jal	zero,130 <park_entry>
+
+000000d8 <safe_sram_write>:
+  d8:	00357293          	andi	t0,a0,3
+  dc:	02029063          	bne	t0,zero,fc <safe_sram_write+0x24>
+  e0:	20000337          	lui	t1,0x20000
+  e4:	00656c63          	bltu	a0,t1,fc <safe_sram_write+0x24>
+  e8:	20020337          	lui	t1,0x20020
+  ec:	00657863          	bgeu	a0,t1,fc <safe_sram_write+0x24>
+  f0:	00b52023          	sw	a1,0(a0)
+  f4:	00000513          	addi	a0,zero,0
+  f8:	00008067          	jalr	zero,0(ra)
+  fc:	001b0b13          	addi	s6,s6,1
+ 100:	e0020537          	lui	a0,0xe0020
+ 104:	00350513          	addi	a0,a0,3 # e0020003 <__global_pointer$+0xe001e6c3>
+ 108:	00008067          	jalr	zero,0(ra)
+
+0000010c <ro_code_target>:
+ 10c:	00000013          	addi	zero,zero,0
+
+00000110 <trap_probe>:
+ 110:	001f8f93          	addi	t6,t6,1
+ 114:	34202cf3          	csrrs	s9,mcause,zero
+ 118:	34102f73          	csrrs	t5,mepc,zero
+ 11c:	004f0f13          	addi	t5,t5,4
+ 120:	341f1073          	csrrw	zero,mepc,t5
+ 124:	00000013          	addi	zero,zero,0
+ 128:	00000013          	addi	zero,zero,0
+ 12c:	30200073          	mret
+
+00000130 <park_entry>:
+ 130:	004000ef          	jal	ra,134 <park>
+
+00000134 <park>:
+ 134:	0000006f          	jal	zero,134 <park>
+ 138:	0000006f          	jal	zero,138 <park+0x4>
+ 13c:	0000006f          	jal	zero,13c <park+0x8>
