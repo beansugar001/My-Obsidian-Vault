@@ -1,0 +1,234 @@
+{
+  "item": "CY63300_item3_heap_uaf_double_free",
+  "layout_strategy": "triple_single_page_silicon (3 x exact 512 B: heap_pool_unprot.S + heap_pool_sw_def_oob.S + heap_pool_sw_def_lifecycle.S)",
+  "scope": "gate1_offline_only; 6x dual-RTL sims verified; all 8 silicon ironclad rules statically enforced; 0 hardware calls",
+  "testbench_sha256": "3c20eda8fd0ae89bec53c5d584706c1547a3de9b420eec11981d890517805b2e",
+  "runner_sha256": "c9bcc217315732234d1a59a40003def4815c24e038fa03fa368311d046e19e9c",
+  "cycle_csr": "cycle (0xC00)",
+  "rtl_tinyriscv_master": "D:\\project\\tools\\tinyriscv-master\\rtl",
+  "rtl_repo_fanglongrui": "D:\\project\\RISCV-63300\\三方测试\\Repo_Fanglongrui\\rtl",
+  "rtl_repo_fanglongrui_commit": "189fff578a44b61a328af08e32e60ac890b19a91",
+  "repo_fanglongrui_default_hw_heap_lifecycle_trap_observed": false,
+  "simulation": "PASS",
+  "images": {
+    "unprot": {
+      "board_candidate": true,
+      "stem": "heap_pool_unprot",
+      "source": "heap_pool_unprot.S",
+      "candidate_name": "candidate_heap_pool_unprot.bin",
+      "code_bytes": 512,
+      "instruction_count": 128,
+      "page_bytes": 512,
+      "page_sha256": "88857aa878bb147dadfb3a922490bed3b2607c33d9ec73adef98a613d4e9cbff",
+      "binary_sha256": "88857aa878bb147dadfb3a922490bed3b2607c33d9ec73adef98a613d4e9cbff",
+      "source_sha256": "cac0692ae793a0df48f958c8e967f26a69496b6d1cbf19782586406e2b126f08",
+      "forbidden_subword_count": 0,
+      "tp_usage_count": 0,
+      "forbidden_non_ra_jr": 0,
+      "allowed_indirect_jalr_ra_calls": [
+        "0x0c4: 0x000280e7 jalr ra,0(t0)",
+        "0x110: 0x000280e7 jalr ra,0(t0)"
+      ],
+      "mcycle_usage_count": 0,
+      "rdcycle_usage_count": 0,
+      "start_clears_complete_slot": true,
+      "first_instruction_hex": "97040000",
+      "tail_16b_park_guard": {
+        "park_entry_addr": "0x1f0",
+        "park_addr": "0x1f4",
+        "tail_words_hex": [
+          "0x004000ef",
+          "0x0000006f",
+          "0x0000006f",
+          "0x0000006f"
+        ],
+        "zero_bytes_after_park_plus_8": true
+      },
+      "labels": {
+        "_start": 0,
+        "demo_alloc": 424,
+        "demo_free": 444,
+        "target_normal": 456,
+        "target_hijacked": 464,
+        "trap_probe": 472,
+        "park_entry": 496,
+        "park": 500
+      },
+      "auipc_relocation_checks": {
+        "target_normal": {
+          "0x00000000": "0x000001C8",
+          "0x00080000": "0x000801C8",
+          "0x00100000": "0x001001C8"
+        },
+        "target_hijacked": {
+          "0x00000000": "0x000001D0",
+          "0x00080000": "0x000801D0",
+          "0x00100000": "0x001001D0"
+        },
+        "trap_probe": {
+          "0x00000000": "0x000001D8",
+          "0x00080000": "0x000801D8",
+          "0x00100000": "0x001001D8"
+        }
+      },
+      "dual_rtl_functional_equal": true,
+      "dual_rtl_ra_equals_park": true,
+      "cycle_comparison": {}
+    },
+    "def_oob": {
+      "board_candidate": true,
+      "stem": "heap_pool_sw_def_oob",
+      "source": "heap_pool_sw_def_oob.S",
+      "candidate_name": "candidate_heap_pool_sw_def_oob.bin",
+      "code_bytes": 512,
+      "instruction_count": 128,
+      "page_bytes": 512,
+      "page_sha256": "e8877cede384b4c3dfa581046bc5974d34f156b175c90e0290796fd7c391c7bb",
+      "binary_sha256": "e8877cede384b4c3dfa581046bc5974d34f156b175c90e0290796fd7c391c7bb",
+      "source_sha256": "ae3b2da1346fa55306071d8abfd0e46e7bca52fc1274d2dbd628d1ea1b076b78",
+      "forbidden_subword_count": 0,
+      "tp_usage_count": 0,
+      "forbidden_non_ra_jr": 0,
+      "allowed_indirect_jalr_ra_calls": [
+        "0x0f0: 0x000280e7 jalr ra,0(t0)"
+      ],
+      "mcycle_usage_count": 0,
+      "rdcycle_usage_count": 2,
+      "start_clears_complete_slot": true,
+      "first_instruction_hex": "97040000",
+      "tail_16b_park_guard": {
+        "park_entry_addr": "0x1f0",
+        "park_addr": "0x1f4",
+        "tail_words_hex": [
+          "0x004000ef",
+          "0x0000006f",
+          "0x0000006f",
+          "0x0000006f"
+        ],
+        "zero_bytes_after_park_plus_8": true
+      },
+      "labels": {
+        "_start": 0,
+        "safe_pool_init": 272,
+        "safe_pool_alloc": 352,
+        "safe_pool_write": 396,
+        "target_normal": 480,
+        "target_hijacked": 488,
+        "park_entry": 496,
+        "park": 500
+      },
+      "auipc_relocation_checks": {
+        "target_normal": {
+          "0x00000000": "0x000001E0",
+          "0x00080000": "0x000801E0",
+          "0x00100000": "0x001001E0"
+        },
+        "target_hijacked": {
+          "0x00000000": "0x000001E8",
+          "0x00080000": "0x000801E8",
+          "0x00100000": "0x001001E8"
+        }
+      },
+      "dual_rtl_functional_equal": true,
+      "dual_rtl_ra_equals_park": true,
+      "cycle_comparison": {
+        "cyc_b1_start": {
+          "tinyriscv_master": 129,
+          "repo_fanglongrui": 129,
+          "equal": true
+        },
+        "cyc_b1_end": {
+          "tinyriscv_master": 183,
+          "repo_fanglongrui": 183,
+          "equal": true
+        },
+        "cyc_b1_delta": {
+          "tinyriscv_master": 54,
+          "repo_fanglongrui": 54,
+          "equal": true
+        }
+      }
+    },
+    "def_lifecycle": {
+      "board_candidate": true,
+      "stem": "heap_pool_sw_def_lifecycle",
+      "source": "heap_pool_sw_def_lifecycle.S",
+      "candidate_name": "candidate_heap_pool_sw_def_lifecycle.bin",
+      "code_bytes": 512,
+      "instruction_count": 128,
+      "page_bytes": 512,
+      "page_sha256": "8f79e86015aba0c9677e0f7092bc0d8ae16788efbaaf44734ce8424ae5f4f553",
+      "binary_sha256": "8f79e86015aba0c9677e0f7092bc0d8ae16788efbaaf44734ce8424ae5f4f553",
+      "source_sha256": "23311bdcd13ae8a01adc9f227b50ec95a1a9243cc230de21589e4a0f37aa2016",
+      "forbidden_subword_count": 0,
+      "tp_usage_count": 0,
+      "forbidden_non_ra_jr": 0,
+      "allowed_indirect_jalr_ra_calls": [],
+      "mcycle_usage_count": 0,
+      "rdcycle_usage_count": 4,
+      "start_clears_complete_slot": true,
+      "first_instruction_hex": "97040000",
+      "tail_16b_park_guard": {
+        "park_entry_addr": "0x1f0",
+        "park_addr": "0x1f4",
+        "tail_words_hex": [
+          "0x004000ef",
+          "0x0000006f",
+          "0x0000006f",
+          "0x0000006f"
+        ],
+        "zero_bytes_after_park_plus_8": true
+      },
+      "labels": {
+        "_start": 0,
+        "safe_pool_alloc": 336,
+        "safe_pool_write": 372,
+        "safe_pool_free": 380,
+        "safe_pool_common": 384,
+        "park_entry": 496,
+        "park": 500
+      },
+      "auipc_relocation_checks": {
+        "safe_pool_free": {
+          "0x00000000": "0x0000017C",
+          "0x00080000": "0x0008017C",
+          "0x00100000": "0x0010017C"
+        }
+      },
+      "dual_rtl_functional_equal": true,
+      "dual_rtl_ra_equals_park": true,
+      "cycle_comparison": {
+        "cyc_b2_start": {
+          "tinyriscv_master": 166,
+          "repo_fanglongrui": 166,
+          "equal": true
+        },
+        "cyc_b2_end": {
+          "tinyriscv_master": 194,
+          "repo_fanglongrui": 194,
+          "equal": true
+        },
+        "cyc_b2_delta": {
+          "tinyriscv_master": 28,
+          "repo_fanglongrui": 28,
+          "equal": true
+        },
+        "cyc_b3_start": {
+          "tinyriscv_master": 230,
+          "repo_fanglongrui": 230,
+          "equal": true
+        },
+        "cyc_b3_end": {
+          "tinyriscv_master": 253,
+          "repo_fanglongrui": 253,
+          "equal": true
+        },
+        "cyc_b3_delta": {
+          "tinyriscv_master": 23,
+          "repo_fanglongrui": 23,
+          "equal": true
+        }
+      }
+    }
+  }
+}

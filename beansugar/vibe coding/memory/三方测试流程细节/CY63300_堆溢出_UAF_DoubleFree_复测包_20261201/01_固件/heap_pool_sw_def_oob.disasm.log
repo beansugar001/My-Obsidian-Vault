@@ -1,0 +1,149 @@
+
+heap_pool_sw_def_oob.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00000497          	auipc	s1,0x0
+   4:	2000f437          	lui	s0,0x2000f
+   8:	04042623          	sw	zero,76(s0) # 2000f04c <__global_pointer$+0x2000d64c>
+   c:	485032b7          	lui	t0,0x48503
+  10:	33228293          	addi	t0,t0,818 # 48503332 <__global_pointer$+0x48501932>
+  14:	00542023          	sw	t0,0(s0)
+  18:	00100d93          	addi	s11,zero,1
+  1c:	01b42223          	sw	s11,4(s0)
+  20:	00942423          	sw	s1,8(s0)
+  24:	112232b7          	lui	t0,0x11223
+  28:	34428293          	addi	t0,t0,836 # 11223344 <__global_pointer$+0x11221944>
+  2c:	18542023          	sw	t0,384(s0)
+  30:	18042303          	lw	t1,384(s0)
+  34:	00642623          	sw	t1,12(s0)
+  38:	10040993          	addi	s3,s0,256
+  3c:	1e048a93          	addi	s5,s1,480 # 1e0 <target_normal>
+  40:	1e848b13          	addi	s6,s1,488
+  44:	01542823          	sw	s5,16(s0)
+  48:	01642a23          	sw	s6,20(s0)
+  4c:	00000c13          	addi	s8,zero,0
+  50:	00000c93          	addi	s9,zero,0
+  54:	00000b93          	addi	s7,zero,0
+  58:	00000193          	addi	gp,zero,0
+  5c:	e0030937          	lui	s2,0xe0030
+  60:	00190913          	addi	s2,s2,1 # e0030001 <__global_pointer$+0xe002e601>
+  64:	0ac000ef          	jal	ra,110 <safe_pool_init>
+  68:	0f8000ef          	jal	ra,160 <safe_pool_alloc>
+  6c:	00050a13          	addi	s4,a0,0
+  70:	00058f93          	addi	t6,a1,0
+  74:	000a0513          	addi	a0,s4,0
+  78:	00000593          	addi	a1,zero,0
+  7c:	33323637          	lui	a2,0x33323
+  80:	13060613          	addi	a2,a2,304 # 33323130 <__global_pointer$+0x33321730>
+  84:	108000ef          	jal	ra,18c <safe_pool_write>
+  88:	00153293          	sltiu	t0,a0,1
+  8c:	00542c23          	sw	t0,24(s0)
+  90:	000fa303          	lw	t1,0(t6)
+  94:	00642e23          	sw	t1,28(s0)
+  98:	c0002f73          	csrrs	t5,cycle,zero
+  9c:	000a0513          	addi	a0,s4,0
+  a0:	00400593          	addi	a1,zero,4
+  a4:	000b0613          	addi	a2,s6,0
+  a8:	0e4000ef          	jal	ra,18c <safe_pool_write>
+  ac:	000a0513          	addi	a0,s4,0
+  b0:	00500593          	addi	a1,zero,5
+  b4:	35343637          	lui	a2,0x35343
+  b8:	33260613          	addi	a2,a2,818 # 35343332 <__global_pointer$+0x35341932>
+  bc:	0d0000ef          	jal	ra,18c <safe_pool_write>
+  c0:	c0002ef3          	csrrs	t4,cycle,zero
+  c4:	05e42023          	sw	t5,64(s0)
+  c8:	05d42223          	sw	t4,68(s0)
+  cc:	41ee8e33          	sub	t3,t4,t5
+  d0:	05c42423          	sw	t3,72(s0)
+  d4:	03742023          	sw	s7,32(s0)
+  d8:	02a42223          	sw	a0,36(s0)
+  dc:	02342423          	sw	gp,40(s0)
+  e0:	010fa283          	lw	t0,16(t6)
+  e4:	014fa303          	lw	t1,20(t6)
+  e8:	02542623          	sw	t0,44(s0)
+  ec:	02642823          	sw	t1,48(s0)
+  f0:	000280e7          	jalr	ra,0(t0)
+  f4:	03842a23          	sw	s8,52(s0)
+  f8:	03942c23          	sw	s9,56(s0)
+  fc:	0152c3b3          	xor	t2,t0,s5
+ 100:	0013b393          	sltiu	t2,t2,1
+ 104:	02742e23          	sw	t2,60(s0)
+ 108:	05b42623          	sw	s11,76(s0)
+ 10c:	0e40006f          	jal	zero,1f0 <park_entry>
+
+00000110 <safe_pool_init>:
+ 110:	00300d13          	addi	s10,zero,3
+ 114:	00000293          	addi	t0,zero,0
+ 118:	00098313          	addi	t1,s3,0
+ 11c:	06098393          	addi	t2,s3,96
+ 120:	c0fffe37          	lui	t3,0xc0fff
+ 124:	e00e0e13          	addi	t3,t3,-512 # c0ffee00 <__global_pointer$+0xc0ffd400>
+ 128:	00032023          	sw	zero,0(t1)
+ 12c:	00032223          	sw	zero,4(t1)
+ 130:	00032423          	sw	zero,8(t1)
+ 134:	01532823          	sw	s5,16(t1)
+ 138:	005e06b3          	add	a3,t3,t0
+ 13c:	00d32a23          	sw	a3,20(t1)
+ 140:	00032c23          	sw	zero,24(t1)
+ 144:	01b32e23          	sw	s11,28(t1)
+ 148:	0053a023          	sw	t0,0(t2)
+ 14c:	00128293          	addi	t0,t0,1
+ 150:	02030313          	addi	t1,t1,32
+ 154:	00438393          	addi	t2,t2,4
+ 158:	fda298e3          	bne	t0,s10,128 <safe_pool_init+0x18>
+ 15c:	00008067          	jalr	zero,0(ra)
+
+00000160 <safe_pool_alloc>:
+ 160:	fffd0d13          	addi	s10,s10,-1
+ 164:	002d1293          	slli	t0,s10,0x2
+ 168:	013282b3          	add	t0,t0,s3
+ 16c:	0602a303          	lw	t1,96(t0)
+ 170:	00531593          	slli	a1,t1,0x5
+ 174:	013585b3          	add	a1,a1,s3
+ 178:	01b5ac23          	sw	s11,24(a1)
+ 17c:	01c5a383          	lw	t2,28(a1)
+ 180:	00439393          	slli	t2,t2,0x4
+ 184:	0063e533          	or	a0,t2,t1
+ 188:	00008067          	jalr	zero,0(ra)
+
+0000018c <safe_pool_write>:
+ 18c:	00f57293          	andi	t0,a0,15
+ 190:	00455313          	srli	t1,a0,0x4
+ 194:	00300393          	addi	t2,zero,3
+ 198:	0272fc63          	bgeu	t0,t2,1d0 <safe_pool_write+0x44>
+ 19c:	00529e13          	slli	t3,t0,0x5
+ 1a0:	013e0e33          	add	t3,t3,s3
+ 1a4:	018e2383          	lw	t2,24(t3)
+ 1a8:	03b39463          	bne	t2,s11,1d0 <safe_pool_write+0x44>
+ 1ac:	01ce2383          	lw	t2,28(t3)
+ 1b0:	02639063          	bne	t2,t1,1d0 <safe_pool_write+0x44>
+ 1b4:	00400393          	addi	t2,zero,4
+ 1b8:	0075fc63          	bgeu	a1,t2,1d0 <safe_pool_write+0x44>
+ 1bc:	00259393          	slli	t2,a1,0x2
+ 1c0:	007e0e33          	add	t3,t3,t2
+ 1c4:	00ce2023          	sw	a2,0(t3)
+ 1c8:	00000513          	addi	a0,zero,0
+ 1cc:	00008067          	jalr	zero,0(ra)
+ 1d0:	001b8b93          	addi	s7,s7,1
+ 1d4:	0011e193          	ori	gp,gp,1
+ 1d8:	00090513          	addi	a0,s2,0
+ 1dc:	00008067          	jalr	zero,0(ra)
+
+000001e0 <target_normal>:
+ 1e0:	001c0c13          	addi	s8,s8,1
+ 1e4:	00008067          	jalr	zero,0(ra)
+
+000001e8 <target_hijacked>:
+ 1e8:	001c8c93          	addi	s9,s9,1
+ 1ec:	00008067          	jalr	zero,0(ra)
+
+000001f0 <park_entry>:
+ 1f0:	004000ef          	jal	ra,1f4 <park>
+
+000001f4 <park>:
+ 1f4:	0000006f          	jal	zero,1f4 <park>
+ 1f8:	0000006f          	jal	zero,1f8 <park+0x4>
+ 1fc:	0000006f          	jal	zero,1fc <park+0x8>
