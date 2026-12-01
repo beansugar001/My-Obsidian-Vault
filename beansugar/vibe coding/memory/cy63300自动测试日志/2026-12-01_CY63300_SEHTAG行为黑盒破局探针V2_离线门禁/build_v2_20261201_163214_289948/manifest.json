@@ -1,0 +1,181 @@
+{
+  "item": "CY63300_SEHTAG_behavior_blackbox_probe_v2",
+  "layout_strategy": "single_page_512B_v2 (0x004 catcher + prefill-all + B1->B2->A + stepping stage_reached)",
+  "scope": "gate1_offline_only; 3-mode Repo_Fanglongrui/rtl cycle-accurate sims verified; 0 hardware calls",
+  "source": "sehtag_behavior_probe_v2.S",
+  "candidate_name": "candidate_sehtag_behavior_probe_v2.bin",
+  "code_bytes": 512,
+  "instruction_count": 128,
+  "page_bytes": 512,
+  "page_sha256": "de786ac5d4be59fc989ec753b18912046f9800a490cbf5f4dd1bca92dda340b8",
+  "binary_sha256": "de786ac5d4be59fc989ec753b18912046f9800a490cbf5f4dd1bca92dda340b8",
+  "source_sha256": "b338a86b08811fb78228b7ac0830a015dc98e4c4a36e50e3c9927169d68ec044",
+  "testbench_sha256": "007bb8ca562078842b9bb2467ed85c4a11711b6cc260a5b9598972297f56360e",
+  "runner_sha256": "400404cd58e781fb16a2a5fe07fe406075523bae11d718e3afd85b0afebb897b",
+  "rtl_repo_fanglongrui": "D:\\project\\RISCV-63300\\三方测试\\Repo_Fanglongrui\\rtl",
+  "rtl_repo_fanglongrui_commit": "189fff578a44b61a328af08e32e60ac890b19a91",
+  "simulation": "PASS",
+  "static_audit": {
+    "stem": "sehtag_behavior_probe_v2",
+    "code_bytes": 512,
+    "instruction_count": 128,
+    "labels": {
+      "_start": 0,
+      "after_b1": 236,
+      "after_b2": 312,
+      "after_a": 388,
+      "sehtag_trap": 460,
+      "trap_at_004": 472,
+      "trap_common": 480,
+      "park_entry": 496,
+      "park": 500
+    },
+    "forbidden_subword_count": 0,
+    "tp_usage_count": 0,
+    "forbidden_non_ra_jr": 0,
+    "mcycle_usage_count": 0,
+    "start_clears_complete_slot": true,
+    "catcher_004_verified": true,
+    "both_traps_disable_803_first": true,
+    "first_instruction_hex": "97040000",
+    "sehtag_whitelisted_custom_insts": [
+      {
+        "name": "WRPLM",
+        "opcode": "0x7b",
+        "word": "0x0130007b",
+        "rd": 0,
+        "funct3": 0,
+        "rs1": 0,
+        "rs2": 19,
+        "bit20": 1,
+        "bit30": 0,
+        "addr": "0x080",
+        "desc": "WRPLM(rs1=zero, rs2=s3, bit30=0)"
+      },
+      {
+        "name": "WRPLM",
+        "opcode": "0x7b",
+        "word": "0x40c0007b",
+        "rd": 0,
+        "funct3": 0,
+        "rs1": 0,
+        "rs2": 12,
+        "bit20": 0,
+        "bit30": 1,
+        "addr": "0x088",
+        "desc": "WRPLM(rs1=zero, rs2=a2, bit30=1)"
+      },
+      {
+        "name": "LDBNB",
+        "opcode": "0x6b",
+        "word": "0x000009eb",
+        "rd": 19,
+        "funct3": 0,
+        "rs1": 0,
+        "rs2": 0,
+        "bit20": 0,
+        "bit30": 0,
+        "addr": "0x0a4",
+        "desc": "LDBNB(rd=s3, rs1=zero, bit30=0)"
+      },
+      {
+        "name": "LDBNB",
+        "opcode": "0x6b",
+        "word": "0x400009eb",
+        "rd": 19,
+        "funct3": 0,
+        "rs1": 0,
+        "rs2": 0,
+        "bit20": 0,
+        "bit30": 1,
+        "addr": "0x0ac",
+        "desc": "LDBNB(rd=s3, rs1=zero, bit30=1)"
+      },
+      {
+        "name": "WRTAG",
+        "opcode": "0x5b",
+        "word": "0x001989db",
+        "rd": 19,
+        "funct3": 0,
+        "rs1": 19,
+        "rs2": 1,
+        "bit20": 1,
+        "bit30": 0,
+        "rs1_equals_rd": true,
+        "addr": "0x0b4",
+        "desc": "WRTAG(rd=s3, rs1=s3, bit20=1)"
+      },
+      {
+        "name": "WRTAG",
+        "opcode": "0x5b",
+        "word": "0x000989db",
+        "rd": 19,
+        "funct3": 0,
+        "rs1": 19,
+        "rs2": 0,
+        "bit20": 0,
+        "bit30": 0,
+        "rs1_equals_rd": true,
+        "addr": "0x1a4",
+        "desc": "WRTAG(rd=s3, rs1=s3, bit20=0)"
+      }
+    ],
+    "tail_16b_park_guard": {
+      "park_entry_addr": "0x1f0",
+      "park_addr": "0x1f4",
+      "tail_words_hex": [
+        "0x004000ef",
+        "0x0000006f",
+        "0x0000006f",
+        "0x0000006f"
+      ],
+      "zero_bytes_after_park_plus_8": true
+    },
+    "auipc_relocation_checks": {
+      "sehtag_trap": {
+        "offset": "0x1CC",
+        "inst_addr": "0x030",
+        "rd": "t0",
+        "bases": {
+          "0x00000000": "0x000001CC",
+          "0x00080000": "0x000801CC",
+          "0x00100000": "0x001001CC"
+        }
+      },
+      "after_b1": {
+        "offset": "0x0EC",
+        "inst_addr": "0x0D0",
+        "rd": "s11",
+        "bases": {
+          "0x00000000": "0x000000EC",
+          "0x00080000": "0x000800EC",
+          "0x00100000": "0x001000EC"
+        }
+      },
+      "after_b2": {
+        "offset": "0x138",
+        "inst_addr": "0x118",
+        "rd": "s11",
+        "bases": {
+          "0x00000000": "0x00000138",
+          "0x00080000": "0x00080138",
+          "0x00100000": "0x00100138"
+        }
+      },
+      "after_a": {
+        "offset": "0x184",
+        "inst_addr": "0x16C",
+        "rd": "s11",
+        "bases": {
+          "0x00000000": "0x00000184",
+          "0x00080000": "0x00080184",
+          "0x00100000": "0x00100184"
+        }
+      }
+    }
+  },
+  "mode1_normal_plm_diagnosis": "B1_ALLOWED_B2_REJECTED_VIA_MTVEC",
+  "mode2_zero_lw_plm_model_diagnosis": "B1_ALLOWED_B2_REJECTED_VIA_MTVEC",
+  "mode3_hardcoded_vec004_model_diagnosis": "B1_ALLOWED_B2_REJECTED_VIA_VEC004",
+  "tri_mode_ra_equals_park": true
+}
