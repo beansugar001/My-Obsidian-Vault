@@ -1,0 +1,242 @@
+{
+  "target": "v4b",
+  "stem": "sehtag_probe_v4b_hat",
+  "source": "C:\\Users\\24796\\Documents\\组\\CY63300_内存安全首轮\\sehtag_behavior_probe_20261201\\sehtag_probe_v4b_hat.S",
+  "source_sha256": "1564730a4f0e9e45b204506196e7fa75821ef60ae22cd26038c09a575315416c",
+  "testbench": "C:\\Users\\24796\\Documents\\组\\CY63300_内存安全首轮\\sehtag_behavior_probe_20261201\\tb_sehtag_probe_v4_split.sv",
+  "testbench_sha256": "7dc2b30dcf16cb75de5318bb7479090a04a1f7c8c0c9e81a45b4332d8dc589d5",
+  "runner_sha256": "a93081975ffefa5cc51e2a2cb7ffbf70d7b2728b11af0e9534ac2dc5a2b532d9",
+  "rtl_repo": "D:\\project\\RISCV-63300\\三方测试\\Repo_Fanglongrui",
+  "candidate_page": "C:\\Users\\24796\\Documents\\组\\CY63300_内存安全首轮\\sehtag_behavior_probe_20261201\\builds\\v4b_20261203_154158_917464\\candidate_sehtag_probe_v4b_hat.bin",
+  "page_sha256": "afc749841a5dd11510081325e5374596433b93d7145ac9e76979ce92ad474cb9",
+  "page_size": 512,
+  "static_audit": {
+    "passed": true,
+    "target": "v4b",
+    "errors": [],
+    "page_bytes": 512,
+    "instruction_count": 128,
+    "active_instructions": 114,
+    "nop_pad_instructions": 14,
+    "labels": {
+      "_start": 0,
+      "hat_wait": 80,
+      "b1_after": 112,
+      "b2_after": 144,
+      "b3_after": 176,
+      "b4_after": 240,
+      "b4_skip": 252,
+      "b5_after": 304,
+      "b_prep": 364,
+      "b_store": 380,
+      "sehtag_trap": 408,
+      "trap_at_004": 416,
+      "trap_common": 420,
+      "park_entry": 496,
+      "park": 500
+    },
+    "first_five_words_hex": [
+      "0x00000497",
+      "0x803022F3",
+      "0x18029C63",
+      "0x2000F437",
+      "0x04042E23"
+    ],
+    "tail_four_words_hex": [
+      "0x004000EF",
+      "0x0000006F",
+      "0x0000006F",
+      "0x0000006F"
+    ],
+    "sehtag_whitelisted_instructions": [
+      {
+        "addr": "0x064",
+        "word": "0x0000550B",
+        "kind": "SET_HBR",
+        "desc": "HAT SET_HBR(rd=a0, rs1=x0, rs2=x0, funct3=5)"
+      },
+      {
+        "addr": "0x084",
+        "word": "0x00C5950B",
+        "kind": "HALLOC",
+        "desc": "HAT HALLOC(rd=a0, rs1=a1, rs2=a2, funct3=1)"
+      },
+      {
+        "addr": "0x0A4",
+        "word": "0x0005A50B",
+        "kind": "HFREE",
+        "desc": "HAT HFREE(rd=a0, rs1=a1, rs2=x0, funct3=2)"
+      },
+      {
+        "addr": "0x124",
+        "word": "0x0005A50B",
+        "kind": "HFREE",
+        "desc": "HAT HFREE(rd=a0, rs1=a1, rs2=x0, funct3=2)"
+      }
+    ],
+    "subword_count": 0,
+    "tp_count": 0,
+    "non_ret_jalr_count": 0,
+    "mcycle_count": 0,
+    "pic_three_bases_verified": true
+  },
+  "gate1_passed": true,
+  "simulation": "PASS",
+  "sim_modes": {
+    "v4b_core_hat_off_baseline": {
+      "target": "v4b",
+      "stem": "sehtag_probe_v4b_hat",
+      "evidence_layer": "rtl_tinyriscv_core_v4b_hat_off_baseline",
+      "base_integrity_ok": true,
+      "full_completion_ok": true,
+      "complete": true,
+      "stage_reached": 7,
+      "overall_code": "V4B_NO_WRITEBACK_OBSERVED_B4_SKIP",
+      "step_statuses": {
+        "b1_set_hbr": "NO_WRITEBACK_OBSERVED",
+        "b2_halloc": "NO_WRITEBACK_OBSERVED",
+        "b3_hfree1": "NO_WRITEBACK_OBSERVED",
+        "b4_uaf_pre_df": "SKIPPED_BY_RANGE_GUARD",
+        "b5_hfree2_df_last": "NO_WRITEBACK_OBSERVED"
+      },
+      "runtime_entry": "0x00000000",
+      "base_integrity_checks": {
+        "snapshots_match": true,
+        "startup_page_match": true,
+        "magic_ok": true,
+        "entry_aligned_ok": true
+      },
+      "completion_checks": {
+        "complete_ok": true,
+        "stage_reached_7": true,
+        "cleanup_mtvec_and_803_ok": true
+      },
+      "mailbox_hex": {
+        "magic": "0x56344231",
+        "entry": "0x00000000",
+        "stage_reached": "0x00000007",
+        "mtvec_orig": "0x00000000",
+        "b1_set_hbr_res": "0xDEADBEEF",
+        "b1_trap_cnt": "0x00000000",
+        "b1_mcause": "0x00000000",
+        "b2_halloc_addr": "0xDEADBEEF",
+        "b2_trap_cnt": "0x00000000",
+        "b2_mcause": "0x00000000",
+        "b3_hfree1_res": "0xDEADBEEF",
+        "b3_trap_cnt": "0x00000000",
+        "b3_mcause": "0x00000000",
+        "b4_uaf_mem_after": "0x534B4950",
+        "b4_uaf_trap_cnt": "0x00000000",
+        "b4_uaf_mcause": "0x00000000",
+        "b5_hfree2_res": "0xDEADBEEF",
+        "b5_trap_cnt": "0x00000000",
+        "b5_mcause": "0x00000000",
+        "mtvec_restored": "0x00000000",
+        "csr_803_final": "0x00000000",
+        "total_mtvec_cnt": "0x00000000",
+        "total_vec004_cnt": "0x00000000",
+        "complete": "0x00000001"
+      },
+      "mailbox_dec": {
+        "magic": 1446265393,
+        "entry": 0,
+        "stage_reached": 7,
+        "mtvec_orig": 0,
+        "b1_set_hbr_res": 3735928559,
+        "b1_trap_cnt": 0,
+        "b1_mcause": 0,
+        "b2_halloc_addr": 3735928559,
+        "b2_trap_cnt": 0,
+        "b2_mcause": 0,
+        "b3_hfree1_res": 3735928559,
+        "b3_trap_cnt": 0,
+        "b3_mcause": 0,
+        "b4_uaf_mem_after": 1397442896,
+        "b4_uaf_trap_cnt": 0,
+        "b4_uaf_mcause": 0,
+        "b5_hfree2_res": 3735928559,
+        "b5_trap_cnt": 0,
+        "b5_mcause": 0,
+        "mtvec_restored": 0,
+        "csr_803_final": 0,
+        "total_mtvec_cnt": 0,
+        "total_vec004_cnt": 0,
+        "complete": 1
+      },
+      "b1_entry_cycle": 516,
+      "b1_entry_hat_state": 0,
+      "final_ra": "0x000001F4",
+      "park_hits": 34,
+      "rtl_sim_passed": true
+    },
+    "v4b_hat_0x0b_module_level_verify": {
+      "evidence_layer": "rtl_module_level_only_mcu_security_system",
+      "scope_warning": "Strictly reference-RTL module-level check of unmodified mcu_security_system.v; NOT whole-core integration and NOT silicon UAF protection.",
+      "hat_init_done_cycle": 256,
+      "operations": {
+        "SET_HBR": {
+          "inst": "0x0000550B",
+          "result_valid_o": 1,
+          "result_o": "0x00000001",
+          "exception_o": 0,
+          "exception_code_o": "0x0",
+          "mem_security_error_o": 0,
+          "mem_security_error_type_o": "0x0",
+          "inst_handler_state": 0,
+          "mem_security_state": 0,
+          "latency_cycles": 2
+        },
+        "HALLOC": {
+          "inst": "0x00C5950B",
+          "result_valid_o": 1,
+          "result_o": "0x20000000",
+          "exception_o": 0,
+          "exception_code_o": "0x0",
+          "mem_security_error_o": 0,
+          "mem_security_error_type_o": "0x0",
+          "inst_handler_state": 0,
+          "mem_security_state": 2,
+          "latency_cycles": 7
+        },
+        "HFREE_1ST": {
+          "inst": "0x0005A50B",
+          "result_valid_o": 1,
+          "result_o": "0x00000001",
+          "exception_o": 0,
+          "exception_code_o": "0x0",
+          "mem_security_error_o": 1,
+          "mem_security_error_type_o": "0x8",
+          "inst_handler_state": 0,
+          "mem_security_state": 0,
+          "latency_cycles": 6
+        },
+        "HFREE_2ND": {
+          "inst": "0x0005A50B",
+          "result_valid_o": 0,
+          "result_o": "0x00000000",
+          "exception_o": 0,
+          "exception_code_o": "0x0",
+          "mem_security_error_o": 1,
+          "mem_security_error_type_o": "0x8",
+          "inst_handler_state": 3,
+          "mem_security_state": 0,
+          "latency_cycles": -1
+        }
+      },
+      "ptr_query": {
+        "addr": "0x20000000",
+        "ptr_freed_o": 1,
+        "ptr_gen_o": 1
+      },
+      "known_unmodified_rtl_valid_o_bug": true,
+      "assertions": {
+        "set_hbr_res_eq_1": true,
+        "halloc_res_eq_0x20000000": true,
+        "hfree1_res_eq_1": true,
+        "ptr_query_freed_o_eq_1": true,
+        "hfree2_mem_security_err_double_free": true
+      },
+      "rtl_sim_passed": true
+    }
+  }
+}

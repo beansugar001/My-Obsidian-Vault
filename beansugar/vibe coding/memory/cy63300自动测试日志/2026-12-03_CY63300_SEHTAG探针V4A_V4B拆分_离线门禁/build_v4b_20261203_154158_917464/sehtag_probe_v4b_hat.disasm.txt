@@ -1,0 +1,165 @@
+
+C:\Users\24796\Documents\组\CY63300_内存安全首轮\sehtag_behavior_probe_20261201\builds\v4b_20261203_154158_917464\sehtag_probe_v4b_hat.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00000497          	auipc	s1,0x0
+   4:	803022f3          	csrrs	t0,0x803,zero
+   8:	18029c63          	bne	t0,zero,1a0 <trap_at_004>
+   c:	2000f437          	lui	s0,0x2000f
+  10:	04042e23          	sw	zero,92(s0) # 2000f05c <__global_pointer$+0x2000d65c>
+  14:	563442b7          	lui	t0,0x56344
+  18:	23128293          	addi	t0,t0,561 # 56344231 <__global_pointer$+0x56342831>
+  1c:	00542023          	sw	t0,0(s0)
+  20:	00942223          	sw	s1,4(s0)
+  24:	00100b13          	addi	s6,zero,1
+  28:	01642423          	sw	s6,8(s0)
+  2c:	30502973          	csrrs	s2,mtvec,zero
+  30:	01242623          	sw	s2,12(s0)
+  34:	19800293          	addi	t0,zero,408
+  38:	30529073          	csrrw	zero,mtvec,t0
+  3c:	00000f93          	addi	t6,zero,0
+  40:	00000d13          	addi	s10,zero,0
+  44:	deadcab7          	lui	s5,0xdeadc
+  48:	eefa8a93          	addi	s5,s5,-273 # deadbeef <__global_pointer$+0xdeada4ef>
+  4c:	01040693          	addi	a3,s0,16
+
+00000050 <hat_wait>:
+  50:	07800293          	addi	t0,zero,120
+  54:	fff28293          	addi	t0,t0,-1
+  58:	fe029ee3          	bne	t0,zero,54 <hat_wait+0x4>
+  5c:	110000ef          	jal	ra,16c <b_prep>
+  60:	07000d93          	addi	s11,zero,112
+  64:	0000550b          	0x550b
+  68:	00000013          	addi	zero,zero,0
+  6c:	00000013          	addi	zero,zero,0
+
+00000070 <b1_after>:
+  70:	10c000ef          	jal	ra,17c <b_store>
+  74:	0f8000ef          	jal	ra,16c <b_prep>
+  78:	10000593          	addi	a1,zero,256
+  7c:	00100613          	addi	a2,zero,1
+  80:	09000d93          	addi	s11,zero,144
+  84:	00c5950b          	0xc5950b
+  88:	00000013          	addi	zero,zero,0
+  8c:	00000013          	addi	zero,zero,0
+
+00000090 <b2_after>:
+  90:	00050a13          	addi	s4,a0,0
+  94:	0e8000ef          	jal	ra,17c <b_store>
+  98:	0d4000ef          	jal	ra,16c <b_prep>
+  9c:	000a0593          	addi	a1,s4,0
+  a0:	0b000d93          	addi	s11,zero,176
+  a4:	0005a50b          	0x5a50b
+  a8:	00000013          	addi	zero,zero,0
+  ac:	00000013          	addi	zero,zero,0
+
+000000b0 <b3_after>:
+  b0:	0cc000ef          	jal	ra,17c <b_store>
+  b4:	200002b7          	lui	t0,0x20000
+  b8:	045a6263          	bltu	s4,t0,fc <b4_skip>
+  bc:	048a7063          	bgeu	s4,s0,fc <b4_skip>
+  c0:	003a7293          	andi	t0,s4,3
+  c4:	02029c63          	bne	t0,zero,fc <b4_skip>
+  c8:	333342b7          	lui	t0,0x33334
+  cc:	44428293          	addi	t0,t0,1092 # 33334444 <__global_pointer$+0x33332a44>
+  d0:	005a2023          	sw	t0,0(s4)
+  d4:	bad05337          	lui	t1,0xbad05
+  d8:	55530313          	addi	t1,t1,1365 # bad05555 <__global_pointer$+0xbad03b55>
+  dc:	00000c93          	addi	s9,zero,0
+  e0:	00000c13          	addi	s8,zero,0
+  e4:	0f000d93          	addi	s11,zero,240
+  e8:	8030e073          	csrrsi	zero,0x803,1
+  ec:	006a2023          	sw	t1,0(s4)
+
+000000f0 <b4_after>:
+  f0:	80301073          	csrrw	zero,0x803,zero
+  f4:	000a2503          	lw	a0,0(s4)
+  f8:	0140006f          	jal	zero,10c <b4_commit>
+
+000000fc <b4_skip>:
+  fc:	00000c93          	addi	s9,zero,0
+ 100:	00000c13          	addi	s8,zero,0
+ 104:	534b5537          	lui	a0,0x534b5
+ 108:	95050513          	addi	a0,a0,-1712 # 534b4950 <__global_pointer$+0x534b2f50>
+
+0000010c <b4_commit>:
+ 10c:	070000ef          	jal	ra,17c <b_store>
+ 110:	00600b13          	addi	s6,zero,6
+ 114:	01642423          	sw	s6,8(s0)
+ 118:	054000ef          	jal	ra,16c <b_prep>
+ 11c:	000a0593          	addi	a1,s4,0
+ 120:	13000d93          	addi	s11,zero,304
+ 124:	0005a50b          	0x5a50b
+ 128:	00000013          	addi	zero,zero,0
+ 12c:	00000013          	addi	zero,zero,0
+
+00000130 <b5_after>:
+ 130:	00a6a023          	sw	a0,0(a3)
+ 134:	0196a223          	sw	s9,4(a3)
+ 138:	0186a423          	sw	s8,8(a3)
+ 13c:	30591073          	csrrw	zero,mtvec,s2
+ 140:	305022f3          	csrrs	t0,mtvec,zero
+ 144:	04542623          	sw	t0,76(s0)
+ 148:	803022f3          	csrrs	t0,0x803,zero
+ 14c:	04542823          	sw	t0,80(s0)
+ 150:	05f42a23          	sw	t6,84(s0)
+ 154:	05a42c23          	sw	s10,88(s0)
+ 158:	00700b13          	addi	s6,zero,7
+ 15c:	01642423          	sw	s6,8(s0)
+ 160:	00100293          	addi	t0,zero,1
+ 164:	04542e23          	sw	t0,92(s0)
+ 168:	0880006f          	jal	zero,1f0 <park_entry>
+
+0000016c <b_prep>:
+ 16c:	000a8513          	addi	a0,s5,0
+ 170:	00000c93          	addi	s9,zero,0
+ 174:	00000c13          	addi	s8,zero,0
+ 178:	00008067          	jalr	zero,0(ra)
+
+0000017c <b_store>:
+ 17c:	00a6a023          	sw	a0,0(a3)
+ 180:	0196a223          	sw	s9,4(a3)
+ 184:	0186a423          	sw	s8,8(a3)
+ 188:	00c68693          	addi	a3,a3,12
+ 18c:	001b0b13          	addi	s6,s6,1
+ 190:	01642423          	sw	s6,8(s0)
+ 194:	00008067          	jalr	zero,0(ra)
+
+00000198 <sehtag_trap>:
+ 198:	001f8f93          	addi	t6,t6,1
+ 19c:	0080006f          	jal	zero,1a4 <trap_common>
+
+000001a0 <trap_at_004>:
+ 1a0:	001d0d13          	addi	s10,s10,1
+
+000001a4 <trap_common>:
+ 1a4:	80301073          	csrrw	zero,0x803,zero
+ 1a8:	001c8c93          	addi	s9,s9,1
+ 1ac:	34202c73          	csrrs	s8,mcause,zero
+ 1b0:	000d8093          	addi	ra,s11,0
+ 1b4:	00008067          	jalr	zero,0(ra)
+ 1b8:	00000013          	addi	zero,zero,0
+ 1bc:	00000013          	addi	zero,zero,0
+ 1c0:	00000013          	addi	zero,zero,0
+ 1c4:	00000013          	addi	zero,zero,0
+ 1c8:	00000013          	addi	zero,zero,0
+ 1cc:	00000013          	addi	zero,zero,0
+ 1d0:	00000013          	addi	zero,zero,0
+ 1d4:	00000013          	addi	zero,zero,0
+ 1d8:	00000013          	addi	zero,zero,0
+ 1dc:	00000013          	addi	zero,zero,0
+ 1e0:	00000013          	addi	zero,zero,0
+ 1e4:	00000013          	addi	zero,zero,0
+ 1e8:	00000013          	addi	zero,zero,0
+ 1ec:	00000013          	addi	zero,zero,0
+
+000001f0 <park_entry>:
+ 1f0:	004000ef          	jal	ra,1f4 <park>
+
+000001f4 <park>:
+ 1f4:	0000006f          	jal	zero,1f4 <park>
+ 1f8:	0000006f          	jal	zero,1f8 <park+0x4>
+ 1fc:	0000006f          	jal	zero,1fc <park+0x8>

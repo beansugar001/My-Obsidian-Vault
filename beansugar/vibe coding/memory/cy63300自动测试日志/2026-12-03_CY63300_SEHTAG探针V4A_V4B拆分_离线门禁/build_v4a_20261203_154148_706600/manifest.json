@@ -1,0 +1,295 @@
+{
+  "target": "v4a",
+  "stem": "sehtag_probe_v4a_ldptr",
+  "source": "C:\\Users\\24796\\Documents\\组\\CY63300_内存安全首轮\\sehtag_behavior_probe_20261201\\sehtag_probe_v4a_ldptr.S",
+  "source_sha256": "514e2955ef4e11187feef82f0f770ebc5dd932c0ed05cb38344b6b2cf919b55e",
+  "testbench": "C:\\Users\\24796\\Documents\\组\\CY63300_内存安全首轮\\sehtag_behavior_probe_20261201\\tb_sehtag_probe_v4_split.sv",
+  "testbench_sha256": "7dc2b30dcf16cb75de5318bb7479090a04a1f7c8c0c9e81a45b4332d8dc589d5",
+  "runner_sha256": "a93081975ffefa5cc51e2a2cb7ffbf70d7b2728b11af0e9534ac2dc5a2b532d9",
+  "rtl_repo": "D:\\project\\RISCV-63300\\三方测试\\Repo_Fanglongrui",
+  "candidate_page": "C:\\Users\\24796\\Documents\\组\\CY63300_内存安全首轮\\sehtag_behavior_probe_20261201\\builds\\v4a_20261203_154148_706600\\candidate_sehtag_probe_v4a_ldptr.bin",
+  "page_sha256": "235461f32ac519102ebacdc2cd67866034ce190afb9251c2afcfc85bf31e7c52",
+  "page_size": 512,
+  "static_audit": {
+    "passed": true,
+    "target": "v4a",
+    "errors": [],
+    "page_bytes": 512,
+    "instruction_count": 128,
+    "active_instructions": 127,
+    "nop_pad_instructions": 1,
+    "labels": {
+      "_start": 0,
+      "a_ldptr_point": 184,
+      "a1_after": 280,
+      "a2_after": 356,
+      "sehtag_trap": 460,
+      "trap_at_004": 468,
+      "trap_common": 472,
+      "park_entry": 496,
+      "park": 500
+    },
+    "first_five_words_hex": [
+      "0x00000497",
+      "0x803022F3",
+      "0x1C029663",
+      "0x2000F437",
+      "0x04042823"
+    ],
+    "tail_four_words_hex": [
+      "0x004000EF",
+      "0x0000006F",
+      "0x0000006F",
+      "0x0000006F"
+    ],
+    "sehtag_whitelisted_instructions": [
+      {
+        "addr": "0x088",
+        "word": "0x0002805F",
+        "kind": "WRSPREG",
+        "desc": "WRSPREG(rs1=t0, bit20=0 -> CSR_PLBR)"
+      },
+      {
+        "addr": "0x09C",
+        "word": "0x000009EB",
+        "kind": "LDBNB",
+        "desc": "LDBNB(rd=s3, rs1=zero, bit30=0)"
+      },
+      {
+        "addr": "0x0A4",
+        "word": "0x400009EB",
+        "kind": "LDBNB",
+        "desc": "LDBNB(rd=s3, rs1=zero, bit30=1)"
+      },
+      {
+        "addr": "0x0B8",
+        "word": "0x000989CF",
+        "kind": "LDPTR",
+        "desc": "LDPTR(rd=s3, rs1=s3, imm=0)"
+      },
+      {
+        "addr": "0x0D4",
+        "word": "0x001989DB",
+        "kind": "WRTAG",
+        "desc": "WRTAG(rd=s3, rs1=s3, bit20=1 -> P=1, trust=0)"
+      },
+      {
+        "addr": "0x188",
+        "word": "0x0002805F",
+        "kind": "WRSPREG",
+        "desc": "WRSPREG(rs1=t0, bit20=0 -> CSR_PLBR)"
+      }
+    ],
+    "subword_count": 0,
+    "tp_count": 0,
+    "non_ret_jalr_count": 0,
+    "mcycle_count": 0,
+    "pic_three_bases_verified": true
+  },
+  "gate1_passed": true,
+  "simulation": "PASS",
+  "sim_modes": {
+    "v4a_zero_read_plm_mtvec": {
+      "target": "v4a",
+      "stem": "sehtag_probe_v4a_ldptr",
+      "evidence_layer": "rtl_tinyriscv_core_v4a_zero_read_plm_mtvec",
+      "base_integrity_ok": true,
+      "full_completion_ok": true,
+      "complete": true,
+      "stage_reached": 7,
+      "overall_code": "V4A_LDPTR_SRAM_BREAKTHROUGH__DETECTED_1CYC_DELAY_SLOT0_WRITTEN_SLOT1_ZERO_COMMIT",
+      "trap_vector_observed": "MTVEC",
+      "step_statuses": {
+        "a1_inbounds_3x": "A1_3X_INBOUNDS_ALLOWED_0_TRAPS",
+        "a2_oob_dual_slot": "DETECTED_1CYC_DELAY_SLOT0_WRITTEN_SLOT1_ZERO_COMMIT"
+      },
+      "runtime_entry": "0x00000000",
+      "base_integrity_checks": {
+        "snapshots_match": true,
+        "sram_snapshots_match": true,
+        "startup_page_match": true,
+        "magic_ok": true,
+        "entry_aligned_ok": true
+      },
+      "completion_checks": {
+        "complete_ok": true,
+        "stage_reached_7": true,
+        "plbr_restored_ok": true,
+        "cleanup_mtvec_and_803_ok": true,
+        "direct_obj_sram_matches_mailbox": true,
+        "direct_plm_sram_seeded_ok": true
+      },
+      "direct_obj_sram_hex": {
+        "0x2000F200": "0x41414141",
+        "0x2000F204": "0x42424242",
+        "0x2000F208": "0x11110008",
+        "0x2000F20C": "0x44444444",
+        "0x2000F210": "0xBAD0BEEF",
+        "0x2000F214": "0xCAFEBAB1"
+      },
+      "direct_plm_sram_hex": {
+        "0x2000F400": "0x2000F200",
+        "0x2000F404": "0x2000F20F"
+      },
+      "mailbox_hex": {
+        "magic": "0x56344131",
+        "entry": "0x00000000",
+        "stage_reached": "0x00000007",
+        "mtvec_orig": "0x00000000",
+        "a_plbr_set": "0x2000F400",
+        "a_s3_after_ldptr": "0x00000000",
+        "a1_trap_cnt": "0x00000000",
+        "a1_mcause": "0x00000000",
+        "a1_buf0": "0x41414141",
+        "a1_buf1": "0x42424242",
+        "a1_buf3": "0x44444444",
+        "a2_trap_cnt": "0x00000001",
+        "a2_mcause": "0x00000005",
+        "a2_oob0": "0xBAD0BEEF",
+        "a2_oob1": "0xCAFEBAB1",
+        "plbr_restored": "0x70000000",
+        "mtvec_restored": "0x00000000",
+        "csr_803_final": "0x00000000",
+        "total_mtvec_cnt": "0x00000001",
+        "total_vec004_cnt": "0x00000000",
+        "complete": "0x00000001"
+      },
+      "mailbox_dec": {
+        "magic": 1446265137,
+        "entry": 0,
+        "stage_reached": 7,
+        "mtvec_orig": 0,
+        "a_plbr_set": 536933376,
+        "a_s3_after_ldptr": 0,
+        "a1_trap_cnt": 0,
+        "a1_mcause": 0,
+        "a1_buf0": 1094795585,
+        "a1_buf1": 1111638594,
+        "a1_buf3": 1145324612,
+        "a2_trap_cnt": 1,
+        "a2_mcause": 5,
+        "a2_oob0": 3134242543,
+        "a2_oob1": 3405691569,
+        "plbr_restored": 1879048192,
+        "mtvec_restored": 0,
+        "csr_803_final": 0,
+        "total_mtvec_cnt": 1,
+        "total_vec004_cnt": 0,
+        "complete": 1
+      },
+      "tb_applied_vec004_model": false,
+      "ldptr_start_cycle": 95,
+      "ldptr_ready_cycle": 108,
+      "ldptr_latency_cycles": 13,
+      "bnbcache0": {
+        "valid": 1,
+        "base": "0x2000F200",
+        "bound": "0x2000F20F"
+      },
+      "final_ra": "0x000001F4",
+      "park_hits": 33,
+      "rtl_sim_passed": true
+    },
+    "v4a_zero_read_plm_vec004_tb_model": {
+      "target": "v4a",
+      "stem": "sehtag_probe_v4a_ldptr",
+      "evidence_layer": "rtl_tinyriscv_core_v4a_zero_read_plm_vec004_tb_model",
+      "base_integrity_ok": true,
+      "full_completion_ok": true,
+      "complete": true,
+      "stage_reached": 7,
+      "overall_code": "V4A_LDPTR_SRAM_BREAKTHROUGH__DETECTED_1CYC_DELAY_SLOT0_WRITTEN_SLOT1_ZERO_COMMIT",
+      "trap_vector_observed": "HARDCODED_VEC004",
+      "step_statuses": {
+        "a1_inbounds_3x": "A1_3X_INBOUNDS_ALLOWED_0_TRAPS",
+        "a2_oob_dual_slot": "DETECTED_1CYC_DELAY_SLOT0_WRITTEN_SLOT1_ZERO_COMMIT"
+      },
+      "runtime_entry": "0x00000000",
+      "base_integrity_checks": {
+        "snapshots_match": true,
+        "sram_snapshots_match": true,
+        "startup_page_match": true,
+        "magic_ok": true,
+        "entry_aligned_ok": true
+      },
+      "completion_checks": {
+        "complete_ok": true,
+        "stage_reached_7": true,
+        "plbr_restored_ok": true,
+        "cleanup_mtvec_and_803_ok": true,
+        "direct_obj_sram_matches_mailbox": true,
+        "direct_plm_sram_seeded_ok": true
+      },
+      "direct_obj_sram_hex": {
+        "0x2000F200": "0x41414141",
+        "0x2000F204": "0x42424242",
+        "0x2000F208": "0x11110008",
+        "0x2000F20C": "0x44444444",
+        "0x2000F210": "0xBAD0BEEF",
+        "0x2000F214": "0xCAFEBAB1"
+      },
+      "direct_plm_sram_hex": {
+        "0x2000F400": "0x2000F200",
+        "0x2000F404": "0x2000F20F"
+      },
+      "mailbox_hex": {
+        "magic": "0x56344131",
+        "entry": "0x00000000",
+        "stage_reached": "0x00000007",
+        "mtvec_orig": "0x00000000",
+        "a_plbr_set": "0x2000F400",
+        "a_s3_after_ldptr": "0x00000000",
+        "a1_trap_cnt": "0x00000000",
+        "a1_mcause": "0x00000000",
+        "a1_buf0": "0x41414141",
+        "a1_buf1": "0x42424242",
+        "a1_buf3": "0x44444444",
+        "a2_trap_cnt": "0x00000001",
+        "a2_mcause": "0x00000005",
+        "a2_oob0": "0xBAD0BEEF",
+        "a2_oob1": "0xCAFEBAB1",
+        "plbr_restored": "0x70000000",
+        "mtvec_restored": "0x00000000",
+        "csr_803_final": "0x00000000",
+        "total_mtvec_cnt": "0x00000000",
+        "total_vec004_cnt": "0x00000001",
+        "complete": "0x00000001"
+      },
+      "mailbox_dec": {
+        "magic": 1446265137,
+        "entry": 0,
+        "stage_reached": 7,
+        "mtvec_orig": 0,
+        "a_plbr_set": 536933376,
+        "a_s3_after_ldptr": 0,
+        "a1_trap_cnt": 0,
+        "a1_mcause": 0,
+        "a1_buf0": 1094795585,
+        "a1_buf1": 1111638594,
+        "a1_buf3": 1145324612,
+        "a2_trap_cnt": 1,
+        "a2_mcause": 5,
+        "a2_oob0": 3134242543,
+        "a2_oob1": 3405691569,
+        "plbr_restored": 1879048192,
+        "mtvec_restored": 0,
+        "csr_803_final": 0,
+        "total_mtvec_cnt": 0,
+        "total_vec004_cnt": 1,
+        "complete": 1
+      },
+      "tb_applied_vec004_model": true,
+      "ldptr_start_cycle": 95,
+      "ldptr_ready_cycle": 108,
+      "ldptr_latency_cycles": 13,
+      "bnbcache0": {
+        "valid": 1,
+        "base": "0x2000F200",
+        "bound": "0x2000F20F"
+      },
+      "final_ra": "0x000001F4",
+      "park_hits": 33,
+      "rtl_sim_passed": true
+    }
+  }
+}

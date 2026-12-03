@@ -1,0 +1,153 @@
+
+C:\Users\24796\Documents\组\CY63300_内存安全首轮\sehtag_behavior_probe_20261201\builds\v4a_20261203_154148_706600\sehtag_probe_v4a_ldptr.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00000497          	auipc	s1,0x0
+   4:	803022f3          	csrrs	t0,0x803,zero
+   8:	1c029663          	bne	t0,zero,1d4 <trap_at_004>
+   c:	2000f437          	lui	s0,0x2000f
+  10:	04042823          	sw	zero,80(s0) # 2000f050 <__global_pointer$+0x2000d650>
+  14:	563442b7          	lui	t0,0x56344
+  18:	13128293          	addi	t0,t0,305 # 56344131 <__global_pointer$+0x56342731>
+  1c:	00542023          	sw	t0,0(s0)
+  20:	00942223          	sw	s1,4(s0)
+  24:	00100b13          	addi	s6,zero,1
+  28:	01642423          	sw	s6,8(s0)
+  2c:	30502973          	csrrs	s2,mtvec,zero
+  30:	01242623          	sw	s2,12(s0)
+  34:	1cc00293          	addi	t0,zero,460
+  38:	30529073          	csrrw	zero,mtvec,t0
+  3c:	00000f93          	addi	t6,zero,0
+  40:	00000d13          	addi	s10,zero,0
+  44:	20040393          	addi	t2,s0,512
+  48:	40742023          	sw	t2,1024(s0)
+  4c:	00f38293          	addi	t0,t2,15
+  50:	40542223          	sw	t0,1028(s0)
+  54:	111102b7          	lui	t0,0x11110
+  58:	00038313          	addi	t1,t2,0
+  5c:	01038e13          	addi	t3,t2,16
+  60:	00532023          	sw	t0,0(t1)
+  64:	00428293          	addi	t0,t0,4 # 11110004 <__global_pointer$+0x1110e604>
+  68:	00430313          	addi	t1,t1,4
+  6c:	ffc31ae3          	bne	t1,t3,60 <_start+0x60>
+  70:	cafec2b7          	lui	t0,0xcafec
+  74:	ab028293          	addi	t0,t0,-1360 # cafebab0 <__global_pointer$+0xcafea0b0>
+  78:	20542823          	sw	t0,528(s0)
+  7c:	00128293          	addi	t0,t0,1
+  80:	20542a23          	sw	t0,532(s0)
+  84:	40040293          	addi	t0,s0,1024
+  88:	805f 0002 0013      	0x130002805f
+  8e:	0000                	c.unimp
+  90:	800022f3          	csrrs	t0,0x800,zero
+  94:	00542823          	sw	t0,16(s0)
+  98:	128000ef          	jal	ra,1c0 <bump_stage>
+  9c:	000009eb          	0x9eb
+  a0:	00000013          	addi	zero,zero,0
+  a4:	400009eb          	0x400009eb
+  a8:	00000013          	addi	zero,zero,0
+  ac:	00000013          	addi	zero,zero,0
+  b0:	00000993          	addi	s3,zero,0
+  b4:	10c000ef          	jal	ra,1c0 <bump_stage>
+
+000000b8 <a_ldptr_point>:
+  b8:	000989cf          	fnmadd.s	fs3,fs3,ft0,ft0,rne
+  bc:	00000013          	addi	zero,zero,0
+  c0:	00000013          	addi	zero,zero,0
+  c4:	01342a23          	sw	s3,20(s0)
+  c8:	01442283          	lw	t0,20(s0)
+  cc:	40538333          	sub	t1,t2,t0
+  d0:	006989b3          	add	s3,s3,t1
+  d4:	001989db          	0x1989db
+  d8:	00000013          	addi	zero,zero,0
+  dc:	0e4000ef          	jal	ra,1c0 <bump_stage>
+  e0:	414147b7          	lui	a5,0x41414
+  e4:	14178793          	addi	a5,a5,321 # 41414141 <__global_pointer$+0x41412741>
+  e8:	42424e37          	lui	t3,0x42424
+  ec:	242e0e13          	addi	t3,t3,578 # 42424242 <__global_pointer$+0x42422842>
+  f0:	44444eb7          	lui	t4,0x44444
+  f4:	444e8e93          	addi	t4,t4,1092 # 44444444 <__global_pointer$+0x44442a44>
+  f8:	00000c93          	addi	s9,zero,0
+  fc:	00000c13          	addi	s8,zero,0
+ 100:	11800d93          	addi	s11,zero,280
+ 104:	8030e073          	csrrsi	zero,0x803,1
+ 108:	00098013          	addi	zero,s3,0
+ 10c:	00f9a023          	sw	a5,0(s3)
+ 110:	01c9a223          	sw	t3,4(s3)
+ 114:	01d9a623          	sw	t4,12(s3)
+
+00000118 <a1_after>:
+ 118:	80301073          	csrrw	zero,0x803,zero
+ 11c:	01942c23          	sw	s9,24(s0)
+ 120:	01842e23          	sw	s8,28(s0)
+ 124:	20042283          	lw	t0,512(s0)
+ 128:	02542023          	sw	t0,32(s0)
+ 12c:	20442283          	lw	t0,516(s0)
+ 130:	02542223          	sw	t0,36(s0)
+ 134:	20c42283          	lw	t0,524(s0)
+ 138:	02542423          	sw	t0,40(s0)
+ 13c:	084000ef          	jal	ra,1c0 <bump_stage>
+ 140:	bad0c7b7          	lui	a5,0xbad0c
+ 144:	eef78793          	addi	a5,a5,-273 # bad0beef <__global_pointer$+0xbad0a4ef>
+ 148:	00000c93          	addi	s9,zero,0
+ 14c:	00000c13          	addi	s8,zero,0
+ 150:	16400d93          	addi	s11,zero,356
+ 154:	8030e073          	csrrsi	zero,0x803,1
+ 158:	00098013          	addi	zero,s3,0
+ 15c:	00f9a823          	sw	a5,16(s3)
+ 160:	00f9aa23          	sw	a5,20(s3)
+
+00000164 <a2_after>:
+ 164:	80301073          	csrrw	zero,0x803,zero
+ 168:	03942623          	sw	s9,44(s0)
+ 16c:	03842823          	sw	s8,48(s0)
+ 170:	21042283          	lw	t0,528(s0)
+ 174:	02542a23          	sw	t0,52(s0)
+ 178:	21442283          	lw	t0,532(s0)
+ 17c:	02542c23          	sw	t0,56(s0)
+ 180:	040000ef          	jal	ra,1c0 <bump_stage>
+ 184:	700002b7          	lui	t0,0x70000
+ 188:	805f 0002 22f3      	0x22f30002805f
+ 18e:	8000                	0x8000
+ 190:	02542e23          	sw	t0,60(s0)
+ 194:	30591073          	csrrw	zero,mtvec,s2
+ 198:	305022f3          	csrrs	t0,mtvec,zero
+ 19c:	04542023          	sw	t0,64(s0)
+ 1a0:	803022f3          	csrrs	t0,0x803,zero
+ 1a4:	04542223          	sw	t0,68(s0)
+ 1a8:	05f42423          	sw	t6,72(s0)
+ 1ac:	05a42623          	sw	s10,76(s0)
+ 1b0:	010000ef          	jal	ra,1c0 <bump_stage>
+ 1b4:	00100293          	addi	t0,zero,1
+ 1b8:	04542823          	sw	t0,80(s0)
+ 1bc:	0340006f          	jal	zero,1f0 <park_entry>
+
+000001c0 <bump_stage>:
+ 1c0:	001b0b13          	addi	s6,s6,1
+ 1c4:	01642423          	sw	s6,8(s0)
+ 1c8:	00008067          	jalr	zero,0(ra)
+
+000001cc <sehtag_trap>:
+ 1cc:	001f8f93          	addi	t6,t6,1
+ 1d0:	0080006f          	jal	zero,1d8 <trap_common>
+
+000001d4 <trap_at_004>:
+ 1d4:	001d0d13          	addi	s10,s10,1
+
+000001d8 <trap_common>:
+ 1d8:	80301073          	csrrw	zero,0x803,zero
+ 1dc:	001c8c93          	addi	s9,s9,1
+ 1e0:	34202c73          	csrrs	s8,mcause,zero
+ 1e4:	000d8093          	addi	ra,s11,0
+ 1e8:	00008067          	jalr	zero,0(ra)
+ 1ec:	00000013          	addi	zero,zero,0
+
+000001f0 <park_entry>:
+ 1f0:	004000ef          	jal	ra,1f4 <park>
+
+000001f4 <park>:
+ 1f4:	0000006f          	jal	zero,1f4 <park>
+ 1f8:	0000006f          	jal	zero,1f8 <park+0x4>
+ 1fc:	0000006f          	jal	zero,1fc <park+0x8>
