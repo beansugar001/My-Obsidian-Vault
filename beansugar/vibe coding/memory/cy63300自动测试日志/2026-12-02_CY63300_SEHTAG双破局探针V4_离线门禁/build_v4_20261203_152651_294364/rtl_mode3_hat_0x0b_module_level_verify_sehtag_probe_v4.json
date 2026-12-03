@@ -1,0 +1,76 @@
+{
+  "evidence_layer": "rtl_module_level_only_mcu_security_system",
+  "scope_warning": "Strictly reference-RTL module-level verification of mcu_security_system.v; NOT whole-core integration and NOT silicon UAF protection.",
+  "hat_init_done_cycle": 256,
+  "extracted_0b_words": {
+    "count": 3,
+    "SET_HBR": "0x0000550B",
+    "HALLOC": "0x00C5950B",
+    "HFREE": "0x0005A50B"
+  },
+  "operations": {
+    "SET_HBR": {
+      "inst": "0x0000550B",
+      "result_valid_o": 1,
+      "result_o": "0x00000001",
+      "exception_o": 0,
+      "exception_code_o": "0x0",
+      "mem_security_error_o": 0,
+      "mem_security_error_type_o": "0x0",
+      "inst_handler_state": 0,
+      "mem_security_state": 0,
+      "latency_cycles": 2
+    },
+    "HALLOC": {
+      "inst": "0x00C5950B",
+      "result_valid_o": 1,
+      "result_o": "0x20000000",
+      "exception_o": 0,
+      "exception_code_o": "0x0",
+      "mem_security_error_o": 0,
+      "mem_security_error_type_o": "0x0",
+      "inst_handler_state": 0,
+      "mem_security_state": 2,
+      "latency_cycles": 7
+    },
+    "HFREE_1ST": {
+      "inst": "0x0005A50B",
+      "result_valid_o": 1,
+      "result_o": "0x00000001",
+      "exception_o": 0,
+      "exception_code_o": "0x0",
+      "mem_security_error_o": 1,
+      "mem_security_error_type_o": "0x8",
+      "inst_handler_state": 0,
+      "mem_security_state": 0,
+      "latency_cycles": 6
+    },
+    "HFREE_2ND": {
+      "inst": "0x0005A50B",
+      "result_valid_o": 0,
+      "result_o": "0x00000000",
+      "exception_o": 0,
+      "exception_code_o": "0x0",
+      "mem_security_error_o": 1,
+      "mem_security_error_type_o": "0x8",
+      "inst_handler_state": 3,
+      "mem_security_state": 0,
+      "latency_cycles": -1
+    }
+  },
+  "ptr_query": {
+    "addr": "0x20000000",
+    "ptr_freed_o": 1,
+    "ptr_gen_o": 1
+  },
+  "assertions": {
+    "extracted_all_3_0b_words": true,
+    "set_hbr_res_eq_1": true,
+    "halloc_res_eq_0x20000000": true,
+    "hfree1_res_eq_1": true,
+    "hfree2_exception_o_eq_1": false,
+    "hfree2_mem_security_error_o_eq_1_err_double_free": true,
+    "ptr_query_freed_o_eq_1": true
+  },
+  "all_requested_assertions_passed": false
+}

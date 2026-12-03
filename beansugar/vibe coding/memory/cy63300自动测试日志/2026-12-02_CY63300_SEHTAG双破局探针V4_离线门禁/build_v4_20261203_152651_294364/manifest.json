@@ -1,0 +1,304 @@
+{
+  "stem": "sehtag_probe_v4",
+  "source": "C:\\Users\\24796\\Documents\\组\\CY63300_内存安全首轮\\sehtag_behavior_probe_20261201\\sehtag_probe_v4.S",
+  "source_sha256": "b6dd35b20e1431f2f0fc5888306e066787706df9101faf67592b4414ad952b06",
+  "testbench": "C:\\Users\\24796\\Documents\\组\\CY63300_内存安全首轮\\sehtag_behavior_probe_20261201\\tb_sehtag_probe_v4.sv",
+  "testbench_sha256": "3d9efb61fe0f8299914355792b1f7cdb73d15fe4b7c6d4b5a247e36d25b2f0c4",
+  "runner_sha256": "ff6f6f689f193369b9f86df28dc73138fc37cb275c90d51c3c9d6dc9607f8f69",
+  "rtl_repo": "D:\\project\\RISCV-63300\\三方测试\\Repo_Fanglongrui",
+  "candidate_page": "C:\\Users\\24796\\Documents\\组\\CY63300_内存安全首轮\\sehtag_behavior_probe_20261201\\builds\\v4_20261203_152651_294364\\candidate_sehtag_probe_v4.bin",
+  "page_sha256": "3cc4937dc1e611fe4c57acf08e93292d1b585db69ccff23e64603aaf0bf06b3f",
+  "page_size": 780,
+  "static_audit": {
+    "passed": false,
+    "size_512b_passed": false,
+    "non_size_rules_passed": true,
+    "errors": [
+      "Rule #1/#8 VIOLATION: Image size must be exact 512 B (128 insts), got 780 B (195 insts; delta=+268 B / +67 insts)"
+    ],
+    "page_bytes": 780,
+    "instruction_count": 195,
+    "overflow_bytes": 268,
+    "overflow_instructions": 67,
+    "section_breakdown": {
+      "header": {
+        "start": "0x000",
+        "end": "0x050",
+        "bytes": 80,
+        "instructions": 20
+      },
+      "hat_init_wait": {
+        "start": "0x050",
+        "end": "0x05C",
+        "bytes": 12,
+        "instructions": 3
+      },
+      "subprobe_b_hat_0x0b": {
+        "start": "0x05C",
+        "end": "0x124",
+        "bytes": 200,
+        "instructions": 50
+      },
+      "subprobe_a_wrspreg_ldptr": {
+        "start": "0x124",
+        "end": "0x26C",
+        "bytes": 328,
+        "instructions": 82
+      },
+      "cleanup_and_exit": {
+        "start": "0x26C",
+        "end": "0x2B0",
+        "bytes": 68,
+        "instructions": 17
+      },
+      "helpers_and_traps": {
+        "start": "0x2B0",
+        "end": "0x2FC",
+        "bytes": 76,
+        "instructions": 19
+      },
+      "park_tail": {
+        "start": "0x2FC",
+        "end": "0x30C",
+        "bytes": 16,
+        "instructions": 4
+      }
+    },
+    "labels": {
+      "_start": 0,
+      "hat_wait": 80,
+      "subprobe_b_start": 92,
+      "b1_after": 112,
+      "b2_after": 144,
+      "b34_loop": 160,
+      "b34_after": 180,
+      "b5_start": 192,
+      "b5_after": 252,
+      "b5_skip": 264,
+      "subprobe_a_start": 292,
+      "a_ldptr_point": 412,
+      "a1_after": 504,
+      "a2_after": 584,
+      "cleanup_start": 620,
+      "b_prep": 688,
+      "b_store": 704,
+      "sehtag_trap": 732,
+      "trap_at_004": 740,
+      "trap_common": 744,
+      "park_entry": 764,
+      "park": 768
+    },
+    "first_five_words_hex": [
+      "0x00000497",
+      "0x803022F3",
+      "0x2C029E63",
+      "0x2000F437",
+      "0x08042623"
+    ],
+    "tail_four_words_hex": [
+      "0x004000EF",
+      "0x0000006F",
+      "0x0000006F",
+      "0x0000006F"
+    ],
+    "tail_pattern_ok": true,
+    "sehtag_whitelisted_instructions": [
+      {
+        "addr": "0x064",
+        "word": "0x0000550B",
+        "kind": "SET_HBR",
+        "desc": "HAT SET_HBR(rd=a0, rs1=x0, rs2=x0, funct3=5)"
+      },
+      {
+        "addr": "0x084",
+        "word": "0x00C5950B",
+        "kind": "HALLOC",
+        "desc": "HAT HALLOC(rd=a0, rs1=a1, rs2=a2, funct3=1)"
+      },
+      {
+        "addr": "0x0A8",
+        "word": "0x0005A50B",
+        "kind": "HFREE",
+        "desc": "HAT HFREE(rd=a0, rs1=a1, rs2=x0, funct3=2)"
+      },
+      {
+        "addr": "0x16C",
+        "word": "0x0002805F",
+        "kind": "WRSPREG",
+        "desc": "WRSPREG(rs1=t0, bit20=0 -> CSR_PLBR)"
+      },
+      {
+        "addr": "0x17C",
+        "word": "0x000009EB",
+        "kind": "LDBNB",
+        "desc": "LDBNB(rd=s3, rs1=zero, bit30=0)"
+      },
+      {
+        "addr": "0x184",
+        "word": "0x400009EB",
+        "kind": "LDBNB",
+        "desc": "LDBNB(rd=s3, rs1=zero, bit30=1)"
+      },
+      {
+        "addr": "0x19C",
+        "word": "0x000989CF",
+        "kind": "LDPTR",
+        "desc": "LDPTR(rd=s3, rs1=s3, imm=0)"
+      },
+      {
+        "addr": "0x1B8",
+        "word": "0x001989DB",
+        "kind": "WRTAG",
+        "desc": "WRTAG(rd=s3, rs1=s3, bit20=1 -> P=1, trust=0)"
+      },
+      {
+        "addr": "0x270",
+        "word": "0x0002805F",
+        "kind": "WRSPREG",
+        "desc": "WRSPREG(rs1=t0, bit20=0 -> CSR_PLBR)"
+      }
+    ],
+    "subword_count": 0,
+    "tp_count": 0,
+    "non_ret_jalr_count": 0,
+    "mcycle_count": 0,
+    "pic_three_bases_verified": true
+  },
+  "gate1_passed": false,
+  "gate1_status": "STOP_GATE1_FAILED",
+  "failure_reasons": [
+    "SIZE_OVERFLOW_512B (780 B / 195 insts; overflow=+268 B / +67 insts)",
+    "RTL_MODE3_ASSERTIONS_FAILED: ['hfree2_exception_o_eq_1']"
+  ],
+  "simulation": "PARTIAL_OR_FAIL",
+  "sim_modes": {
+    "mode1_zero_read_plm_ldptr_mtvec": {
+      "rtl_sim_passed": true,
+      "overall_code": "LDPTR_SRAM_BREAKTHROUGH__DETECTED_1CYC_DELAY_SLOT0_WRITTEN_SLOT1_ZERO_COMMIT__B_NO_WRITEBACK_OBSERVED_B5_SKIP",
+      "trap_vector_observed": "MTVEC",
+      "timing_and_hw_measurements": {
+        "b1_entry_cycle": 516,
+        "b1_entry_hat_state": 0,
+        "ldptr_start_cycle": 685,
+        "ldptr_ready_cycle": 698,
+        "ldptr_latency_cycles": 13,
+        "bnbcache0_valid": 1,
+        "bnbcache0_base": "0x2000F200",
+        "bnbcache0_bound": "0x2000F20F",
+        "bnbcache_s3_idx": 0,
+        "final_tag_s3": "0x8",
+        "total_sram_writes": 57
+      },
+      "step_statuses": {
+        "b1_set_hbr": "NO_WRITEBACK_OBSERVED",
+        "b2_halloc": "NO_WRITEBACK_OBSERVED",
+        "b3_hfree1": "NO_WRITEBACK_OBSERVED",
+        "b4_hfree2": "NO_WRITEBACK_OBSERVED",
+        "b5_uaf": "SKIPPED_BY_RANGE_GUARD",
+        "a1_inbounds_3x": "A1_3X_INBOUNDS_ALLOWED_0_TRAPS",
+        "a2_oob_dual_slot": "DETECTED_1CYC_DELAY_SLOT0_WRITTEN_SLOT1_ZERO_COMMIT"
+      },
+      "final_ra": "0x00000300",
+      "park_hits": 33
+    },
+    "mode2_zero_read_plm_ldptr_vec004_tb_model": {
+      "rtl_sim_passed": true,
+      "tb_applied_vec004_model": true,
+      "overall_code": "LDPTR_SRAM_BREAKTHROUGH__DETECTED_1CYC_DELAY_SLOT0_WRITTEN_SLOT1_ZERO_COMMIT__B_NO_WRITEBACK_OBSERVED_B5_SKIP",
+      "trap_vector_observed": "HARDCODED_VEC004",
+      "timing_and_hw_measurements": {
+        "b1_entry_cycle": 516,
+        "b1_entry_hat_state": 0,
+        "ldptr_start_cycle": 685,
+        "ldptr_ready_cycle": 698,
+        "ldptr_latency_cycles": 13,
+        "bnbcache0_valid": 1,
+        "bnbcache0_base": "0x2000F200",
+        "bnbcache0_bound": "0x2000F20F",
+        "bnbcache_s3_idx": 0,
+        "final_tag_s3": "0x8",
+        "total_sram_writes": 57
+      },
+      "step_statuses": {
+        "b1_set_hbr": "NO_WRITEBACK_OBSERVED",
+        "b2_halloc": "NO_WRITEBACK_OBSERVED",
+        "b3_hfree1": "NO_WRITEBACK_OBSERVED",
+        "b4_hfree2": "NO_WRITEBACK_OBSERVED",
+        "b5_uaf": "SKIPPED_BY_RANGE_GUARD",
+        "a1_inbounds_3x": "A1_3X_INBOUNDS_ALLOWED_0_TRAPS",
+        "a2_oob_dual_slot": "DETECTED_1CYC_DELAY_SLOT0_WRITTEN_SLOT1_ZERO_COMMIT"
+      },
+      "final_ra": "0x00000300",
+      "park_hits": 33
+    },
+    "mode3_hat_0x0b_module_level_verify": {
+      "evidence_layer": "rtl_module_level_only_mcu_security_system",
+      "hat_init_done_cycle": 256,
+      "assertions": {
+        "extracted_all_3_0b_words": true,
+        "set_hbr_res_eq_1": true,
+        "halloc_res_eq_0x20000000": true,
+        "hfree1_res_eq_1": true,
+        "hfree2_exception_o_eq_1": false,
+        "hfree2_mem_security_error_o_eq_1_err_double_free": true,
+        "ptr_query_freed_o_eq_1": true
+      },
+      "all_requested_assertions_passed": false,
+      "operations": {
+        "SET_HBR": {
+          "inst": "0x0000550B",
+          "result_valid_o": 1,
+          "result_o": "0x00000001",
+          "exception_o": 0,
+          "exception_code_o": "0x0",
+          "mem_security_error_o": 0,
+          "mem_security_error_type_o": "0x0",
+          "inst_handler_state": 0,
+          "mem_security_state": 0,
+          "latency_cycles": 2
+        },
+        "HALLOC": {
+          "inst": "0x00C5950B",
+          "result_valid_o": 1,
+          "result_o": "0x20000000",
+          "exception_o": 0,
+          "exception_code_o": "0x0",
+          "mem_security_error_o": 0,
+          "mem_security_error_type_o": "0x0",
+          "inst_handler_state": 0,
+          "mem_security_state": 2,
+          "latency_cycles": 7
+        },
+        "HFREE_1ST": {
+          "inst": "0x0005A50B",
+          "result_valid_o": 1,
+          "result_o": "0x00000001",
+          "exception_o": 0,
+          "exception_code_o": "0x0",
+          "mem_security_error_o": 1,
+          "mem_security_error_type_o": "0x8",
+          "inst_handler_state": 0,
+          "mem_security_state": 0,
+          "latency_cycles": 6
+        },
+        "HFREE_2ND": {
+          "inst": "0x0005A50B",
+          "result_valid_o": 0,
+          "result_o": "0x00000000",
+          "exception_o": 0,
+          "exception_code_o": "0x0",
+          "mem_security_error_o": 1,
+          "mem_security_error_type_o": "0x8",
+          "inst_handler_state": 3,
+          "mem_security_state": 0,
+          "latency_cycles": -1
+        }
+      },
+      "ptr_query": {
+        "addr": "0x20000000",
+        "ptr_freed_o": 1,
+        "ptr_gen_o": 1
+      }
+    }
+  }
+}

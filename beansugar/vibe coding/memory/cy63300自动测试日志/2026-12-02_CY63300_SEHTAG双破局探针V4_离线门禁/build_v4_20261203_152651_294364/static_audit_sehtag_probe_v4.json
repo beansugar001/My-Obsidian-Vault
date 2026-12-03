@@ -1,0 +1,155 @@
+{
+  "passed": false,
+  "size_512b_passed": false,
+  "non_size_rules_passed": true,
+  "errors": [
+    "Rule #1/#8 VIOLATION: Image size must be exact 512 B (128 insts), got 780 B (195 insts; delta=+268 B / +67 insts)"
+  ],
+  "page_bytes": 780,
+  "instruction_count": 195,
+  "overflow_bytes": 268,
+  "overflow_instructions": 67,
+  "section_breakdown": {
+    "header": {
+      "start": "0x000",
+      "end": "0x050",
+      "bytes": 80,
+      "instructions": 20
+    },
+    "hat_init_wait": {
+      "start": "0x050",
+      "end": "0x05C",
+      "bytes": 12,
+      "instructions": 3
+    },
+    "subprobe_b_hat_0x0b": {
+      "start": "0x05C",
+      "end": "0x124",
+      "bytes": 200,
+      "instructions": 50
+    },
+    "subprobe_a_wrspreg_ldptr": {
+      "start": "0x124",
+      "end": "0x26C",
+      "bytes": 328,
+      "instructions": 82
+    },
+    "cleanup_and_exit": {
+      "start": "0x26C",
+      "end": "0x2B0",
+      "bytes": 68,
+      "instructions": 17
+    },
+    "helpers_and_traps": {
+      "start": "0x2B0",
+      "end": "0x2FC",
+      "bytes": 76,
+      "instructions": 19
+    },
+    "park_tail": {
+      "start": "0x2FC",
+      "end": "0x30C",
+      "bytes": 16,
+      "instructions": 4
+    }
+  },
+  "labels": {
+    "_start": 0,
+    "hat_wait": 80,
+    "subprobe_b_start": 92,
+    "b1_after": 112,
+    "b2_after": 144,
+    "b34_loop": 160,
+    "b34_after": 180,
+    "b5_start": 192,
+    "b5_after": 252,
+    "b5_skip": 264,
+    "subprobe_a_start": 292,
+    "a_ldptr_point": 412,
+    "a1_after": 504,
+    "a2_after": 584,
+    "cleanup_start": 620,
+    "b_prep": 688,
+    "b_store": 704,
+    "sehtag_trap": 732,
+    "trap_at_004": 740,
+    "trap_common": 744,
+    "park_entry": 764,
+    "park": 768
+  },
+  "first_five_words_hex": [
+    "0x00000497",
+    "0x803022F3",
+    "0x2C029E63",
+    "0x2000F437",
+    "0x08042623"
+  ],
+  "tail_four_words_hex": [
+    "0x004000EF",
+    "0x0000006F",
+    "0x0000006F",
+    "0x0000006F"
+  ],
+  "tail_pattern_ok": true,
+  "sehtag_whitelisted_instructions": [
+    {
+      "addr": "0x064",
+      "word": "0x0000550B",
+      "kind": "SET_HBR",
+      "desc": "HAT SET_HBR(rd=a0, rs1=x0, rs2=x0, funct3=5)"
+    },
+    {
+      "addr": "0x084",
+      "word": "0x00C5950B",
+      "kind": "HALLOC",
+      "desc": "HAT HALLOC(rd=a0, rs1=a1, rs2=a2, funct3=1)"
+    },
+    {
+      "addr": "0x0A8",
+      "word": "0x0005A50B",
+      "kind": "HFREE",
+      "desc": "HAT HFREE(rd=a0, rs1=a1, rs2=x0, funct3=2)"
+    },
+    {
+      "addr": "0x16C",
+      "word": "0x0002805F",
+      "kind": "WRSPREG",
+      "desc": "WRSPREG(rs1=t0, bit20=0 -> CSR_PLBR)"
+    },
+    {
+      "addr": "0x17C",
+      "word": "0x000009EB",
+      "kind": "LDBNB",
+      "desc": "LDBNB(rd=s3, rs1=zero, bit30=0)"
+    },
+    {
+      "addr": "0x184",
+      "word": "0x400009EB",
+      "kind": "LDBNB",
+      "desc": "LDBNB(rd=s3, rs1=zero, bit30=1)"
+    },
+    {
+      "addr": "0x19C",
+      "word": "0x000989CF",
+      "kind": "LDPTR",
+      "desc": "LDPTR(rd=s3, rs1=s3, imm=0)"
+    },
+    {
+      "addr": "0x1B8",
+      "word": "0x001989DB",
+      "kind": "WRTAG",
+      "desc": "WRTAG(rd=s3, rs1=s3, bit20=1 -> P=1, trust=0)"
+    },
+    {
+      "addr": "0x270",
+      "word": "0x0002805F",
+      "kind": "WRSPREG",
+      "desc": "WRSPREG(rs1=t0, bit20=0 -> CSR_PLBR)"
+    }
+  ],
+  "subword_count": 0,
+  "tp_count": 0,
+  "non_ret_jalr_count": 0,
+  "mcycle_count": 0,
+  "pic_three_bases_verified": true
+}
