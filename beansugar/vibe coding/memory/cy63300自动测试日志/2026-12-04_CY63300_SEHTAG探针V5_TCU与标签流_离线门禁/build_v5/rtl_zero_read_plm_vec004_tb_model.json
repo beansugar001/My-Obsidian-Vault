@@ -1,0 +1,155 @@
+{
+  "target": "v5_tcu_flow",
+  "stem": "sehtag_probe_v5_tcu_flow",
+  "evidence_layer": "rtl_tinyriscv_core_zero_read_plm_vec004_tb_model",
+  "isolation_note": "T3b/T4b issue a single SW immediately followed by csrw 0x803,0 (via rec_mem) to isolate same-cycle combinational TCU {T,SL} rules from known-dead 0x70000000 PLM 1-cycle bnbcache latency.",
+  "base_integrity_ok": true,
+  "full_completion_ok": true,
+  "complete": true,
+  "stage_reached": 9,
+  "overall_code": "V5_ALL_4_PILLARS_HW_ALIVE",
+  "trap_vector_observed": "HARDCODED_VEC004",
+  "pillars": {
+    "T1_provenance_lw": "PASS",
+    "T2_tcu_ptr_arith": "PASS",
+    "T3_setrust_flow": "PASS",
+    "T4_setsl_flow": "PASS"
+  },
+  "subtests": {
+    "t1_untagged_lw_deny": {
+      "status": "PASS",
+      "passed": true,
+      "detail": "SAME_CYCLE_TRAP_MCAUSE_5_ZERO_COMMIT"
+    },
+    "t2a_ptr_add_ptr_deny": {
+      "status": "PASS",
+      "passed": true,
+      "detail": "SAME_CYCLE_TRAP_MCAUSE_5_ZERO_COMMIT"
+    },
+    "t2b_ptr_sub_ptr_allow": {
+      "status": "PASS",
+      "passed": true,
+      "detail": "ALLOWED_0_TRAPS_EXACT_VALUE"
+    },
+    "t2c_ptr_mul_int_deny": {
+      "status": "PASS",
+      "passed": true,
+      "detail": "SAME_CYCLE_TRAP_MCAUSE_5_ZERO_COMMIT"
+    },
+    "t3a_setrust_untrusted_deny": {
+      "status": "PASS",
+      "passed": true,
+      "detail": "SAME_CYCLE_TRAP_MCAUSE_5_ZERO_COMMIT"
+    },
+    "t3b_setrust_trusted_allow": {
+      "status": "PASS",
+      "passed": true,
+      "detail": "ALLOWED_0_TRAPS_EXACT_VALUE"
+    },
+    "t4a_setsl_high_to_low_deny": {
+      "status": "PASS",
+      "passed": true,
+      "detail": "SAME_CYCLE_TRAP_MCAUSE_5_ZERO_COMMIT"
+    },
+    "t4b_setsl_low_to_low_allow": {
+      "status": "PASS",
+      "passed": true,
+      "detail": "ALLOWED_0_TRAPS_EXACT_VALUE"
+    }
+  },
+  "runtime_entry": "0x00000000",
+  "base_integrity_checks": {
+    "snapshots_match": true,
+    "sram_snapshots_match": true,
+    "startup_page_match": true,
+    "magic_ok": true,
+    "entry_aligned_ok": true
+  },
+  "completion_checks": {
+    "complete_ok": true,
+    "stage_reached_9": true,
+    "direct_obj_sram_matches_mailbox": true
+  },
+  "direct_obj_sram_hex": {
+    "0x2000F200": "0xA5A55A5A",
+    "0x2000F204": "0x11112222",
+    "0x2000F208": "0x55667788",
+    "0x2000F20C": "0x33334444",
+    "0x2000F210": "0x778899AA",
+    "0x2000F214": "0x00000497"
+  },
+  "mailbox_hex": {
+    "magic": "0x56355443",
+    "entry": "0x00000000",
+    "stage_reached": "0x00000009",
+    "mtvec_orig": "0x00000000",
+    "t1_trap_cnt": "0x00000001",
+    "t1_mcause": "0x00000005",
+    "t1_rd_after": "0xCAFE1111",
+    "t2a_trap_cnt": "0x00000001",
+    "t2a_mcause": "0x00000005",
+    "t2a_rd_after": "0xCAFE2222",
+    "t2b_trap_cnt": "0x00000000",
+    "t2b_mcause": "0x00000000",
+    "t2b_rd_after": "0x00000004",
+    "t2c_trap_cnt": "0x00000001",
+    "t2c_mcause": "0x00000005",
+    "t2c_rd_after": "0xCAFE3333",
+    "t3a_trap_cnt": "0x00000001",
+    "t3a_mcause": "0x00000005",
+    "t3a_mem_after": "0x11112222",
+    "t3b_trap_cnt": "0x00000000",
+    "t3b_mcause": "0x00000000",
+    "t3b_mem_after": "0x55667788",
+    "t4a_trap_cnt": "0x00000001",
+    "t4a_mcause": "0x00000005",
+    "t4a_mem_after": "0x33334444",
+    "t4b_trap_cnt": "0x00000000",
+    "t4b_mcause": "0x00000000",
+    "t4b_mem_after": "0x778899AA",
+    "total_mtvec_cnt": "0x00000000",
+    "total_vec004_cnt": "0x00000005",
+    "complete": "0x00000001"
+  },
+  "mailbox_dec": {
+    "magic": 1446335555,
+    "entry": 0,
+    "stage_reached": 9,
+    "mtvec_orig": 0,
+    "t1_trap_cnt": 1,
+    "t1_mcause": 5,
+    "t1_rd_after": 3405648145,
+    "t2a_trap_cnt": 1,
+    "t2a_mcause": 5,
+    "t2a_rd_after": 3405652514,
+    "t2b_trap_cnt": 0,
+    "t2b_mcause": 0,
+    "t2b_rd_after": 4,
+    "t2c_trap_cnt": 1,
+    "t2c_mcause": 5,
+    "t2c_rd_after": 3405656883,
+    "t3a_trap_cnt": 1,
+    "t3a_mcause": 5,
+    "t3a_mem_after": 286335522,
+    "t3b_trap_cnt": 0,
+    "t3b_mcause": 0,
+    "t3b_mem_after": 1432778632,
+    "t4a_trap_cnt": 1,
+    "t4a_mcause": 5,
+    "t4a_mem_after": 858997828,
+    "t4b_trap_cnt": 0,
+    "t4b_mcause": 0,
+    "t4b_mem_after": 2005440938,
+    "total_mtvec_cnt": 0,
+    "total_vec004_cnt": 5,
+    "complete": 1
+  },
+  "tb_applied_vec004_model": true,
+  "final_csr_state": {
+    "mtvec": "0x00000000",
+    "safety_check_en": 0
+  },
+  "final_ra": "0x000001F4",
+  "park_hits": 33,
+  "rtl_sim_passed": true
+}

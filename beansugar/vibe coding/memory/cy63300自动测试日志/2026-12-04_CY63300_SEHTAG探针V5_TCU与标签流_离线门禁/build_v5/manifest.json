@@ -1,0 +1,413 @@
+{
+  "target": "v5_tcu_flow",
+  "stem": "sehtag_probe_v5_tcu_flow",
+  "source": "C:\\Users\\24796\\Documents\\组\\CY63300_内存安全首轮\\sehtag_behavior_probe_20261201\\sehtag_probe_v5_tcu_flow.S",
+  "source_sha256": "5be452b9327c7697d30811f6a30e242162d237ab69f894635c54c1f7967edad9",
+  "testbench": "C:\\Users\\24796\\Documents\\组\\CY63300_内存安全首轮\\sehtag_behavior_probe_20261201\\tb_sehtag_probe_v5_tcu_flow.sv",
+  "testbench_sha256": "69448fcda2feb070894477d9d11a723d10434f985e8d0710afbc159f48208ee3",
+  "runner_sha256": "2557fe845c61594e93c20bdab0b36dbcb2fd6c632dbd9476c8ab285a4b735956",
+  "rtl_repo": "D:\\project\\RISCV-63300\\三方测试\\Repo_Fanglongrui",
+  "candidate_page": "C:\\Users\\24796\\Documents\\组\\CY63300_内存安全首轮\\sehtag_behavior_probe_20261201\\builds\\v5_20261204_154920_274115\\candidate_sehtag_probe_v5_tcu_flow.bin",
+  "page_sha256": "108f728ced78720f3a2a86f6ce37f7d1b43803a55076b5a6e25505b93264e27c",
+  "page_size": 512,
+  "static_audit": {
+    "passed": true,
+    "errors": [],
+    "page_bytes": 512,
+    "instruction_count": 128,
+    "labels": {
+      "_start": 0,
+      "arm_trap": 400,
+      "rec_mem": 412,
+      "rec_reg": 424,
+      "sehtag_trap": 464,
+      "trap_at_004": 472,
+      "trap_common": 476,
+      "park_entry": 496,
+      "park": 500
+    },
+    "first_five_words_hex": [
+      "0x00000497",
+      "0x803022F3",
+      "0x1C029863",
+      "0x2000F437",
+      "0x06042C23"
+    ],
+    "tail_four_words_hex": [
+      "0x004000EF",
+      "0x0000006F",
+      "0x0000006F",
+      "0x0000006F"
+    ],
+    "rv32m_instructions": [
+      {
+        "addr": "0x0C4",
+        "word": "0x02E987B3",
+        "funct3": 0
+      }
+    ],
+    "sehtag_whitelisted_instructions": [
+      {
+        "addr": "0x080",
+        "word": "0x000009EB",
+        "kind": "LDBNB",
+        "desc": "LDBNB(rd=s3, rs1=zero, bit30=0)"
+      },
+      {
+        "addr": "0x088",
+        "word": "0x400009EB",
+        "kind": "LDBNB",
+        "desc": "LDBNB(rd=s3, rs1=zero, bit30=1)"
+      },
+      {
+        "addr": "0x090",
+        "word": "0x001989DB",
+        "kind": "WRTAG",
+        "desc": "WRTAG(rd=s3, rs1=s3, bit20=1 -> P=1, SL=00, T=0)"
+      },
+      {
+        "addr": "0x0D4",
+        "word": "0x000989CF",
+        "kind": "LDPTR",
+        "desc": "LDPTR(rd=s3, rs1=s3, imm=0)"
+      },
+      {
+        "addr": "0x128",
+        "word": "0x001007DD",
+        "kind": "SETRUST",
+        "desc": "SETRUST(rd=a5(x15), bit20=1 -> T=1)"
+      },
+      {
+        "addr": "0x138",
+        "word": "0x001989DB",
+        "kind": "WRTAG",
+        "desc": "WRTAG(rd=s3, rs1=s3, bit20=1 -> P=1, SL=00, T=0)"
+      },
+      {
+        "addr": "0x154",
+        "word": "0x00200855",
+        "kind": "SETSL",
+        "desc": "SETSL(rd=a6(x16), sl=2'b10 [HIGH])"
+      }
+    ],
+    "subword_count": 0,
+    "tp_count": 0,
+    "non_ret_jalr_count": 0,
+    "mcycle_count": 0,
+    "pic_three_bases_verified": true
+  },
+  "gate1_passed": true,
+  "simulation": "PASS",
+  "sim_modes": {
+    "zero_read_plm_mtvec": {
+      "target": "v5_tcu_flow",
+      "stem": "sehtag_probe_v5_tcu_flow",
+      "evidence_layer": "rtl_tinyriscv_core_zero_read_plm_mtvec",
+      "isolation_note": "T3b/T4b issue a single SW immediately followed by csrw 0x803,0 (via rec_mem) to isolate same-cycle combinational TCU {T,SL} rules from known-dead 0x70000000 PLM 1-cycle bnbcache latency.",
+      "base_integrity_ok": true,
+      "full_completion_ok": true,
+      "complete": true,
+      "stage_reached": 9,
+      "overall_code": "V5_ALL_4_PILLARS_HW_ALIVE",
+      "trap_vector_observed": "MTVEC",
+      "pillars": {
+        "T1_provenance_lw": "PASS",
+        "T2_tcu_ptr_arith": "PASS",
+        "T3_setrust_flow": "PASS",
+        "T4_setsl_flow": "PASS"
+      },
+      "subtests": {
+        "t1_untagged_lw_deny": {
+          "status": "PASS",
+          "passed": true,
+          "detail": "SAME_CYCLE_TRAP_MCAUSE_5_ZERO_COMMIT"
+        },
+        "t2a_ptr_add_ptr_deny": {
+          "status": "PASS",
+          "passed": true,
+          "detail": "SAME_CYCLE_TRAP_MCAUSE_5_ZERO_COMMIT"
+        },
+        "t2b_ptr_sub_ptr_allow": {
+          "status": "PASS",
+          "passed": true,
+          "detail": "ALLOWED_0_TRAPS_EXACT_VALUE"
+        },
+        "t2c_ptr_mul_int_deny": {
+          "status": "PASS",
+          "passed": true,
+          "detail": "SAME_CYCLE_TRAP_MCAUSE_5_ZERO_COMMIT"
+        },
+        "t3a_setrust_untrusted_deny": {
+          "status": "PASS",
+          "passed": true,
+          "detail": "SAME_CYCLE_TRAP_MCAUSE_5_ZERO_COMMIT"
+        },
+        "t3b_setrust_trusted_allow": {
+          "status": "PASS",
+          "passed": true,
+          "detail": "ALLOWED_0_TRAPS_EXACT_VALUE"
+        },
+        "t4a_setsl_high_to_low_deny": {
+          "status": "PASS",
+          "passed": true,
+          "detail": "SAME_CYCLE_TRAP_MCAUSE_5_ZERO_COMMIT"
+        },
+        "t4b_setsl_low_to_low_allow": {
+          "status": "PASS",
+          "passed": true,
+          "detail": "ALLOWED_0_TRAPS_EXACT_VALUE"
+        }
+      },
+      "runtime_entry": "0x00000000",
+      "base_integrity_checks": {
+        "snapshots_match": true,
+        "sram_snapshots_match": true,
+        "startup_page_match": true,
+        "magic_ok": true,
+        "entry_aligned_ok": true
+      },
+      "completion_checks": {
+        "complete_ok": true,
+        "stage_reached_9": true,
+        "direct_obj_sram_matches_mailbox": true
+      },
+      "direct_obj_sram_hex": {
+        "0x2000F200": "0xA5A55A5A",
+        "0x2000F204": "0x11112222",
+        "0x2000F208": "0x55667788",
+        "0x2000F20C": "0x33334444",
+        "0x2000F210": "0x778899AA",
+        "0x2000F214": "0x00000497"
+      },
+      "mailbox_hex": {
+        "magic": "0x56355443",
+        "entry": "0x00000000",
+        "stage_reached": "0x00000009",
+        "mtvec_orig": "0x00000000",
+        "t1_trap_cnt": "0x00000001",
+        "t1_mcause": "0x00000005",
+        "t1_rd_after": "0xCAFE1111",
+        "t2a_trap_cnt": "0x00000001",
+        "t2a_mcause": "0x00000005",
+        "t2a_rd_after": "0xCAFE2222",
+        "t2b_trap_cnt": "0x00000000",
+        "t2b_mcause": "0x00000000",
+        "t2b_rd_after": "0x00000004",
+        "t2c_trap_cnt": "0x00000001",
+        "t2c_mcause": "0x00000005",
+        "t2c_rd_after": "0xCAFE3333",
+        "t3a_trap_cnt": "0x00000001",
+        "t3a_mcause": "0x00000005",
+        "t3a_mem_after": "0x11112222",
+        "t3b_trap_cnt": "0x00000000",
+        "t3b_mcause": "0x00000000",
+        "t3b_mem_after": "0x55667788",
+        "t4a_trap_cnt": "0x00000001",
+        "t4a_mcause": "0x00000005",
+        "t4a_mem_after": "0x33334444",
+        "t4b_trap_cnt": "0x00000000",
+        "t4b_mcause": "0x00000000",
+        "t4b_mem_after": "0x778899AA",
+        "total_mtvec_cnt": "0x00000005",
+        "total_vec004_cnt": "0x00000000",
+        "complete": "0x00000001"
+      },
+      "mailbox_dec": {
+        "magic": 1446335555,
+        "entry": 0,
+        "stage_reached": 9,
+        "mtvec_orig": 0,
+        "t1_trap_cnt": 1,
+        "t1_mcause": 5,
+        "t1_rd_after": 3405648145,
+        "t2a_trap_cnt": 1,
+        "t2a_mcause": 5,
+        "t2a_rd_after": 3405652514,
+        "t2b_trap_cnt": 0,
+        "t2b_mcause": 0,
+        "t2b_rd_after": 4,
+        "t2c_trap_cnt": 1,
+        "t2c_mcause": 5,
+        "t2c_rd_after": 3405656883,
+        "t3a_trap_cnt": 1,
+        "t3a_mcause": 5,
+        "t3a_mem_after": 286335522,
+        "t3b_trap_cnt": 0,
+        "t3b_mcause": 0,
+        "t3b_mem_after": 1432778632,
+        "t4a_trap_cnt": 1,
+        "t4a_mcause": 5,
+        "t4a_mem_after": 858997828,
+        "t4b_trap_cnt": 0,
+        "t4b_mcause": 0,
+        "t4b_mem_after": 2005440938,
+        "total_mtvec_cnt": 5,
+        "total_vec004_cnt": 0,
+        "complete": 1
+      },
+      "tb_applied_vec004_model": false,
+      "final_csr_state": {
+        "mtvec": "0x00000000",
+        "safety_check_en": 0
+      },
+      "final_ra": "0x000001F4",
+      "park_hits": 33,
+      "rtl_sim_passed": true
+    },
+    "zero_read_plm_vec004_tb_model": {
+      "target": "v5_tcu_flow",
+      "stem": "sehtag_probe_v5_tcu_flow",
+      "evidence_layer": "rtl_tinyriscv_core_zero_read_plm_vec004_tb_model",
+      "isolation_note": "T3b/T4b issue a single SW immediately followed by csrw 0x803,0 (via rec_mem) to isolate same-cycle combinational TCU {T,SL} rules from known-dead 0x70000000 PLM 1-cycle bnbcache latency.",
+      "base_integrity_ok": true,
+      "full_completion_ok": true,
+      "complete": true,
+      "stage_reached": 9,
+      "overall_code": "V5_ALL_4_PILLARS_HW_ALIVE",
+      "trap_vector_observed": "HARDCODED_VEC004",
+      "pillars": {
+        "T1_provenance_lw": "PASS",
+        "T2_tcu_ptr_arith": "PASS",
+        "T3_setrust_flow": "PASS",
+        "T4_setsl_flow": "PASS"
+      },
+      "subtests": {
+        "t1_untagged_lw_deny": {
+          "status": "PASS",
+          "passed": true,
+          "detail": "SAME_CYCLE_TRAP_MCAUSE_5_ZERO_COMMIT"
+        },
+        "t2a_ptr_add_ptr_deny": {
+          "status": "PASS",
+          "passed": true,
+          "detail": "SAME_CYCLE_TRAP_MCAUSE_5_ZERO_COMMIT"
+        },
+        "t2b_ptr_sub_ptr_allow": {
+          "status": "PASS",
+          "passed": true,
+          "detail": "ALLOWED_0_TRAPS_EXACT_VALUE"
+        },
+        "t2c_ptr_mul_int_deny": {
+          "status": "PASS",
+          "passed": true,
+          "detail": "SAME_CYCLE_TRAP_MCAUSE_5_ZERO_COMMIT"
+        },
+        "t3a_setrust_untrusted_deny": {
+          "status": "PASS",
+          "passed": true,
+          "detail": "SAME_CYCLE_TRAP_MCAUSE_5_ZERO_COMMIT"
+        },
+        "t3b_setrust_trusted_allow": {
+          "status": "PASS",
+          "passed": true,
+          "detail": "ALLOWED_0_TRAPS_EXACT_VALUE"
+        },
+        "t4a_setsl_high_to_low_deny": {
+          "status": "PASS",
+          "passed": true,
+          "detail": "SAME_CYCLE_TRAP_MCAUSE_5_ZERO_COMMIT"
+        },
+        "t4b_setsl_low_to_low_allow": {
+          "status": "PASS",
+          "passed": true,
+          "detail": "ALLOWED_0_TRAPS_EXACT_VALUE"
+        }
+      },
+      "runtime_entry": "0x00000000",
+      "base_integrity_checks": {
+        "snapshots_match": true,
+        "sram_snapshots_match": true,
+        "startup_page_match": true,
+        "magic_ok": true,
+        "entry_aligned_ok": true
+      },
+      "completion_checks": {
+        "complete_ok": true,
+        "stage_reached_9": true,
+        "direct_obj_sram_matches_mailbox": true
+      },
+      "direct_obj_sram_hex": {
+        "0x2000F200": "0xA5A55A5A",
+        "0x2000F204": "0x11112222",
+        "0x2000F208": "0x55667788",
+        "0x2000F20C": "0x33334444",
+        "0x2000F210": "0x778899AA",
+        "0x2000F214": "0x00000497"
+      },
+      "mailbox_hex": {
+        "magic": "0x56355443",
+        "entry": "0x00000000",
+        "stage_reached": "0x00000009",
+        "mtvec_orig": "0x00000000",
+        "t1_trap_cnt": "0x00000001",
+        "t1_mcause": "0x00000005",
+        "t1_rd_after": "0xCAFE1111",
+        "t2a_trap_cnt": "0x00000001",
+        "t2a_mcause": "0x00000005",
+        "t2a_rd_after": "0xCAFE2222",
+        "t2b_trap_cnt": "0x00000000",
+        "t2b_mcause": "0x00000000",
+        "t2b_rd_after": "0x00000004",
+        "t2c_trap_cnt": "0x00000001",
+        "t2c_mcause": "0x00000005",
+        "t2c_rd_after": "0xCAFE3333",
+        "t3a_trap_cnt": "0x00000001",
+        "t3a_mcause": "0x00000005",
+        "t3a_mem_after": "0x11112222",
+        "t3b_trap_cnt": "0x00000000",
+        "t3b_mcause": "0x00000000",
+        "t3b_mem_after": "0x55667788",
+        "t4a_trap_cnt": "0x00000001",
+        "t4a_mcause": "0x00000005",
+        "t4a_mem_after": "0x33334444",
+        "t4b_trap_cnt": "0x00000000",
+        "t4b_mcause": "0x00000000",
+        "t4b_mem_after": "0x778899AA",
+        "total_mtvec_cnt": "0x00000000",
+        "total_vec004_cnt": "0x00000005",
+        "complete": "0x00000001"
+      },
+      "mailbox_dec": {
+        "magic": 1446335555,
+        "entry": 0,
+        "stage_reached": 9,
+        "mtvec_orig": 0,
+        "t1_trap_cnt": 1,
+        "t1_mcause": 5,
+        "t1_rd_after": 3405648145,
+        "t2a_trap_cnt": 1,
+        "t2a_mcause": 5,
+        "t2a_rd_after": 3405652514,
+        "t2b_trap_cnt": 0,
+        "t2b_mcause": 0,
+        "t2b_rd_after": 4,
+        "t2c_trap_cnt": 1,
+        "t2c_mcause": 5,
+        "t2c_rd_after": 3405656883,
+        "t3a_trap_cnt": 1,
+        "t3a_mcause": 5,
+        "t3a_mem_after": 286335522,
+        "t3b_trap_cnt": 0,
+        "t3b_mcause": 0,
+        "t3b_mem_after": 1432778632,
+        "t4a_trap_cnt": 1,
+        "t4a_mcause": 5,
+        "t4a_mem_after": 858997828,
+        "t4b_trap_cnt": 0,
+        "t4b_mcause": 0,
+        "t4b_mem_after": 2005440938,
+        "total_mtvec_cnt": 0,
+        "total_vec004_cnt": 5,
+        "complete": 1
+      },
+      "tb_applied_vec004_model": true,
+      "final_csr_state": {
+        "mtvec": "0x00000000",
+        "safety_check_en": 0
+      },
+      "final_ra": "0x000001F4",
+      "park_hits": 33,
+      "rtl_sim_passed": true
+    }
+  }
+}
