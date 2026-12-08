@@ -1,0 +1,30 @@
+=== COMPILE (-y) rc=0 ===
+
+D:\project\RISCV-63300\三方测试\Repo_Fanglongrui\rtl\tb\fnst_tb.v:163: warning: returning 'bx for out of bounds array access memory[1024].
+D:\project\RISCV-63300\三方测试\Repo_Fanglongrui\rtl\tb\fnst_tb.v:167: warning: returning 'bx for out of bounds array access memory[1024].
+D:\project\RISCV-63300\三方测试\Repo_Fanglongrui\rtl\tb\fnst_tb.v:191: warning: returning 'bx for out of bounds array access memory[1026].
+D:\project\RISCV-63300\三方测试\Repo_Fanglongrui\rtl\tb\fnst_tb.v:195: warning: returning 'bx for out of bounds array access memory[1026].
+D:\project\RISCV-63300\三方测试\Repo_Fanglongrui\rtl\tb\fnst_tb.v:236: warning: returning 'bx for out of bounds array access memory[1027].
+D:\project\RISCV-63300\三方测试\Repo_Fanglongrui\rtl\tb\fnst_tb.v:240: warning: returning 'bx for out of bounds array access memory[1027].
+
+
+=== SIM RUN_OK (rc=0, 0.33s) ===
+VCD info: dumpfile fnst_tb.vcd opened for output.
+--------Test 1: Normal Store (Non-Pointer)--------
+Memory write: address=0x10001000, data=0xaabbccdd
+Test 1 Failed: Memory data incorrect, expected=0xaabbccdd, actual=0xxxxxxxxx
+--------Test 2: Pointer Store (Tag=1)--------
+Memory write: address=0x10001008, data=0x55667788
+Memory write: address=0x10000ffc, data=0x00000042
+BnBStack push: ptr_id=0x00000042, stack pointer= 0
+Test 2 Failed(1/3): Memory data incorrect, expected=0x55667788, actual=0xxxxxxxxx
+Test 2 Failed(2/3): BnBSP update incorrect, expected address=0x00000801, expected value=0x00000ffc
+Test 2 Passed(3/3): Pointer ID 0x00000042 successfully pushed to BnBStack
+--------Test 3: Pointer Store (With Offset)--------
+Memory write: address=0x1000100c, data=0x11223344
+Test 3 Failed(1/3): Memory data incorrect, expected=0x11223344, actual=0xxxxxxxxx
+Test 3 Failed(2/3): BnBSP update incorrect, expected address=0x00000801, expected value=0x00000ff8
+Test 3 Failed(3/3): BnBStack content incorrect, expected=0x00000099, actual=0x00000000
+All tests completed
+D:\project\RISCV-63300\三方测试\Repo_Fanglongrui\rtl\tb\fnst_tb.v:262: $finish called at 255000 (1ps)
+
