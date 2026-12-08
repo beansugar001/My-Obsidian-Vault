@@ -1,0 +1,149 @@
+
+D:\project\RISCV-63300\_analysis\new_test_suite\build\s3\sehtag_native_probe.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	20010117          	auipc	sp,0x20010
+   4:	ff010113          	addi	sp,sp,-16 # 2000fff0 <_sp>
+   8:	20000297          	auipc	t0,0x20000
+   c:	ff828293          	addi	t0,t0,-8 # 20000000 <_mailbox_base>
+  10:	5a5a0337          	lui	t1,0x5a5a0
+  14:	0062a023          	sw	t1,0(t0)
+  18:	0002a223          	sw	zero,4(t0)
+  1c:	0002a423          	sw	zero,8(t0)
+  20:	0002a623          	sw	zero,12(t0)
+  24:	0002a823          	sw	zero,16(t0)
+  28:	0002aa23          	sw	zero,20(t0)
+  2c:	0002ac23          	sw	zero,24(t0)
+  30:	0002ae23          	sw	zero,28(t0)
+  34:	22800293          	li	t0,552
+  38:	20000317          	auipc	t1,0x20000
+  3c:	00830313          	addi	t1,t1,8 # 20000040 <_edata>
+  40:	20000397          	auipc	t2,0x20000
+  44:	00038393          	mv	t2,t2
+  48:	00737c63          	bgeu	t1,t2,60 <_start+0x60>
+  4c:	0002ae03          	lw	t3,0(t0)
+  50:	01c32023          	sw	t3,0(t1)
+  54:	00428293          	addi	t0,t0,4
+  58:	00430313          	addi	t1,t1,4
+  5c:	fedff06f          	j	48 <_start+0x48>
+  60:	20000317          	auipc	t1,0x20000
+  64:	fe030313          	addi	t1,t1,-32 # 20000040 <_edata>
+  68:	20000397          	auipc	t2,0x20000
+  6c:	ff038393          	addi	t2,t2,-16 # 20000058 <_ebss>
+  70:	00737863          	bgeu	t1,t2,80 <_start+0x80>
+  74:	00032023          	sw	zero,0(t1)
+  78:	00430313          	addi	t1,t1,4
+  7c:	ff5ff06f          	j	70 <_start+0x70>
+  80:	034000ef          	jal	ra,b4 <main>
+  84:	20000297          	auipc	t0,0x20000
+  88:	f7c28293          	addi	t0,t0,-132 # 20000000 <_mailbox_base>
+  8c:	0002a303          	lw	t1,0(t0)
+  90:	5a5a03b7          	lui	t2,0x5a5a0
+  94:	00731e63          	bne	t1,t2,b0 <_start+0xb0>
+  98:	5a5a0337          	lui	t1,0x5a5a0
+  9c:	00130313          	addi	t1,t1,1 # 5a5a0001 <_sp+0x3a590011>
+  a0:	00050663          	beqz	a0,ac <_start+0xac>
+  a4:	5a5a0337          	lui	t1,0x5a5a0
+  a8:	00230313          	addi	t1,t1,2 # 5a5a0002 <_sp+0x3a590012>
+  ac:	0062a023          	sw	t1,0(t0)
+  b0:	0000006f          	j	b0 <_start+0xb0>
+
+000000b4 <main>:
+  b4:	ff010113          	addi	sp,sp,-16
+  b8:	200006b7          	lui	a3,0x20000
+  bc:	200007b7          	lui	a5,0x20000
+  c0:	11223737          	lui	a4,0x11223
+  c4:	01212623          	sw	s2,12(sp)
+  c8:	01312423          	sw	s3,8(sp)
+  cc:	04078793          	addi	a5,a5,64 # 20000040 <_edata>
+  d0:	05068893          	addi	a7,a3,80 # 20000050 <g_ptr_desc>
+  d4:	34470713          	addi	a4,a4,836 # 11223344 <_etext+0x1122311c>
+  d8:	00e7a023          	sw	a4,0(a5)
+  dc:	00f8a023          	sw	a5,0(a7)
+  e0:	0008a223          	sw	zero,4(a7)
+  e4:	c8002773          	rdcycleh	a4
+  e8:	c00025f3          	rdcycle	a1
+  ec:	c80027f3          	rdcycleh	a5
+  f0:	fef71ae3          	bne	a4,a5,e4 <main+0x30>
+  f4:	2000f937          	lui	s2,0x2000f
+  f8:	40090913          	addi	s2,s2,1024 # 2000f400 <_ebss+0xf3a8>
+  fc:	005f 0009 0937      	0x9370009005f
+ 102:	2001                	jal	102 <main+0x4e>
+ 104:	80090913          	addi	s2,s2,-2048
+ 108:	005f 0019 2373      	0x23730019005f
+ 10e:	8000                	0x8000
+ 110:	80102873          	csrr	a6,0x801
+ 114:	09d5                	addi	s3,s3,21
+ 116:	0020                	addi	s0,sp,8
+ 118:	09dd                	addi	s3,s3,23
+ 11a:	0010                	0x10
+ 11c:	001009db          	0x1009db
+ 120:	000009db          	0x9db
+ 124:	05068913          	addi	s2,a3,80
+ 128:	000909cf          	fnmadd.s	fs3,fs2,ft0,ft0,rne
+ 12c:	00100793          	li	a5,1
+ 130:	80379073          	csrw	0x803,a5
+ 134:	80302573          	csrr	a0,0x803
+ 138:	00000793          	li	a5,0
+ 13c:	80379073          	csrw	0x803,a5
+ 140:	c80027f3          	rdcycleh	a5
+ 144:	c0002673          	rdcycle	a2
+ 148:	c80026f3          	rdcycleh	a3
+ 14c:	fed79ae3          	bne	a5,a3,140 <main+0x8c>
+ 150:	40e787b3          	sub	a5,a5,a4
+ 154:	40b605b3          	sub	a1,a2,a1
+ 158:	2000f737          	lui	a4,0x2000f
+ 15c:	00b63633          	sltu	a2,a2,a1
+ 160:	40070713          	addi	a4,a4,1024 # 2000f400 <_ebss+0xf3a8>
+ 164:	0008a683          	lw	a3,0(a7)
+ 168:	40c787b3          	sub	a5,a5,a2
+ 16c:	06e30063          	beq	t1,a4,1cc <main+0x118>
+ 170:	20000737          	lui	a4,0x20000
+ 174:	0ca00693          	li	a3,202
+ 178:	00d72223          	sw	a3,4(a4) # 20000004 <_mailbox_base+0x4>
+ 17c:	00684833          	xor	a6,a6,t1
+ 180:	20000737          	lui	a4,0x20000
+ 184:	00072423          	sw	zero,8(a4) # 20000008 <_mailbox_base+0x8>
+ 188:	01384833          	xor	a6,a6,s3
+ 18c:	01072623          	sw	a6,12(a4)
+ 190:	00b72823          	sw	a1,16(a4)
+ 194:	00f72a23          	sw	a5,20(a4)
+ 198:	00500793          	li	a5,5
+ 19c:	00f72c23          	sw	a5,24(a4)
+ 1a0:	5a5a07b7          	lui	a5,0x5a5a0
+ 1a4:	01372e23          	sw	s3,28(a4)
+ 1a8:	00000513          	li	a0,0
+ 1ac:	00278793          	addi	a5,a5,2 # 5a5a0002 <_sp+0x3a590012>
+ 1b0:	20000737          	lui	a4,0x20000
+ 1b4:	00f72023          	sw	a5,0(a4) # 20000000 <_mailbox_base>
+ 1b8:	00c12903          	lw	s2,12(sp)
+ 1bc:	00812983          	lw	s3,8(sp)
+ 1c0:	00154513          	xori	a0,a0,1
+ 1c4:	01010113          	addi	sp,sp,16
+ 1c8:	00008067          	ret
+ 1cc:	20010737          	lui	a4,0x20010
+ 1d0:	80070713          	addi	a4,a4,-2048 # 2000f800 <_ebss+0xf7a8>
+ 1d4:	f8e81ee3          	bne	a6,a4,170 <main+0xbc>
+ 1d8:	00157513          	andi	a0,a0,1
+ 1dc:	f8050ae3          	beqz	a0,170 <main+0xbc>
+ 1e0:	f8d998e3          	bne	s3,a3,170 <main+0xbc>
+ 1e4:	20000737          	lui	a4,0x20000
+ 1e8:	0ca00693          	li	a3,202
+ 1ec:	00d72223          	sw	a3,4(a4) # 20000004 <_mailbox_base+0x4>
+ 1f0:	00100693          	li	a3,1
+ 1f4:	00d72423          	sw	a3,8(a4)
+ 1f8:	000016b7          	lui	a3,0x1
+ 1fc:	c0068693          	addi	a3,a3,-1024 # c00 <_etext+0x9d8>
+ 200:	00d9c6b3          	xor	a3,s3,a3
+ 204:	00d72623          	sw	a3,12(a4)
+ 208:	00b72823          	sw	a1,16(a4)
+ 20c:	00f72a23          	sw	a5,20(a4)
+ 210:	00500793          	li	a5,5
+ 214:	00f72c23          	sw	a5,24(a4)
+ 218:	5a5a07b7          	lui	a5,0x5a5a0
+ 21c:	01372e23          	sw	s3,28(a4)
+ 220:	00178793          	addi	a5,a5,1 # 5a5a0001 <_sp+0x3a590011>
+ 224:	f8dff06f          	j	1b0 <main+0xfc>

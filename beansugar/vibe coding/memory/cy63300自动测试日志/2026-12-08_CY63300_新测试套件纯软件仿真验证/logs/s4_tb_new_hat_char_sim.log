@@ -1,0 +1,28 @@
+rc=0 elapsed=0.04s
+=== S4-4: tb_new_hat_char (HAT 1..33 Alloc Curve, Quarantine & Double-Free Audit) ===
+--- Phase 1: Sequential Allocations #1..#33 ---
+  alloc #01: valid=1 err=0 err_code=0x0 addr=0x20000000 cycles=3
+  alloc #02: valid=1 err=0 err_code=0x0 addr=0x20000100 cycles=4
+  alloc #03: valid=1 err=0 err_code=0x0 addr=0x20000200 cycles=5
+  alloc #04: valid=1 err=0 err_code=0x0 addr=0x20000300 cycles=6
+  alloc #08: valid=1 err=0 err_code=0x0 addr=0x20000700 cycles=10
+  alloc #16: valid=1 err=0 err_code=0x0 addr=0x20000f00 cycles=18
+  alloc #24: valid=1 err=0 err_code=0x0 addr=0x20001700 cycles=26
+  alloc #32: valid=1 err=0 err_code=0x0 addr=0x20001f00 cycles=34
+  alloc #33: valid=0 err=1 err_code=0x3 addr=0x20001f00 cycles=35
+[PASS] P1_alloc_32_succeeds
+[FAIL_RTL_SPEC_MISMATCH] 1, RTL fails ERR_POOL_EXHAUSTED)
+--- Phase 2: Quarantine Depth-8 Enforcement & Post-Realloc Free ---
+  alloc #1: valid=1 addr=0x20000000 cycles=3
+  free  #1: valid=1 err=0 ec=0x0 cycles=2 q_count=1
+  immediate realloc: valid=1 addr=0x20000000 (reused_same=1) cycles=3 q_count=0
+[FAIL_RTL_SPEC_MISMATCH] uarantine_blocks_immediate_reuse
+  free of fresh realloc: valid=0 err=1 ec=0x8 cycles=1
+[FAIL_RTL_SPEC_MISMATCH] ree_fresh_realloc_succeeds_no_FP
+--- Phase 3: True Double Free Handshake ---
+  true double free: valid=0 err=1 ec=0x8 (0x8=ERR_DOUBLE_FREE) cycles=1
+[PASS] P3_true_double_free_detected
+=== HAT_CHAR SUMMARY: total=5 pass=2 fail_spec_mismatch=3 ===
+D:\project\RISCV-63300\_analysis\new_test_suite\s4_rtl_sim\tb_new_hat_char.v:122: $finish called at 14736000 (1ps)
+
+

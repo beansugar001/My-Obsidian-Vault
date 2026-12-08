@@ -1,0 +1,626 @@
+
+D:\project\RISCV-63300\_analysis\new_test_suite\build\s1\mb_04_blowfish_enc.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+       0:	20010117          	auipc	sp,0x20010
+       4:	ff010113          	addi	sp,sp,-16 # 2000fff0 <_sp>
+       8:	20000297          	auipc	t0,0x20000
+       c:	ff828293          	addi	t0,t0,-8 # 20000000 <_mailbox_base>
+      10:	5a5a0337          	lui	t1,0x5a5a0
+      14:	0062a023          	sw	t1,0(t0)
+      18:	0002a223          	sw	zero,4(t0)
+      1c:	0002a423          	sw	zero,8(t0)
+      20:	0002a623          	sw	zero,12(t0)
+      24:	0002a823          	sw	zero,16(t0)
+      28:	0002aa23          	sw	zero,20(t0)
+      2c:	0002ac23          	sw	zero,24(t0)
+      30:	0002ae23          	sw	zero,28(t0)
+      34:	00001297          	auipc	t0,0x1
+      38:	59028293          	addi	t0,t0,1424 # 15c4 <_etext>
+      3c:	20000317          	auipc	t1,0x20000
+      40:	00430313          	addi	t1,t1,4 # 20000040 <_edata>
+      44:	20000397          	auipc	t2,0x20000
+      48:	ffc38393          	addi	t2,t2,-4 # 20000040 <_edata>
+      4c:	00737c63          	bgeu	t1,t2,64 <_start+0x64>
+      50:	0002ae03          	lw	t3,0(t0)
+      54:	01c32023          	sw	t3,0(t1)
+      58:	00428293          	addi	t0,t0,4
+      5c:	00430313          	addi	t1,t1,4
+      60:	fedff06f          	j	4c <_start+0x4c>
+      64:	20000317          	auipc	t1,0x20000
+      68:	fdc30313          	addi	t1,t1,-36 # 20000040 <_edata>
+      6c:	20001397          	auipc	t2,0x20001
+      70:	09c38393          	addi	t2,t2,156 # 20001108 <_ebss>
+      74:	00737863          	bgeu	t1,t2,84 <_start+0x84>
+      78:	00032023          	sw	zero,0(t1)
+      7c:	00430313          	addi	t1,t1,4
+      80:	ff5ff06f          	j	74 <_start+0x74>
+      84:	0e4000ef          	jal	ra,168 <main>
+      88:	20000297          	auipc	t0,0x20000
+      8c:	f7828293          	addi	t0,t0,-136 # 20000000 <_mailbox_base>
+      90:	0002a303          	lw	t1,0(t0)
+      94:	5a5a03b7          	lui	t2,0x5a5a0
+      98:	00731e63          	bne	t1,t2,b4 <_start+0xb4>
+      9c:	5a5a0337          	lui	t1,0x5a5a0
+      a0:	00130313          	addi	t1,t1,1 # 5a5a0001 <_sp+0x3a590011>
+      a4:	00050663          	beqz	a0,b0 <_start+0xb0>
+      a8:	5a5a0337          	lui	t1,0x5a5a0
+      ac:	00230313          	addi	t1,t1,2 # 5a5a0002 <_sp+0x3a590012>
+      b0:	0062a023          	sw	t1,0(t0)
+      b4:	0000006f          	j	b4 <_start+0xb4>
+
+000000b8 <bf_encrypt_block.constprop.2>:
+      b8:	200008b7          	lui	a7,0x20000
+      bc:	00052783          	lw	a5,0(a0)
+      c0:	00452303          	lw	t1,4(a0)
+      c4:	04088813          	addi	a6,a7,64 # 20000040 <_edata>
+      c8:	04080e13          	addi	t3,a6,64
+      cc:	04088893          	addi	a7,a7,64
+      d0:	0008a683          	lw	a3,0(a7)
+      d4:	00488893          	addi	a7,a7,4
+      d8:	00d7c6b3          	xor	a3,a5,a3
+      dc:	0106d793          	srli	a5,a3,0x10
+      e0:	0ff7f793          	andi	a5,a5,255
+      e4:	0186d593          	srli	a1,a3,0x18
+      e8:	0086d713          	srli	a4,a3,0x8
+      ec:	11078793          	addi	a5,a5,272
+      f0:	01058593          	addi	a1,a1,16
+      f4:	0ff77713          	andi	a4,a4,255
+      f8:	00279793          	slli	a5,a5,0x2
+      fc:	00259593          	slli	a1,a1,0x2
+     100:	21070713          	addi	a4,a4,528
+     104:	0ff6f613          	andi	a2,a3,255
+     108:	00b805b3          	add	a1,a6,a1
+     10c:	00f807b3          	add	a5,a6,a5
+     110:	00271713          	slli	a4,a4,0x2
+     114:	31060613          	addi	a2,a2,784
+     118:	0085ae83          	lw	t4,8(a1)
+     11c:	00e80733          	add	a4,a6,a4
+     120:	0087a783          	lw	a5,8(a5)
+     124:	00261613          	slli	a2,a2,0x2
+     128:	00872583          	lw	a1,8(a4)
+     12c:	00c80733          	add	a4,a6,a2
+     130:	00872703          	lw	a4,8(a4)
+     134:	01d787b3          	add	a5,a5,t4
+     138:	00b7c7b3          	xor	a5,a5,a1
+     13c:	00e787b3          	add	a5,a5,a4
+     140:	0067c7b3          	xor	a5,a5,t1
+     144:	00068313          	mv	t1,a3
+     148:	f91e14e3          	bne	t3,a7,d0 <bf_encrypt_block.constprop.2+0x18>
+     14c:	04082683          	lw	a3,64(a6)
+     150:	04482703          	lw	a4,68(a6)
+     154:	00d7c7b3          	xor	a5,a5,a3
+     158:	00674333          	xor	t1,a4,t1
+     15c:	00652023          	sw	t1,0(a0)
+     160:	00f52223          	sw	a5,4(a0)
+     164:	00008067          	ret
+
+00000168 <main>:
+     168:	56000793          	li	a5,1376
+     16c:	0187a703          	lw	a4,24(a5)
+     170:	fa010113          	addi	sp,sp,-96
+     174:	0147a683          	lw	a3,20(a5)
+     178:	02e12623          	sw	a4,44(sp)
+     17c:	424c5737          	lui	a4,0x424c5
+     180:	f5770713          	addi	a4,a4,-169 # 424c4f57 <_sp+0x224b4f67>
+     184:	0007a883          	lw	a7,0(a5)
+     188:	0047a803          	lw	a6,4(a5)
+     18c:	0087a503          	lw	a0,8(a5)
+     190:	00c7a583          	lw	a1,12(a5)
+     194:	0107a603          	lw	a2,16(a5)
+     198:	00e12223          	sw	a4,4(sp)
+     19c:	46495737          	lui	a4,0x46495
+     1a0:	200007b7          	lui	a5,0x20000
+     1a4:	34870713          	addi	a4,a4,840 # 46495348 <_sp+0x26485358>
+     1a8:	05312623          	sw	s3,76(sp)
+     1ac:	02d12423          	sw	a3,40(sp)
+     1b0:	04078993          	addi	s3,a5,64 # 20000040 <_edata>
+     1b4:	00e12423          	sw	a4,8(sp)
+     1b8:	243f76b7          	lui	a3,0x243f7
+     1bc:	04912a23          	sw	s1,84(sp)
+     1c0:	05212823          	sw	s2,80(sp)
+     1c4:	04112e23          	sw	ra,92(sp)
+     1c8:	04078913          	addi	s2,a5,64
+     1cc:	04812c23          	sw	s0,88(sp)
+     1d0:	05412423          	sw	s4,72(sp)
+     1d4:	05512223          	sw	s5,68(sp)
+     1d8:	05612023          	sw	s6,64(sp)
+     1dc:	03712e23          	sw	s7,60(sp)
+     1e0:	01112a23          	sw	a7,20(sp)
+     1e4:	01012c23          	sw	a6,24(sp)
+     1e8:	00a12e23          	sw	a0,28(sp)
+     1ec:	02b12023          	sw	a1,32(sp)
+     1f0:	02c12223          	sw	a2,36(sp)
+     1f4:	58000713          	li	a4,1408
+     1f8:	04898493          	addi	s1,s3,72
+     1fc:	04078793          	addi	a5,a5,64
+     200:	a8868693          	addi	a3,a3,-1400 # 243f6a88 <_sp+0x43e6a98>
+     204:	00c0006f          	j	210 <main+0xa8>
+     208:	00072683          	lw	a3,0(a4)
+     20c:	00470713          	addi	a4,a4,4
+     210:	00d7a023          	sw	a3,0(a5)
+     214:	00478793          	addi	a5,a5,4
+     218:	fe9798e3          	bne	a5,s1,208 <main+0xa0>
+     21c:	00001537          	lui	a0,0x1
+     220:	44898a13          	addi	s4,s3,1096
+     224:	04850513          	addi	a0,a0,72 # 1048 <bf_init+0xacc>
+     228:	d13116b7          	lui	a3,0xd1311
+     22c:	5c800593          	li	a1,1480
+     230:	00a98533          	add	a0,s3,a0
+     234:	000a0613          	mv	a2,s4
+     238:	ba668693          	addi	a3,a3,-1114 # d1310ba6 <_sp+0xb1300bb6>
+     23c:	c0060793          	addi	a5,a2,-1024
+     240:	00058713          	mv	a4,a1
+     244:	00c0006f          	j	250 <main+0xe8>
+     248:	00072683          	lw	a3,0(a4)
+     24c:	00470713          	addi	a4,a4,4
+     250:	00d7a023          	sw	a3,0(a5)
+     254:	00478793          	addi	a5,a5,4
+     258:	fec798e3          	bne	a5,a2,248 <main+0xe0>
+     25c:	40058593          	addi	a1,a1,1024
+     260:	00a60863          	beq	a2,a0,270 <main+0x108>
+     264:	ffc5a683          	lw	a3,-4(a1)
+     268:	40060613          	addi	a2,a2,1024
+     26c:	fd1ff06f          	j	23c <main+0xd4>
+     270:	00098513          	mv	a0,s3
+     274:	00000793          	li	a5,0
+     278:	01900813          	li	a6,25
+     27c:	00400413          	li	s0,4
+     280:	00000693          	li	a3,0
+     284:	ffc7f713          	andi	a4,a5,-4
+     288:	03010613          	addi	a2,sp,48
+     28c:	00e60733          	add	a4,a2,a4
+     290:	fe472703          	lw	a4,-28(a4)
+     294:	00379593          	slli	a1,a5,0x3
+     298:	0185f593          	andi	a1,a1,24
+     29c:	00178793          	addi	a5,a5,1
+     2a0:	00f83633          	sltu	a2,a6,a5
+     2a4:	00b75733          	srl	a4,a4,a1
+     2a8:	00869693          	slli	a3,a3,0x8
+     2ac:	0ff77713          	andi	a4,a4,255
+     2b0:	fff60613          	addi	a2,a2,-1
+     2b4:	fff40413          	addi	s0,s0,-1
+     2b8:	00d766b3          	or	a3,a4,a3
+     2bc:	00c7f7b3          	and	a5,a5,a2
+     2c0:	fc0412e3          	bnez	s0,284 <main+0x11c>
+     2c4:	00052703          	lw	a4,0(a0)
+     2c8:	00450513          	addi	a0,a0,4
+     2cc:	00d74733          	xor	a4,a4,a3
+     2d0:	fee52e23          	sw	a4,-4(a0)
+     2d4:	fa9514e3          	bne	a0,s1,27c <main+0x114>
+     2d8:	00012623          	sw	zero,12(sp)
+     2dc:	00012823          	sw	zero,16(sp)
+     2e0:	00098a93          	mv	s5,s3
+     2e4:	00c10513          	addi	a0,sp,12
+     2e8:	dd1ff0ef          	jal	ra,b8 <bf_encrypt_block.constprop.2>
+     2ec:	00c12783          	lw	a5,12(sp)
+     2f0:	008a8a93          	addi	s5,s5,8
+     2f4:	fefaac23          	sw	a5,-8(s5)
+     2f8:	01012783          	lw	a5,16(sp)
+     2fc:	fefaae23          	sw	a5,-4(s5)
+     300:	fe9a92e3          	bne	s5,s1,2e4 <main+0x17c>
+     304:	00001ab7          	lui	s5,0x1
+     308:	448a8a93          	addi	s5,s5,1096 # 1448 <bf_init+0xecc>
+     30c:	01598ab3          	add	s5,s3,s5
+     310:	c00a0493          	addi	s1,s4,-1024
+     314:	00c10513          	addi	a0,sp,12
+     318:	da1ff0ef          	jal	ra,b8 <bf_encrypt_block.constprop.2>
+     31c:	00c12783          	lw	a5,12(sp)
+     320:	00848493          	addi	s1,s1,8
+     324:	fef4ac23          	sw	a5,-8(s1)
+     328:	01012783          	lw	a5,16(sp)
+     32c:	fef4ae23          	sw	a5,-4(s1)
+     330:	ff4492e3          	bne	s1,s4,314 <main+0x1ac>
+     334:	40048a13          	addi	s4,s1,1024
+     338:	fd4a9ce3          	bne	s5,s4,310 <main+0x1a8>
+     33c:	00410513          	addi	a0,sp,4
+     340:	d79ff0ef          	jal	ra,b8 <bf_encrypt_block.constprop.2>
+     344:	00412783          	lw	a5,4(sp)
+     348:	324ed737          	lui	a4,0x324ed
+     34c:	0fe70713          	addi	a4,a4,254 # 324ed0fe <_sp+0x124dd10e>
+     350:	00812803          	lw	a6,8(sp)
+     354:	00000493          	li	s1,0
+     358:	00e79a63          	bne	a5,a4,36c <main+0x204>
+     35c:	0bec64b7          	lui	s1,0xbec6
+     360:	dfd48493          	addi	s1,s1,-515 # bec5dfd <_etext+0xbec4839>
+     364:	009804b3          	add	s1,a6,s1
+     368:	0014b493          	seqz	s1,s1
+     36c:	20000537          	lui	a0,0x20000
+     370:	08450513          	addi	a0,a0,132 # 20000084 <_edata+0x44>
+     374:	00498993          	addi	s3,s3,4
+     378:	00052683          	lw	a3,0(a0)
+     37c:	ffc50513          	addi	a0,a0,-4
+     380:	00d7c6b3          	xor	a3,a5,a3
+     384:	0106d793          	srli	a5,a3,0x10
+     388:	0ff7f793          	andi	a5,a5,255
+     38c:	0186d593          	srli	a1,a3,0x18
+     390:	0086d713          	srli	a4,a3,0x8
+     394:	11078793          	addi	a5,a5,272
+     398:	01058593          	addi	a1,a1,16
+     39c:	0ff77713          	andi	a4,a4,255
+     3a0:	00279793          	slli	a5,a5,0x2
+     3a4:	00259593          	slli	a1,a1,0x2
+     3a8:	21070713          	addi	a4,a4,528
+     3ac:	0ff6f613          	andi	a2,a3,255
+     3b0:	00b905b3          	add	a1,s2,a1
+     3b4:	00f907b3          	add	a5,s2,a5
+     3b8:	00271713          	slli	a4,a4,0x2
+     3bc:	31060613          	addi	a2,a2,784
+     3c0:	0085a883          	lw	a7,8(a1)
+     3c4:	00e90733          	add	a4,s2,a4
+     3c8:	0087a783          	lw	a5,8(a5)
+     3cc:	00261613          	slli	a2,a2,0x2
+     3d0:	00872583          	lw	a1,8(a4)
+     3d4:	00c90733          	add	a4,s2,a2
+     3d8:	00872703          	lw	a4,8(a4)
+     3dc:	011787b3          	add	a5,a5,a7
+     3e0:	00b7c7b3          	xor	a5,a5,a1
+     3e4:	00e787b3          	add	a5,a5,a4
+     3e8:	0107c7b3          	xor	a5,a5,a6
+     3ec:	00068813          	mv	a6,a3
+     3f0:	f8a994e3          	bne	s3,a0,378 <main+0x210>
+     3f4:	00492683          	lw	a3,4(s2)
+     3f8:	00092703          	lw	a4,0(s2)
+     3fc:	00100a13          	li	s4,1
+     400:	00048c63          	beqz	s1,418 <main+0x2b0>
+     404:	00e84833          	xor	a6,a6,a4
+     408:	424c5737          	lui	a4,0x424c5
+     40c:	f5770713          	addi	a4,a4,-169 # 424c4f57 <_sp+0x224b4f67>
+     410:	12e80c63          	beq	a6,a4,548 <main+0x3e0>
+     414:	00000493          	li	s1,0
+     418:	20001737          	lui	a4,0x20001
+     41c:	13572537          	lui	a0,0x13572
+     420:	010205b7          	lui	a1,0x1020
+     424:	20406637          	lui	a2,0x20406
+     428:	08870913          	addi	s2,a4,136 # 20001088 <g_buf>
+     42c:	00000793          	li	a5,0
+     430:	08870713          	addi	a4,a4,136
+     434:	46850513          	addi	a0,a0,1128 # 13572468 <_etext+0x13570ea4>
+     438:	30458593          	addi	a1,a1,772 # 1020304 <_etext+0x101ed40>
+     43c:	08060613          	addi	a2,a2,128 # 20406080 <_sp+0x3f6090>
+     440:	00a7c6b3          	xor	a3,a5,a0
+     444:	00d72023          	sw	a3,0(a4)
+     448:	00b787b3          	add	a5,a5,a1
+     44c:	00470713          	addi	a4,a4,4
+     450:	fec798e3          	bne	a5,a2,440 <main+0x2d8>
+     454:	c8002b73          	rdcycleh	s6
+     458:	c0002bf3          	rdcycle	s7
+     45c:	c80027f3          	rdcycleh	a5
+     460:	fefb1ae3          	bne	s6,a5,454 <main+0x2ec>
+     464:	08090a93          	addi	s5,s2,128
+     468:	00090993          	mv	s3,s2
+     46c:	00098513          	mv	a0,s3
+     470:	00898993          	addi	s3,s3,8
+     474:	c45ff0ef          	jal	ra,b8 <bf_encrypt_block.constprop.2>
+     478:	ff3a9ae3          	bne	s5,s3,46c <main+0x304>
+     47c:	c8002773          	rdcycleh	a4
+     480:	c00026f3          	rdcycle	a3
+     484:	c80027f3          	rdcycleh	a5
+     488:	fef71ae3          	bne	a4,a5,47c <main+0x314>
+     48c:	00092783          	lw	a5,0(s2)
+     490:	00490913          	addi	s2,s2,4
+     494:	00f44433          	xor	s0,s0,a5
+     498:	ff2a9ae3          	bne	s5,s2,48c <main+0x324>
+     49c:	41768bb3          	sub	s7,a3,s7
+     4a0:	200007b7          	lui	a5,0x20000
+     4a4:	00400593          	li	a1,4
+     4a8:	0176b6b3          	sltu	a3,a3,s7
+     4ac:	41670733          	sub	a4,a4,s6
+     4b0:	00412603          	lw	a2,4(sp)
+     4b4:	00b7a223          	sw	a1,4(a5) # 20000004 <_mailbox_base+0x4>
+     4b8:	40d70733          	sub	a4,a4,a3
+     4bc:	06048263          	beqz	s1,520 <main+0x3b8>
+     4c0:	00100693          	li	a3,1
+     4c4:	00d7a423          	sw	a3,8(a5)
+     4c8:	0087a623          	sw	s0,12(a5)
+     4cc:	0177a823          	sw	s7,16(a5)
+     4d0:	00e7aa23          	sw	a4,20(a5)
+     4d4:	08000713          	li	a4,128
+     4d8:	00e7ac23          	sw	a4,24(a5)
+     4dc:	00c7ae23          	sw	a2,28(a5)
+     4e0:	5a5a07b7          	lui	a5,0x5a5a0
+     4e4:	00178793          	addi	a5,a5,1 # 5a5a0001 <_sp+0x3a590011>
+     4e8:	05c12083          	lw	ra,92(sp)
+     4ec:	05812403          	lw	s0,88(sp)
+     4f0:	20000737          	lui	a4,0x20000
+     4f4:	00f72023          	sw	a5,0(a4) # 20000000 <_mailbox_base>
+     4f8:	000a0513          	mv	a0,s4
+     4fc:	05412483          	lw	s1,84(sp)
+     500:	05012903          	lw	s2,80(sp)
+     504:	04c12983          	lw	s3,76(sp)
+     508:	04812a03          	lw	s4,72(sp)
+     50c:	04412a83          	lw	s5,68(sp)
+     510:	04012b03          	lw	s6,64(sp)
+     514:	03c12b83          	lw	s7,60(sp)
+     518:	06010113          	addi	sp,sp,96
+     51c:	00008067          	ret
+     520:	0007a423          	sw	zero,8(a5)
+     524:	0087a623          	sw	s0,12(a5)
+     528:	0177a823          	sw	s7,16(a5)
+     52c:	00e7aa23          	sw	a4,20(a5)
+     530:	08000713          	li	a4,128
+     534:	00e7ac23          	sw	a4,24(a5)
+     538:	00c7ae23          	sw	a2,28(a5)
+     53c:	5a5a07b7          	lui	a5,0x5a5a0
+     540:	00278793          	addi	a5,a5,2 # 5a5a0002 <_sp+0x3a590012>
+     544:	fa5ff06f          	j	4e8 <main+0x380>
+     548:	46495737          	lui	a4,0x46495
+     54c:	00d7c7b3          	xor	a5,a5,a3
+     550:	34870713          	addi	a4,a4,840 # 46495348 <_sp+0x26485358>
+     554:	ece790e3          	bne	a5,a4,414 <main+0x2ac>
+     558:	00000a13          	li	s4,0
+     55c:	ebdff06f          	j	418 <main+0x2b0>
+     560:	6261                	lui	tp,0x18
+     562:	66656463          	bltu	a0,t1,bca <bf_init+0x64e>
+     566:	6a696867          	0x6a696867
+     56a:	6e6d6c6b          	0x6e6d6c6b
+     56e:	7271706f          	j	18494 <_etext+0x16ed0>
+     572:	76757473          	csrrci	s0,0x767,10
+     576:	7a797877          	0x7a797877
+	...
+
+0000057c <bf_init>:
+     57c:	243f6a88 85a308d3 13198a2e 03707344     .j?$........Dsp.
+     58c:	a4093822 299f31d0 082efa98 ec4e6c89     "8...1.).....lN.
+     59c:	452821e6 38d01377 be5466cf 34e90c6c     .!(Ew..8.fT.l..4
+     5ac:	c0ac29b7 c97c50dd 3f84d5b5 b5470917     .)...P|....?..G.
+     5bc:	9216d5d9 8979fb1b d1310ba6 98dfb5ac     ......y...1.....
+     5cc:	2ffd72db d01adfb7 b8e1afed 6a267e96     .r./.........~&j
+     5dc:	ba7c9045 f12c7f99 24a19947 b3916cf7     E.|...,.G..$.l..
+     5ec:	0801f2e2 858efc16 636920d8 71574e69     ......... iciNWq
+     5fc:	a458fea3 f4933d7e 0d95748f 728eb658     ..X.~=...t..X..r
+     60c:	718bcd58 82154aee 7b54a41d c25a59b5     X..q.J....T{.YZ.
+     61c:	9c30d539 2af26013 c5d1b023 286085f0     9.0..`.*#.....`(
+     62c:	ca417918 b8db38ef 8e79dcb0 603a180e     .yA..8....y...:`
+     63c:	6c9e0e8b b01e8a3e d71577c1 bd314b27     ...l>....w..'K1.
+     64c:	78af2fda 55605c60 e65525f3 aa55ab94     ./.x`\`U.%U...U.
+     65c:	57489862 63e81440 55ca396a 2aab10b6     b.HW@..cj9.U...*
+     66c:	b4cc5c34 1141e8ce a15486af 7c72e993     4\....A...T...r|
+     67c:	b3ee1411 636fbc2a 2ba9c55d 741831f6     ....*.oc]..+.1.t
+     68c:	ce5c3e16 9b87931e afd6ba33 6c24cf5c     .>\.....3...\.$l
+     69c:	7a325381 28958677 3b8f4898 6b4bb9af     .S2zw..(.H.;..Kk
+     6ac:	c4bfe81b 66282193 61d809cc fb21a991     .....!(f...a..!.
+     6bc:	487cac60 5dec8032 ef845d5d e98575b1     `.|H2..]]]...u..
+     6cc:	dc262302 eb651b88 23893e81 d396acc5     .#&...e..>.#....
+     6dc:	0f6d6ff3 83f44239 2e0b4482 a4842004     .om.9B...D... ..
+     6ec:	69c8f04a 9e1f9b5e 21c66842 f6e96c9a     J..i^...Bh.!.l..
+     6fc:	670c9c61 abd388f0 6a51a0d2 d8542f68     a..g......Qjh/T.
+     70c:	960fa728 ab5133a3 6eef0b6c 137a3be4     (....3Q.l..n.;z.
+     71c:	ba3bf050 7efb2a98 a1f1651d 39af0176     P.;..*.~.e..v..9
+     72c:	66ca593e 82430e88 8cee8619 456f9fb4     >Y.f..C.......oE
+     73c:	7d84a5c3 3b8b5ebe e06f75d8 85c12073     ...}.^.;.uo.s ..
+     74c:	401a449f 56c16aa6 4ed3aa62 363f7706     .D.@.j.Vb..N.w?6
+     75c:	1bfedf72 429b023d 37d0d724 d00a1248     r...=..B$..7H...
+     76c:	db0fead3 49f1c09b 075372c9 80991b7b     .......I.rS.{...
+     77c:	25d479d8 f6e8def7 e3fe501a b6794c3b     .y.%.....P..;Ly.
+     78c:	976ce0bd 04c006ba c1a94fb6 409f60c4     ..l......O...`.@
+     79c:	5e5c9ec2 196a2463 68fb6faf 3e6c53b5     ..\^c$j..o.h.Sl>
+     7ac:	1339b2eb 3b52ec6f 6dfc511f 9b30952c     ..9.o.R;.Q.m,.0.
+     7bc:	cc814544 af5ebd09 bee3d004 de334afd     DE....^......J3.
+     7cc:	660f2807 192e4bb3 c0cba857 45c8740f     .(.f.K..W....t.E
+     7dc:	d20b5f39 b9d3fbdb 5579c0bd 1a60320a     9_........yU.2`.
+     7ec:	d6a100c6 402c7279 679f25fe fb1fa3cc     ....yr,@.%.g....
+     7fc:	8ea5e9f8 db3222f8 3c7516df fd616b15     ....."2...u<.ka.
+     80c:	2f501ec8 ad0552ab 323db5fa fd238760     ..P/.R....=2`.#.
+     81c:	53317b48 3e00df82 9e5c57bb ca6f8ca0     H{1S...>.W\...o.
+     82c:	1a87562e df1769db d542a8f6 287effc3     .V...i....B...~(
+     83c:	ac6732c6 8c4f5573 695b27b0 bbca58c8     .2g.sUO..'[i.X..
+     84c:	e1ffa35d b8f011a0 10fa3d98 fd2183b8     ]........=....!.
+     85c:	4afcb56c 2dd1d35b 9a53e479 b6f84565     l..J[..-y.S.eE..
+     86c:	d28e49bc 4bfb9790 e1ddf2da a4cb7e33     .I.....K....3~..
+     87c:	62fb1341 cee4c6e8 ef20cada 36774c01     A..b...... ..Lw6
+     88c:	d07e9efe 2bf11fb4 95dbda4d ae909198     ..~....+M.......
+     89c:	eaad8e71 6b93d5a0 d08ed1d0 afc725e0     q......k.....%..
+     8ac:	8e3c5b2f 8e7594b7 8ff6e2fb f2122b64     /[<...u.....d+..
+     8bc:	8888b812 900df01c 4fad5ea0 688fc31c     .........^.O...h
+     8cc:	d1cff191 b3a8c1ad 2f2f2218 be0e1777     ........."//w...
+     8dc:	ea752dfe 8b021fa1 e5a0cc0f b56f74e8     .-u..........to.
+     8ec:	18acf3d6 ce89e299 b4a84fe0 fd13e0b7     .........O......
+     8fc:	7cc43b81 d2ada8d9 165fa266 80957705     .;.|....f._..w..
+     90c:	93cc7314 211a1477 e6ad2065 77b5fa86     .s..w..!e .....w
+     91c:	c75442f5 fb9d35cf ebcdaf0c 7b3e89a0     .BT..5........>{
+     92c:	d6411bd3 ae1e7e49 00250e2d 2071b35e     ..A.I~..-.%.^.q 
+     93c:	226800bb 57b8e0af 2464369b f009b91e     ..h"...W.6d$....
+     94c:	5563911d 59dfa6aa 78c14389 d95a537f     ..cU...Y.C.x.SZ.
+     95c:	207d5ba2 02e5b9c5 83260376 6295cfa9     .[} ....v.&....b
+     96c:	11c81968 4e734a41 b3472dca 7b14a94a     h...AJsN.-G.J..{
+     97c:	1b510052 9a532915 d60f573f bc9bc6e4     R.Q..)S.?W......
+     98c:	2b60a476 81e67400 08ba6fb5 571be91f     v.`+.t...o.....W
+     99c:	f296ec6b 2a0dd915 b6636521 e7b9f9b6     k......*!ec.....
+     9ac:	ff34052e c5855664 53b02d5d a99f8fa1     ..4.dV..]-.S....
+     9bc:	08ba4799 6e85076a 4b7a70e9 b5b32944     .G..j..n.pzKD)..
+     9cc:	db75092e c4192623 ad6ea6b0 49a7df7d     ..u.#&....n.}..I
+     9dc:	9cee60b8 8fedb266 ecaa8c71 699a17ff     .`..f...q......i
+     9ec:	5664526c c2b19ee1 193602a5 75094c29     lRdV......6.)L.u
+     9fc:	a0591340 e4183a3e 3f54989a 5b429d65     @.Y.>:....T?e.B[
+     a0c:	6b8fe4d6 99f73fd6 a1d29c07 efe830f5     ...k.?.......0..
+     a1c:	4d2d38e6 f0255dc1 4cdd2086 8470eb26     .8-M.]%.. .L&.p.
+     a2c:	6382e9c6 021ecc5e 09686b3f 3ebaefc9     ...c^...?kh....>
+     a3c:	3c971814 6b6a70a1 687f3584 52a0e286     ...<.pjk.5.h...R
+     a4c:	b79c5305 aa500737 3e07841c 7fdeae5c     .S..7.P....>\...
+     a5c:	8e7d44ec 5716f2b8 b03ada37 f0500c0d     .D}....W7.:...P.
+     a6c:	f01c1f04 0200b3ff ae0cf51a 3cb574b2     .............t.<
+     a7c:	25837a58 dc0921bd d19113f9 7ca92ff6     Xz.%.!......./.|
+     a8c:	94324773 22f54701 3ae5e581 37c2dadc     sG2..G."...:...7
+     a9c:	c8b57634 9af3dda7 a9446146 0fd0030e     4v......FaD.....
+     aac:	ecc8c73e a4751e41 e238cd99 3bea0e2f     >...A.u...8./..;
+     abc:	3280bba1 183eb331 4e548b38 4f6db908     ...21.>.8.TN..mO
+     acc:	6f420d03 f60a04bf 2cb81290 24977c79     ..Bo.......,y|.$
+     adc:	5679b072 bcaf89af de9a771f d9930810     r.yV.....w......
+     aec:	b38bae12 dccf3f2e 5512721f 2e6b7124     .....?...r.U$qk.
+     afc:	501adde6 9f84cd87 7a584718 7408da17     ...P.....GXz...t
+     b0c:	bc9f9abc e94b7d8c ec7aec3a db851dfa     .....}K.:.z.....
+     b1c:	63094366 c464c3d2 ef1c1847 3215d908     fC.c..d.G......2
+     b2c:	dd433b37 24c2ba16 12a14d43 2a65c451     7;C....$CM..Q.e*
+     b3c:	50940002 133ae4dd 71dff89e 10314e55     ...P..:....qUN1.
+     b4c:	81ac77d6 5f11199b 043556f1 d7a3c76b     .w....._.V5.k...
+     b5c:	3c11183b 5924a509 f28fe6ed 97f1fbfa     ;..<..$Y........
+     b6c:	9ebabf2c 1e153c6e 86e34570 eae96fb1     ,...n<..pE...o..
+     b7c:	860e5e0a 5a3e2ab3 771fe71c 4e3d06fa     .^...*>Z...w..=N
+     b8c:	2965dcb9 99e71d0f 803e89d6 5266c825     ..e)......>.%.fR
+     b9c:	2e4cc978 9c10b36a c6150eba 94e2ea78     x.L.j.......x...
+     bac:	a5fc3c53 1e0a2df4 f2f74ea7 361d2b3d     S<...-...N..=+.6
+     bbc:	1939260f 19c27960 5223a708 f71312b6     .&9.`y....#R....
+     bcc:	ebadfe6e eac31f66 e3bc4595 a67bc883     n...f....E....{.
+     bdc:	b17f37d1 018cff28 c332ddef be6c5aa5     .7..(.....2..Zl.
+     bec:	65582185 68ab9802 eecea50f db2f953b     .!Xe...h....;./.
+     bfc:	2aef7dad 5b6e2f84 1521b628 29076170     .}.*./n[(.!.pa.)
+     c0c:	ecdd4775 619f1510 13cca830 eb61bd96     uG.....a0.....a.
+     c1c:	0334fe1e aa0363cf b5735c90 4c70a239     ..4..c...\s.9.pL
+     c2c:	d59e9e0b cbaade14 eecc86bc 60622ca7     .............,b`
+     c3c:	9cab5cab b2f3846e 648b1eaf 19bdf0ca     .\..n......d....
+     c4c:	a02369b9 655abb50 40685a32 3c2ab4b3     .i#.P.Ze2Zh@..*<
+     c5c:	319ee9d5 c021b8f7 9b540b19 875fa099     ...1..!...T..._.
+     c6c:	95f7997e 623d7da8 f837889a 97e32d77     ~....}=b..7.w-..
+     c7c:	11ed935f 16681281 0e358829 c7e61fd6     _.....h.).5.....
+     c8c:	96dedfa1 7858ba99 57f584a5 1b227263     ......Xx...Wcr".
+     c9c:	9b83c3ff 1ac24696 cdb30aeb 532e3054     .....F......T0.S
+     cac:	8fd948e4 6dbc3128 58ebf2ef 34c6ffea     .H..(1.m...X...4
+     cbc:	fe28ed61 ee7c3c73 5d4a14d9 e864b7e3     a.(.s<|...J]..d.
+     ccc:	42105d14 203e13e0 45eee2b6 a3aaabea     .].B..> ...E....
+     cdc:	db6c4f15 facb4fd0 c742f442 ef6abbb5     .Ol..O..B.B...j.
+     cec:	654f3b1d 41cd2105 d81e799e 86854dc7     .;Oe.!.A.y...M..
+     cfc:	e44b476a 3d816250 cf62a1f2 5b8d2646     jGK.Pb.=..b.F&.[
+     d0c:	fc8883a0 c1c7b6a3 7f1524c3 69cb7492     .........$...t.i
+     d1c:	47848a0b 5692b285 095bbf00 ad19489d     ...G...V..[..H..
+     d2c:	1462b174 23820e00 58428d2a 0c55f5ea     t.b....#*.BX..U.
+     d3c:	1dadf43e 233f7061 3372f092 8d937e41     >...ap?#..r3A~..
+     d4c:	d65fecf1 6c223bdb 7cde3759 cbee7460     .._..;"lY7.|`t..
+     d5c:	4085f2a7 ce77326e a6078084 19f8509e     ...@n2w......P..
+     d6c:	e8efd855 61d99735 a969a7aa c50c06c2     U...5..a..i.....
+     d7c:	5a04abfc 800bcadc 9e447a2e c3453484     ...Z.....zD..4E.
+     d8c:	fdd56705 0e1e9ec9 db73dbd3 105588cd     .g........s...U.
+     d9c:	675fda79 e3674340 c5c43465 713e38d8     y._g@Cg.e4...8>q
+     dac:	3d28f89e f16dff20 153e21e7 8fb03d4a     ..(= .m..!>.J=..
+     dbc:	e6e39f2b db83adf7 e93d5a68 948140f7     +.......hZ=..@..
+     dcc:	f64c261c 94692934 411520f7 7602d4f7     .&L.4)i.. .A...v
+     ddc:	bcf46b2e d4a20068 d4082471 3320f46a     .k..h...q$..j. 3
+     dec:	43b7d4b7 500061af 1e39f62e 97244546     ...C.a.P..9.FE$.
+     dfc:	14214f74 bf8b8840 4d95fc1d 96b591af     tO!.@......M....
+     e0c:	70f4ddd3 66a02f45 bfbc09ec 03bd9785     ...pE/.f........
+     e1c:	7fac6dd0 31cb8504 96eb27b3 55fd3941     .m.....1.'..A9.U
+     e2c:	da2547e6 abca0a9a 28507825 530429f4     .G%.....%xP(.).S
+     e3c:	0a2c86da e9b66dfb 68dc1462 d7486900     ..,..m..b..h.iH.
+     e4c:	680ec0a4 27a18dee 4f3ffea2 e887ad8c     ...h...'..?O....
+     e5c:	b58ce006 7af4d6b6 aace1e7c d3375fec     .......z|...._7.
+     e6c:	ce78a399 406b2a42 20fe9e35 d9f385b9     ..x.B*k@5.. ....
+     e7c:	ee39d7ab 3b124e8b 1dc9faf7 4b6d1856     ..9..N.;....V.mK
+     e8c:	26a36631 eae397b2 3a6efa74 dd5b4332     1f.&....t.n:2C[.
+     e9c:	6841e7f7 ca7820fb fb0af54e d8feb397     ..Ah. x.N.......
+     eac:	454056ac ba489527 55533a3a 20838d87     .V@E'.H.::SU... 
+     ebc:	fe6ba9b7 d096954b 55a867bc a1159a58     ..k.K....g.UX...
+     ecc:	cca92963 99e1db33 a62a4a56 3f3125f9     c)..3...VJ*..%1?
+     edc:	5ef47e1c 9029317c fdf8e802 04272f70     .~.^|1).....p/'.
+     eec:	80bb155c 05282ce3 95c11548 e4c66d22     \....,(.H..."m..
+     efc:	48c1133f c70f86dc 07f9c9ee 41041f0f     ?..H...........A
+     f0c:	404779a4 5d886e17 325f51eb d59bc0d1     .yG@.n.].Q_2....
+     f1c:	f2bcc18f 41113564 257b7834 602a9c60     ....d5.A4x{%`.*`
+     f2c:	dff8e8a3 1f636c1b 0e12b4c2 02e1329e     .....lc......2..
+     f3c:	af664fd1 cad18115 6b2395e0 333e92e1     .Of.......#k..>3
+     f4c:	3b240b62 eebeb922 85b2a20e e6ba0d99     b.$;"...........
+     f5c:	de720c8c 2da2f728 d0127845 95b794fd     ..r.(..-Ex......
+     f6c:	647d0862 e7ccf5f0 5449a36f 877d48fa     b.}d....o.IT.H}.
+     f7c:	c39dfd27 f33e8d1e 0a476341 992eff74     '.....>.AcG.t...
+     f8c:	3a6f6eab f4f8fd37 a812dc60 a1ebddf8     .no:7...`.......
+     f9c:	991be14c db6e6b0d c67b5510 6d672c37     L....kn..U{.7,gm
+     fac:	2765d43b dcd0e804 f1290dc7 cc00ffa3     ;.e'......).....
+     fbc:	b5390f92 690fed0b 667b9ffb cedb7d9c     ..9....i..{f.}..
+     fcc:	a091cf0b d9155ea3 bb132f88 515bad24     .....^.../..$.[Q
+     fdc:	7b9479bf 763bd6eb 37392eb3 cc115979     .y.{..;v..97yY..
+     fec:	8026e297 f42e312d 6842ada7 c66a2b3b     ..&.-1....Bh;+j.
+     ffc:	12754ccc 782ef11c 6a124237 b79251e7     .Lu....x7B.j.Q..
+    100c:	06a1bbe6 4bfb6350 1a6b1018 11caedfa     ....Pc.K..k.....
+    101c:	3d25bdd8 e2e1c3c9 44421659 0a121386     ..%=....Y.BD....
+    102c:	d90cec6e d5abea2a 64af674e da86a85f     n...*...Ng.d_...
+    103c:	bebfe988 64e4c3fe 9dbc8057 f0f7c086     .......dW.......
+    104c:	60787bf8 6003604d d1fd8346 f6381fb0     .{x`M`.`F.....8.
+    105c:	7745ae04 d736fccc 83426b33 f01eab71     ..Ew..6.3kB.q...
+    106c:	b0804187 3c005e5f 77a057be bde8ae24     .A.._^.<.W.w$...
+    107c:	55464299 bf582e61 4e58f48f f2ddfda2     .BFUa.X...XN....
+    108c:	f474ef38 8789bdc2 5366f9c3 c8b38e74     8.t.......fSt...
+    109c:	b475f255 46fcd9b9 7aeb2661 8b1ddf84     U.u....Fa&.z....
+    10ac:	846a0e79 915f95e2 466e598e 20b45770     y.j..._..YnFpW. 
+    10bc:	8cd55591 c902de4c b90bace1 bb8205d0     .U..L...........
+    10cc:	11a86248 7574a99e b77f19b6 e0a9dc09     Hb....tu........
+    10dc:	662d09a1 c4324633 e85a1f02 09f0be8c     ..-f3F2...Z.....
+    10ec:	4a99a025 1d6efe10 1ab93d1d 0ba5a4df     %..J..n..=......
+    10fc:	a186f20f 2868f169 dcb7da83 573906fe     ....i.h(......9W
+    110c:	a1e2ce9b 4fcd7f52 50115e01 a70683fa     ....R..O.^.P....
+    111c:	a002b5c4 0de6d027 9af88c27 773f8641     ....'...'...A.?w
+    112c:	c3604c06 61a806b5 f0177a28 c0f586e0     .L`....a(z......
+    113c:	006058aa 30dc7d62 11e69ed7 2338ea63     .X`.b}.0....c.8#
+    114c:	53c2dd94 c2c21634 bbcbee56 90bcb6de     ...S4...V.......
+    115c:	ebfc7da1 ce591d76 6f05e409 4b7c0188     .}..v.Y....o..|K
+    116c:	39720a3d 7c927c24 86e3725f 724d9db9     =.r9$|.|_r....Mr
+    117c:	1ac15bb4 d39eb8fc ed545578 08fca5b5     .[......xUT.....
+    118c:	d83d7cd3 4dad0fc4 1e50ef5e b161e6f8     .|=....M^.P...a.
+    119c:	a28514d9 6c51133c 6fd5c7e7 56e14ec4     ....<.Ql...o.N.V
+    11ac:	362abfce ddc6c837 d79a3234 92638212     ..*67...42....c.
+    11bc:	670efa8e 406000e0 3a39ce37 d3faf5cf     ...g..`@7.9:....
+    11cc:	abc27737 5ac52d1b 5cb0679e 4fa33742     7w...-.Z.g.\B7.O
+    11dc:	d3822740 99bc9bbe d5118e9d bf0f7315     @'...........s..
+    11ec:	d62d1c7e c700c47b b78c1b6b 21a19045     ~.-.{...k...E..!
+    11fc:	b26eb1be 6a366eb4 5748ab2f bc946e79     ..n..n6j/.HWyn..
+    120c:	c6a376d2 6549c2c8 530ff8ee 468dde7d     .v....Ie...S}..F
+    121c:	d5730a1d 4cd04dc6 2939bbdb a9ba4650     ..s..M.L..9)PF..
+    122c:	ac9526e8 be5ee304 a1fad5f0 6a2d519a     .&....^......Q-j
+    123c:	63ef8ce2 9a86ee22 c089c2b8 43242ef6     ...c".........$C
+    124c:	a51e03aa 9cf2d0a4 83c061ba 9be96a4d     .........a..Mj..
+    125c:	8fe51550 ba645bd6 2826a2f9 a73a3ae1     P....[d...&(.::.
+    126c:	4ba99586 ef5562e9 c72fefd3 f752f7da     ...K.bU.../...R.
+    127c:	3f046f69 77fa0a59 80e4a915 87b08601     io.?Y..w........
+    128c:	9b09e6ad 3b3ee593 e990fd5a 9e34d797     ......>;Z.....4.
+    129c:	2cf0b7d9 022b8b51 96d5ac3a 017da67d     ...,Q.+.:...}.}.
+    12ac:	d1cf3ed6 7c7d2d28 1f9f25cf adf2b89b     .>..(-}|.%......
+    12bc:	5ad6b472 5a88f54c e029ac71 e019a5e6     r..ZL..Zq.).....
+    12cc:	47b0acfd ed93fa9b e8d3c48d 283b57cc     ...G.........W;(
+    12dc:	f8d56629 79132e28 785f0191 ed756055     )f..(..y.._xU`u.
+    12ec:	f7960e44 e3d35e8c 15056dd4 88f46dba     D....^...m...m..
+    12fc:	03a16125 0564f0bd c3eb9e15 3c9057a2     %a....d......W.<
+    130c:	97271aec a93a072a 1b3f6d9b 1e6321f5     ..'.*.:..m?..!c.
+    131c:	f59c66fb 26dcf319 7533d928 b155fdf5     .f.....&(.3u..U.
+    132c:	03563482 8aba3cbb 28517711 c20ad9f8     .4V..<...wQ(....
+    133c:	abcc5167 ccad925f 4de81751 3830dc8e     gQ.._...Q..M..08
+    134c:	379d5862 9320f991 ea7a90c2 fb3e7bce     bX.7.. ...z..{>.
+    135c:	5121ce64 774fbe32 a8b6e37e c3293d46     d.!Q2.Ow~...F=).
+    136c:	48de5369 6413e680 a2ae0810 dd6db224     iS.H...d....$.m.
+    137c:	69852dfd 09072166 b39a460a 6445c0dd     .-.if!...F....Ed
+    138c:	586cdecf 1c20c8ae 5bbef7dd 1b588d40     ..lX.. ....[@.X.
+    139c:	ccd2017f 6bb4e3bb dda26a7e 3a59ff45     .......k~j..E.Y:
+    13ac:	3e350a44 bcb4cdd5 72eacea8 fa6484bb     D.5>.......r..d.
+    13bc:	8d6612ae bf3c6f47 d29be463 542f5d9e     ..f.Go<.c....]/T
+    13cc:	aec2771b f64e6370 740e0d8d e75b1357     .w..pcN....tW.[.
+    13dc:	f8721671 af537d5d 4040cb08 4eb4e2cc     q.r.]}S...@@...N
+    13ec:	34d2466a 0115af84 e1b00428 95983a1d     jF.4....(....:..
+    13fc:	06b89fb4 ce6ea048 6f3f3b82 3520ab82     ....H.n..;?o.. 5
+    140c:	011a1d4b 277227f8 611560b1 e7933fdc     K....'r'.`.a.?..
+    141c:	bb3a792b 344525bd a08839e1 51ce794b     +y:..%E4.9..Ky.Q
+    142c:	2f32c9b7 a01fbac9 e01cc87e bcc7d1f6     ..2/....~.......
+    143c:	cf0111c3 a1e8aac7 1a908749 d44fbd9a     ........I.....O.
+    144c:	d0dadecb d50ada38 0339c32a c6913667     ....8...*.9.g6..
+    145c:	8df9317c e0b12b4f f79e59b7 43f5bb3a     |1..O+...Y..:..C
+    146c:	f2d519ff 27d9459c bf97222c 15e6fc2a     .....E.',"..*...
+    147c:	0f91fc71 9b941525 fae59361 ceb69ceb     q...%...a.......
+    148c:	c2a86459 12baa8d1 b6c1075e e3056a0c     Yd......^....j..
+    149c:	10d25065 cb03a442 e0ec6e0e 1698db3b     eP..B....n..;...
+    14ac:	4c98a0be 3278e964 9f1f9532 e0d392df     ...Ld.x22.......
+    14bc:	d3a0342b 8971f21e 1b0a7441 4ba3348c     +4....q.At...4.K
+    14cc:	c5be7120 c37632d8 df359f8d 9b992f2e      q...2v...5../..
+    14dc:	e60b6f47 0fe3f11d e54cda54 1edad891     Go......T.L.....
+    14ec:	ce6279cf cd3e7e6f 1618b166 fd2c1d05     .yb.o~>.f.....,.
+    14fc:	848fd2c5 f6fb2299 f523f357 a6327623     ....."..W.#.#v2.
+    150c:	93a83531 56cccd02 acf08162 5a75ebb5     15.....Vb.....uZ
+    151c:	6e163697 88d273cc de966292 81b949d0     .6.n.s...b...I..
+    152c:	4c50901b 71c65614 e6c6c7bd 327a140a     ..PL.V.q......z2
+    153c:	45e1d006 c3f27b9a c9aa53fd 62a80f00     ...E.{...S.....b
+    154c:	bb25bfe2 35bdd2f6 71126905 b2040222     ..%....5.i.q"...
+    155c:	b6cbcf7c cd769c2b 53113ec0 1640e3d3     |...+.v..>.S..@.
+    156c:	38abbd60 2547adf0 ba38209c f746ce76     `..8..G%. 8.v.F.
+    157c:	77afa1c5 20756060 85cbfe4e 8ae88dd8     ...w``u N.......
+    158c:	7aaaf9b0 4cf9aa7e 1948c25c 02fb8a8c     ...z~..L\.H.....
+    159c:	01c36ae4 d6ebe1f9 90d4f869 a65cdea0     .j......i.....\.
+    15ac:	3f09252d c208e69f b74e6132 ce77e25b     -%.?....2aN.[.w.
+    15bc:	578fdfe3 3ac372e6                       ...W.r.:

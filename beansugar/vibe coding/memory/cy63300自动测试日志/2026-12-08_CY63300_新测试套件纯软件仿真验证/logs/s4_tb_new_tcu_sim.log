@@ -1,0 +1,30 @@
+rc=0 elapsed=0.04s
+=== S4-2: tb_new_tcu (1-bit Ptr + 4-bit {P,T,SL} InfoFlow Audit) ===
+[PASS] A01_int_add_int | ill=0 tag=0 sl=10 tr=0 res=0x00000030
+[PASS] A02_ptr_add_int | ill=0 tag=1 sl=10 tr=1 res=0x20000104
+[PASS] A03_int_add_ptr | ill=0 tag=1 sl=10 tr=1 res=0x20000104
+[PASS] A04_ptr_sub_int | ill=0 tag=1 sl=10 tr=1 res=0x200000fc
+[PASS] A05_ptr_sub_ptr | ill=0 tag=0 sl=10 tr=0 res=0x00000100
+[PASS] A06_ptr_add_ptr_ILL | ill=1 tag=0 sl=00 tr=0 res=0x00000000
+[PASS] A07_int_sub_ptr_ILL | ill=1 tag=0 sl=00 tr=0 res=0x00000000
+[PASS] A08_ptr_mul_int_ILL | ill=1 tag=0 sl=00 tr=0 res=0x00000000
+[PASS] A09_ptr_div_int_ILL | ill=1 tag=0 sl=00 tr=0 res=0x00000000
+[FAIL] A10_ptr_sll_int_CHK | GOT ill=0 tag=1 sl=00 tr=1 res=0x80000400 | EXP ill=1 tag=0 sl=00 tr=0
+[FAIL] A11_ptr_xor_int_CHK | GOT ill=0 tag=1 sl=00 tr=1 res=0x2000010f | EXP ill=1 tag=0 sl=00 tr=0
+[PASS] A12_ptr_xor_ptr_ILL | ill=1 tag=0 sl=00 tr=1 res=0x00000000
+[PASS] B01_lw_valid_ptr | ill=0 tag=0 sl=01 tr=0 res=0x20000104
+[PASS] B02_lw_nonptr_ILL | ill=1 tag=0 sl=00 tr=1 res=0x20000104
+[PASS] B03_lw_freed_ptr_ILL | ill=1 tag=0 sl=01 tr=1 res=0x20000104
+[PASS] B04_sw_valid_ptr | ill=0 tag=0 sl=10 tr=1 res=0x20000104
+[PASS] B05_sw_nonptr_ILL | ill=1 tag=0 sl=10 tr=1 res=0x20000104
+[PASS] B06_beq_ptr_vs_int_IL | ill=1 tag=0 sl=00 tr=1 res=0x00000000
+[PASS] B07_beq_ptr_vs_ptr_OK | ill=0 tag=0 sl=00 tr=1 res=0x00000000
+[PASS] C01_sw_conf_viol_ILL | ill=1 tag=0 sl=01 tr=1 res=0x20000104
+[PASS] C02_sw_conf_ok | ill=0 tag=0 sl=10 tr=1 res=0x20000104
+[PASS] C03_sw_integ_viol_IL | ill=1 tag=0 sl=10 tr=1 res=0x20000104
+[PASS] C04_sw_integ_ok | ill=0 tag=0 sl=10 tr=0 res=0x20000104
+[FAIL] C05_ptr_add_int_LATT | GOT ill=0 tag=1 sl=01 tr=1 res=0x20000104 | EXP ill=0 tag=1 sl=11 tr=0
+=== TCU SUMMARY: total=24 pass=21 fail=3 ===
+D:\project\RISCV-63300\_analysis\new_test_suite\s4_rtl_sim\tb_new_tcu.v:141: $finish called at 120000 (1ps)
+
+
