@@ -9,10 +9,10 @@
 | [执行证据](execution_20261130_141451_941) | STM32 原始采样、trace_result、止损和恢复核验 |
 | [供电/GPIO 原始轨迹](execution_20261130_141451_941/trace_cold/openocd.log) | 4074 个带时间戳样本 |
 | [轨迹判定](execution_20261130_141451_941/trace_cold/trace_result.json) | 最终低，无完整低脉冲，MARKER_NOT_CONFIRMED |
-| [CPU 邮箱](cold/result.json) | 稍后双读一致，entry=0、secondary_anchor=0x114、完成字匹配 |
+| [CPU 邮箱](beansugar/vibe%20coding/memory/CY63300/cy63300自动测试日志/2026-11-30_CY63300_启动标记复位对照_实物结果/cold/result.json) | 稍后双读一致，entry=0、secondary_anchor=0x114、完成字匹配 |
 | [完整镜像验证](diagnostic_image/result.json) | 独立 65,536 B 核验 |
-| [V2C 恢复](restore/result.json) | 完整镜像匹配和运行基线 2/2 |
-| [待恢复记录关闭](restore_completed.json) | 本轮恢复完成 |
+| [V2C 恢复](beansugar/vibe%20coding/memory/CY63300/cy63300自动测试日志/2026-11-30_CY63300_启动标记复位对照_实物结果/restore/result.json) | 完整镜像匹配和运行基线 2/2 |
+| [待恢复记录关闭](beansugar/vibe%20coding/memory/CY63300/cy63300自动测试日志/2026-11-30_CY63300_启动标记复位对照_实物结果/restore_completed.json) | 本轮恢复完成 |
 | [阶段规划](scripts/task_plan.md) | 各阶段按执行结果关闭，cold 失败和后续跳过显式记录 |
 | scripts | 实际源码、测试台、采集器与规划副本 |
 | offline_build | 已验收候选构建及仿真日志 |

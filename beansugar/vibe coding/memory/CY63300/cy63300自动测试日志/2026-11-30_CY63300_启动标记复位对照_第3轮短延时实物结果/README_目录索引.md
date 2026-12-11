@@ -4,7 +4,7 @@
 
 - [中文实物报告](第7项_启动标记复位对照_第3轮短延时实物报告_20261130.md)
 - [机器可读结果](result_table_round3_20261130.json)
-- [cold波形](execution_round3/trace_cold/openocd.log)与[CPU双邮箱判定](cold/result.json)
+- [cold波形](execution_round3/trace_cold/openocd.log)与[CPU双邮箱判定](beansugar/vibe%20coding/memory/CY63300/cy63300自动测试日志/2026-11-30_CY63300_启动标记复位对照_第3轮短延时实物结果/cold/result.json)
 - [无复位前置波形](execution_round3/trace_no_reset_control/openocd.log)与[止损记录](execution_round3/stage3_stop.json)
 - [V2C与STM32最终核验](execution_round3/phase4_final_state.json)
 - offline_build为零改动复用的固定构建。scripts是源码与规划快照，不是搬移后可直接启动板测的入口。

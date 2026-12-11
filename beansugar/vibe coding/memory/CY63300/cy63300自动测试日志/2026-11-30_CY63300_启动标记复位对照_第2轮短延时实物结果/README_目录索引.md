@@ -9,7 +9,7 @@
 - [部分样本及供电区间](execution_round2_151218_003/cold_partial_samples.json)
 - [用户确认采集设备曾断电](execution_round2_151218_003/operator_capture_power_event.json)
 - [阶段 2 页内/页外独立核验](execution_round2_151218_003/phase2_verification.json)
-- [V2C 恢复结果](restore/result.json)
+- [V2C 恢复结果](beansugar/vibe%20coding/memory/CY63300/cy63300自动测试日志/2026-11-30_CY63300_启动标记复位对照_第2轮短延时实物结果/restore/result.json)
 - [V2C 与 STM32 最终状态](execution_round2_151218_003/phase4_final_state.json)
 - [STM32 临时配置恢复日志](execution_round2_151218_003/stm32_cleanup.log)
 - [STM32 恢复前只读检查](execution_round2_151218_003/stm32_post_abort_readonly.log)
