@@ -1,0 +1,43 @@
+{
+  "rev1_search_no_quarantine": {
+    "checks_pass": 10,
+    "checks_fail": 9,
+    "failed_names": [
+      "E2_bitmap_keeps_quarantined_bits_set",
+      "E3_no_premature_reuse_when_not_full",
+      "E4_A0_evicted_from_quarantine_state",
+      "E4_A1_to_A8_remain_quarantined_bitmap",
+      "E5_generation_incremented_on_reuse",
+      "E5_new_reused_obj_validates_ok",
+      "ptr_query_new_not_freed_and_gen_differs_from_old",
+      "E6c_legal_free_after_evict_realloc_no_FP",
+      "E6c_imm_alloc_then_legal_free_no_FP"
+    ],
+    "sw_model_diffs": 30,
+    "first_diff": {
+      "seq": 11,
+      "exp": "EXP2_FREE_A0_A7",
+      "op": "HFREE",
+      "mismatches": {
+        "pool_bitmap": {
+          "sw_model": "0x000003ff",
+          "rtl": "0x000003fe"
+        }
+      }
+    }
+  },
+  "rev2_fifo_evict_and_bitmap": {
+    "checks_pass": 19,
+    "checks_fail": 0,
+    "failed_names": [],
+    "sw_model_diffs": 0,
+    "first_diff": null
+  },
+  "rev3_clear_df_cache_on_realloc": {
+    "checks_pass": 19,
+    "checks_fail": 0,
+    "failed_names": [],
+    "sw_model_diffs": 0,
+    "first_diff": null
+  }
+}
