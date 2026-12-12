@@ -1,0 +1,25 @@
+--- orig/mcu_memory_security.v
++++ rev1_search_no_quarantine/mcu_memory_security.v
+@@ -285,20 +285,11 @@
+                 end
+ 
+                 SEARCH: begin
+-
++                    /* REV1: Only allocate MEM_FREE or evicted MEM_FREED slots; NEVER MEM_QUARANTINE */
+                     if (hat_table[search_index][9:8] == `MEM_FREE ||
+-                        hat_table[search_index][9:8] == `MEM_QUARANTINE) begin
++                        hat_table[search_index][9:8] == `MEM_FREED) begin
+                         free_index <= search_index;
+                         state <= ALLOCATE;
+-
+-                        if (hat_table[search_index][9:8] == `MEM_QUARANTINE) begin
+-
+-                            if (quarantine_count > 0) begin
+-                                quarantine_queue[quarantine_head] <= 32'h0;
+-                                quarantine_head <= quarantine_head + 1'b1;
+-                                quarantine_count <= quarantine_count - 1'b1;
+-                            end
+-                        end
+                     end else if (search_index == (`HAT_ENTRIES - 1)) begin
+                         state <= ERROR;
+                         error_type_o <= `ERR_HAT_FULL;

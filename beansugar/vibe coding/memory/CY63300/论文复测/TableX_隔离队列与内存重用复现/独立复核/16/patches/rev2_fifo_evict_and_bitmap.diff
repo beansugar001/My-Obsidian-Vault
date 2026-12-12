@@ -1,0 +1,59 @@
+--- orig/mcu_memory_security.v
++++ rev2_fifo_evict_and_bitmap/mcu_memory_security.v
+@@ -285,20 +285,11 @@
+                 end
+ 
+                 SEARCH: begin
+-
++                    /* REV1: Only allocate MEM_FREE or evicted MEM_FREED slots; NEVER MEM_QUARANTINE */
+                     if (hat_table[search_index][9:8] == `MEM_FREE ||
+-                        hat_table[search_index][9:8] == `MEM_QUARANTINE) begin
++                        hat_table[search_index][9:8] == `MEM_FREED) begin
+                         free_index <= search_index;
+                         state <= ALLOCATE;
+-
+-                        if (hat_table[search_index][9:8] == `MEM_QUARANTINE) begin
+-
+-                            if (quarantine_count > 0) begin
+-                                quarantine_queue[quarantine_head] <= 32'h0;
+-                                quarantine_head <= quarantine_head + 1'b1;
+-                                quarantine_count <= quarantine_count - 1'b1;
+-                            end
+-                        end
+                     end else if (search_index == (`HAT_ENTRIES - 1)) begin
+                         state <= ERROR;
+                         error_type_o <= `ERR_HAT_FULL;
+@@ -384,24 +375,24 @@
+                             end
+ 
+                             else begin
+-
+-                                memory_pool_bitmap[(hat_table[search_index][57:26] - heap_base_reg) / POOL_BLOCK_SIZE] <= 1'b0;
+-
+-
++                                /* REV2: Keep memory_pool_bitmap bit=1 while object is in MEM_QUARANTINE */
+                                 hat_table[search_index][9:8] <= `MEM_QUARANTINE;
+-
+-
+                                 ptr_magic_table[search_index] <= `PTR_FREED_MAGIC;
+-
+-
+                                 ptr_free_count[search_index] <= ptr_free_count[search_index] + 1'b1;
+-
+ 
+                                 if (quarantine_count < `QUARANTINE_DEPTH) begin
+                                     quarantine_queue[quarantine_tail] <= hat_table[search_index][57:26];
+                                     quarantine_tail <= quarantine_tail + 1'b1;
+                                     quarantine_count <= quarantine_count + 1'b1;
+                                 end else begin
++                                    /* FIFO full (depth=8): evict oldest head entry, release its bitmap bit & mark HAT slot MEM_FREED */
++                                    for (i = 0; i < `HAT_ENTRIES; i = i + 1) begin
++                                        if (hat_table[i][57:26] == quarantine_queue[quarantine_head] &&
++                                            hat_table[i][9:8] == `MEM_QUARANTINE) begin
++                                            hat_table[i][9:8] <= `MEM_FREED;
++                                        end
++                                    end
++                                    memory_pool_bitmap[(quarantine_queue[quarantine_head] - heap_base_reg) / POOL_BLOCK_SIZE] <= 1'b0;
+                                     quarantine_queue[quarantine_tail] <= hat_table[search_index][57:26];
+                                     quarantine_tail <= quarantine_tail + 1'b1;
+                                     quarantine_head <= quarantine_head + 1'b1;

@@ -1,0 +1,177 @@
+=== PHASE 2: PYTHON REFERENCE MODEL SELF-CHECKS ===
+  [PASS] E1_alloc10_all_unique_valid
+  [PASS] E2_qcount_reaches_8
+  [PASS] E2_bitmap_keeps_quarantined_bits_set
+  [PASS] E3_no_premature_reuse_when_not_full
+  [PASS] E3_qcount_remains_3_after_alloc
+  [PASS] E4_qcount_stays_8_after_A8
+  [PASS] E4_head_now_A1_after_A8_evicts_A0
+  [PASS] E4_A0_evicted_from_quarantine_state
+  [PASS] E4_A1_to_A8_remain_quarantined_bitmap
+  [PASS] E5_first_reused_is_evicted_A0
+  [PASS] E5_generation_incremented_on_reuse
+  [PASS] E5_new_reused_obj_validates_ok
+  [PASS] E5_sw_stale_ptr_gen_mismatch
+  [PASS] E5_sw_new_ptr_versioned_valid
+  [PASS] E6a_normal_alloc_and_free_pass
+  [PASS] E6b_true_double_free_detected
+  [PASS] E6c_legal_free_after_evict_realloc_no_FP
+  [PASS] E6c_imm_alloc_then_legal_free_no_FP
+  [PASS] E6d_uaf_validate_detects_quarantined
+SW_MODEL_SUMMARY: total=19 pass=19 fail=0
+
+=== STEP-BY-STEP DIFF: SW REFERENCE MODEL vs ORIGINAL RTL ===
+Total operations compared: 56
+Operations with divergence: 30
+FIRST DIVERGENCE at seq=11 (EXP2_FREE_A0_A7 / HFREE): {"pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x000003fe"}}
+  seq=11 [EXP2_FREE_A0_A7] HFREE    -> {"pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x000003fe"}}
+  seq=12 [EXP2_FREE_A0_A7] HFREE    -> {"pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x000003fc"}}
+  seq=13 [EXP2_FREE_A0_A7] HFREE    -> {"pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x000003f8"}}
+  seq=14 [EXP2_FREE_A0_A7] HFREE    -> {"pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x000003f0"}}
+  seq=15 [EXP2_FREE_A0_A7] HFREE    -> {"pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x000003e0"}}
+  seq=16 [EXP2_FREE_A0_A7] HFREE    -> {"pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x000003c0"}}
+  seq=17 [EXP2_FREE_A0_A7] HFREE    -> {"pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x00000380"}}
+  seq=18 [EXP2_FREE_A0_A7] HFREE    -> {"pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x00000300"}}
+  seq=24 [EXP3_FREE3     ] HFREE    -> {"pool_bitmap": {"sw_model": "0x0000001f", "rtl": "0x0000001e"}}
+  seq=25 [EXP3_FREE3     ] HFREE    -> {"pool_bitmap": {"sw_model": "0x0000001f", "rtl": "0x0000001c"}}
+  seq=26 [EXP3_FREE3     ] HFREE    -> {"pool_bitmap": {"sw_model": "0x0000001f", "rtl": "0x00000018"}}
+  seq=27 [EXP3_REALLOC   ] HALLOC   -> {"addr": {"sw_model": "0x20000500", "rtl": "0x20000000"}, "q_count": {"sw_model": 3, "rtl": "2"}, "q_head": {"sw_model": 0, "rtl": "1"}, "obj_gen": {"sw_model": 1, "rtl": "2"}, "pool_bitmap": {"sw_model": "0x0000003f", "rtl": "0x00000019"}}
+  seq=38 [EXP4_FILL8     ] HFREE    -> {"pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x000003fe"}}
+  seq=39 [EXP4_FILL8     ] HFREE    -> {"pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x000003fc"}}
+  seq=40 [EXP4_FILL8     ] HFREE    -> {"pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x000003f8"}}
+  seq=41 [EXP4_FILL8     ] HFREE    -> {"pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x000003f0"}}
+  seq=42 [EXP4_FILL8     ] HFREE    -> {"pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x000003e0"}}
+  seq=43 [EXP4_FILL8     ] HFREE    -> {"pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x000003c0"}}
+  seq=44 [EXP4_FILL8     ] HFREE    -> {"pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x00000380"}}
+  seq=45 [EXP4_FILL8     ] HFREE    -> {"pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x00000300"}}
+  seq=46 [EXP4_EVICT_A8  ] HFREE    -> {"pool_bitmap": {"sw_model": "0x000003fe", "rtl": "0x00000200"}}
+  seq=47 [EXP5_REUSE     ] HALLOC   -> {"q_count": {"sw_model": 8, "rtl": "7"}, "q_head": {"sw_model": 1, "rtl": "2"}, "pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x00000201"}}
+  seq=48 [EXP5_VAL_NEW   ] VALIDATE -> {"q_count": {"sw_model": 8, "rtl": "7"}, "q_head": {"sw_model": 1, "rtl": "2"}, "pool_bitmap": {"sw_model": "0x000003ff", "rtl": "0x00000201"}}
+  seq=50 [EXP6A_NORM     ] HFREE    -> {"pool_bitmap": {"sw_model": "0x00000001", "rtl": "0x00000000"}}
+  seq=51 [EXP6B_DF       ] HFREE_DF -> {"pool_bitmap": {"sw_model": "0x00000001", "rtl": "0x00000000"}}
+  seq=52 [EXP6C_REALLOC  ] HALLOC   -> {"q_count": {"sw_model": 8, "rtl": "7"}, "q_head": {"sw_model": 1, "rtl": "2"}, "pool_bitmap": {"sw_model": "0x000001ff", "rtl": "0x00000001"}}
+  seq=53 [EXP6C_REFREE   ] HFREE    -> {"pool_bitmap": {"sw_model": "0x000001fd", "rtl": "0x00000000"}}
+  seq=54 [EXP6C_IMM_ALLOC] HALLOC   -> {"addr": {"sw_model": "0x20000100", "rtl": "0x20000000"}, "q_count": {"sw_model": 1, "rtl": "0"}, "q_head": {"sw_model": 0, "rtl": "1"}, "obj_gen": {"sw_model": 1, "rtl": "2"}, "pool_bitmap": {"sw_model": "0x00000003", "rtl": "0x00000001"}}
+  seq=55 [EXP6C_IMM_FREE ] HFREE    -> {"addr": {"sw_model": "0x20000100", "rtl": "0x20000000"}, "q_count": {"sw_model": 2, "rtl": "0"}, "q_head": {"sw_model": 0, "rtl": "1"}, "q_tail": {"sw_model": 2, "rtl": "1"}, "obj_state": {"sw_model": 3, "rtl": "1"}, "obj_gen": {"sw_model": 1, "rtl": "2"}, "pool_bitmap": {"sw_model": "0x00000003", "rtl": "0x00000001"}, "valid": {"sw_model": 1, "rtl": "0"}, "err_code": {"sw_model": "0x0", "rtl": "0x8"}}
+  seq=56 [EXP6D_UAF_VAL  ] VALIDATE -> {"pool_bitmap": {"sw_model": "0x00000001", "rtl": "0x00000000"}}
+
+
+=== PHASE 3 [rev1_search_no_quarantine] ===
+  Suite checks: 10/19 PASS | Failed: ['E2_bitmap_keeps_quarantined_bits_set', 'E3_no_premature_reuse_when_not_full', 'E4_A0_evicted_from_quarantine_state', 'E4_A1_to_A8_remain_quarantined_bitmap', 'E5_generation_incremented_on_reuse', 'E5_new_reused_obj_validates_ok', 'ptr_query_new_not_freed_and_gen_differs_from_old', 'E6c_legal_free_after_evict_realloc_no_FP', 'E6c_imm_alloc_then_legal_free_no_FP']
+  Diff vs SW Ref Model: 30/56 ops diverge
+  First diff: seq=11 [EXP2_FREE_A0_A7] {'pool_bitmap': {'sw_model': '0x000003ff', 'rtl': '0x000003fe'}}
+
+=== PHASE 3 [rev2_fifo_evict_and_bitmap] ===
+  Suite checks: 19/19 PASS | Failed: []
+  Diff vs SW Ref Model: 0/56 ops diverge
+
+=== PHASE 3 [rev3_clear_df_cache_on_realloc] ===
+  Suite checks: 19/19 PASS | Failed: []
+  Diff vs SW Ref Model: 0/56 ops diverge
+
+=== PHASE 3 [rev3_hat + rev4_handler: mcu_security_system] ===
+WARNING: C:\Users\24796\Documents\组\X_review\16\tb\tb_table_x $dumpfile's file name argument contains non-printable characters.
+                                                                "C:\Users\24796\Documents\\377\377\377\X_review\16\waveforms\rev4_sys_handler.vcd"
+VCD info: dumpfile dump.vcd opened for output.
+=== SYS_HANDLER: mcu_security_system (Handler + HAT) Latency & Error Handshake ===
+  SYS_HALLOC A0: done=1 exc=0 ec=0x0 addr=0x20000000 cycles=7
+  SYS_HALLOC A1: done=1 exc=0 ec=0x0 addr=0x20000100 cycles=8
+  SYS_HALLOC A2: done=1 exc=0 ec=0x0 addr=0x20000200 cycles=9
+  SYS_HALLOC A3: done=1 exc=0 ec=0x0 addr=0x20000300 cycles=10
+  SYS_HALLOC A4: done=1 exc=0 ec=0x0 addr=0x20000400 cycles=11
+  SYS_HALLOC A5: done=1 exc=0 ec=0x0 addr=0x20000500 cycles=12
+  SYS_HALLOC A6: done=1 exc=0 ec=0x0 addr=0x20000600 cycles=13
+  SYS_HALLOC A7: done=1 exc=0 ec=0x0 addr=0x20000700 cycles=14
+  SYS_HALLOC A8: done=1 exc=0 ec=0x0 addr=0x20000800 cycles=15
+  SYS_HFREE  A0: done=1 exc=0 ec=0x0 cycles=6
+  SYS_HFREE  A1: done=1 exc=0 ec=0x0 cycles=7
+  SYS_HFREE  A2: done=1 exc=0 ec=0x0 cycles=8
+  SYS_HFREE  A3: done=1 exc=0 ec=0x0 cycles=9
+  SYS_HFREE  A4: done=1 exc=0 ec=0x0 cycles=10
+  SYS_HFREE  A5: done=1 exc=0 ec=0x0 cycles=11
+  SYS_HFREE  A6: done=1 exc=0 ec=0x0 cycles=12
+  SYS_HFREE  A7: done=1 exc=0 ec=0x0 cycles=13
+  SYS_HFREE  A8 (evict): done=1 exc=0 ec=0x0 cycles=14
+  SYS_REALLOC: done=1 exc=0 ec=0x0 addr=0x20000000 cycles=7
+  SYS_DF_RESULT: COMPLETED done=1 exc=1 ec=0x2 cycles=5
+C:\Users\24796\Documents\组\X_review\16\tb\tb_table_x_sys_handler.v:121: $finish called at 7636000 (1ps)
+
+=== PHASE 4 LATENCY [orig_standalone] ===
+  init_alloc       | N_ok=180/180 (err=  0) | mean=  7.00 med=  7.0 min=  3 max= 11 std= 2.58 []
+  fill_free_A0_A7  | N_ok=160/160 (err=  0) | mean=  5.50 med=  5.5 min=  2 max=  9 std= 2.29 []
+  evict_free_A8    | N_ok= 20/ 20 (err=  0) | mean= 10.00 med= 10.0 min= 10 max= 10 std= 0.00 []
+  reuse_alloc_A0   | N_ok= 20/ 20 (err=  0) | mean=  3.00 med=  3.0 min=  3 max=  3 std= 0.00 []
+  steady_alloc     | N_ok= 48/200 (err=152) | mean= 22.50 med= 22.5 min= 11 max= 34 std= 6.92 ['0x3']
+  steady_free      | N_ok= 24/200 (err=176) | mean= 21.50 med= 21.5 min= 10 max= 33 std= 6.92 ['0x8']
+
+=== PHASE 4 LATENCY [rev3_standalone] ===
+  init_alloc       | N_ok=180/180 (err=  0) | mean=  7.00 med=  7.0 min=  3 max= 11 std= 2.58 []
+  fill_free_A0_A7  | N_ok=160/160 (err=  0) | mean=  5.50 med=  5.5 min=  2 max=  9 std= 2.29 []
+  evict_free_A8    | N_ok= 20/ 20 (err=  0) | mean= 10.00 med= 10.0 min= 10 max= 10 std= 0.00 []
+  reuse_alloc_A0   | N_ok= 20/ 20 (err=  0) | mean=  3.00 med=  3.0 min=  3 max=  3 std= 0.00 []
+  steady_alloc     | N_ok=200/200 (err=  0) | mean=  7.04 med=  7.0 min=  3 max= 11 std= 2.59 []
+  steady_free      | N_ok=200/200 (err=  0) | mean=  6.04 med=  6.0 min=  2 max= 10 std= 2.59 []
+
+=== PHASE 4 LATENCY [orig_sys_handler] ===
+  init_alloc       | N_ok=180/180 (err=  0) | mean=  8.00 med=  8.0 min=  5 max= 11 std= 1.83 []
+  fill_free_A0_A7  | N_ok=160/160 (err=  0) | mean= 11.12 med= 11.5 min=  8 max= 14 std= 1.90 []
+  evict_free_A8    | N_ok= 20/ 20 (err=  0) | mean= 15.00 med= 15.0 min= 15 max= 15 std= 0.00 []
+  reuse_alloc_A0   | N_ok= 20/ 20 (err=  0) | mean=  7.00 med=  7.0 min=  7 max=  7 std= 0.00 []
+  steady_alloc     | N_ok=  1/200 (err=199) | mean= 38.00 med= 38.0 min= 38 max= 38 std= 0.00 ['0xf']
+  steady_free      | N_ok=  0/200 (err=200) | mean=150.00 med=150.0 min=150 max=150 std= 0.00 ['0xf']
+
+=== PHASE 4 LATENCY [rev34_sys_handler] ===
+  init_alloc       | N_ok=180/180 (err=  0) | mean= 11.00 med= 11.0 min=  7 max= 15 std= 2.58 []
+  fill_free_A0_A7  | N_ok=160/160 (err=  0) | mean=  9.50 med=  9.5 min=  6 max= 13 std= 2.29 []
+  evict_free_A8    | N_ok= 20/ 20 (err=  0) | mean= 14.00 med= 14.0 min= 14 max= 14 std= 0.00 []
+  reuse_alloc_A0   | N_ok= 20/ 20 (err=  0) | mean=  7.00 med=  7.0 min=  7 max=  7 std= 0.00 []
+  steady_alloc     | N_ok=200/200 (err=  0) | mean= 11.04 med= 11.0 min=  7 max= 15 std= 2.59 []
+  steady_free      | N_ok=200/200 (err=  0) | mean= 10.04 med= 10.0 min=  6 max= 14 std= 2.59 []
+
+=== TABLE3_EXTRACT: ORIG_RTL ===
+  seq=28 | HALLOC   | 0x20000000 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x00000001 | ok=1 ec=0x0 | cyc=3
+  seq=29 | HALLOC   | 0x20000100 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x00000003 | ok=1 ec=0x0 | cyc=4
+  seq=30 | HALLOC   | 0x20000200 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x00000007 | ok=1 ec=0x0 | cyc=5
+  seq=31 | HALLOC   | 0x20000300 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x0000000f | ok=1 ec=0x0 | cyc=6
+  seq=32 | HALLOC   | 0x20000400 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x0000001f | ok=1 ec=0x0 | cyc=7
+  seq=33 | HALLOC   | 0x20000500 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x0000003f | ok=1 ec=0x0 | cyc=8
+  seq=34 | HALLOC   | 0x20000600 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x0000007f | ok=1 ec=0x0 | cyc=9
+  seq=35 | HALLOC   | 0x20000700 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x000000ff | ok=1 ec=0x0 | cyc=10
+  seq=36 | HALLOC   | 0x20000800 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x000001ff | ok=1 ec=0x0 | cyc=11
+  seq=37 | HALLOC   | 0x20000900 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x000003ff | ok=1 ec=0x0 | cyc=12
+  seq=38 | HFREE    | 0x20000000 | qc=1 h=0 t=1 | [A0]                               | st=3 | gen=1 | bm=0x000003fe | ok=1 ec=0x0 | cyc=2
+  seq=39 | HFREE    | 0x20000100 | qc=2 h=0 t=2 | [A0, A1]                           | st=3 | gen=1 | bm=0x000003fc | ok=1 ec=0x0 | cyc=3
+  seq=40 | HFREE    | 0x20000200 | qc=3 h=0 t=3 | [A0, A1, A2]                       | st=3 | gen=1 | bm=0x000003f8 | ok=1 ec=0x0 | cyc=4
+  seq=41 | HFREE    | 0x20000300 | qc=4 h=0 t=4 | [A0, A1, A2, A3]                   | st=3 | gen=1 | bm=0x000003f0 | ok=1 ec=0x0 | cyc=5
+  seq=42 | HFREE    | 0x20000400 | qc=5 h=0 t=5 | [A0, A1, A2, A3, A4]               | st=3 | gen=1 | bm=0x000003e0 | ok=1 ec=0x0 | cyc=6
+  seq=43 | HFREE    | 0x20000500 | qc=6 h=0 t=6 | [A0, A1, A2, A3, A4, A5]           | st=3 | gen=1 | bm=0x000003c0 | ok=1 ec=0x0 | cyc=7
+  seq=44 | HFREE    | 0x20000600 | qc=7 h=0 t=7 | [A0, A1, A2, A3, A4, A5, A6]       | st=3 | gen=1 | bm=0x00000380 | ok=1 ec=0x0 | cyc=8
+  seq=45 | HFREE    | 0x20000700 | qc=8 h=0 t=0 | [A0, A1, A2, A3, A4, A5, A6, A7]   | st=3 | gen=1 | bm=0x00000300 | ok=1 ec=0x0 | cyc=9
+  seq=46 | HFREE    | 0x20000800 | qc=8 h=1 t=1 | [A1, A2, A3, A4, A5, A6, A7, A8]   | st=3 | gen=1 | bm=0x00000200 | ok=1 ec=0x0 | cyc=10
+  seq=47 | HALLOC   | 0x20000000 | qc=7 h=2 t=1 | [A2, A3, A4, A5, A6, A7, A8]       | st=1 | gen=2 | bm=0x00000201 | ok=1 ec=0x0 | cyc=3
+  seq=48 | VALIDATE | 0x20000000 | qc=7 h=2 t=1 | [A2, A3, A4, A5, A6, A7, A8]       | st=1 | gen=2 | bm=0x00000201 | ok=1 ec=0x0 | cyc=2
+
+=== TABLE3_EXTRACT: REV3_RTL ===
+  seq=28 | HALLOC   | 0x20000000 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x00000001 | ok=1 ec=0x0 | cyc=3
+  seq=29 | HALLOC   | 0x20000100 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x00000003 | ok=1 ec=0x0 | cyc=4
+  seq=30 | HALLOC   | 0x20000200 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x00000007 | ok=1 ec=0x0 | cyc=5
+  seq=31 | HALLOC   | 0x20000300 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x0000000f | ok=1 ec=0x0 | cyc=6
+  seq=32 | HALLOC   | 0x20000400 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x0000001f | ok=1 ec=0x0 | cyc=7
+  seq=33 | HALLOC   | 0x20000500 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x0000003f | ok=1 ec=0x0 | cyc=8
+  seq=34 | HALLOC   | 0x20000600 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x0000007f | ok=1 ec=0x0 | cyc=9
+  seq=35 | HALLOC   | 0x20000700 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x000000ff | ok=1 ec=0x0 | cyc=10
+  seq=36 | HALLOC   | 0x20000800 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x000001ff | ok=1 ec=0x0 | cyc=11
+  seq=37 | HALLOC   | 0x20000900 | qc=0 h=0 t=0 | []                                 | st=1 | gen=1 | bm=0x000003ff | ok=1 ec=0x0 | cyc=12
+  seq=38 | HFREE    | 0x20000000 | qc=1 h=0 t=1 | [A0]                               | st=3 | gen=1 | bm=0x000003ff | ok=1 ec=0x0 | cyc=2
+  seq=39 | HFREE    | 0x20000100 | qc=2 h=0 t=2 | [A0, A1]                           | st=3 | gen=1 | bm=0x000003ff | ok=1 ec=0x0 | cyc=3
+  seq=40 | HFREE    | 0x20000200 | qc=3 h=0 t=3 | [A0, A1, A2]                       | st=3 | gen=1 | bm=0x000003ff | ok=1 ec=0x0 | cyc=4
+  seq=41 | HFREE    | 0x20000300 | qc=4 h=0 t=4 | [A0, A1, A2, A3]                   | st=3 | gen=1 | bm=0x000003ff | ok=1 ec=0x0 | cyc=5
+  seq=42 | HFREE    | 0x20000400 | qc=5 h=0 t=5 | [A0, A1, A2, A3, A4]               | st=3 | gen=1 | bm=0x000003ff | ok=1 ec=0x0 | cyc=6
+  seq=43 | HFREE    | 0x20000500 | qc=6 h=0 t=6 | [A0, A1, A2, A3, A4, A5]           | st=3 | gen=1 | bm=0x000003ff | ok=1 ec=0x0 | cyc=7
+  seq=44 | HFREE    | 0x20000600 | qc=7 h=0 t=7 | [A0, A1, A2, A3, A4, A5, A6]       | st=3 | gen=1 | bm=0x000003ff | ok=1 ec=0x0 | cyc=8
+  seq=45 | HFREE    | 0x20000700 | qc=8 h=0 t=0 | [A0, A1, A2, A3, A4, A5, A6, A7]   | st=3 | gen=1 | bm=0x000003ff | ok=1 ec=0x0 | cyc=9
+  seq=46 | HFREE    | 0x20000800 | qc=8 h=1 t=1 | [A1, A2, A3, A4, A5, A6, A7, A8]   | st=3 | gen=1 | bm=0x000003fe | ok=1 ec=0x0 | cyc=10
+  seq=47 | HALLOC   | 0x20000000 | qc=8 h=1 t=1 | [A1, A2, A3, A4, A5, A6, A7, A8]   | st=1 | gen=2 | bm=0x000003ff | ok=1 ec=0x0 | cyc=3
+  seq=48 | VALIDATE | 0x20000000 | qc=8 h=1 t=1 | [A1, A2, A3, A4, A5, A6, A7, A8]   | st=1 | gen=2 | bm=0x000003ff | ok=1 ec=0x0 | cyc=2
+
+=== GIT_CLEAN=True ===
