@@ -1,0 +1,77 @@
+{
+  "all_pass": true,
+  "checks": [
+    {
+      "id": "CHK01",
+      "check": "从原始 16,000 行 CSV 独立重算全部 16 组均值",
+      "pass": true,
+      "detail": "groups=16, total_rows=16000, max_diff=0.000000"
+    },
+    {
+      "id": "CHK02",
+      "check": "从原始仿真日志独立提取 4 容量功能与满表成功/失败计数",
+      "pass": true,
+      "detail": "cap64:OK, cap128:OK, cap256:OK, cap512:OK"
+    },
+    {
+      "id": "CHK03_04",
+      "check": "核对关键操作与各容量/占用率代表性 VCD 波形完整性",
+      "pass": true,
+      "detail": "11/11 VCDs valid"
+    },
+    {
+      "id": "CHK05_06",
+      "check": "验证参数变化后硬件位宽实际生效且 512 项无位宽截断/回绕",
+      "pass": true,
+      "detail": "HAT_IDX_W=$clog2(512)=9, LIVE_CNT_W=10, verified live=512 in v3_cap_512_func.log"
+    },
+    {
+      "id": "CHK07_08",
+      "check": "检查 99% 档仍存在可用槽位且每次分配前后存活数精确 +1",
+      "pass": true,
+      "detail": "free_before@99%: 64->1, 128->1, 256->3, 512->5; all 16000 rows live_after==live_before+1"
+    },
+    {
+      "id": "CHK09",
+      "check": "检查四档 Lookup 使用完全一致的 64 对象工作集与查询轨迹",
+      "pass": true,
+      "detail": "4 capacities identical mc_hits=134/1024, all ok=1024/1024"
+    },
+    {
+      "id": "CHK10_11",
+      "check": "检查初始化未混入测量且 16/16 快照状态与纯 OP_HALLOC 初始化 100% 等价",
+      "pass": true,
+      "detail": "verified 16/16 EQUIV_CHECK pass=1"
+    },
+    {
+      "id": "CHK12_13",
+      "check": "检查测试台无条件 PASS 不存在且全量 X/Z 检查为 0",
+      "pass": true,
+      "detail": "V2 intentionally failed 4/22 checks while V3 passed 22/22 with xz=0"
+    },
+    {
+      "id": "CHK14_15",
+      "check": "检查地址零重叠与独立软件参考模型自检通过",
+      "pass": true,
+      "detail": "HatRefModel self-test PASS across 64/128/256/512."
+    },
+    {
+      "id": "CHK16",
+      "check": "核对实际样本量 (16x1000 + 4x10000 + 1x100000) 与原始日志一致",
+      "pass": true,
+      "detail": "16x1000 primary + 4x10000 ext + 10x10000 (=100,000) batches"
+    },
+    {
+      "id": "CHK17",
+      "check": "独立空白临时目录完整复跑 V0 与 V3(512) 逐字比对一致",
+      "pass": true,
+      "detail": "V0 41-line data exact match=True, V3(512) pass=22/22"
+    },
+    {
+      "id": "CHK18_19_20",
+      "check": "原仓库零改动 + Table X 零回归 + Table XII 全部 20 项覆盖",
+      "pass": true,
+      "detail": "git_status='', TableX_T17_4caps=True, covered=4_lookup+16_alloc=20"
+    }
+  ]
+}

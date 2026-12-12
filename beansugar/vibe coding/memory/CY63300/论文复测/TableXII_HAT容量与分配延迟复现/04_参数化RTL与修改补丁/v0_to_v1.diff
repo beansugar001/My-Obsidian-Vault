@@ -1,0 +1,42 @@
+--- v0_orig/mcu_memory_security.v
++++ v1_bitmap_only/mcu_memory_security.v
+@@ -72,7 +72,7 @@
+               INIT         = 3'b111;
+ 
+ 
+-    reg [31:0] memory_pool_bitmap;
++    reg [255:0] memory_pool_bitmap; /* V1 single-variable: 32 -> 256 bits */
+     parameter POOL_BLOCK_SIZE = 16'd256;
+ 
+     integer i;
+@@ -82,7 +82,7 @@
+         heap_base_reg = 32'h20000000;
+         stack_boundary_reg = 32'h20008000;
+         mem_alloc_status_reg = 32'h00000000;
+-        memory_pool_bitmap = 32'h00000000;
++        memory_pool_bitmap = 256'h0;
+         global_alloc_counter = 16'h0000;
+ 
+         quarantine_head = 3'h0;
+@@ -215,7 +215,7 @@
+ 
+             heap_base_reg <= 32'h20000000;
+             stack_boundary_reg <= 32'h20008000;
+-            memory_pool_bitmap <= 32'h00000000;
++            memory_pool_bitmap <= 256'h0;
+             global_alloc_counter <= 16'h0000;
+             quarantine_head <= 3'h0;
+             quarantine_tail <= 3'h0;
+@@ -499,10 +499,10 @@
+         integer i;
+         begin
+             find_free_pool_block = -1;
+-            for (i = 0; i < 32; i = i + 1) begin
++            for (i = 0; i < 256; i = i + 1) begin
+                 if (memory_pool_bitmap[i] == 1'b0) begin
+                     find_free_pool_block = i;
+-                    i = 32;
++                    i = 256;
+                 end
+             end
+         end

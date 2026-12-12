@@ -1,0 +1,152 @@
+[
+  {
+    "id": "SV01",
+    "variable": "位图宽度 (32-bit vs 256-bit)",
+    "fixed": "HAT=256, 连续分配, V0 vs V1",
+    "orig_result": "32 存活对象 (12.5%), 第33次 ERR_POOL_EXHAUSTED",
+    "mod_result": "256 存活对象 (100%), 第257次 ERR_HAT_FULL",
+    "delta": "+224 对象 (+87.5 百分点)",
+    "explains_gap": "完全解释第33次失败与原版无法达到50%–99%档位；但不降低线性搜索延迟",
+    "evidence": "03_原始RTL容量验证/a1_orig_alloc40.log; 04_参数化RTL与修改补丁/v1_bitmap_only.log"
+  },
+  {
+    "id": "SV02",
+    "variable": "固定 256 容量 vs 参数化 64/128/256/512",
+    "fixed": "V3 统一架构, 连续满表测试",
+    "orig_result": "V1 仅支持 256 项且 status_lo8 在256回绕为0",
+    "mod_result": "V3 支持 64/128/256/512 (22/22 PASS, 10-bit live_count 零回绕)",
+    "delta": "支持全4档容量及512项无截断",
+    "explains_gap": "解决容量扫描受阻问题，使4档全部可实测",
+    "evidence": "09_满容量与恢复测试/phase2_3_9_summary.json"
+  },
+  {
+    "id": "SV03",
+    "variable": "V2 (未合入 Table X) vs V3 (合入 Table X Rev3)",
+    "fixed": "CAP=256, 隔离期分配与 20 轮多周期复测",
+    "orig_result": "V2 功能 18/22 (提前重用隔离槽、第18项多轮失败); 处女槽 50% 前占 131 cyc",
+    "mod_result": "V3 功能 22/22 (阻断隔离抢占、9次释放后恢复); 处女槽 50% 前占 131 cyc",
+    "delta": "功能 +4/22 项修复; 处女槽延迟变化 0.0 cyc",
+    "explains_gap": "保障隔离语义正确，但不改变线性 SEARCH 单步耗时",
+    "evidence": "09_满容量与恢复测试/v2_cap_256_func.log; 09_满容量与恢复测试/v3_cap_256_func.log"
+  },
+  {
+    "id": "SV04",
+    "variable": "连续前占分布 vs 均匀随机分布",
+    "fixed": "V3 CAP=256 @ 50% (M=128), 固定起点0",
+    "orig_result": "mod=131.00, sys=135.00 cyc",
+    "mod_result": "mod=4.06, sys=8.06 cyc (n=1000)",
+    "delta": "mod -126.94 cyc (-96.9%)",
+    "explains_gap": "极大解释 50%–75% 为何不是百周期级，但 99% 随机仍需 65.4/69.4 cyc >> 论文 20.6 cyc",
+    "evidence": "07_四种容量与十六组占用率实验/primary_16groups_summary.json"
+  },
+  {
+    "id": "SV05",
+    "variable": "固定搜索起点0 (SEARCH_POLICY=0) vs 轮转 Next-Fit 起点 (SEARCH_POLICY=1)",
+    "fixed": "V3 CAP=256, 同1000组随机掩码 (50% & 99%)",
+    "orig_result": "50%: mod=3.97/sys=7.97; 99%: mod=68.83/sys=72.83",
+    "mod_result": "50%: mod=3.92/sys=7.92; 99%: mod=66.45/sys=70.45",
+    "delta": "50%: -0.05 cyc; 99%: -2.38 cyc",
+    "explains_gap": "不能解释差异：均匀随机掩码下固定起点0与轮转起点在数学上同分布 (E=(N+1)/(K+1))；仅对连续前占有效",
+    "evidence": "11_单变量误差分析/sv05_sp0_50.log; sv05_sp1_50.log; sv05_sp0_99.log; sv05_sp1_99.log"
+  },
+  {
+    "id": "SV06",
+    "variable": "对象大小 (16 B / 32 B / 64 B / 128 B)",
+    "fixed": "V3 CAP=256 @ 50%, POOL_BLOCK_SIZE=256 B (总池64 KB可容纳全部256对象), 同200组掩码",
+    "orig_result": "64 B: mod=4.00, sys=8.01",
+    "mod_result": "16/32/128 B: mod=4.00/4.00/4.00",
+    "delta": "0.00 cyc (完全一致)",
+    "explains_gap": "不能解释差异：只要 size <= POOL_BLOCK_SIZE (256 B)，对象大小不影响 HAT 搜索周期",
+    "evidence": "11_单变量误差分析/sv06_sz16.log .. sv06_sz128.log"
+  },
+  {
+    "id": "SV07",
+    "variable": "物理内存池块数 (POOL_BLOCKS = 48 vs 64 vs 80)",
+    "fixed": "V3 HAT_ENTRIES=64, POOL_BLOCK_SIZE=256 B",
+    "orig_result": "POOL=64: 满64对象后返回 ERR_HAT_FULL (0x2), 65 cyc",
+    "mod_result": "POOL=48: 满48对象后返回 ERR_POOL_EXHAUSTED (0x3), 51 cyc; POOL=80: 满64后仍返回 ERR_HAT_FULL (0x2), 65 cyc",
+    "delta": "有效上限由 min(HAT, POOL) 决定; 池未耗尽时正常分配延迟不变",
+    "explains_gap": "解释容量上限来源，但池足够时不改变正常 halloc 延迟",
+    "evidence": "09_满容量与恢复测试/v3_pool48_hat64_distinction.log; v3_pool80_hat64_distinction.log"
+  },
+  {
+    "id": "SV08",
+    "variable": "空闲槽分布 (连续前占 / 连续后占 / 均匀间隔 / 靠近起点 / 随机 / 真实生命周期)",
+    "fixed": "V3 CAP=256 @ 50% (M=128)",
+    "orig_result": "连续前占 D1=131.00 cyc",
+    "mod_result": "后占 D2=3.00, 均匀间隔 D3=3.00, 随机 D4=4.06, 生命周期 D5/D9=73.47 cyc",
+    "delta": "跨度 3.0 ~ 131.0 cyc (极差 128 cyc)",
+    "explains_gap": "极大影响搜索步数，说明空闲分布是延迟的核心敏感因子",
+    "evidence": "08_空闲分布与碎片化实验/frag_9dists_summary.csv"
+  },
+  {
+    "id": "SV09",
+    "variable": "隔离队列状态 (Q=0 处女空闲槽 vs Q=8 满隔离态)",
+    "fixed": "V3 CAP=64 @ 50% (M=32) & 90% (M=58)",
+    "orig_result": "Q=0 随机: 50% mod=4.02; 90% mod=11.06",
+    "mod_result": "Q=8 生命周期: 50% mod=21.76; 90% (M=58 > 64-9=55) 不可行 (全员隔离阻断)",
+    "delta": "50% 变化 +17.74 cyc; 90%/99% 在满隔离态下被硬阻断",
+    "explains_gap": "部分解释高占用率受隔离队列挤压效应；同时证明 99% 档位必须在空/低隔离态下测试",
+    "evidence": "08_空闲分布与碎片化实验/lifecycle_cap64_50pct.log; frag_9dists_summary.json"
+  },
+  {
+    "id": "SV10",
+    "variable": "MetaCache (bnbcache.v 8项) 冷启动 vs 预热稳态",
+    "fixed": "CAP=256, 64对象工作集, hotspot_80_20 轨迹 (1024次查询)",
+    "orig_result": "冷启动前16次均值=3.31 cyc",
+    "mod_result": "预热后抽样均值=3.00 cyc (hotspot全轨迹命中率61.82%, 均值3.15 cyc; 均匀随机命中率13.09%, 均值4.61 cyc)",
+    "delta": "冷->暖 -0.31 cyc",
+    "explains_gap": "可解释均值落在 2.0–5.0 cyc 区间，但无法解释相同64对象工作集随 HAT 64->512 增长 (3.8->4.5 cyc)",
+    "evidence": "06_Lookup查询实验/lookup_cap256_hotspot_80_20.log; lookup_summary.csv"
+  },
+  {
+    "id": "SV11",
+    "variable": "独立 HAT 模块 (V3) vs 安全指令封装 (V3 + Rev4 handler)",
+    "fixed": "全部 16 组 (64/128/256/512 x 50%/75%/90%/99%)",
+    "orig_result": "CAP=256 50% 随机独立模块=4.06 cyc",
+    "mod_result": "CAP=256 50% 随机封装版=8.06 cyc (DECODE+EXECUTE+WAIT+COMPLETE)",
+    "delta": "+4.0000 cyc (全部16,000次样本零波动恒定+4拍)",
+    "explains_gap": "解释 50% 档从 ~4 cyc 抬升至 ~8 cyc（距论文 10.3 仍差 -2.2 cyc，可能为 CPU 流水线/译码/写回开销），但不能改变斜率",
+    "evidence": "07_四种容量与十六组占用率实验/primary_16groups_summary.json"
+  },
+  {
+    "id": "SV12",
+    "variable": "计时边界 (仅SEARCH vs 独立模块T0..T5 vs 封装T0..T6)",
+    "fixed": "V3 CAP=256 @ 50% 随机 (n=1000)",
+    "orig_result": "仅SEARCH=2.06 cyc",
+    "mod_result": "独立模块(T0..T5)=4.06 cyc; 封装(T0..T6)=8.06 cyc",
+    "delta": "+2.00 cyc (accept+update), +6.00 cyc (含封装); 不含首沿减1 cyc",
+    "explains_gap": "仅产生固定常数偏移 (+2 ~ +6 cyc)，无法消除 99% 档数十周期的量级偏差",
+    "evidence": "07_四种容量与十六组占用率实验/primary_16groups_random_16000_raw.csv"
+  },
+  {
+    "id": "SV13",
+    "variable": "取整方式 (floor/round vs ceil @ 99%)",
+    "fixed": "V3 随机分布 (n=1000): CAP=256 (M=253 vs 254), CAP=512 (M=506 vs 507)",
+    "orig_result": "256@253(98.83%): mod=67.15/sys=71.15; 512@506(98.83%): mod=76.68",
+    "mod_result": "256@254(99.22%): mod=87.35/sys=91.35; 512@507(99.02%): mod=85.22",
+    "delta": "256: +20.20 cyc (+32%); 512: +8.53 cyc (+17%)",
+    "explains_gap": "99%对取整极其敏感，但无论向下或向上取整 (65~88 cyc) 均远高于论文 20.6/24.9 cyc",
+    "evidence": "11_单变量误差分析/sv13_256_253.log; sv13_256_254.log; sv13_512_506.log; sv13_512_507.log"
+  },
+  {
+    "id": "SV14",
+    "variable": "重复测量样本数 (100 vs 1,000 vs 10,000 vs 100,000)",
+    "fixed": "V3 CAP=256 @ 50% 随机分布 (理论值 mod=3.9922, sys=7.9922)",
+    "orig_result": "n=100: mod=4.1300; n=1,000: mod=4.0600",
+    "mod_result": "n=10,000: mod=4.0074; n=100,000: mod=3.9906/sys=7.9906",
+    "delta": "n=1000->100000 仅漂移 -0.0694 cyc (<0.07 cyc)",
+    "explains_gap": "不能解释差异：均值已精确收敛至理论期望 3.9922 / 7.9922 cyc，抽样误差 <0.1 cyc",
+    "evidence": "11_单变量误差分析/sv14_n100.log; 10_计时范围及周期统计/ext100k_cap256_50pct_b0..b9.log"
+  },
+  {
+    "id": "SV15",
+    "variable": "随机种子 (5组独立种子 101/202/303/404/505)",
+    "fixed": "V3 CAP=256 @ 50% & 99% (每组200样本)",
+    "orig_result": "50% 最小/最大种子均值: 4.00 / 4.18 cyc",
+    "mod_result": "99% 最小/最大种子均值: 60.36 / 68.06 cyc",
+    "delta": "50% 极差 0.18 cyc; 99% 极差 7.70 cyc",
+    "explains_gap": "不能解释差异：99% 全部5组种子均值均在 60–71 cyc 区间，与论文 20.6 cyc 差距远超随机波动",
+    "evidence": "07_四种容量与十六组占用率实验/primary_16groups_summary.json"
+  }
+]

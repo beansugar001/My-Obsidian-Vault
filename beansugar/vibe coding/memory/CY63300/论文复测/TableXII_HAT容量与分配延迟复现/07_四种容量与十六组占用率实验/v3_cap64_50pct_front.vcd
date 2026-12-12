@@ -1,0 +1,1815 @@
+$date
+	Sun Dec 13 00:32:48 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_alloc_sweep $end
+$var wire 1 ! s_so $end
+$var wire 1 " s_rvalid $end
+$var wire 4 # s_rtag [3:0] $end
+$var wire 32 $ s_res [31:0] $end
+$var wire 16 % s_pg [15:0] $end
+$var wire 1 & s_pf $end
+$var wire 4 ' s_excc [3:0] $end
+$var wire 1 ( s_exc $end
+$var wire 1 ) m_valid $end
+$var wire 1 * m_so $end
+$var wire 16 + m_pg [15:0] $end
+$var wire 1 , m_pf $end
+$var wire 1 - m_error $end
+$var wire 4 . m_errc [3:0] $end
+$var wire 32 / m_alloc_addr [31:0] $end
+$var parameter 16 0 BSIZE $end
+$var parameter 32 1 CAP_N $end
+$var parameter 32 2 HALLOC_INST $end
+$var parameter 32 3 POOL_N $end
+$var parameter 32 4 SPOL $end
+$var parameter 32 5 WORDS_PER_PAT $end
+$var reg 1 6 clk $end
+$var reg 4 7 csum [3:0] $end
+$var reg 32 8 m_addr [31:0] $end
+$var reg 1 9 m_en $end
+$var reg 3 : m_op [2:0] $end
+$var reg 16 ; m_size [15:0] $end
+$var reg 4 < m_tag [3:0] $end
+$var reg 1024 = pat_file [1023:0] $end
+$var reg 32 > ref_addr [31:0] $end
+$var reg 1 ? rst_n $end
+$var reg 32 @ s_inst [31:0] $end
+$var reg 1 A s_ivalid $end
+$var reg 32 B s_rs1 [31:0] $end
+$var reg 32 C s_rs2 [31:0] $end
+$var reg 32 D slot_addr [31:0] $end
+$var reg 1 E snap_me $end
+$var reg 1 F snap_mv $end
+$var reg 1 G snap_se $end
+$var reg 1 H snap_sv $end
+$var reg 1024 I start_file [1023:0] $end
+$var reg 1024 J tag_name [1023:0] $end
+$var reg 1024 K vcd_path [1023:0] $end
+$var integer 32 L eq_pass [31:0] $end
+$var integer 32 M err_m [31:0] $end
+$var integer 32 N err_s [31:0] $end
+$var integer 32 O first_free_slot [31:0] $end
+$var integer 32 P live_aft [31:0] $end
+$var integer 32 Q live_bef [31:0] $end
+$var integer 32 R m_live [31:0] $end
+$var integer 32 S mod_lat [31:0] $end
+$var integer 32 T n_pat [31:0] $end
+$var integer 32 U obj_sz [31:0] $end
+$var integer 32 V ok_m [31:0] $end
+$var integer 32 W ok_s [31:0] $end
+$var integer 32 X p [31:0] $end
+$var integer 32 Y ref_mod_lat [31:0] $end
+$var integer 32 Z ref_sys_lat [31:0] $end
+$var integer 32 [ s [31:0] $end
+$var integer 32 \ search_end_idx [31:0] $end
+$var integer 32 ] search_start_idx [31:0] $end
+$var integer 32 ^ search_steps [31:0] $end
+$var integer 32 _ sys_lat [31:0] $end
+$var integer 32 ` t1_acc [31:0] $end
+$var integer 32 a t2_sstart [31:0] $end
+$var integer 32 b t3_sfound [31:0] $end
+$var integer 32 c t4_upd [31:0] $end
+$var integer 32 d verify_equiv [31:0] $end
+$scope function calc_csum $end
+$var reg 32 e a [31:0] $end
+$var reg 16 f cnt [15:0] $end
+$var reg 16 g sz [15:0] $end
+$var reg 4 h tg [3:0] $end
+$upscope $end
+$scope module dut_mod $end
+$var wire 32 i addr_i [31:0] $end
+$var wire 1 6 clk $end
+$var wire 1 9 enable_i $end
+$var wire 3 j operation_i [2:0] $end
+$var wire 32 k ptr_query_addr_i [31:0] $end
+$var wire 1 l ptr_query_en_i $end
+$var wire 1 ? rst_n $end
+$var wire 16 m size_i [15:0] $end
+$var wire 32 n stack_ptr_i [31:0] $end
+$var wire 4 o tag_i [3:0] $end
+$var parameter 3 p ALLOCATE $end
+$var parameter 3 q ERROR $end
+$var parameter 3 r FREE $end
+$var parameter 32 s HAT_ENTRIES $end
+$var parameter 32 t HAT_IDX_W $end
+$var parameter 3 u IDLE $end
+$var parameter 3 v INIT $end
+$var parameter 32 w LIVE_CNT_W $end
+$var parameter 32 x POOL_BLOCKS $end
+$var parameter 16 y POOL_BLOCK_SIZE $end
+$var parameter 3 z SEARCH $end
+$var parameter 32 { SEARCH_POLICY $end
+$var parameter 3 | STACK_CHECK $end
+$var parameter 3 } VALIDATE $end
+$var reg 32 ~ alloc_addr_o [31:0] $end
+$var reg 1 - error_o $end
+$var reg 4 !" error_type_o [3:0] $end
+$var reg 6 "" free_index [5:0] $end
+$var reg 16 #" global_alloc_counter [15:0] $end
+$var reg 1 $" hat_alloc_done $end
+$var reg 1 %" hat_free_done $end
+$var reg 32 &" heap_base_reg [31:0] $end
+$var reg 1 '" is_double_free $end
+$var reg 1 (" is_use_after_free $end
+$var reg 2 )" last_freed_ptr [1:0] $end
+$var reg 7 *" live_count [6:0] $end
+$var reg 32 +" mem_alloc_status_reg [31:0] $end
+$var reg 64 ," memory_pool_bitmap [63:0] $end
+$var reg 6 -" next_search_start [5:0] $end
+$var reg 1 , ptr_freed_o $end
+$var reg 16 ." ptr_gen_o [15:0] $end
+$var reg 4 /" quarantine_count [3:0] $end
+$var reg 3 0" quarantine_head [2:0] $end
+$var reg 3 1" quarantine_tail [2:0] $end
+$var reg 6 2" search_index [5:0] $end
+$var reg 7 3" search_visited [6:0] $end
+$var reg 32 4" stack_boundary_reg [31:0] $end
+$var reg 1 * stack_overflow_o $end
+$var reg 3 5" state [2:0] $end
+$var reg 1 ) valid_o $end
+$var integer 32 6" i [31:0] $end
+$var integer 32 7" pool_block [31:0] $end
+$scope function calculate_checksum $end
+$var reg 32 8" addr [31:0] $end
+$var reg 16 9" counter [15:0] $end
+$var reg 16 :" size [15:0] $end
+$var reg 4 ;" tag [3:0] $end
+$upscope $end
+$scope function check_double_free $end
+$var reg 32 <" addr [31:0] $end
+$var integer 32 =" k [31:0] $end
+$upscope $end
+$scope function find_free_pool_block $end
+$var integer 32 >" k [31:0] $end
+$upscope $end
+$scope function pool_addr_from_block $end
+$var integer 32 ?" block_idx [31:0] $end
+$upscope $end
+$scope function verify_checksum $end
+$var reg 6 @" index [5:0] $end
+$upscope $end
+$upscope $end
+$scope module dut_sys $end
+$var wire 1 6 clk $end
+$var wire 32 A" instruction_i [31:0] $end
+$var wire 1 A instruction_valid_i $end
+$var wire 32 B" ptr_query_addr_i [31:0] $end
+$var wire 1 C" ptr_query_en_i $end
+$var wire 32 D" rs1_data_i [31:0] $end
+$var wire 4 E" rs1_tag_i [3:0] $end
+$var wire 32 F" rs2_data_i [31:0] $end
+$var wire 4 G" rs2_tag_i [3:0] $end
+$var wire 1 ? rst_n $end
+$var wire 32 H" stack_ptr_i [31:0] $end
+$var wire 1 ! stack_overflow_o $end
+$var wire 1 I" security_valid $end
+$var wire 4 J" security_tag [3:0] $end
+$var wire 16 K" security_size [15:0] $end
+$var wire 3 L" security_operation [2:0] $end
+$var wire 4 M" security_error_type [3:0] $end
+$var wire 1 N" security_error $end
+$var wire 1 O" security_enable $end
+$var wire 32 P" security_alloc_addr [31:0] $end
+$var wire 32 Q" security_addr [31:0] $end
+$var wire 1 " result_valid_o $end
+$var wire 4 R" result_tag_o [3:0] $end
+$var wire 32 S" result_o [31:0] $end
+$var wire 16 T" ptr_gen_o [15:0] $end
+$var wire 1 & ptr_freed_o $end
+$var wire 1 ( exception_o $end
+$var wire 4 U" exception_code_o [3:0] $end
+$var parameter 32 V" HAT_ENTRIES $end
+$var parameter 32 W" POOL_BLOCKS $end
+$var parameter 16 X" POOL_BLOCK_SIZE $end
+$var parameter 32 Y" SEARCH_POLICY $end
+$scope module inst_handler $end
+$var wire 1 6 clk $end
+$var wire 32 Z" instruction_i [31:0] $end
+$var wire 1 A instruction_valid_i $end
+$var wire 32 [" rs1_data_i [31:0] $end
+$var wire 4 \" rs1_tag_i [3:0] $end
+$var wire 32 ]" rs2_data_i [31:0] $end
+$var wire 4 ^" rs2_tag_i [3:0] $end
+$var wire 1 ? rst_n $end
+$var wire 1 I" security_valid_i $end
+$var wire 1 N" security_error_i $end
+$var wire 32 _" security_alloc_addr_i [31:0] $end
+$var wire 5 `" rs2 [4:0] $end
+$var wire 5 a" rs1 [4:0] $end
+$var wire 5 b" rd [4:0] $end
+$var wire 7 c" opcode [6:0] $end
+$var wire 12 d" imm [11:0] $end
+$var wire 7 e" funct7 [6:0] $end
+$var wire 3 f" funct3 [2:0] $end
+$var parameter 3 g" COMPLETE $end
+$var parameter 7 h" CUSTOM_OPCODE $end
+$var parameter 3 i" DECODE $end
+$var parameter 3 j" EXECUTE $end
+$var parameter 3 k" FUNCT3_GET_MASR $end
+$var parameter 3 l" FUNCT3_HALLOC $end
+$var parameter 3 m" FUNCT3_HFREE $end
+$var parameter 3 n" FUNCT3_SET_HBR $end
+$var parameter 3 o" FUNCT3_SET_SBR $end
+$var parameter 3 p" FUNCT3_STACK_CHECK $end
+$var parameter 3 q" IDLE $end
+$var parameter 3 r" WAIT_RESULT $end
+$var reg 4 s" exception_code_o [3:0] $end
+$var reg 1 ( exception_o $end
+$var reg 32 t" result_o [31:0] $end
+$var reg 4 u" result_tag_o [3:0] $end
+$var reg 1 " result_valid_o $end
+$var reg 32 v" security_addr_o [31:0] $end
+$var reg 1 O" security_enable_o $end
+$var reg 3 w" security_operation_o [2:0] $end
+$var reg 16 x" security_size_o [15:0] $end
+$var reg 4 y" security_tag_o [3:0] $end
+$var reg 3 z" state [2:0] $end
+$upscope $end
+$scope module mem_security $end
+$var wire 32 {" addr_i [31:0] $end
+$var wire 1 6 clk $end
+$var wire 1 O" enable_i $end
+$var wire 3 |" operation_i [2:0] $end
+$var wire 32 }" ptr_query_addr_i [31:0] $end
+$var wire 1 C" ptr_query_en_i $end
+$var wire 1 ? rst_n $end
+$var wire 16 ~" size_i [15:0] $end
+$var wire 32 !# stack_ptr_i [31:0] $end
+$var wire 4 "# tag_i [3:0] $end
+$var parameter 3 ## ALLOCATE $end
+$var parameter 3 $# ERROR $end
+$var parameter 3 %# FREE $end
+$var parameter 32 &# HAT_ENTRIES $end
+$var parameter 32 '# HAT_IDX_W $end
+$var parameter 3 (# IDLE $end
+$var parameter 3 )# INIT $end
+$var parameter 32 *# LIVE_CNT_W $end
+$var parameter 32 +# POOL_BLOCKS $end
+$var parameter 16 ,# POOL_BLOCK_SIZE $end
+$var parameter 3 -# SEARCH $end
+$var parameter 32 .# SEARCH_POLICY $end
+$var parameter 3 /# STACK_CHECK $end
+$var parameter 3 0# VALIDATE $end
+$var reg 32 1# alloc_addr_o [31:0] $end
+$var reg 1 N" error_o $end
+$var reg 4 2# error_type_o [3:0] $end
+$var reg 6 3# free_index [5:0] $end
+$var reg 16 4# global_alloc_counter [15:0] $end
+$var reg 1 5# hat_alloc_done $end
+$var reg 1 6# hat_free_done $end
+$var reg 32 7# heap_base_reg [31:0] $end
+$var reg 1 8# is_double_free $end
+$var reg 1 9# is_use_after_free $end
+$var reg 2 :# last_freed_ptr [1:0] $end
+$var reg 7 ;# live_count [6:0] $end
+$var reg 32 <# mem_alloc_status_reg [31:0] $end
+$var reg 64 =# memory_pool_bitmap [63:0] $end
+$var reg 6 ># next_search_start [5:0] $end
+$var reg 1 & ptr_freed_o $end
+$var reg 16 ?# ptr_gen_o [15:0] $end
+$var reg 4 @# quarantine_count [3:0] $end
+$var reg 3 A# quarantine_head [2:0] $end
+$var reg 3 B# quarantine_tail [2:0] $end
+$var reg 6 C# search_index [5:0] $end
+$var reg 7 D# search_visited [6:0] $end
+$var reg 32 E# stack_boundary_reg [31:0] $end
+$var reg 1 ! stack_overflow_o $end
+$var reg 3 F# state [2:0] $end
+$var reg 1 I" valid_o $end
+$var integer 32 G# i [31:0] $end
+$var integer 32 H# pool_block [31:0] $end
+$scope function calculate_checksum $end
+$var reg 32 I# addr [31:0] $end
+$var reg 16 J# counter [15:0] $end
+$var reg 16 K# size [15:0] $end
+$var reg 4 L# tag [3:0] $end
+$upscope $end
+$scope function check_double_free $end
+$var reg 32 M# addr [31:0] $end
+$var integer 32 N# k [31:0] $end
+$upscope $end
+$scope function find_free_pool_block $end
+$var integer 32 O# k [31:0] $end
+$upscope $end
+$scope function pool_addr_from_block $end
+$var integer 32 P# block_idx [31:0] $end
+$upscope $end
+$scope function verify_checksum $end
+$var reg 6 Q# index [5:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope task load_pattern $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b110 0#
+b100 /#
+b0 .#
+b1 -#
+b100000000 ,#
+b1000000 +#
+b111 *#
+b111 )#
+b0 (#
+b110 '#
+b1000000 &#
+b11 %#
+b101 $#
+b10 ##
+b11 r"
+b0 q"
+b100 p"
+b110 o"
+b101 n"
+b10 m"
+b1 l"
+b111 k"
+b10 j"
+b1 i"
+b1011 h"
+b100 g"
+b0 Y"
+b100000000 X"
+b1000000 W"
+b1000000 V"
+b110 }
+b100 |
+b0 {
+b1 z
+b100000000 y
+b1000000 x
+b111 w
+b111 v
+b0 u
+b110 t
+b1000000 s
+b11 r
+b101 q
+b10 p
+b10 5
+b0 4
+b1000000 3
+b1001000110001011 2
+b1000000 1
+b100000000 0
+$end
+#0
+$dumpvars
+bx Q#
+bx P#
+bx O#
+bx N#
+bx M#
+bx L#
+bx K#
+bx J#
+bx I#
+bx H#
+b100 G#
+bx F#
+b100000000000001000000000000000 E#
+b0 D#
+bx C#
+b0 B#
+b0 A#
+b0 @#
+b0 ?#
+b0 >#
+b0 =#
+b0 <#
+b0 ;#
+b0 :#
+09#
+08#
+b100000000000000000000000000000 7#
+x6#
+x5#
+b0 4#
+bx 3#
+bx 2#
+bx 1#
+bx "#
+b100000000000000111111111110000 !#
+bx ~"
+b0 }"
+bx |"
+bx {"
+bx z"
+bx y"
+bx x"
+bx w"
+bx v"
+bx u"
+bx t"
+bx s"
+b0 f"
+b0 e"
+b0 d"
+b0 c"
+b0 b"
+b0 a"
+b0 `"
+bx _"
+b0 ^"
+b1 ]"
+b0 \"
+b1000000 ["
+b0 Z"
+bx U"
+b0 T"
+bx S"
+bx R"
+bx Q"
+bx P"
+xO"
+xN"
+bx M"
+bx L"
+bx K"
+bx J"
+xI"
+b100000000000000111111111110000 H"
+b0 G"
+b1 F"
+b0 E"
+b1000000 D"
+0C"
+b0 B"
+b0 A"
+bx @"
+bx ?"
+bx >"
+bx ="
+bx <"
+bx ;"
+bx :"
+bx 9"
+bx 8"
+bx 7"
+b100 6"
+bx 5"
+b100000000000001000000000000000 4"
+b0 3"
+bx 2"
+b0 1"
+b0 0"
+b0 /"
+b0 ."
+b0 -"
+b0 ,"
+b0 +"
+b0 *"
+b0 )"
+0("
+0'"
+b100000000000000000000000000000 &"
+x%"
+x$"
+b0 #"
+bx ""
+bx !"
+bx ~
+b1 o
+b100000000000000111111111110000 n
+b1000000 m
+0l
+b0 k
+b0 j
+b0 i
+bx h
+bx g
+bx f
+bx e
+b0 d
+bx c
+bx b
+bx a
+bx `
+bx _
+bx ^
+bx ]
+bx \
+bx [
+bx Z
+bx Y
+b1 X
+bx W
+bx V
+b1000000 U
+b1 T
+bx S
+b100000 R
+bx Q
+bx P
+bx O
+bx N
+bx M
+bx L
+b100010000111010010111000111000001110010011011110110101001100101011000110111010001011100010100100100100101010011010000110101011000101101001101100011001100110011001100000011000001011100010111110110000101101110011000010110110001111001011100110110100101110011010111000111010001100001011000100110110001100101010111110111100001101001011010010101111101101000011000010111010001011111011000110110000101110000011000010110001101101001011101000111100101011111011100100110010101110000011100100110111101011100011000100111010101101001011011000110010001011100011101100011001101011111011000110110000101110000001101100011010001011111001101010011000001110000011000110111010001011111011001100111001001101111011011100111010000101110011101100110001101100100 K
+b11101100110001101100100010111110011011000110100010111110011010100110000011100000110001101110100 J
+bx I
+xH
+xG
+xF
+xE
+bx D
+b1 C
+b1000000 B
+0A
+b0 @
+0?
+bx >
+b10001000011101001011100011100000111001001101111011010100110010101100011011101000101110001010010010010010101001101000011010101100010110100110110001100110011001100110000001100000101110001011111011000010110111001100001011011000111100101110011011010010111001101011100011101000110000101100010011011000110010101011111011110000110100101101001010111110110100001100001011101000101111101100011011000010111000001100001011000110110100101110100011110010101111101110010011001010111000001110010011011110101110001100010011101010110100101101100011001000101110001110000011000010111010001011111001101100011010001011111011001100111001001101111011011100111010001011111011000110110000101110000001101100011010001011111001101010011000001110000011000110111010000101110011010000110010101111000 =
+b1 <
+b1000000 ;
+b0 :
+09
+b0 8
+bx 7
+06
+bx /
+bx .
+x-
+0,
+b0 +
+x*
+x)
+x(
+bx '
+0&
+b0 %
+bx $
+bx #
+x"
+x!
+$end
+#5000
+0%"
+0$"
+b0 ""
+b0 2"
+b0 /
+b0 ~
+0*
+b0 .
+b0 !"
+0-
+0)
+b111 5"
+b0 '
+b0 U"
+b0 s"
+0(
+0"
+b0 #
+b0 R"
+b0 u"
+b0 $
+b0 S"
+b0 t"
+b0 J"
+b0 y"
+b0 "#
+b0 K"
+b0 x"
+b0 ~"
+b0 Q"
+b0 v"
+b0 {"
+b0 L"
+b0 w"
+b0 |"
+0O"
+b0 z"
+06#
+05#
+b0 3#
+b0 C#
+b0 P"
+b0 _"
+b0 1#
+0!
+b0 M"
+b0 2#
+0N"
+0I"
+b111 F#
+16
+#10000
+06
+#15000
+16
+#20000
+06
+#25000
+16
+#30000
+06
+#35000
+b1 C#
+b1 2"
+1?
+16
+#40000
+06
+#45000
+b10 2"
+b10 C#
+16
+#50000
+06
+#55000
+b11 C#
+b11 2"
+16
+#60000
+06
+#65000
+b100 2"
+b100 C#
+16
+#70000
+06
+#75000
+b101 C#
+b101 2"
+16
+#80000
+06
+#85000
+b110 2"
+b110 C#
+16
+#90000
+06
+#95000
+b111 C#
+b111 2"
+16
+#100000
+06
+#105000
+b1000 2"
+b1000 C#
+16
+#110000
+06
+#115000
+b1001 C#
+b1001 2"
+16
+#120000
+06
+#125000
+b1010 2"
+b1010 C#
+16
+#130000
+06
+#135000
+b1011 C#
+b1011 2"
+16
+#140000
+06
+#145000
+b1100 2"
+b1100 C#
+16
+#150000
+06
+#155000
+b1101 C#
+b1101 2"
+16
+#160000
+06
+#165000
+b1110 2"
+b1110 C#
+16
+#170000
+06
+#175000
+b1111 C#
+b1111 2"
+16
+#180000
+06
+#185000
+b10000 2"
+b10000 C#
+16
+#190000
+06
+#195000
+b10001 C#
+b10001 2"
+16
+#200000
+06
+#205000
+b10010 2"
+b10010 C#
+16
+#210000
+06
+#215000
+b10011 C#
+b10011 2"
+16
+#220000
+06
+#225000
+b10100 2"
+b10100 C#
+16
+#230000
+06
+#235000
+b10101 C#
+b10101 2"
+16
+#240000
+06
+#245000
+b10110 2"
+b10110 C#
+16
+#250000
+06
+#255000
+b10111 C#
+b10111 2"
+16
+#260000
+06
+#265000
+b11000 2"
+b11000 C#
+16
+#270000
+06
+#275000
+b11001 C#
+b11001 2"
+16
+#280000
+06
+#285000
+b11010 2"
+b11010 C#
+16
+#290000
+06
+#295000
+b11011 C#
+b11011 2"
+16
+#300000
+06
+#305000
+b11100 2"
+b11100 C#
+16
+#310000
+06
+#315000
+b11101 C#
+b11101 2"
+16
+#320000
+06
+#325000
+b11110 2"
+b11110 C#
+16
+#330000
+06
+#335000
+b11111 C#
+b11111 2"
+16
+#340000
+06
+#345000
+b100000 2"
+b100000 C#
+16
+#350000
+06
+#355000
+b100001 C#
+b100001 2"
+16
+#360000
+06
+#365000
+b100010 2"
+b100010 C#
+16
+#370000
+06
+#375000
+b100011 C#
+b100011 2"
+16
+#380000
+06
+#385000
+b100100 2"
+b100100 C#
+16
+#390000
+06
+#395000
+b100101 C#
+b100101 2"
+16
+#400000
+06
+#405000
+b100110 2"
+b100110 C#
+16
+#410000
+06
+#415000
+b100111 C#
+b100111 2"
+16
+#420000
+06
+#425000
+b101000 2"
+b101000 C#
+16
+#430000
+06
+#435000
+b101001 C#
+b101001 2"
+16
+#440000
+06
+#445000
+b101010 2"
+b101010 C#
+16
+#450000
+06
+#455000
+b101011 C#
+b101011 2"
+16
+#460000
+06
+#465000
+b101100 2"
+b101100 C#
+16
+#470000
+06
+#475000
+b101101 C#
+b101101 2"
+16
+#480000
+06
+#485000
+b101110 2"
+b101110 C#
+16
+#490000
+06
+#495000
+b101111 C#
+b101111 2"
+16
+#500000
+06
+#505000
+b110000 2"
+b110000 C#
+16
+#510000
+06
+#515000
+b110001 C#
+b110001 2"
+16
+#520000
+06
+#525000
+b110010 2"
+b110010 C#
+16
+#530000
+06
+#535000
+b110011 C#
+b110011 2"
+16
+#540000
+06
+#545000
+b110100 2"
+b110100 C#
+16
+#550000
+06
+#555000
+b110101 C#
+b110101 2"
+16
+#560000
+06
+#565000
+b110110 2"
+b110110 C#
+16
+#570000
+06
+#575000
+b110111 C#
+b110111 2"
+16
+#580000
+06
+#585000
+b111000 2"
+b111000 C#
+16
+#590000
+06
+#595000
+b111001 C#
+b111001 2"
+16
+#600000
+06
+#605000
+b111010 2"
+b111010 C#
+16
+#610000
+06
+#615000
+b111011 C#
+b111011 2"
+16
+#620000
+06
+#625000
+b111100 2"
+b111100 C#
+16
+#630000
+06
+#635000
+b111101 C#
+b111101 2"
+16
+#640000
+06
+#645000
+b111110 2"
+b111110 C#
+16
+#650000
+06
+#655000
+b111111 C#
+b111111 2"
+16
+#660000
+06
+#665000
+b0 2"
+b0 5"
+b0 C#
+b0 F#
+16
+#670000
+06
+#675000
+16
+#680000
+06
+#685000
+16
+#690000
+06
+#695000
+16
+#700000
+06
+#705000
+16
+#710000
+06
+#715000
+16
+#720000
+06
+#725000
+16
+#730000
+06
+#735000
+16
+#740000
+06
+#745000
+16
+#750000
+06
+#755000
+16
+#760000
+06
+#765000
+16
+#770000
+06
+#775000
+16
+#780000
+06
+#785000
+16
+#790000
+06
+#795000
+b11111111000000000000000000100000 <#
+b11111111000000000000000000100000 +"
+b100000 Q
+b100000 ;#
+b11111111111111111111111111111111 =#
+b100000 *"
+b11111111111111111111111111111111 ,"
+b1111 7
+b100000000000000001111100000000 e
+b1000000 g
+b1 h
+b1 f
+b100000000000000001111100000000 D
+b100000 O
+b0 X
+b0 N
+b0 M
+b0 W
+b0 V
+16
+#800000
+19
+b1 :
+b1 j
+06
+#805000
+b1 5"
+16
+#806000
+b0 \
+b1 ^
+b0 ]
+b0 c
+b0 b
+b1 a
+b1 `
+b1 S
+09
+#810000
+06
+#815000
+b1 3"
+b1 2"
+16
+#816000
+b1 \
+b10 ^
+b10 S
+#820000
+06
+#825000
+b10 3"
+b10 2"
+16
+#826000
+b10 \
+b11 ^
+b11 S
+#830000
+06
+#835000
+b11 3"
+b11 2"
+16
+#836000
+b11 \
+b100 ^
+b100 S
+#840000
+06
+#845000
+b100 3"
+b100 2"
+16
+#846000
+b100 \
+b101 ^
+b101 S
+#850000
+06
+#855000
+b101 3"
+b101 2"
+16
+#856000
+b101 \
+b110 ^
+b110 S
+#860000
+06
+#865000
+b110 3"
+b110 2"
+16
+#866000
+b110 \
+b111 ^
+b111 S
+#870000
+06
+#875000
+b111 3"
+b111 2"
+16
+#876000
+b111 \
+b1000 ^
+b1000 S
+#880000
+06
+#885000
+b1000 3"
+b1000 2"
+16
+#886000
+b1000 \
+b1001 ^
+b1001 S
+#890000
+06
+#895000
+b1001 3"
+b1001 2"
+16
+#896000
+b1001 \
+b1010 ^
+b1010 S
+#900000
+06
+#905000
+b1010 3"
+b1010 2"
+16
+#906000
+b1010 \
+b1011 ^
+b1011 S
+#910000
+06
+#915000
+b1011 3"
+b1011 2"
+16
+#916000
+b1011 \
+b1100 ^
+b1100 S
+#920000
+06
+#925000
+b1100 3"
+b1100 2"
+16
+#926000
+b1100 \
+b1101 ^
+b1101 S
+#930000
+06
+#935000
+b1101 3"
+b1101 2"
+16
+#936000
+b1101 \
+b1110 ^
+b1110 S
+#940000
+06
+#945000
+b1110 3"
+b1110 2"
+16
+#946000
+b1110 \
+b1111 ^
+b1111 S
+#950000
+06
+#955000
+b1111 3"
+b1111 2"
+16
+#956000
+b1111 \
+b10000 ^
+b10000 S
+#960000
+06
+#965000
+b10000 3"
+b10000 2"
+16
+#966000
+b10000 \
+b10001 ^
+b10001 S
+#970000
+06
+#975000
+b10001 3"
+b10001 2"
+16
+#976000
+b10001 \
+b10010 ^
+b10010 S
+#980000
+06
+#985000
+b10010 3"
+b10010 2"
+16
+#986000
+b10010 \
+b10011 ^
+b10011 S
+#990000
+06
+#995000
+b10011 3"
+b10011 2"
+16
+#996000
+b10011 \
+b10100 ^
+b10100 S
+#1000000
+06
+#1005000
+b10100 3"
+b10100 2"
+16
+#1006000
+b10100 \
+b10101 ^
+b10101 S
+#1010000
+06
+#1015000
+b10101 3"
+b10101 2"
+16
+#1016000
+b10101 \
+b10110 ^
+b10110 S
+#1020000
+06
+#1025000
+b10110 3"
+b10110 2"
+16
+#1026000
+b10110 \
+b10111 ^
+b10111 S
+#1030000
+06
+#1035000
+b10111 3"
+b10111 2"
+16
+#1036000
+b10111 \
+b11000 ^
+b11000 S
+#1040000
+06
+#1045000
+b11000 3"
+b11000 2"
+16
+#1046000
+b11000 \
+b11001 ^
+b11001 S
+#1050000
+06
+#1055000
+b11001 3"
+b11001 2"
+16
+#1056000
+b11001 \
+b11010 ^
+b11010 S
+#1060000
+06
+#1065000
+b11010 3"
+b11010 2"
+16
+#1066000
+b11010 \
+b11011 ^
+b11011 S
+#1070000
+06
+#1075000
+b11011 3"
+b11011 2"
+16
+#1076000
+b11011 \
+b11100 ^
+b11100 S
+#1080000
+06
+#1085000
+b11100 3"
+b11100 2"
+16
+#1086000
+b11100 \
+b11101 ^
+b11101 S
+#1090000
+06
+#1095000
+b11101 3"
+b11101 2"
+16
+#1096000
+b11101 \
+b11110 ^
+b11110 S
+#1100000
+06
+#1105000
+b11110 3"
+b11110 2"
+16
+#1106000
+b11110 \
+b11111 ^
+b11111 S
+#1110000
+06
+#1115000
+b11111 3"
+b11111 2"
+16
+#1116000
+b11111 \
+b100000 ^
+b100000 S
+#1120000
+06
+#1125000
+b100000 3"
+b100000 2"
+16
+#1126000
+b100000 \
+b100001 ^
+b100001 S
+#1130000
+06
+#1135000
+b10 5"
+b100000 ""
+16
+#1136000
+b100010 b
+b100010 S
+#1140000
+06
+#1145000
+b100001 *"
+b0 5"
+1)
+1$"
+b100001 -"
+b1 #"
+b100000000000000010000000000000 /
+b100000000000000010000000000000 ~
+b111111111111111111111111111111111 ,"
+b100 6"
+b100000000000000010000000000000 8"
+b1000000 :"
+b1 ;"
+b1 9"
+b100000 ?"
+b100000 7"
+b1000001 >"
+16
+#1146000
+b1 V
+0E
+1F
+b100001 P
+b100011 c
+b100011 S
+#1150000
+06
+#1155000
+b11111111000000000000000000100001 +"
+0)
+16
+#1160000
+b1011 c"
+b1 f"
+b11 b"
+b1 a"
+1A
+b1001000110001011 @
+b1001000110001011 A"
+b1001000110001011 Z"
+06
+#1165000
+b1 z"
+16
+#1166000
+b1 _
+0A
+#1170000
+06
+#1175000
+b10 z"
+b1 J"
+b1 y"
+b1 "#
+b1000000 K"
+b1000000 x"
+b1000000 ~"
+b1 L"
+b1 w"
+b1 |"
+16
+#1176000
+b10 _
+#1180000
+06
+#1185000
+b11 z"
+1O"
+16
+#1186000
+b11 _
+#1190000
+06
+#1195000
+b1 F#
+0O"
+16
+#1196000
+b100 _
+#1200000
+06
+#1205000
+b1 D#
+b1 C#
+16
+#1206000
+b101 _
+#1210000
+06
+#1215000
+b10 D#
+b10 C#
+16
+#1216000
+b110 _
+#1220000
+06
+#1225000
+b11 D#
+b11 C#
+16
+#1226000
+b111 _
+#1230000
+06
+#1235000
+b100 D#
+b100 C#
+16
+#1236000
+b1000 _
+#1240000
+06
+#1245000
+b101 D#
+b101 C#
+16
+#1246000
+b1001 _
+#1250000
+06
+#1255000
+b110 D#
+b110 C#
+16
+#1256000
+b1010 _
+#1260000
+06
+#1265000
+b111 D#
+b111 C#
+16
+#1266000
+b1011 _
+#1270000
+06
+#1275000
+b1000 D#
+b1000 C#
+16
+#1276000
+b1100 _
+#1280000
+06
+#1285000
+b1001 D#
+b1001 C#
+16
+#1286000
+b1101 _
+#1290000
+06
+#1295000
+b1010 D#
+b1010 C#
+16
+#1296000
+b1110 _
+#1300000
+06
+#1305000
+b1011 D#
+b1011 C#
+16
+#1306000
+b1111 _
+#1310000
+06
+#1315000
+b1100 D#
+b1100 C#
+16
+#1316000
+b10000 _
+#1320000
+06
+#1325000
+b1101 D#
+b1101 C#
+16
+#1326000
+b10001 _
+#1330000
+06
+#1335000
+b1110 D#
+b1110 C#
+16
+#1336000
+b10010 _
+#1340000
+06
+#1345000
+b1111 D#
+b1111 C#
+16
+#1346000
+b10011 _
+#1350000
+06
+#1355000
+b10000 D#
+b10000 C#
+16
+#1356000
+b10100 _
+#1360000
+06
+#1365000
+b10001 D#
+b10001 C#
+16
+#1366000
+b10101 _
+#1370000
+06
+#1375000
+b10010 D#
+b10010 C#
+16
+#1376000
+b10110 _
+#1380000
+06
+#1385000
+b10011 D#
+b10011 C#
+16
+#1386000
+b10111 _
+#1390000
+06
+#1395000
+b10100 D#
+b10100 C#
+16
+#1396000
+b11000 _
+#1400000
+06
+#1405000
+b10101 D#
+b10101 C#
+16
+#1406000
+b11001 _
+#1410000
+06
+#1415000
+b10110 D#
+b10110 C#
+16
+#1416000
+b11010 _
+#1420000
+06
+#1425000
+b10111 D#
+b10111 C#
+16
+#1426000
+b11011 _
+#1430000
+06
+#1435000
+b11000 D#
+b11000 C#
+16
+#1436000
+b11100 _
+#1440000
+06
+#1445000
+b11001 D#
+b11001 C#
+16
+#1446000
+b11101 _
+#1450000
+06
+#1455000
+b11010 D#
+b11010 C#
+16
+#1456000
+b11110 _
+#1460000
+06
+#1465000
+b11011 D#
+b11011 C#
+16
+#1466000
+b11111 _
+#1470000
+06
+#1475000
+b11100 D#
+b11100 C#
+16
+#1476000
+b100000 _
+#1480000
+06
+#1485000
+b11101 D#
+b11101 C#
+16
+#1486000
+b100001 _
+#1490000
+06
+#1495000
+b11110 D#
+b11110 C#
+16
+#1496000
+b100010 _
+#1500000
+06
+#1505000
+b11111 D#
+b11111 C#
+16
+#1506000
+b100011 _
+#1510000
+06
+#1515000
+b100000 D#
+b100000 C#
+16
+#1516000
+b100100 _
+#1520000
+06
+#1525000
+b10 F#
+b100000 3#
+16
+#1526000
+b100101 _
+#1530000
+06
+#1535000
+b100001 ;#
+b0 F#
+1I"
+15#
+b100001 >#
+b1 4#
+b100000000000000010000000000000 P"
+b100000000000000010000000000000 _"
+b100000000000000010000000000000 1#
+b111111111111111111111111111111111 =#
+b100 G#
+b100000000000000010000000000000 I#
+b1000000 K#
+b1 L#
+b1 J#
+b100000 P#
+b100000 H#
+b1000001 O#
+16
+#1536000
+b100110 _
+#1540000
+06
+#1545000
+b100 z"
+1"
+b1 #
+b1 R"
+b1 u"
+b100000000000000010000000000000 $
+b100000000000000010000000000000 S"
+b100000000000000010000000000000 t"
+b11111111000000000000000000100001 <#
+0I"
+16
+#1546000
+b1 W
+0G
+1H
+b100111 _
+#1550000
+06
+#1555000
+b0 z"
+16
+#1556000
+b1 X

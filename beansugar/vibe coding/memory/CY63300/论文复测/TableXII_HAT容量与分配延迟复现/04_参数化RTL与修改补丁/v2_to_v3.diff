@@ -1,0 +1,179 @@
+--- v2_param_hat/mcu_memory_security.v
++++ v3_param_table_x/mcu_memory_security.v
+@@ -1,12 +1,18 @@
+ `include "defines.v"
+ 
+-/* V2: Parameterized HAT capacity (64 / 128 / 256 / 512), preserving original linear SEARCH & FREE semantics.
+- * All widths derived from HAT_ENTRIES; zero 8-bit counter wrap at 256 or 512.
++/* V3: Parameterized HAT capacity (64 / 128 / 256 / 512) + Verified Table X Rev3 fixes:
++ *  - REV1: SEARCH allocates ONLY MEM_FREE or evicted MEM_FREED (NEVER MEM_QUARANTINE)
++ *  - REV2: FREE keeps memory_pool_bitmap=1 while quarantined; FIFO full (depth=8) evicts head,
++ *          marks evicted HAT slot MEM_FREED and releases its bitmap bit
++ *  - REV3: ALLOCATE clears stale last_freed_addrs entries matching newly allocated address
++ *  - Optional SEARCH_POLICY: 0 = original fixed start from 0 (DEFAULT), 1 = next-fit rotating start
++ *    (used ONLY in Phase 12 single-variable sensitivity study #5).
+  */
+ module mcu_memory_security #(
+     parameter integer HAT_ENTRIES     = 256,
+     parameter integer POOL_BLOCKS     = HAT_ENTRIES,
+-    parameter [15:0]  POOL_BLOCK_SIZE = 16'd256
++    parameter [15:0]  POOL_BLOCK_SIZE = 16'd256,
++    parameter integer SEARCH_POLICY   = 0
+ )(
+     input wire clk,
+     input wire rst_n,
+@@ -51,8 +57,10 @@
+     reg [`ADDR_WIDTH-1:0] last_freed_addrs [0:`DF_CACHE_DEPTH-1];
+     reg [1:0] last_freed_ptr;
+ 
+-    reg [HAT_IDX_W-1:0] free_index;
+-    reg [HAT_IDX_W-1:0] search_index;
++    reg [HAT_IDX_W-1:0]  free_index;
++    reg [HAT_IDX_W-1:0]  search_index;
++    reg [HAT_IDX_W-1:0]  next_search_start;
++    reg [LIVE_CNT_W-1:0] search_visited;
+     reg hat_alloc_done;
+     reg hat_free_done;
+     reg is_double_free;
+@@ -83,6 +91,8 @@
+         quarantine_tail      = 3'h0;
+         quarantine_count     = 4'h0;
+         last_freed_ptr       = 2'h0;
++        next_search_start    = {HAT_IDX_W{1'b0}};
++        search_visited       = {LIVE_CNT_W{1'b0}};
+         is_double_free       = 1'b0;
+         is_use_after_free    = 1'b0;
+ 
+@@ -161,6 +171,8 @@
+             alloc_addr_o         <= 32'h0;
+             search_index         <= {HAT_IDX_W{1'b0}};
+             free_index           <= {HAT_IDX_W{1'b0}};
++            next_search_start    <= {HAT_IDX_W{1'b0}};
++            search_visited       <= {LIVE_CNT_W{1'b0}};
+             hat_alloc_done       <= 1'b0;
+             hat_free_done        <= 1'b0;
+             is_double_free       <= 1'b0;
+@@ -204,7 +216,8 @@
+                         case (operation_i)
+                             `OP_HALLOC: begin
+                                 state          <= SEARCH;
+-                                search_index   <= {HAT_IDX_W{1'b0}};
++                                search_index   <= (SEARCH_POLICY == 1) ? next_search_start : {HAT_IDX_W{1'b0}};
++                                search_visited <= {LIVE_CNT_W{1'b0}};
+                                 hat_alloc_done <= 1'b0;
+                             end
+                             `OP_HFREE: begin
+@@ -236,24 +249,18 @@
+                 end
+ 
+                 SEARCH: begin
+-                    /* V2 preserves original SEARCH (including premature MEM_QUARANTINE reuse) */
++                    /* REV1: Allocate ONLY MEM_FREE or evicted MEM_FREED; NEVER MEM_QUARANTINE */
+                     if (hat_table[search_index][9:8] == `MEM_FREE ||
+-                        hat_table[search_index][9:8] == `MEM_QUARANTINE) begin
++                        hat_table[search_index][9:8] == `MEM_FREED) begin
+                         free_index <= search_index;
+                         state      <= ALLOCATE;
+-                        if (hat_table[search_index][9:8] == `MEM_QUARANTINE) begin
+-                            if (quarantine_count > 0) begin
+-                                quarantine_queue[quarantine_head] <= 32'h0;
+-                                quarantine_head  <= quarantine_head + 1'b1;
+-                                quarantine_count <= quarantine_count - 1'b1;
+-                            end
+-                        end
+-                    end else if (search_index == (HAT_ENTRIES - 1)) begin
++                    end else if (search_visited == (HAT_ENTRIES - 1)) begin
+                         state        <= ERROR;
+                         error_type_o <= `ERR_HAT_FULL;
+                         error_o      <= 1'b1;
+                     end else begin
+-                        search_index <= search_index + 1'b1;
++                        search_index   <= (search_index == (HAT_ENTRIES - 1)) ? {HAT_IDX_W{1'b0}} : (search_index + 1'b1);
++                        search_visited <= search_visited + 1'b1;
+                     end
+                 end
+ 
+@@ -276,10 +283,19 @@
+                             ptr_magic_table[free_index] <= `PTR_MAGIC;
+                             ptr_alloc_count[free_index] <= ptr_alloc_count[free_index] + 1'b1;
+                             ptr_free_count[free_index]  <= 16'h0000;
+-                            hat_alloc_done              <= 1'b1;
+-                            valid_o                     <= 1'b1;
+-                            state                       <= IDLE;
+-                            live_count                  <= live_count + 1'b1;
++
++                            /* REV3: Clear stale recent-free cache entries matching newly allocated address */
++                            for (i = 0; i < `DF_CACHE_DEPTH; i = i + 1) begin
++                                if (last_freed_addrs[i] == pool_addr_from_block(pool_block)) begin
++                                    last_freed_addrs[i] <= 32'h0;
++                                end
++                            end
++
++                            next_search_start <= (free_index == (HAT_ENTRIES - 1)) ? {HAT_IDX_W{1'b0}} : (free_index + 1'b1);
++                            hat_alloc_done    <= 1'b1;
++                            valid_o           <= 1'b1;
++                            state             <= IDLE;
++                            live_count        <= live_count + 1'b1;
+                         end else begin
+                             state        <= ERROR;
+                             error_type_o <= `ERR_POOL_EXHAUSTED;
+@@ -290,14 +306,9 @@
+ 
+                 FREE: begin
+                     if (!hat_free_done) begin
+-                        if (hat_table[search_index][57:26] == addr_i) begin
+-                            if (hat_table[search_index][9:8] != `MEM_ALLOC) begin
+-                                state          <= ERROR;
+-                                error_type_o   <= `ERR_DOUBLE_FREE;
+-                                error_o        <= 1'b1;
+-                                is_double_free <= 1'b1;
+-                                hat_free_done  <= 1'b1;
+-                            end else if (ptr_magic_table[search_index] != `PTR_MAGIC) begin
++                        if (hat_table[search_index][57:26] == addr_i &&
++                            hat_table[search_index][9:8] == `MEM_ALLOC) begin
++                            if (ptr_magic_table[search_index] != `PTR_MAGIC) begin
+                                 state         <= ERROR;
+                                 error_type_o  <= `ERR_MAGIC_MISMATCH;
+                                 error_o       <= 1'b1;
+@@ -308,8 +319,8 @@
+                                 error_o       <= 1'b1;
+                                 hat_free_done <= 1'b1;
+                             end else begin
+-                                memory_pool_bitmap[(hat_table[search_index][57:26] - heap_base_reg) / POOL_BLOCK_SIZE] <= 1'b0;
+-                                hat_table[search_index][9:8] <= `MEM_QUARANTINE;
++                                /* REV2: Keep bitmap=1 while in MEM_QUARANTINE */
++                                hat_table[search_index][9:8]  <= `MEM_QUARANTINE;
+                                 ptr_magic_table[search_index] <= `PTR_FREED_MAGIC;
+                                 ptr_free_count[search_index]  <= ptr_free_count[search_index] + 1'b1;
+ 
+@@ -318,6 +329,14 @@
+                                     quarantine_tail  <= quarantine_tail + 1'b1;
+                                     quarantine_count <= quarantine_count + 1'b1;
+                                 end else begin
++                                    /* FIFO full: evict oldest head, mark MEM_FREED & clear its bitmap bit */
++                                    for (i = 0; i < HAT_ENTRIES; i = i + 1) begin
++                                        if (hat_table[i][57:26] == quarantine_queue[quarantine_head] &&
++                                            hat_table[i][9:8] == `MEM_QUARANTINE) begin
++                                            hat_table[i][9:8] <= `MEM_FREED;
++                                        end
++                                    end
++                                    memory_pool_bitmap[(quarantine_queue[quarantine_head] - heap_base_reg) / POOL_BLOCK_SIZE] <= 1'b0;
+                                     quarantine_queue[quarantine_tail] <= hat_table[search_index][57:26];
+                                     quarantine_tail <= quarantine_tail + 1'b1;
+                                     quarantine_head <= quarantine_head + 1'b1;
+@@ -330,6 +349,15 @@
+                                 state          <= IDLE;
+                                 live_count     <= live_count - 1'b1;
+                             end
++                        end else if (hat_table[search_index][57:26] == addr_i &&
++                                     hat_table[search_index][9:8] != `MEM_FREE &&
++                                     hat_table[search_index][9:8] != `MEM_ALLOC &&
++                                     search_index == (HAT_ENTRIES - 1)) begin
++                            state          <= ERROR;
++                            error_type_o   <= `ERR_DOUBLE_FREE;
++                            error_o        <= 1'b1;
++                            is_double_free <= 1'b1;
++                            hat_free_done  <= 1'b1;
+                         end else if (search_index == (HAT_ENTRIES - 1)) begin
+                             state         <= ERROR;
+                             error_type_o  <= `ERR_ADDR_NOT_FOUND;

@@ -1,0 +1,96 @@
+{
+  "total_requests": 40,
+  "success_count": 32,
+  "error_count": 8,
+  "max_live_objects": 32,
+  "max_hat_occupancy_pct": 12.5,
+  "first_failure_seq": 33,
+  "first_failure_err_code": "0x3",
+  "first_failure_err_name": "ERR_POOL_EXHAUSTED (4'b0011)",
+  "key_milestones": {
+    "alloc_1": {
+      "live_before": 0,
+      "live_after": 1,
+      "addr": "0x20000000",
+      "search_steps": 1,
+      "total_cycles": 3,
+      "valid": "1",
+      "error": "0",
+      "err_code": "0x0"
+    },
+    "alloc_8": {
+      "live_before": 7,
+      "live_after": 8,
+      "addr": "0x20000700",
+      "search_steps": 8,
+      "total_cycles": 10,
+      "valid": "1",
+      "error": "0",
+      "err_code": "0x0"
+    },
+    "alloc_16": {
+      "live_before": 15,
+      "live_after": 16,
+      "addr": "0x20000f00",
+      "search_steps": 16,
+      "total_cycles": 18,
+      "valid": "1",
+      "error": "0",
+      "err_code": "0x0"
+    },
+    "alloc_24": {
+      "live_before": 23,
+      "live_after": 24,
+      "addr": "0x20001700",
+      "search_steps": 24,
+      "total_cycles": 26,
+      "valid": "1",
+      "error": "0",
+      "err_code": "0x0"
+    },
+    "alloc_32": {
+      "live_before": 31,
+      "live_after": 32,
+      "addr": "0x20001f00",
+      "search_steps": 32,
+      "total_cycles": 34,
+      "valid": "1",
+      "error": "0",
+      "err_code": "0x0"
+    },
+    "alloc_33": {
+      "live_before": 32,
+      "live_after": 32,
+      "addr": "0x20001f00",
+      "search_steps": 33,
+      "total_cycles": 35,
+      "valid": "0",
+      "error": "1",
+      "err_code": "0x3"
+    },
+    "alloc_40": {
+      "live_before": 32,
+      "live_after": 32,
+      "addr": "0x20001f00",
+      "search_steps": 33,
+      "total_cycles": 35,
+      "valid": "0",
+      "error": "1",
+      "err_code": "0x3"
+    }
+  },
+  "linear_fit": {
+    "formula": "total_cycles = 1(IDLE->SEARCH) + (live_before + 1)(SEARCH) + 1(ALLOCATE) = live_before + 3",
+    "slope": 1.0,
+    "intercept": 3.0,
+    "max_abs_residual": 0,
+    "r_squared": 1.0,
+    "extrapolation_note": "Mathematical extrapolation ONLY (NOT simulated on V0 because V0 caps at 32): at 50%(128)=131 cyc, 75%(192)=195 cyc, 90%(230)=233 cyc, 99%(253)=256 cyc."
+  },
+  "error_rows_total_cycles": {
+    "min": 35,
+    "max": 35,
+    "note": "33rd..40th allocs still scan HAT slots 0..32 (33 cyc) -> ALLOCATE finds pool_block=-1 -> ERROR (total 35 cyc)"
+  },
+  "vcd_path": "D:\\project\\RISCV-63300\\_analysis\\table_xii_hat_capacity_repro\\03_原始RTL容量验证\\orig_alloc40.vcd"
+}
