@@ -1,0 +1,111 @@
+14
+TABLE XV
+COMPARISON WITH OTHER SOLUTIONS
+Mechanism / Related Work Spatial Temporal Pointer
+Safety Safety Integrity
+SEHTAG✓ ✓ ✓
+CFI / PAC (RetTag [59], PACStack [60])× × ×
+Regional isolation (Dorami [61])× × ×
+CHERI (Base architecture [29])✓×∆
+CHERI + temporal patch (Cornucopia [35])✓ ✓∆
+Notes:✓: protection supported in the corresponding category;×: protection
+not provided in the corresponding category;∆: partial protection.
+CFI/PAC primarily protects control-flow targets rather than general data point-
+ers. PMP provides regional isolation rather than object-level spatial protection.
+CHERI enforces capability bounds but requires additional mechanisms for
+temporal revocation. Cornucopia adds a revocation mechanism to CHERI.
+domains. More complex policies may require additional tag
+bits, object metadata fields, or a different policy representation.
+The integrity of the tag and object metadata is protected by
+the hardware-controlled metadata plane. Ordinary application
+memory writes cannot directly update tag storage, the HAT,
+MetaCache, or protected PID metadata. Trusted initialization
+and controlled metadata-management paths establish and up-
+date these structures.
+SEHTAG does not assume that the tag field is cryptograph-
+ically unforgeable. Its integrity depends on the hardware pro-
+tection boundary and the restriction of metadata-management
+operations. An adversary who can replace trusted firmware or
+obtain unrestricted control over these operations is outside the
+current threat model.
+B. Temporal V ersioning and Storage Scalability
+The 16-bit generation field distinguishes successive alloca-
+tion instances associated with a HAT entry. The generation
+snapshot is retained in the pointer’s versioned PID and is
+compared with the current HAT generation during access
+validation.
+The default 256-entry HAT requires 512 B of logical genera-
+tion storage. Register-side PID metadata requires an additional
+128 B, while protected pointer-spill metadata requires 4 B per
+materialized pointer slot. These values describe logical storage
+requirements and should not be interpreted as independent
+FPGA or silicon area measurements.
+Generation-based detection is limited by the finite counter
+width. A 16-bit generation field provides 65,536 possible
+version values. After wrap-around, a sufficiently old pointer
+may theoretically share the same generation value as a later
+allocation instance. Therefore, the current design does not
+provide unbounded temporal revocation.
+The 8-bit magic value is used for state validation and is not
+treated as a unique allocation identifier. Temporal validation
+relies on HAT state, allocation/free consistency, and generation
+matching.
+C. Multi-Core and DMA Extension
+The current implementation targets a single-core OS-less
+RV32 processor. The HAT, MetaIndex, MetaCache, and quar-
+antine controller are coupled to the local processor pipeline.
+No cross-core metadata coherence protocol is implemented or
+evaluated.
+Extending SEHTAG to multiple cores would require a
+shared or coherent HAT, atomic lifecycle-state updates, and
+cross-core invalidation of cached metadata. In particular, al-
+location, deallocation, and generation updates must be visible
+to all cores before a stale access is permitted to commit.
+Independent DMA transactions are unchecked; bus-side
+validation of DMA descriptors, ranges, and write targets would
+be required to extend the protection boundary. Such integration
+is not implemented or evaluated in the current prototype.
+Compared with the most closely related designs, SEHTAG
+adopts a different trade-off in metadata placement and enforce-
+ment scope. SHORE primarily accelerates compiler-assisted
+spatial bounds checking, whereas HWST128 carries wider
+pointer-associated metadata to support both spatial and tempo-
+ral safety [62], [63]. SEHTAG instead propagates a compact
+4-bit P/T/SL tag and keeps object bounds, allocation state, and
+generation information in the HAT and protected PID path.
+CHERIvoke provides temporal revocation using CHERI capa-
+bilities, quarantine, and periodic memory sweeping [65], while
+SEHTAG performs access-time lifecycle validation without re-
+quiring a capability ISA or a revocation sweep, subject to finite
+generation and table-capacity limits. DMAAUTH protects a
+complementary path by authorizing DMA transactions at the
+bus level [64]; the current SEHTAG prototype checks only
+CPU-mediated accesses and therefore does not replace DMA-
+side authorization. These differences position SEHTAG as a
+compact CPU-side memory-safety mechanism for resource-
+constrained OS-less RV32 systems rather than as a universally
+stronger alternative to these prior designs.
+D. Limitations and Future Work
+Spatial protection is enforced at the granularity of registered
+objects. The current implementation does not automatically
+detect a field overflow that remains within the bounds of the
+containing object. Subobject protection would require addi-
+tional metadata or explicit registration of smaller protection
+regions.
+Pointer-validity checking does not implement complete
+C/C++ provenance semantics. The current metadata propaga-
+tion path supports defined pointer operations and metadata-
+aware pointer save/restore. Arbitrary byte-wise pointer copies,
+unrestricted pointer reconstruction, and general function-
+pointer integrity are not covered by the stated guarantee.
+Only CPU-mediated operations are checked; DMA and
+unrestricted malicious firmware execution remain outside the
+trusted-init and protected-metadata assumptions.
+Temporal versioning uses a finite generation counter. Gen-
+eration wrap-around may eventually permit a sufficiently old
+pointer to share the version of a later allocation instance. The
+fixed-size quarantine queue delays reuse but cannot indepen-
+dently eliminate all stale references.
+Multi-core coherence, RV64 scaling, subobject metadata,
+wider generation management, and DMA-side authorization
+remain future work.

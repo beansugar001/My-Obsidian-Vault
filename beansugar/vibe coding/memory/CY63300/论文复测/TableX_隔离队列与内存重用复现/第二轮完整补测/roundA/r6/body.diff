@@ -1,0 +1,28 @@
+--- body.sv
++++ body.sv
+@@ -5,7 +5,7 @@
+ wire done,commit,wen;
+ wire [3:0] fault;
+ wire [31:0] rd;
+-guard g(clk,rst_n,req,op==4,ptr_freed_o,snap,ptr_gen_o,addr,wd,done,commit,wen,fault,rd);
++guard g(clk,rst_n,req,op==4,ptr_freed_o,dut.life,dut.security_valid && dut.security_operation==1,oldref[0],dut.security_alloc_addr,dut.issued,ptr_gen_o,addr,wd,done,commit,wen,fault,rd);
+ wire [31:0] target=g.ram[addr[12:8]];
+ wire [2:0] hstate=dut.mem_security.state,istate=dut.inst_handler.state;
+ wire [7:0] pos=dut.mem_security.search_index;
+@@ -46,14 +46,14 @@
+  ex=exception_o;valid=result_valid_o;ret=result_o;code=exception_o?exception_code_o:0;
+  if(op==1 && valid && !ex)begin
+  addr=ret;
+- latest[addr[12:8]]=dut.mem_security.ptr_alloc_count[addr[12:8]];
++ latest[addr[12:8]]=dut.issued;
+  if(!first[addr[12:8]])first[addr[12:8]]=latest[addr[12:8]];
+  end
+  end else begin
+  req=1;@(posedge clk);#1;
+  ex=fault!=0;ec=fault;valid=done;comm=commit;we=wen;ret=rd;code=fault;
+  end
+- $write("ROW,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d",n,op,idx,addr,start,hs,he,clockno,pulses,valid,ex,ec,code,comm,we,ret,snap,ptr_gen_o,ptr_freed_o,g.mismatch,qc,dut.mem_security.quarantine_head,dut.mem_security.quarantine_tail,bitmap,dut.mem_security.last_freed_ptr,wd,sz);
++ $write("ROW,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d",n,op,idx,addr,start,hs,he,clockno,pulses,valid,ex,ec,code,comm,we,ret,g.snapshot,ptr_gen_o,ptr_freed_o,g.mismatch,qc,dut.mem_security.quarantine_head,dut.mem_security.quarantine_tail,bitmap,dut.mem_security.last_freed_ptr,wd,sz);
+  for(k=0;k<8;k=k+1)$write(",%0d",dut.mem_security.quarantine_queue[k]);
+  for(k=0;k<4;k=k+1)$write(",%0d",dut.mem_security.last_freed_addrs[k]);
+  for(k=0;k<12;k=k+1)$write(",%0d,%0d,%0d,%0d",dut.mem_security.hat_table[k],dut.mem_security.ptr_alloc_count[k],dut.mem_security.ptr_magic_table[k],g.ram[k]);

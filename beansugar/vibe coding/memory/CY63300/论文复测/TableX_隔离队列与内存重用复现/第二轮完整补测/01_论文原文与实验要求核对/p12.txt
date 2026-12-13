@@ -1,0 +1,125 @@
+12
+TABLE IX
+CODE-SIZE AND DYNAMIC RETIRED-INSTRUCTION OVERHEAD
+BenchmarkText (B) Ovh. Instret (M) Ovh.
+BASE SEHTAG (%) BASE SEHTAG (%)
+MiBench-CRC32 6144 6208 1.04 50.384 50.540 0.31
+MiBench-AES enc 11264 11376 0.99 43.216 43.490 0.63
+MiBench-dijkstra 12806 12960 1.20 18.537 18.726 1.02
+SPEC-429.mcf 28810 29184 1.30 100.472 101.330 0.85
+SPEC-462.libquantum 24074 24208 0.56 80.193 80.696 0.63
+Notes:Text denotes the size of the.textsection in bytes. Instret denotes dynamically
+retired instructions in millions. Ovh. denotes the percentage overhead of SEHTAG relative
+to BASE.
+401.bzip2
+462.libquantum
+470.lbm458.sjeng473.astar
+456.hmmer
+429.mcf
+445.gobmk
+433.milc
+avg
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+1.2
+1.4
+1.6
+Instruction Expansion (%)
+1.19%
+0.87%
+1.20%
+0.98%
+1.17%
+1.27%
+1.33%
+1.23%
+1.16% 1.16%
+Instruction Expansion
+Fig. 7. Instruction expansion on SPEC CINT2006
+RTL simulation is used to verify metadata transitions and the
+suppression of invalid memory-access commits.
+When the queue reaches its eight-entry capacity, the oldest
+block is released according to the FIFO policy. The observed
+average operation latency is 9.6 cycles during queue filling and
+11.2 cycles when deallocation triggers a full-queue transition.
+The first subsequent allocation reuses the oldest released
+block and requires an average of 8.4 cycles. Stale accesses
+before reuse are rejected through the use-after-free checking
+path. After reallocation, an old alias is rejected because its
+retained generation snapshot differs from the current HAT
+generation.
+No allocator error or FIFO-order violation is observed in
+the evaluated sequence. The results show that queue saturation
+does not overwrite live object metadata and that stale-pointer
+validation remains active after address reuse.
+G. HAT Capacity Sensitivity
+We evaluate the hardware cost and access behavior of HAT
+configurations containing 64, 128, 256, and 512 entries. The
+tag width, MetaCache capacity, and quarantine configuration
+are kept unchanged.
+Hardware resource consumption and power are obtained
+from FPGA implementation reports. Lookup latency is mea-
+sured using a common 64-object working set. Allocation
+latency is evaluated at approximately 50%, 75%, 90%, and
+99% live-entry occupancy for each HAT configuration.
+Increasing the HAT capacity from 64 to 512 entries raises
+the whole-core LUT usage from 4,514 to 5,631 and FF usage
+from 2,623 to 3,657. The corresponding vectorless power
+estimate increases from 0.164 W to 0.194 W.
+The average lookup latency increases from 3.8 to 4.5 cycles
+across the evaluated configurations. Allocation latency also
+increases with HAT occupancy. For the default 256-entry HAT,
+the averagehalloclatency increases from 10.3 cycles at
+approximately 50% occupancy to 20.6 cycles at approximately
+99% occupancy.
+These results quantify the capacity–resource trade-off and
+show that allocation latency is sensitive to the availability of
+HAT entries. When no eligible HAT slot is available, allocation
+is designed to fail rather than overwrite live metadata. Full-
+table allocation failure is a defined behavior of the architecture
+and is not presented as a separately measured full-capacity
+latency result.
+H. MetaCache Capacity and Thrashing Behavior
+We evaluate MetaCache configurations containing 4, 8, and
+16 entries while keeping the HAT capacity fixed at 256 entries.
+The experiments use deterministic object-access traces with
+different working-set sizes.
+The first scenario uses ordinary LRU replacement and
+a strict round-robin access trace to expose capacity-related
+thrashing. The second scenario uses the final tag-aware LRU
+policy and an access trace containing two frequently accessed
+high-security-level objects. Both scenarios use the same object
+sets for a given working-set size.
+For a 16-object working set, the 8-entry MetaCache yields
+0%/84% hit rates and 5.1/2.58-cycle average access latency
+in the round-robin/high-SL-hotspot scenarios, respectively. A
+16-entry cache holds the complete working set and reaches
+100% in both cases at approximately 2.1 cycles per access.
+Because both the trace and replacement policy differ between
+scenarios, the results characterize capacity/thrashing behavior
+rather than isolate replacement policy alone.
+I. Security Evaluation
+Juliet cases exercise object-level out-of-bounds access, use-
+after-free, double-free, invalid pointer operations, and selected
+information-flow violations within the CPU path; the bare-
+metal case study separately tests interrupt-driven execution. In
+Table VII, the PROV label denotes the tested integer-to-pointer
+validity violation rather than complete C/C++ provenance.
+Spatial Memory Safety.The evaluated heap/stack overflow,
+underwrite, over-read, and under-read cases (CWE-121, -122, -
+124, -126, and -127) were detected. Heap accesses are checked
+against the full registered HAT range, while stack tests use the
+stack-region metadata established during trusted initialization.
+The guarantee is at registered-object/region granularity; field-
+to-field corruption within one registered object is outside the
+default protection granularity unless subobjects are registered
+separately. These Juliet cases demonstrate representative be-
+havior rather than exhaustive spatial coverage.
+Temporal Memory Safety.The tested double-free (CWE-
+415) and use-after-free (CWE-416) cases were detected.
+hfreevalidates recent-free history, HAT state, and the magic
+marker before entering quarantine and invalidating cached

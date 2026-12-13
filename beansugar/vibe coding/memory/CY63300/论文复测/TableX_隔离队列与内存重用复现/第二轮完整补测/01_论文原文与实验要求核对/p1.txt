@@ -1,0 +1,107 @@
+1
+SEHTAG: Secure and Efficient Hardware-Assisted Tag Architecture
+for Multidimensional Memory Safety in OS-Less Devices
+Yizhao Zhou,Member , IEEE,Longrui Fang, Jiaji He, Yingjie Xia,Senior Member , IEEE
+Abstract—OS-less devices are widely used in critical, resource-
+constrained sensing and control systems that require strict real-
+time guarantees. However, due to the absence of privileged oper-
+ating systems and virtual memory, deploying existing memory-
+safety mechanisms introduces significant latency and resource
+overhead. To address this challenge, this paper presents SE-
+HTAG, a secure and efficient hardware-assisted tag architecture
+for memory safety in OS-less devices. SEHTAG introduces a
+compact 4-bit tag to represent pointer-side security properties,
+such as pointer attributes, trust, and security levels. To check
+these pointer properties against the target objects, SEHTAG uses
+a Hardware-Assisted Table (HAT) to track object boundaries,
+tags, and lifecycle states. In addition, SEHTAG integrates a
+parallel validation stage into a RISC-V core to execute these
+metadata checks alongside normal instructions. We implement
+SEHTAG as a RISC-V hardware extension and validate it
+through a 55 nm chip tape-out. The taped-out SEHTAG-enabled
+RISC-V core occupies 1.04 mm2. Evaluation on Juliet C/C++ tests
+demonstrates that SEHTAG detects representative object-level
+spatial, temporal, and pointer-validity memory-safety violations.
+The evaluated SPEC CPU2006 workloads exhibit a reported
+geometric-mean runtime overhead of 9.21% and a static instruc-
+tion expansion of 1.16%. These results demonstrate practical
+multidimensional memory protection with modest measured
+hardware and runtime overhead.
+Index Terms—Tag-based protection, OS-less device, Memory
+safety, Hardware security, RISC-V .
+I. INTRODUCTION
+O
+S-less devices are now widely used to run resource-
+constrained sensing, control, and edge-intelligence appli-
+cations. Representative deployments include devices in smart
+healthcare, industrial sensing, and intelligent imaging, as well
+as bare-metal industrial control firmware, where long-lived
+operation and direct interaction with the physical environment
+are required [1]. Due to strict cost, power, and real-time
+constraints, these devices usually run a single firmware im-
+age directly on lightweight microcontroller or RISC-V cores.
+They lack privileged operating systems, virtual memory, and
+process isolation [2], [3]. In this flat execution model, memory
+safety is critical to the security of the entire system. Because
+This work was supported in part by the Key R&D Program Projectof
+Zhejiang Province under Grant 2025C01063 and Grant 2026SDXT014 and
+in part by the National Natural Science Foundationof China under Grant
+62472132. (Corresponding author: Yingjie Xia.)
+Yizhao Zhou is with Micro-Electronics Research Institute, Hangzhou Dianzi
+University, Hangzhou 310018, China.
+Longrui Fang is with Micro-Electronics Research Institute, Hangzhou
+Dianzi University, Hangzhou 310018, China.
+Jiaji He is with School of Cyber security, Tianjin University, Tianjin
+300072, China.
+Yingjie Xia is with Micro-Electronics Research Institute, Hangzhou Dianzi
+University, Hangzhou 310018, China, also with Hangzhou Yuantiao Technol-
+ogy Company, Hangzhou 310036, China (e-mail: xiayingjie@zju.edu.cn).
+all firmware runs in a flat physical address space without
+hardware boundaries, simple programming errors can easily
+become critical security vulnerabilities. For example, out-of-
+bounds writes may corrupt control thresholds or peripheral
+descriptors, dangling pointers may cause stale actuator or
+DMA states to be reused, and untrusted inputs propagated
+through communication interfaces may tamper with runtime
+states or trigger illegal memory operations [4]–[6]. Once
+such vulnerabilities are exploited, their effects may propagate
+from a local firmware fault to forged measurements, abnor-
+mal control decisions, service interruption, or compromised
+device-edge-cloud trust chains [7], [8]. Therefore, providing
+lightweight memory-safety protection for OS-less devices re-
+mains a critical challenge.
+OS-less firmware must coordinate three CPU-side protec-
+tion dimensions: object-level spatial safety, temporal validity,
+and pointer-validity/operation preconditions. Existing spatial
+mechanisms primarily target out-of-bounds accesses [9]–[12],
+temporal defenses focus on lifecycle violations [13], [14],
+and DIFT schemes track trust or sensitivity labels [15], [16].
+These mechanisms are often optimized for only one or two di-
+mensions, whereas bare-metal exploits can combine untrusted
+inputs, out-of-bounds accesses, and stale pointers [17]. A
+practical design therefore needs a compact metadata plane that
+coordinates pointer-side semantics with object-side bounds and
+lifecycle state.
+Coordinating these checks is difficult under the area and
+latency limits of lightweight processors. Software-heavy de-
+fenses can place metadata management and checking on
+interrupt or memory-access paths, while programmable rule-
+cache or offloaded designs add hardware and control complex-
+ity [18]–[23]. Broader hardware-security and reconfigurable
+co-design studies further illustrate the implementation trade-
+offs between protection, flexibility, and resource cost [24]–
+[27]. OS-less devices therefore face a direct trade-off between
+protection coverage and predictable implementation cost.
+Therefore, this paper presents SEHTAG, a secure and effi-
+cient hardware-assisted tag architecture designed specifically
+for memory safety in OS-less devices. SEHTAG resolves the
+aforementioned limitations by establishing a compact, unified
+hardware metadata plane that coordinates pointer semantics,
+object bounds, and lifecycle states under strict silicon area
+and latency constraints. SEHTAG introduces a compact 4-
+bit tag encoding mechanism to represent pointer-side security
+semantics, including pointer attributes, trust and security lev-
+els, enforcing non-decreasing security monotonicity directly in
+the datapath. To validate these pointer tags without per-access
+software checks or OS-managed shadow tables, SEHTAG em-
+ploys a HAT and MetaCache to maintain object-side bounds,

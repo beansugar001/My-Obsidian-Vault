@@ -1,0 +1,52 @@
+--- 
++++ 
+@@ -119,6 +119,8 @@
+     reg [1023:0] trace_path, vcd_path, mode_name;
+ 
+     integer i, k, s, stride, qid, slot_id;
++    integer ticks=0; always @(posedge clk) ticks<=ticks+1;
++    integer pre,ss3,ss4,ssq;
+     integer lat_v3, lat_v4, lat_mc;
+     integer mc_hit, mc_hit_cnt, mc_miss_cnt;
+     integer ok_v3, ok_v4, ok_qcomb, ok_mc;
+@@ -200,7 +202,7 @@
+ 
+             /* Path L2: V3 combinational ptr_query_en_i (0-cycle combinational check) */
+             v3_qaddr = qaddr; v3_qen = 1'b1; #1;
+-            if (!v3_pfreed && v3_pgen == 16'd1) ok_qcomb = ok_qcomb + 1;
++            ssq = (!v3_pfreed && v3_pgen == 1); if (!v3_pfreed && v3_pgen == 16'd1) ok_qcomb = ok_qcomb + 1;
+             v3_qen = 1'b0;
+ 
+             /* Path L1: V3 OP_VALIDATE_PTR serial scan */
+@@ -211,7 +213,7 @@
+             while (!v3_valid && !v3_error && lat_v3 < (CAP_N + 32)) begin
+                 @(posedge clk); #1; lat_v3 = lat_v3 + 1;
+             end
+-            if (v3_valid && !v3_error) ok_v3 = ok_v3 + 1;
++            ss3 = v3_valid && !v3_error; if (v3_valid && !v3_error) ok_v3 = ok_v3 + 1;
+             sum_v3 = sum_v3 + lat_v3;
+             if (lat_v3 < min_v3) min_v3 = lat_v3;
+             if (lat_v3 > max_v3) max_v3 = lat_v3;
+@@ -225,12 +227,12 @@
+             while (!v4_valid && !v4_error && lat_v4 < 32) begin
+                 @(posedge clk); #1; lat_v4 = lat_v4 + 1;
+             end
+-            if (v4_valid && !v4_error && v4_lbase == qaddr && v4_lgen == 16'd1) ok_v4 = ok_v4 + 1;
++            ss4 = v4_valid && !v4_error && v4_lbase==qaddr && v4_lgen==1; if (v4_valid && !v4_error && v4_lbase == qaddr && v4_lgen == 16'd1) ok_v4 = ok_v4 + 1;
+             sum_v4 = sum_v4 + lat_v4;
+             @(posedge clk); #1;
+ 
+             /* Path L4: Real 8-entry bnbcache.v + V4 direct HAT refill */
+-            mc_hit = 0;
++            pre = ticks; mc_hit = 0;
+             for (s = 0; s < 8; s = s + 1) begin
+                 if (dut_mc.bnb_lookup_valid[s] && dut_mc.bnb_lookup_ptr_id[s] == (slot_id + 1) && dut_mc.entry_state[s] == 2'b11) begin
+                     mc_hit = 1;
+@@ -274,6 +276,7 @@
+             if (lat_mc < min_mc) min_mc = lat_mc;
+             if (lat_mc > max_mc) max_mc = lat_mc;
+ 
++            $display("CHECK,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d",i,qid,ss3,ss4,ssq,mc_lvalid && mc_lbase==qaddr,ticks-pre,lat_mc,lat_v3,lat_v4,mc_hit);
+             if (i < 64 || (i % 16) == 0) begin
+                 $display("LOOKUP_ROW,%0d,%0s,%0d,%0d,%0d,0x%08x,%0d,%b,%b,%0d,%b,%0d,%0d,%b",
+                     CAP_N, mode_name, i, qid, slot_id, qaddr,

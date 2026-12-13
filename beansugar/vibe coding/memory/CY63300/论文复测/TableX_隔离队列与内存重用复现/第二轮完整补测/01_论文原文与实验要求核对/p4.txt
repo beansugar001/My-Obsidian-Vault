@@ -1,0 +1,159 @@
+4
+NORMAL STATE
+Device_name[16]
+(Char_array)
+Dma_buffer_addr
+(Data pointer,heap)
+Error_handler
+(Func pointer,code)
+Payload
+(user input)
+Payload
+(user input)
+Valid heap buffer
+Default_error_
+handler()
+AAAAAAAAAAAAA
+0xFFFF0000
+(Malicious addr)
+0xCAFEBABE
+(Shellcode addr)
+PROTECTED 
+FIRMWARE 
+REGION (Target)
+SHELLCODE
+(Exploit)
+strcpy(drv.device_name,payload)
+ATTACK STATE
+Struct DeviceDriver drv Struct DeviceDriver drv
+1. VULNERABLE MEMORY STATE
+2. EXECUTION FLOW & ATTACK(No Defense)
+Trigger_operation(&drv)
+Strcpy(drv->dma_buffer_addr,...); Drv->error_handler(...);
+ACCESS 
+VIOLATION
+FIRMWARE CRASH
+EXECUTE 
+SHELLCODE
+(RCE)
+Path A: Arbitrary Write Path B: Control Hijack
+3. EXISTING DEFENSE MECHANISMS
+Dma_buffer_addr
+Tag_check
+(during access)
+PROTECTED 
+FIRMWARE 
+REGION
+Tag:
+0xAB
+Memory
+system
+Memory Tagging(data pointer) CFI/PAC(code pointer)
+error_handler PAC
+Signature
+Authenticate/Verify
+(before jump)
+SHELLCODE
+Secure
+Key
+TAG MISMATCH 
+TRAP
+TAG MISMATCH 
+TRAP
+AUTH FAILURE 
+TRAP
+AUTH FAILURE 
+TRAP
+Fig. 1. Illustration of intra-object memory corruption in OS-less firmware
+and the limitation of object-level bounds checking
+after allocator reuse. Temporal safety therefore requires ex-
+plicit tracking of object liveness and allocation instances.
+3) Pointer validity & operation preconditions.A value
+may be dereferenced only when it carries recognized pointer
+metadata associated with a managed object and satisfies the
+supported pointer-operation rules. The current design rejects
+ordinary integer fabrication and illegal pointer arithmetic, but
+does not claim complete C/C++ provenance semantics.
+Why comprehensive protection is needed.DIFT tags [31],
+[36]–[40], capabilities [28], [29], temporal revocation [32]–
+[35], and control-flow integrity [41], [43] address different
+properties. Without OS coordination, OS-less firmware needs
+CPU-side checking of pointer semantics, object bounds, and
+liveness [5], [8].
+Concrete risk.In Fig. 1, an unchecked copy into
+device_namecan overwrite an adjacent pointer in the same
+DeviceDriverobject. SEHTAG detects accesses beyond
+registered object bounds,notan overflow confined to fields
+within one registered object; the latter requires separate field
+registration or subobject metadata. The figure motivates this
+limitation rather than claiming that the current prototype
+prevents the illustrated intra-object corruption.
+System-level consequences.Corrupted pointers or control
+metadata can disrupt sensing, actuation, or firmware security
+controls; such effects motivate object-level checking but do
+not imply that every intra-object corruption is detected.
+Thus, the implemented enforcement combines object
+bounds, lifetime, and defined pointer-operation checks within
+the CPU path [3], [5].
+B. Threat Model
+We assume a strong gray-box adversary targeting software-
+visible threats, while the underlying hardware substrate and
+secure boot chain are fully trusted [5], [8]. The adver-
+sary possesses complete knowledge of SEHTAG’s architec-
+tural specifications—including the 4-bit tag encoding, par-
+allel pipeline, MetaCache, and HAT manager—and seeks
+to exploit common firmware vulnerabilities such as out-of-
+bounds access, use-after-free, double-free, null dereference,
+uninitialized reads, and type confusion [11], [13], [14]. Given
+this knowledge, the adversary may attempt to fabricate pointer
+values from ordinary data, violate pointer arithmetic rules,
+exploit stale references around reuse, or propagate untrusted
+inputs across protected data-flow boundaries [13], [14]. The
+tag/HAT/PID metadata plane itself remains trusted and is not
+directly writable through ordinary memory accesses; replacing
+trusted firmware or obtaining unrestricted use of metadata-
+management operations is outside the threat model.
+The enforcement boundary is limited to CPU-mediated
+operations. The current prototype does not perform tag or
+HAT checks on DMA transactions that bypass the processor
+pipeline. It does not integrate a metadata validator into the
+DMA controller, bus fabric, or peripheral interface. DMA
+transfers may therefore modify ordinary memory without
+undergoing SEHTAG’s access checks. Although subsequent
+CPU accesses to the modified data are subject to the applicable
+checks, these checks do not necessarily detect every DMA-
+induced modification.
+C. Bootstrapping and Enforcement Activation
+SEHTAG establishes the initial protection metadata during
+a trusted boot phase. After reset, the processor executes trusted
+initialization code before normal firmware execution. During
+this phase, runtime security enforcement is disabled because
+the application metadata has not yet been established.
+The initialization code first clears the tag storage and
+initializes the HAT, MetaIndex, MetaCache, quarantine queue,
+and protected pointer-metadata storage. Initial accesses follow
+the trusted firmware image and static memory map. The
+bootloader derives SEHTAG metadata for writable data, stack,
+heap, and memory-mapped I/O regions from linker and plat-
+form information, while code/read-only layout remains part
+of the trusted platform configuration. The registered regions
+receive security attributes and object metadata consistent with
+their intended use and trust assumptions.
+Dynamic allocation is subsequently managed through the
+controlled allocator and thehalloc/hfreeinstructions.
+These operations synchronize memory allocation with HAT
+updates during normal execution. After initialization, the
+processor enables and locks the enforcement state. Normal
+firmware execution then proceeds under hardware security
+checking. Application instructions cannot directly modify the
+protected metadata plane. Subsequent metadata updates are
+restricted to the defined hardware-controlled paths.
+IV. DESIGNRATIONALE OF THE4-BITTAG
+The 4-bit tag is designed to encode the security attributes
+required by the SEHTAG execution path. It consists of a
+pointer bit (P), a trust bit (T), and a 2-bit security level
+(SL). The resulting 16 encodings represent combinations of
+these attributes rather than 16 independent object identities or
+security domains.
+The pointer bit distinguishes pointer-valued data from or-
+dinary data. The trust bit indicates whether a value originates

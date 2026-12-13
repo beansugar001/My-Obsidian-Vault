@@ -1,0 +1,47 @@
+--- mcu_memory_security.v
++++ mcu_memory_security.v
+@@ -21,7 +21,7 @@
+     output reg stack_overflow_o,
+ 
+ 
+-    output reg ptr_freed_o,
++    output reg life, output reg [15:0] issued, output reg ptr_freed_o,
+     output reg [`GEN_WIDTH-1:0] ptr_gen_o,
+     input wire [`ADDR_WIDTH-1:0] ptr_query_addr_i,
+     input wire ptr_query_en_i
+@@ -175,7 +175,7 @@
+ 
+ 
+     always @ (*) begin
+-        ptr_freed_o = 1'b0;
++        life = 0; ptr_freed_o = 1'b0;
+         ptr_gen_o = 16'h0000;
+ 
+         if (ptr_query_en_i) begin
+@@ -193,6 +193,8 @@
+                         ptr_freed_o = 1'b1;
+                     end
+                     ptr_gen_o = ptr_alloc_count[i];
++                    life = (hat_table[i][9:8] == `MEM_ALLOC) && ptr_magic_table[i]==`PTR_MAGIC &&
++                           ptr_alloc_count[i]>ptr_free_count[i];
+                 end
+             end
+         end
+@@ -206,7 +208,7 @@
+             error_o <= 1'b0;
+             error_type_o <= `ERR_NONE;
+             stack_overflow_o <= 1'b0;
+-            alloc_addr_o <= 32'h0;
++            issued <= 0; alloc_addr_o <= 32'h0;
+             search_index <= 8'h0;
+             hat_alloc_done <= 1'b0;
+             hat_free_done <= 1'b0;
+@@ -329,7 +331,7 @@
+ 
+ 
+                             ptr_magic_table[free_index] <= `PTR_MAGIC;
+-                            ptr_alloc_count[free_index] <= ptr_alloc_count[free_index] + 1'b1;
++                            issued <= ptr_alloc_count[free_index]+1; ptr_alloc_count[free_index] <= ptr_alloc_count[free_index] + 1'b1;
+                             ptr_free_count[free_index] <= 16'h0000;
+ 
+                             /* REV3: Clear stale recent-free cache entries matching newly allocated address */
