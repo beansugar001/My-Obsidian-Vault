@@ -1,0 +1,29 @@
+--- prior/tinyriscv.v
++++ current/tinyriscv.v
+@@ -1341,7 +1341,7 @@
+  wire copy_pid = (ie_inst_o[6:0]==7'h13 && ie_inst_o[14:12]==3'd0 && has_pid[source_reg]);
+ 
+  // Real 8-entry LRU Hardware MetaCache
+- wire        hat_q_found;
++ wire [3:0] qtag;wire        hat_q_found;
+  wire [31:0] hat_q_base;
+  wire [15:0] hat_q_size;
+  wire        mc_refill_done, mc_freed, mc_life;
+@@ -1366,7 +1366,7 @@
+    .inv_addr_i(ie_reg1_rdata_o),
+    .realloc_inv_en_i(finish_op && alloc_ex && !hfailed),
+    .realloc_inv_addr_i(hresult),
+-   .hat_found_i(hat_q_found),
++   .tag_in(qtag),.hat_found_i(hat_q_found),
+    .hat_base_i(hat_q_base),
+    .hat_size_i(hat_q_size),
+    .hat_gen_i(hat_ptr_gen),
+@@ -1492,7 +1492,7 @@
+ 
+     mcu_memory_security u_hat(
+         .issued(issued), .life(life),
+-        .hat_q_found_o(hat_q_found), .hat_q_base_o(hat_q_base), .hat_q_size_o(hat_q_size),
++        .qtag(qtag),.hat_q_found_o(hat_q_found), .hat_q_base_o(hat_q_base), .hat_q_size_o(hat_q_size),
+         .oid_valid_i(free_ex && src_has_oid), .oid_i(src_oid),
+         .ptr_query_oid_en_i(src_has_oid), .ptr_query_oid_i(src_oid),
+         .last_slot_o(hat_last_slot),

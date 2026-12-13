@@ -1,0 +1,38 @@
+--- prior/hat_core_param.v
++++ current/hat_core_param.v
+@@ -62,7 +62,7 @@
+     output reg  [15:0]            issued,
+     output reg                    ptr_freed_o,
+     output reg                    hat_q_found_o,
+-    output reg  [`ADDR_WIDTH-1:0] hat_q_base_o,
++    output reg [3:0] qtag, output reg  [`ADDR_WIDTH-1:0] hat_q_base_o,
+     output reg  [`SIZE_WIDTH-1:0] hat_q_size_o,
+     output reg  [`GEN_WIDTH-1:0]  ptr_gen_o,
+     input  wire [`ADDR_WIDTH-1:0] ptr_query_addr_i,
+@@ -420,7 +420,7 @@
+         ptr_freed_o   = 1'b0;
+         ptr_gen_o     = 16'h0000;
+         hat_q_found_o = 1'b0;
+-        hat_q_base_o  = 32'h0;
++        qtag=0;hat_q_base_o  = 32'h0;
+         hat_q_size_o  = 16'h0;
+ 
+         if (ptr_query_en_i) begin
+@@ -430,7 +430,7 @@
+                     hat_table[q_oid_tr][57:26] <= ptr_query_addr_i &&
+                     ptr_query_addr_i < (hat_table[q_oid_tr][57:26] + {16'h0, hat_table[q_oid_tr][25:10]})) begin
+                     hat_q_found_o = 1'b1;
+-                    hat_q_base_o  = hat_table[q_oid_tr][57:26];
++                    qtag=hat_table[q_oid_tr][7:4];hat_q_base_o  = hat_table[q_oid_tr][57:26];
+                     hat_q_size_o  = hat_table[q_oid_tr][25:10];
+                     ptr_gen_o     = ptr_alloc_count[q_oid_tr];
+                     if (hat_table[q_oid_tr][9:8] == `MEM_FREED ||
+@@ -447,7 +447,7 @@
+                         hat_table[qi][57:26] <= ptr_query_addr_i &&
+                         ptr_query_addr_i < (hat_table[qi][57:26] + {16'h0, hat_table[qi][25:10]})) begin
+                         hat_q_found_o = 1'b1;
+-                        hat_q_base_o  = hat_table[qi][57:26];
++                        qtag=hat_table[qi][7:4];hat_q_base_o  = hat_table[qi][57:26];
+                         hat_q_size_o  = hat_table[qi][25:10];
+                         ptr_gen_o     = ptr_alloc_count[qi];
+                         if (hat_table[qi][9:8] == `MEM_FREED ||
