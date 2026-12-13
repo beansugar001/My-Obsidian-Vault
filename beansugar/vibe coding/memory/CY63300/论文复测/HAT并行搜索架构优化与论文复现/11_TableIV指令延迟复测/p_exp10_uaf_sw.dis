@@ -1,0 +1,57 @@
+
+D:\project\RISCV-63300\_analysis\hat_parallel_search_repro\build\p_exp10_uaf_sw.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	04600293          	li	t0,70
+   4:	fff28293          	addi	t0,t0,-1
+   8:	fe029ee3          	bnez	t0,4 <_start+0x4>
+   c:	00000297          	auipc	t0,0x0
+  10:	0a428293          	addi	t0,t0,164 # b0 <trap_handler>
+  14:	30529073          	csrw	mtvec,t0
+  18:	00000d13          	li	s10,0
+  1c:	01000513          	li	a0,16
+  20:	00100593          	li	a1,1
+  24:	00b5140b          	0xb5140b
+  28:	00b5148b          	0xb5148b
+  2c:	a0a0a637          	lui	a2,0xa0a0a
+  30:	0a060613          	addi	a2,a2,160 # a0a0a0a0 <__global_pointer$+0xa0a087dc>
+  34:	00c42023          	sw	a2,0(s0)
+  38:	11223737          	lui	a4,0x11223
+  3c:	34470713          	addi	a4,a4,836 # 11223344 <__global_pointer$+0x11221a80>
+  40:	00e4a023          	sw	a4,0(s1)
+  44:	0004200b          	0x4200b
+  48:	bad0e6b7          	lui	a3,0xbad0e
+  4c:	ead68693          	addi	a3,a3,-339 # bad0dead <__global_pointer$+0xbad0c5e9>
+  50:	3e800293          	li	t0,1000
+  54:	00100f93          	li	t6,1
+  58:	fff28293          	addi	t0,t0,-1
+  5c:	fe029ee3          	bnez	t0,58 <_start+0x58>
+  60:	00200f93          	li	t6,2
+  64:	3e800293          	li	t0,1000
+  68:	00300f93          	li	t6,3
+  6c:	00d42023          	sw	a3,0(s0)
+  70:	fff28293          	addi	t0,t0,-1
+  74:	fe029ce3          	bnez	t0,6c <_start+0x6c>
+  78:	00400f93          	li	t6,4
+  7c:	0004a803          	lw	a6,0(s1)
+  80:	00000e93          	li	t4,0
+  84:	00e81e63          	bne	a6,a4,a0 <_start+0xa0>
+  88:	33445837          	lui	a6,0x33445
+  8c:	56680813          	addi	a6,a6,1382 # 33445566 <__global_pointer$+0x33443ca2>
+  90:	0104a223          	sw	a6,4(s1)
+  94:	0044a383          	lw	t2,4(s1)
+  98:	01039463          	bne	t2,a6,a0 <_start+0xa0>
+  9c:	00100e93          	li	t4,1
+  a0:	3e800e13          	li	t3,1000
+  a4:	000d0d93          	mv	s11,s10
+  a8:	00500f93          	li	t6,5
+  ac:	0000006f          	j	ac <_start+0xac>
+
+000000b0 <trap_handler>:
+  b0:	001d0d13          	addi	s10,s10,1
+  b4:	004f0f13          	addi	t5,t5,4
+  b8:	000f0067          	jr	t5
+	...

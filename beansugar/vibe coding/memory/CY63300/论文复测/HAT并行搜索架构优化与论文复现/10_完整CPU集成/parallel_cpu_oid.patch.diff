@@ -1,0 +1,69 @@
+--- table_iv/tinyriscv.v
++++ parallel_hat/tinyriscv.v
+@@ -1276,6 +1276,10 @@
+  wire [31:0] hat_q_base  = 32'h0;
+  wire [15:0] hat_q_size  = 16'h0;
+  wire [31:0] query_target = 32'h0;
++ wire        free_ex      = 1'b0;
++ wire        src_has_oid  = 1'b0;
++ wire [9:0]  src_oid      = 10'd0;
++ wire [9:0]  hat_last_slot;
+  wire        is_ls  = (ie_inst_o[6:0]==7'h03 || ie_inst_o[6:0]==7'h23);
+  always @(posedge clk) begin
+    if (!rst) begin
+@@ -1328,6 +1332,10 @@
+  reg [15:0] version [0:31];
+  reg [31:0] origin  [0:31];
+  reg [15:0] extent  [0:31];
++ reg [9:0]  slot_id [0:31];
++ wire [9:0] hat_last_slot;
++ wire       src_has_oid = has_pid[source_reg];
++ wire [9:0] src_oid     = slot_id[source_reg];
+  wire [4:0] source_reg = ie_inst_o[19:15];
+  wire [15:0] snap      = version[source_reg];
+  wire copy_pid = (ie_inst_o[6:0]==7'h13 && ie_inst_o[14:12]==3'd0 && has_pid[source_reg]);
+@@ -1417,7 +1425,7 @@
+      pending <= 0; init_count <= 0;
+      has_pid <= 0;
+      for (jpid = 0; jpid < 32; jpid = jpid + 1) begin
+-       version[jpid] <= 0; origin[jpid] <= 0; extent[jpid] <= 0;
++       version[jpid] <= 0; origin[jpid] <= 0; extent[jpid] <= 0; slot_id[jpid] <= 10'd0;
+      end
+      fault_o <= 0; fault_code_o <= 0; fault_pc_o <= 0;
+      sec_stall_cnt <= 0; non_sec_stall_cnt <= 0; fault_cnt_r <= 0;
+@@ -1433,21 +1441,25 @@
+          version[final_reg_waddr] <= issued;
+          origin[final_reg_waddr]  <= hresult;
+          extent[final_reg_waddr]  <= ie_reg1_rdata_o[15:0];
++         slot_id[final_reg_waddr] <= hat_last_slot;
+        end else if (ldmeta_ex && !mc_stall) begin
+          has_pid[final_reg_waddr] <= hat_q_found || mc_hit;
+          version[final_reg_waddr] <= mc_gen;
+          origin[final_reg_waddr]  <= mc_base;
+          extent[final_reg_waddr]  <= mc_size;
++         slot_id[final_reg_waddr] <= src_oid;
+        end else if (copy_pid) begin
+          has_pid[final_reg_waddr] <= 1'b1;
+          version[final_reg_waddr] <= snap;
+          origin[final_reg_waddr]  <= origin[source_reg];
+          extent[final_reg_waddr]  <= extent[source_reg];
++         slot_id[final_reg_waddr] <= slot_id[source_reg];
+        end else begin
+          has_pid[final_reg_waddr] <= 1'b0;
+          version[final_reg_waddr] <= 16'h0;
+          origin[final_reg_waddr]  <= 32'h0;
+          extent[final_reg_waddr]  <= 16'h0;
++         slot_id[final_reg_waddr] <= 10'd0;
+        end
+      end
+ 
+@@ -1481,6 +1493,9 @@
+     mcu_memory_security u_hat(
+         .issued(issued), .life(life),
+         .hat_q_found_o(hat_q_found), .hat_q_base_o(hat_q_base), .hat_q_size_o(hat_q_size),
++        .oid_valid_i(free_ex && src_has_oid), .oid_i(src_oid),
++        .ptr_query_oid_en_i(src_has_oid), .ptr_query_oid_i(src_oid),
++        .last_slot_o(hat_last_slot),
+         .clk(clk),
+         .rst_n(rst),
+ 
