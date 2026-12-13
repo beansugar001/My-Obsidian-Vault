@@ -1,0 +1,83 @@
+--- v0_orig/bnbcache.v
++++ rev5b/bnbcache_rev5.v
+@@ -1,6 +1,6 @@
+ `include "defines.v"
+ 
+-module bnbcache(
++module bnbcache_rev5(
+     input wire clk,
+     input wire rst,
+ 
+@@ -57,8 +57,9 @@
+     output reg[`GEN_WIDTH-1:0] ptr_gen_o,
+ 
+ 
+-    output reg[7:0] lookup_freed_o
+-
++    output reg[7:0] lookup_freed_o,
++    input wire[`GEN_WIDTH-1:0] lookup_gen_i,
++    output reg gen_mismatch_o
+ );
+ 
+ 
+@@ -106,7 +107,8 @@
+ 
+                     bnb_lookup_freed[lookup_addr_we_i] <= 1'b0;
+ 
+-                    bnb_lookup_gen[lookup_addr_we_i] <= bnb_lookup_gen[lookup_addr_we_i] + 1'b1;
++                    /* REV5b: Store pointer's captured generation snapshot (Paper p.6 Eq.5/9), not blind slot++ */
++                    bnb_lookup_gen[lookup_addr_we_i] <= lookup_gen_i;
+                 end else begin
+ 
+                     entry_state[lookup_addr_we_i] <= 2'b11;
+@@ -323,33 +325,26 @@
+         end
+     end
+ 
+-always @ (posedge clk) begin
+-    if (rst == `RstEnable) begin
+-        check_valid_o <= `True;
+-    end else begin
+-        check_valid_o <= `True;
+-
+-        if (check_en_i == `True) begin
+-            if (index_valid_o == `True) begin
+-                if (bnb_lookup_valid[index_value_o] == `True) begin
+-
+-                    if (bnb_lookup_freed[index_value_o] == 1'b1) begin
+-                        check_valid_o <= `False;
+-                    end
+-
+-                    else if (ptr_gen_i != 16'h0 &&
++/* REV5b: Same-cycle combinational bounds/UAF/generation check to suppress invalid write commits in Cycle 0 */
++always @ (*) begin
++    check_valid_o = `True;
++    gen_mismatch_o = `False;
++    if (rst != `RstEnable && check_en_i == `True) begin
++        if (index_valid_o == `True) begin
++            if (bnb_lookup_valid[index_value_o] == `True) begin
++                if (bnb_lookup_freed[index_value_o] == 1'b1 || ptr_freed_i == 1'b1) begin
++                    check_valid_o = `False;
++                end else if (ptr_gen_i != 16'h0 &&
+                              bnb_lookup_gen[index_value_o] != 16'h0 &&
+                              ptr_gen_i != bnb_lookup_gen[index_value_o]) begin
+-                        check_valid_o <= `False;
+-                    end
+-
+-                    else if (check_addr_i < bnb_lookup_base[index_value_o] ||
+-                        check_addr_i > bnb_lookup_bound[index_value_o]) begin
+-                        check_valid_o <= `False;
+-                    end
+-                end else begin
+-                    check_valid_o <= `False;
++                    check_valid_o = `False;
++                    gen_mismatch_o = `True;
++                end else if (check_addr_i < bnb_lookup_base[index_value_o] ||
++                             check_addr_i > bnb_lookup_bound[index_value_o]) begin
++                    check_valid_o = `False;
+                 end
++            end else begin
++                check_valid_o = `False;
+             end
+         end
+     end

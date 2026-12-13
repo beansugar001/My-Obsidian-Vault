@@ -1,0 +1,58 @@
+{
+  "paper_targets": {
+    "Stage_A_Fill": {
+      "avg": 9.6,
+      "p99": 10,
+      "max": 11
+    },
+    "Stage_B_Evict": {
+      "avg": 11.2,
+      "p99": 12,
+      "max": 13
+    },
+    "Stage_C_Reuse": {
+      "avg": 8.4,
+      "p99": 9,
+      "max": 10
+    }
+  },
+  "1_integer_average_feasibility": {
+    "single_run_n1": "IMPOSSIBLE for Stage B (11.2) and Stage C (8.4) because single integer clock cycle cannot be fractional and cannot yield three distinct values (Avg < P99 < Max).",
+    "single_round_8_frees": "77 / 8 = 9.625 rounds to 9.6, BUT with n=8 nearest-rank P99 = rank ceil(0.99*8)=8 = Max (cannot have P99=10 and Max=11 simultaneously!).",
+    "multi_run_n100_constructive_feasibility": {
+      "note": "Constructive mathematical proof ONLY (NOT measured data) showing simultaneous (Avg, P99, Max) IS mathematically feasible for integer clock cycles when n >= 100 and Max occurs <= 1% of the time:",
+      "Stage_A_example_n100": "41*9 + 58*10 + 1*11 = 960/100 = 9.60, nearest-rank P99(rank 99)=10, Max=11",
+      "Stage_B_example_n100": "81*11 + 18*12 + 1*13 = 1120/100 = 11.20, nearest-rank P99(rank 99)=12, Max=13",
+      "Stage_C_example_n100": "61*8 + 38*9 + 1*10 = 840/100 = 8.40, nearest-rank P99(rank 99)=9, Max=10"
+    }
+  },
+  "2_linear_scan_impossibility_proof_stage_a": {
+    "open_source_rtl_stage_a_t2": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "rtl_mean": 9.5,
+    "rtl_min": 6,
+    "rtl_p99": 13,
+    "rtl_max": 13,
+    "rtl_spread": 7,
+    "rtl_max_minus_mean": 3.5,
+    "paper_max_minus_mean": 1.4,
+    "theorem": "Any 1-entry/cycle sequential scan over 8 distinct slots (0..7) produces a uniform distribution of width 7 cycles (Max - Mean = 3.5 cycles, P99 = Max = Mean + 3.5). Paper Stage A has Max - Mean = 1.4 cycles and P99 - Mean = 0.4 cycles. Therefore, even though 9.50 is numerically within -0.10 of 9.6, the underlying latency distributions are MATHEMATICALLY INCOMPATIBLE! Paper's hfree must use O(1) direct-indexed HAT access (Eq. 4) with small +/-1 cycle jitter, NOT O(N) linear scan."
+  },
+  "3_zero_variance_deterministic_rtl_proof_stage_b_c": {
+    "finding": "Under fixed reset and fixed 9-object sequence, deterministic RTL produces ZERO variance for Stage B (always 14 cyc T2 / 10 cyc T1) and Stage C (always 7 cyc T2 / 3 cyc T1) whether run 20, 100, or 1,000 times. Paper's fractional means (11.2, 8.4) and distinct P99/Max prove the paper's measurement platform had cycle-level non-determinism (e.g., bus/pipeline/cache state variation across >=100 trials) that does not exist in isolated deterministic HAT simulation."
+  },
+  "4_p99_definition_sensitivity": {
+    "rtl_stage_a_n160_nearest_rank_p99": 13,
+    "rtl_stage_a_n160_linear_interp_p99": 13.0,
+    "rtl_stage_a_n8000_nearest_rank_p99": 13,
+    "conclusion": "Changing P99 definition (nearest-rank vs linear interpolation) produces IDENTICAL P99=13 on RTL Stage A (since 12.5% of samples equal 13, far above 1%). P99 definition CANNOT explain 13 vs 10!"
+  }
+}

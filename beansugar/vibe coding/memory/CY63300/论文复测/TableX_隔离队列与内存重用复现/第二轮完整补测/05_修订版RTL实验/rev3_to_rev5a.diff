@@ -1,0 +1,69 @@
+--- rev3/mcu_memory_security.v
++++ rev5a/mcu_memory_security_rev5.v
+@@ -1,7 +1,7 @@
+ `include "defines.v"
+ 
+ 
+-module mcu_memory_security (
++module mcu_memory_security_rev5 (
+     input wire clk,
+     input wire rst_n,
+ 
+@@ -24,7 +24,11 @@
+     output reg ptr_freed_o,
+     output reg [`GEN_WIDTH-1:0] ptr_gen_o,
+     input wire [`ADDR_WIDTH-1:0] ptr_query_addr_i,
+-    input wire ptr_query_en_i
++    input wire ptr_query_en_i,
++    /* REV5 (Paper Eq. 9): Explicit versioned generation check inputs & outputs */
++    input wire [`GEN_WIDTH-1:0] ptr_gen_i,
++    input wire gen_check_en_i,
++    output reg ptr_gen_mismatch_o
+ );
+ 
+ 
+@@ -177,20 +181,20 @@
+     always @ (*) begin
+         ptr_freed_o = 1'b0;
+         ptr_gen_o = 16'h0000;
++        ptr_gen_mismatch_o = 1'b0;
+ 
+         if (ptr_query_en_i) begin
+-
+             for (i = 0; i < `HAT_ENTRIES; i = i + 1) begin
+-                if (hat_table[i][57:26] <= ptr_query_addr_i &&
++                if (hat_table[i][25:10] != 16'h0 &&
++                    hat_table[i][57:26] <= ptr_query_addr_i &&
+                     ptr_query_addr_i < (hat_table[i][57:26] + {16'h0, hat_table[i][25:10]})) begin
+-
+                     if (hat_table[i][9:8] == `MEM_FREED ||
+-                        hat_table[i][9:8] == `MEM_QUARANTINE) begin
++                        hat_table[i][9:8] == `MEM_QUARANTINE ||
++                        ptr_magic_table[i] == `PTR_FREED_MAGIC) begin
+                         ptr_freed_o = 1'b1;
+-                    end
+-
+-                    if (ptr_magic_table[i] == `PTR_FREED_MAGIC) begin
+-                        ptr_freed_o = 1'b1;
++                    end else if (gen_check_en_i && hat_table[i][9:8] == `MEM_ALLOC &&
++                                 (ptr_gen_i != ptr_alloc_count[i] || !(ptr_alloc_count[i] > ptr_free_count[i]))) begin
++                        ptr_gen_mismatch_o = 1'b1;
+                     end
+                     ptr_gen_o = ptr_alloc_count[i];
+                 end
+@@ -463,7 +467,14 @@
+ 
+                         else if (hat_table[search_index][9:8] == `MEM_ALLOC &&
+                                  ptr_magic_table[search_index] == `PTR_MAGIC) begin
+-                            valid_o <= 1'b1;
++                            /* REV5 (Paper Eq. 9): check C_alloc > C_free and gen_snapshot == gen_HAT */
++                            if (gen_check_en_i && (ptr_gen_i != ptr_alloc_count[search_index] ||
++                                !(ptr_alloc_count[search_index] > ptr_free_count[search_index]))) begin
++                                error_o <= 1'b1;
++                                error_type_o <= `ERR_GEN_MISMATCH;
++                            end else begin
++                                valid_o <= 1'b1;
++                            end
+                         end
+                         state <= IDLE;
+                     end else if (search_index == (`HAT_ENTRIES - 1)) begin
