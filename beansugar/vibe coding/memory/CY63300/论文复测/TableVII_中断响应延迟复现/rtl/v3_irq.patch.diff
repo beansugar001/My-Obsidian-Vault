@@ -1,0 +1,24 @@
+--- v3_orig/clint.v
++++ v3_irq/clint.v
+@@ -178,7 +178,7 @@
+                 S_CSR_MSTATUS: begin
+                     we_o <= `WriteEnable;
+                     waddr_o <= {20'h0, `CSR_MSTATUS};
+-                    data_o <= {csr_mstatus[31:4], 1'b0, csr_mstatus[2:0]};
++                    data_o <= {csr_mstatus[31:8], csr_mstatus[3], csr_mstatus[6:4], 1'b0, csr_mstatus[2:0]};
+                 end
+ 
+                 S_CSR_MSTATUS_MRET: begin
+--- v3_orig/tinyriscv.v
++++ v3_irq/tinyriscv.v
+@@ -903,8 +903,8 @@
+     clint u_clint(
+         .clk(clk),
+         .rst(rst),
+-        .int_flag_i(if_int_flag_o),
+-        .inst_i(id_inst_o),
++        .int_flag_i(freeze ? `INT_NONE : if_int_flag_o),
++        .inst_i(freeze ? `INST_NOP : id_inst_o),
+         .inst_addr_i(id_inst_addr_o),
+         .jump_flag_i(ex_jump_flag_o),
+         .jump_addr_i(ex_jump_addr_o),
