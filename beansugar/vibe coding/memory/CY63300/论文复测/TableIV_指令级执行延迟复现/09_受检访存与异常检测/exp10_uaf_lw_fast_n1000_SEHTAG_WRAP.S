@@ -1,0 +1,58 @@
+
+.section .text
+.globl _start
+.macro HALLOC rd, rs1, rs2
+    .insn r 0x0b, 1, 0, \rd, \rs1, \rs2
+.endm
+.macro HFREE rs1
+    .insn r 0x0b, 2, 0, x0, \rs1, x0
+.endm
+.macro LDMETA rd, rs1
+    .insn r 0x0b, 3, 0, \rd, \rs1, x0
+.endm
+
+_start:
+    /* Wait 270 cycles for 256-entry HAT INIT FSM to reach IDLE */
+    li t0, 70
+1:  addi t0, t0, -1
+    bnez t0, 1b
+
+    li   a0, 16
+    li   a1, 1
+    HALLOC s0, a0, a1
+    HALLOC s1, a0, a1
+    li   a2, 0xA0A0A0A0
+    sw   a2, 0(s0)
+    li   a4, 0x11223344
+    sw   a4, 0(s1)
+    HFREE s0
+    li   a3, 0x55667788
+
+    /* Empty loop (N=1000) */
+    li   t0, 1000
+    li   x31, 1
+10: addi t0, t0, -1
+    bnez t0, 10b
+    li   x31, 2
+
+    /* Measured N=1000 hardware fault detections (uaf_lw) */
+    li   t0, 1000
+    li   x31, 3
+20: lw   a3, 0(s0)
+    addi t0, t0, -1
+    bnez t0, 20b
+    li   x31, 4
+
+    /* Verify a3 STILL 0x55667788 (UAF read writeback suppressed!) and s1 valid */
+    li   t2, 0x55667788
+    li   x29, 0
+    bne  a3, t2, 28f
+    lw   a6, 0(s1)
+    bne  a6, a4, 28f
+    li   x29, 1
+
+28: li   x28, 1000
+    mv   x27, x26
+
+    li x31, 5
+99: j 99b

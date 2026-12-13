@@ -1,0 +1,47 @@
+
+D:\project\RISCV-63300\_analysis\table_iv_instruction_latency\build\exp10_uaf_sw_fast_n1000_SEHTAG_WRAP.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	04600293          	li	t0,70
+   4:	fff28293          	addi	t0,t0,-1
+   8:	fe029ee3          	bnez	t0,4 <_start+0x4>
+   c:	01000513          	li	a0,16
+  10:	00100593          	li	a1,1
+  14:	00b5140b          	0xb5140b
+  18:	00b5148b          	0xb5148b
+  1c:	a0a0a637          	lui	a2,0xa0a0a
+  20:	0a060613          	addi	a2,a2,160 # a0a0a0a0 <__global_pointer$+0xa0a08800>
+  24:	00c42023          	sw	a2,0(s0)
+  28:	11223737          	lui	a4,0x11223
+  2c:	34470713          	addi	a4,a4,836 # 11223344 <__global_pointer$+0x11221aa4>
+  30:	00e4a023          	sw	a4,0(s1)
+  34:	0004200b          	0x4200b
+  38:	bad0e6b7          	lui	a3,0xbad0e
+  3c:	ead68693          	addi	a3,a3,-339 # bad0dead <__global_pointer$+0xbad0c60d>
+  40:	3e800293          	li	t0,1000
+  44:	00100f93          	li	t6,1
+  48:	fff28293          	addi	t0,t0,-1
+  4c:	fe029ee3          	bnez	t0,48 <_start+0x48>
+  50:	00200f93          	li	t6,2
+  54:	3e800293          	li	t0,1000
+  58:	00300f93          	li	t6,3
+  5c:	00d42023          	sw	a3,0(s0)
+  60:	fff28293          	addi	t0,t0,-1
+  64:	fe029ce3          	bnez	t0,5c <_start+0x5c>
+  68:	00400f93          	li	t6,4
+  6c:	0004a803          	lw	a6,0(s1)
+  70:	00000e93          	li	t4,0
+  74:	00e81e63          	bne	a6,a4,90 <_start+0x90>
+  78:	33445837          	lui	a6,0x33445
+  7c:	56680813          	addi	a6,a6,1382 # 33445566 <__global_pointer$+0x33443cc6>
+  80:	0104a223          	sw	a6,4(s1)
+  84:	0044a383          	lw	t2,4(s1)
+  88:	01039463          	bne	t2,a6,90 <_start+0x90>
+  8c:	00100e93          	li	t4,1
+  90:	3e800e13          	li	t3,1000
+  94:	000d0d93          	mv	s11,s10
+  98:	00500f93          	li	t6,5
+  9c:	0000006f          	j	9c <_start+0x9c>

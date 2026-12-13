@@ -1,0 +1,61 @@
+
+D:\project\RISCV-63300\_analysis\table_iv_instruction_latency\build\exp10_uaf_sw_trap_n10000_SEHTAG_TRAP.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	04600293          	li	t0,70
+   4:	fff28293          	addi	t0,t0,-1
+   8:	fe029ee3          	bnez	t0,4 <_start+0x4>
+   c:	00000297          	auipc	t0,0x0
+  10:	0b428293          	addi	t0,t0,180 # c0 <trap_handler>
+  14:	30529073          	csrw	mtvec,t0
+  18:	00000d13          	li	s10,0
+  1c:	01000513          	li	a0,16
+  20:	00100593          	li	a1,1
+  24:	00b5140b          	0xb5140b
+  28:	00b5148b          	0xb5148b
+  2c:	a0a0a637          	lui	a2,0xa0a0a
+  30:	0a060613          	addi	a2,a2,160 # a0a0a0a0 <__global_pointer$+0xa0a087c8>
+  34:	00c42023          	sw	a2,0(s0)
+  38:	11223737          	lui	a4,0x11223
+  3c:	34470713          	addi	a4,a4,836 # 11223344 <__global_pointer$+0x11221a6c>
+  40:	00e4a023          	sw	a4,0(s1)
+  44:	0004200b          	0x4200b
+  48:	bad0e6b7          	lui	a3,0xbad0e
+  4c:	ead68693          	addi	a3,a3,-339 # bad0dead <__global_pointer$+0xbad0c5d5>
+  50:	000022b7          	lui	t0,0x2
+  54:	71028293          	addi	t0,t0,1808 # 2710 <__global_pointer$+0xe38>
+  58:	00100f93          	li	t6,1
+  5c:	fff28293          	addi	t0,t0,-1
+  60:	fe029ee3          	bnez	t0,5c <_start+0x5c>
+  64:	00200f93          	li	t6,2
+  68:	000022b7          	lui	t0,0x2
+  6c:	71028293          	addi	t0,t0,1808 # 2710 <__global_pointer$+0xe38>
+  70:	00300f93          	li	t6,3
+  74:	00d42023          	sw	a3,0(s0)
+  78:	fff28293          	addi	t0,t0,-1
+  7c:	fe029ce3          	bnez	t0,74 <_start+0x74>
+  80:	00400f93          	li	t6,4
+  84:	0004a803          	lw	a6,0(s1)
+  88:	00000e93          	li	t4,0
+  8c:	00e81e63          	bne	a6,a4,a8 <_start+0xa8>
+  90:	33445837          	lui	a6,0x33445
+  94:	56680813          	addi	a6,a6,1382 # 33445566 <__global_pointer$+0x33443c8e>
+  98:	0104a223          	sw	a6,4(s1)
+  9c:	0044a383          	lw	t2,4(s1)
+  a0:	01039463          	bne	t2,a6,a8 <_start+0xa8>
+  a4:	00100e93          	li	t4,1
+  a8:	00002e37          	lui	t3,0x2
+  ac:	710e0e13          	addi	t3,t3,1808 # 2710 <__global_pointer$+0xe38>
+  b0:	000d0d93          	mv	s11,s10
+  b4:	00500f93          	li	t6,5
+  b8:	0000006f          	j	b8 <_start+0xb8>
+  bc:	00000013          	nop
+
+000000c0 <trap_handler>:
+  c0:	001d0d13          	addi	s10,s10,1
+  c4:	004f0f13          	addi	t5,t5,4
+  c8:	000f0067          	jr	t5
+	...

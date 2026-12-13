@@ -1,0 +1,863 @@
+--- orig/id.v
++++ table_iv/id.v
+@@ -118,6 +118,10 @@
+         is_security_inst_o = 1'b0;
+ 
+         case (opcode)
++            7'h0b: begin
++                reg1_raddr_o = rs1; reg2_raddr_o = rs2;
++                reg_we_o = 1'b0; reg_waddr_o = rd;
++            end
+             `INST_TYPE_I: begin
+                 case (funct3)
+                     `INST_ADDI, `INST_SLTI, `INST_SLTIU, `INST_XORI, `INST_ORI, `INST_ANDI, `INST_SLLI, `INST_SRI: begin
+--- orig/id_ex.v
++++ table_iv/id_ex.v
+@@ -3,7 +3,7 @@
+ 
+ 
+ module id_ex(
+-    input wire clk,
++    input wire clk, input wire freeze,
+     input wire rst,
+ 
+     input wire[`InstBus] inst_i,
+@@ -81,121 +81,121 @@
+     wire hold_en = (hold_flag_i >= `Hold_Id);
+ 
+     wire[`InstBus] inst;
+-    gen_pipe_dff #(32) inst_ff(clk, rst, hold_en, `INST_NOP, inst_i, inst);
++    held_dff #(32) inst_ff(clk, rst, freeze, hold_en, `INST_NOP, inst_i, inst);
+     assign inst_o = inst;
+ 
+     wire[`InstAddrBus] inst_addr;
+-    gen_pipe_dff #(32) inst_addr_ff(clk, rst, hold_en, `ZeroWord, inst_addr_i, inst_addr);
++    held_dff #(32) inst_addr_ff(clk, rst, freeze, hold_en, `ZeroWord, inst_addr_i, inst_addr);
+     assign inst_addr_o = inst_addr;
+ 
+     wire reg_we;
+-    gen_pipe_dff #(1) reg_we_ff(clk, rst, hold_en, `WriteDisable, reg_we_i, reg_we);
++    held_dff #(1) reg_we_ff(clk, rst, freeze, hold_en, `WriteDisable, reg_we_i, reg_we);
+     assign reg_we_o = reg_we;
+ 
+     wire[`RegAddrBus] reg_waddr;
+-    gen_pipe_dff #(5) reg_waddr_ff(clk, rst, hold_en, `ZeroReg, reg_waddr_i, reg_waddr);
++    held_dff #(5) reg_waddr_ff(clk, rst, freeze, hold_en, `ZeroReg, reg_waddr_i, reg_waddr);
+     assign reg_waddr_o = reg_waddr;
+ 
+     wire[`RegBus] reg1_rdata;
+-    gen_pipe_dff #(32) reg1_rdata_ff(clk, rst, hold_en, `ZeroWord, reg1_rdata_i, reg1_rdata);
++    held_dff #(32) reg1_rdata_ff(clk, rst, freeze, hold_en, `ZeroWord, reg1_rdata_i, reg1_rdata);
+     assign reg1_rdata_o = reg1_rdata;
+ 
+     wire[`RegBus] reg2_rdata;
+-    gen_pipe_dff #(32) reg2_rdata_ff(clk, rst, hold_en, `ZeroWord, reg2_rdata_i, reg2_rdata);
++    held_dff #(32) reg2_rdata_ff(clk, rst, freeze, hold_en, `ZeroWord, reg2_rdata_i, reg2_rdata);
+     assign reg2_rdata_o = reg2_rdata;
+ 
+     wire csr_we;
+-    gen_pipe_dff #(1) csr_we_ff(clk, rst, hold_en, `WriteDisable, csr_we_i, csr_we);
++    held_dff #(1) csr_we_ff(clk, rst, freeze, hold_en, `WriteDisable, csr_we_i, csr_we);
+     assign csr_we_o = csr_we;
+ 
+     wire[`MemAddrBus] csr_waddr;
+-    gen_pipe_dff #(32) csr_waddr_ff(clk, rst, hold_en, `ZeroWord, csr_waddr_i, csr_waddr);
++    held_dff #(32) csr_waddr_ff(clk, rst, freeze, hold_en, `ZeroWord, csr_waddr_i, csr_waddr);
+     assign csr_waddr_o = csr_waddr;
+ 
+     wire[`RegBus] csr_rdata;
+-    gen_pipe_dff #(32) csr_rdata_ff(clk, rst, hold_en, `ZeroWord, csr_rdata_i, csr_rdata);
++    held_dff #(32) csr_rdata_ff(clk, rst, freeze, hold_en, `ZeroWord, csr_rdata_i, csr_rdata);
+     assign csr_rdata_o = csr_rdata;
+ 
+     wire[`MemAddrBus] op1;
+-    gen_pipe_dff #(32) op1_ff(clk, rst, hold_en, `ZeroWord, op1_i, op1);
++    held_dff #(32) op1_ff(clk, rst, freeze, hold_en, `ZeroWord, op1_i, op1);
+     assign op1_o = op1;
+ 
+     wire[`MemAddrBus] op2;
+-    gen_pipe_dff #(32) op2_ff(clk, rst, hold_en, `ZeroWord, op2_i, op2);
++    held_dff #(32) op2_ff(clk, rst, freeze, hold_en, `ZeroWord, op2_i, op2);
+     assign op2_o = op2;
+ 
+     wire[`MemAddrBus] op1_jump;
+-    gen_pipe_dff #(32) op1_jump_ff(clk, rst, hold_en, `ZeroWord, op1_jump_i, op1_jump);
++    held_dff #(32) op1_jump_ff(clk, rst, freeze, hold_en, `ZeroWord, op1_jump_i, op1_jump);
+     assign op1_jump_o = op1_jump;
+ 
+     wire[`MemAddrBus] op2_jump;
+-    gen_pipe_dff #(32) op2_jump_ff(clk, rst, hold_en, `ZeroWord, op2_jump_i, op2_jump);
++    held_dff #(32) op2_jump_ff(clk, rst, freeze, hold_en, `ZeroWord, op2_jump_i, op2_jump);
+     assign op2_jump_o = op2_jump;
+ 
+ 
+     wire reg1_tag;
+-    gen_pipe_dff #(1) reg1_tag_ff(clk, rst, hold_en, `TagDisable, reg1_tag_i, reg1_tag);
++    held_dff #(1) reg1_tag_ff(clk, rst, freeze, hold_en, `TagDisable, reg1_tag_i, reg1_tag);
+     assign reg1_tag_o = reg1_tag;
+ 
+     wire reg2_tag;
+-    gen_pipe_dff #(1) reg2_tag_ff(clk, rst, hold_en, `TagDisable, reg2_tag_i, reg2_tag);
++    held_dff #(1) reg2_tag_ff(clk, rst, freeze, hold_en, `TagDisable, reg2_tag_i, reg2_tag);
+     assign reg2_tag_o = reg2_tag;
+ 
+     wire tag_we;
+-    gen_pipe_dff #(1) tag_we_ff(clk, rst, hold_en, `WriteDisable, tag_we_i, tag_we);
++    held_dff #(1) tag_we_ff(clk, rst, freeze, hold_en, `WriteDisable, tag_we_i, tag_we);
+     assign tag_we_o = tag_we;
+ 
+     wire[`RegAddrBus] tag_addr;
+-    gen_pipe_dff #(5) tag_addr_ff(clk, rst, hold_en, `ZeroReg, tag_addr_i, tag_addr);
++    held_dff #(5) tag_addr_ff(clk, rst, freeze, hold_en, `ZeroReg, tag_addr_i, tag_addr);
+     assign tag_addr_o = tag_addr;
+ 
+ 
+     wire[`RegBus] reg3_rdata;
+-    gen_pipe_dff #(32) reg3_rdata_ff(clk, rst, hold_en, `ZeroWord, reg3_rdata_i, reg3_rdata);
++    held_dff #(32) reg3_rdata_ff(clk, rst, freeze, hold_en, `ZeroWord, reg3_rdata_i, reg3_rdata);
+     assign reg3_rdata_o = reg3_rdata;
+ 
+ 
+     wire reg3_tag;
+-    gen_pipe_dff #(1) reg3_tag_ff(clk, rst, hold_en, `TagDisable, reg3_tag_i, reg3_tag);
++    held_dff #(1) reg3_tag_ff(clk, rst, freeze, hold_en, `TagDisable, reg3_tag_i, reg3_tag);
+     assign reg3_tag_o = reg3_tag;
+ 
+ 
+     wire[`MemAddrBus] op3;
+-    gen_pipe_dff #(32) op3_ff(clk, rst, hold_en, `ZeroWord, op3_i, op3);
++    held_dff #(32) op3_ff(clk, rst, freeze, hold_en, `ZeroWord, op3_i, op3);
+     assign op3_o = op3;
+ 
+     wire is_security_inst;
+-    gen_pipe_dff #(1) is_security_inst_ff(clk, rst, hold_en, 1'b0, is_security_inst_i, is_security_inst);
++    held_dff #(1) is_security_inst_ff(clk, rst, freeze, hold_en, 1'b0, is_security_inst_i, is_security_inst);
+     assign is_security_inst_o = is_security_inst;
+ 
+ 
+     wire[`SEC_LEVEL_BUS] reg1_sec_level;
+-    gen_pipe_dff #(2) reg1_sec_level_ff(clk, rst, hold_en, `SEC_LEVEL_LOW, reg1_sec_level_i, reg1_sec_level);
++    held_dff #(2) reg1_sec_level_ff(clk, rst, freeze, hold_en, `SEC_LEVEL_LOW, reg1_sec_level_i, reg1_sec_level);
+     assign reg1_sec_level_o = reg1_sec_level;
+ 
+     wire[`SEC_LEVEL_BUS] reg2_sec_level;
+-    gen_pipe_dff #(2) reg2_sec_level_ff(clk, rst, hold_en, `SEC_LEVEL_LOW, reg2_sec_level_i, reg2_sec_level);
++    held_dff #(2) reg2_sec_level_ff(clk, rst, freeze, hold_en, `SEC_LEVEL_LOW, reg2_sec_level_i, reg2_sec_level);
+     assign reg2_sec_level_o = reg2_sec_level;
+ 
+     wire[`SEC_LEVEL_BUS] reg3_sec_level;
+-    gen_pipe_dff #(2) reg3_sec_level_ff(clk, rst, hold_en, `SEC_LEVEL_LOW, reg3_sec_level_i, reg3_sec_level);
++    held_dff #(2) reg3_sec_level_ff(clk, rst, freeze, hold_en, `SEC_LEVEL_LOW, reg3_sec_level_i, reg3_sec_level);
+     assign reg3_sec_level_o = reg3_sec_level;
+ 
+     wire reg1_trust;
+-    gen_pipe_dff #(1) reg1_trust_ff(clk, rst, hold_en, `TrustDisable, reg1_trust_i, reg1_trust);
++    held_dff #(1) reg1_trust_ff(clk, rst, freeze, hold_en, `TrustDisable, reg1_trust_i, reg1_trust);
+     assign reg1_trust_o = reg1_trust;
+ 
+     wire reg2_trust;
+-    gen_pipe_dff #(1) reg2_trust_ff(clk, rst, hold_en, `TrustDisable, reg2_trust_i, reg2_trust);
++    held_dff #(1) reg2_trust_ff(clk, rst, freeze, hold_en, `TrustDisable, reg2_trust_i, reg2_trust);
+     assign reg2_trust_o = reg2_trust;
+ 
+     wire reg3_trust;
+-    gen_pipe_dff #(1) reg3_trust_ff(clk, rst, hold_en, `TrustDisable, reg3_trust_i, reg3_trust);
++    held_dff #(1) reg3_trust_ff(clk, rst, freeze, hold_en, `TrustDisable, reg3_trust_i, reg3_trust);
+     assign reg3_trust_o = reg3_trust;
+ 
+ 
+     wire[`ExtTagBus] ext_tag;
+-    gen_pipe_dff #(4) ext_tag_ff(clk, rst, hold_en, 4'h0, ext_tag_i, ext_tag);
++    held_dff #(4) ext_tag_ff(clk, rst, freeze, hold_en, 4'h0, ext_tag_i, ext_tag);
+     assign ext_tag_o = ext_tag;
+ 
+ endmodule
+--- orig/if_id.v
++++ table_iv/if_id.v
+@@ -4,7 +4,7 @@
+ 
+ module if_id(
+ 
+-    input wire clk,
++    input wire clk, input wire freeze,
+     input wire rst,
+ 
+     input wire[`InstBus] inst_i,
+@@ -23,15 +23,15 @@
+     wire hold_en = (hold_flag_i >= `Hold_If);
+ 
+     wire[`InstBus] inst;
+-    gen_pipe_dff #(32) inst_ff(clk, rst, hold_en, `INST_NOP, inst_i, inst);
++    held_dff #(32) inst_ff(clk, rst, freeze, hold_en, `INST_NOP, inst_i, inst);
+     assign inst_o = inst;
+ 
+     wire[`InstAddrBus] inst_addr;
+-    gen_pipe_dff #(32) inst_addr_ff(clk, rst, hold_en, `ZeroWord, inst_addr_i, inst_addr);
++    held_dff #(32) inst_addr_ff(clk, rst, freeze, hold_en, `ZeroWord, inst_addr_i, inst_addr);
+     assign inst_addr_o = inst_addr;
+ 
+     wire[`INT_BUS] int_flag;
+-    gen_pipe_dff #(8) int_ff(clk, rst, hold_en, `INT_NONE, int_flag_i, int_flag);
++    held_dff #(8) int_ff(clk, rst, freeze, hold_en, `INT_NONE, int_flag_i, int_flag);
+     assign int_flag_o = int_flag;
+ 
+ endmodule
+--- orig/mcu_memory_security.v
++++ table_iv/mcu_memory_security.v
+@@ -21,7 +21,8 @@
+     output reg stack_overflow_o,
+ 
+ 
+-    output reg ptr_freed_o,
++    output reg life, output reg [15:0] issued, output reg ptr_freed_o,
++    output reg hat_q_found_o, output reg [`ADDR_WIDTH-1:0] hat_q_base_o, output reg [`SIZE_WIDTH-1:0] hat_q_size_o,
+     output reg [`GEN_WIDTH-1:0] ptr_gen_o,
+     input wire [`ADDR_WIDTH-1:0] ptr_query_addr_i,
+     input wire ptr_query_en_i
+@@ -72,8 +73,8 @@
+               INIT         = 3'b111;
+ 
+ 
+-    reg [31:0] memory_pool_bitmap;
+-    parameter POOL_BLOCK_SIZE = 16'd256;
++    reg [255:0] memory_pool_bitmap;
++    parameter POOL_BLOCK_SIZE = 16'd64;
+ 
+     integer i;
+ 
+@@ -82,7 +83,7 @@
+         heap_base_reg = 32'h20000000;
+         stack_boundary_reg = 32'h20008000;
+         mem_alloc_status_reg = 32'h00000000;
+-        memory_pool_bitmap = 32'h00000000;
++        memory_pool_bitmap = 256'h0;
+         global_alloc_counter = 16'h0000;
+ 
+         quarantine_head = 3'h0;
+@@ -175,8 +176,11 @@
+ 
+ 
+     always @ (*) begin
+-        ptr_freed_o = 1'b0;
++        life = 0; ptr_freed_o = 1'b0;
+         ptr_gen_o = 16'h0000;
++        hat_q_found_o = 1'b0;
++        hat_q_base_o = 32'h0;
++        hat_q_size_o = 16'h0;
+ 
+         if (ptr_query_en_i) begin
+ 
+@@ -193,6 +197,11 @@
+                         ptr_freed_o = 1'b1;
+                     end
+                     ptr_gen_o = ptr_alloc_count[i];
++                    hat_q_found_o = 1'b1;
++                    hat_q_base_o  = hat_table[i][57:26];
++                    hat_q_size_o  = hat_table[i][25:10];
++                    life = (hat_table[i][9:8] == `MEM_ALLOC) && ptr_magic_table[i]==`PTR_MAGIC &&
++                           ptr_alloc_count[i]>ptr_free_count[i];
+                 end
+             end
+         end
+@@ -206,7 +215,7 @@
+             error_o <= 1'b0;
+             error_type_o <= `ERR_NONE;
+             stack_overflow_o <= 1'b0;
+-            alloc_addr_o <= 32'h0;
++            issued <= 0; alloc_addr_o <= 32'h0;
+             search_index <= 8'h0;
+             hat_alloc_done <= 1'b0;
+             hat_free_done <= 1'b0;
+@@ -215,7 +224,7 @@
+ 
+             heap_base_reg <= 32'h20000000;
+             stack_boundary_reg <= 32'h20008000;
+-            memory_pool_bitmap <= 32'h00000000;
++            memory_pool_bitmap <= 256'h0;
+             global_alloc_counter <= 16'h0000;
+             quarantine_head <= 3'h0;
+             quarantine_tail <= 3'h0;
+@@ -285,20 +294,11 @@
+                 end
+ 
+                 SEARCH: begin
+-
++                    /* REV1: Only allocate MEM_FREE or evicted MEM_FREED slots; NEVER MEM_QUARANTINE */
+                     if (hat_table[search_index][9:8] == `MEM_FREE ||
+-                        hat_table[search_index][9:8] == `MEM_QUARANTINE) begin
++                        hat_table[search_index][9:8] == `MEM_FREED) begin
+                         free_index <= search_index;
+                         state <= ALLOCATE;
+-
+-                        if (hat_table[search_index][9:8] == `MEM_QUARANTINE) begin
+-
+-                            if (quarantine_count > 0) begin
+-                                quarantine_queue[quarantine_head] <= 32'h0;
+-                                quarantine_head <= quarantine_head + 1'b1;
+-                                quarantine_count <= quarantine_count - 1'b1;
+-                            end
+-                        end
+                     end else if (search_index == (`HAT_ENTRIES - 1)) begin
+                         state <= ERROR;
+                         error_type_o <= `ERR_HAT_FULL;
+@@ -338,8 +338,15 @@
+ 
+ 
+                             ptr_magic_table[free_index] <= `PTR_MAGIC;
+-                            ptr_alloc_count[free_index] <= ptr_alloc_count[free_index] + 1'b1;
++                            issued <= ptr_alloc_count[free_index]+1; ptr_alloc_count[free_index] <= ptr_alloc_count[free_index] + 1'b1;
+                             ptr_free_count[free_index] <= 16'h0000;
++
++                            /* REV3: Clear stale recent-free cache entries matching newly allocated address */
++                            for (i = 0; i < `DF_CACHE_DEPTH; i = i + 1) begin
++                                if (last_freed_addrs[i] == pool_addr_from_block(pool_block)) begin
++                                    last_freed_addrs[i] <= 32'h0;
++                                end
++                            end
+ 
+                             hat_alloc_done <= 1'b1;
+                             valid_o <= 1'b1;
+@@ -384,24 +391,24 @@
+                             end
+ 
+                             else begin
+-
+-                                memory_pool_bitmap[(hat_table[search_index][57:26] - heap_base_reg) / POOL_BLOCK_SIZE] <= 1'b0;
+-
+-
++                                /* REV2: Keep memory_pool_bitmap bit=1 while object is in MEM_QUARANTINE */
+                                 hat_table[search_index][9:8] <= `MEM_QUARANTINE;
+-
+-
+                                 ptr_magic_table[search_index] <= `PTR_FREED_MAGIC;
+-
+-
+                                 ptr_free_count[search_index] <= ptr_free_count[search_index] + 1'b1;
+-
+ 
+                                 if (quarantine_count < `QUARANTINE_DEPTH) begin
+                                     quarantine_queue[quarantine_tail] <= hat_table[search_index][57:26];
+                                     quarantine_tail <= quarantine_tail + 1'b1;
+                                     quarantine_count <= quarantine_count + 1'b1;
+                                 end else begin
++                                    /* FIFO full (depth=8): evict oldest head entry, release its bitmap bit & mark HAT slot MEM_FREED */
++                                    for (i = 0; i < `HAT_ENTRIES; i = i + 1) begin
++                                        if (hat_table[i][57:26] == quarantine_queue[quarantine_head] &&
++                                            hat_table[i][9:8] == `MEM_QUARANTINE) begin
++                                            hat_table[i][9:8] <= `MEM_FREED;
++                                        end
++                                    end
++                                    memory_pool_bitmap[(quarantine_queue[quarantine_head] - heap_base_reg) / POOL_BLOCK_SIZE] <= 1'b0;
+                                     quarantine_queue[quarantine_tail] <= hat_table[search_index][57:26];
+                                     quarantine_tail <= quarantine_tail + 1'b1;
+                                     quarantine_head <= quarantine_head + 1'b1;
+@@ -499,10 +506,10 @@
+         integer i;
+         begin
+             find_free_pool_block = -1;
+-            for (i = 0; i < 32; i = i + 1) begin
++            for (i = 0; i < 256; i = i + 1) begin
+                 if (memory_pool_bitmap[i] == 1'b0) begin
+                     find_free_pool_block = i;
+-                    i = 32;
++                    i = 256;
+                 end
+             end
+         end
+--- orig/memory_security_instruction_handler.v
++++ table_iv/memory_security_instruction_handler.v
+@@ -161,7 +161,10 @@
+                 end
+ 
+                 WAIT_RESULT: begin
+-                    if (security_valid_i) begin
++                    /* REV4a: Deassert security_enable_o after 1-cycle pulse to prevent phantom re-trigger */
++                    security_enable_o <= 1'b0;
++                    /* REV4b: Exit WAIT_RESULT on EITHER security_valid_i OR security_error_i (prevents deadlock) */
++                    if (security_valid_i || security_error_i) begin
+                         if (security_error_i) begin
+                             exception_o <= 1'b1;
+                             exception_code_o <= 4'h2;
+--- orig/tinyriscv.v
++++ table_iv/tinyriscv.v
+@@ -3,6 +3,7 @@
+ 
+ 
+ module tinyriscv(
++    output reg fault_o, output reg [3:0] fault_code_o, output reg [31:0] fault_pc_o,
+ 
+     input wire clk,
+     input wire rst,
+@@ -404,6 +405,9 @@
+     wire safety_check_en;
+ 
+ 
++    wire freeze, reject, lifecycle, finish_op, alloc_ex, ldmeta_ex, hfailed, mc_stall, mc_hit;
++    wire [31:0] hresult;
++    wire [31:0] csr_mtvec_val = csr_clint_csr_mtvec;
+     wire hat_enable;
+     wire[2:0] hat_operation;
+     wire[`ADDR_WIDTH-1:0] hat_addr;
+@@ -427,7 +431,7 @@
+ 
+ 
+     assign rib_ex_tag_o = mem_tag_o;
+-    assign rib_ex_tag_we_o = (fnld_busy) ? fnld_mem_tag_we_o :
++    assign rib_ex_tag_we_o = (reject || lifecycle || mc_stall || ldmeta_ex) ? 1'b0 : (fnld_busy) ? fnld_mem_tag_we_o :
+                         (fnst_busy) ? fnst_mem_tag_we_o :
+                         mem_tag_we_o;
+     assign mem_tag_i = rib_ex_tag_i;
+@@ -463,13 +467,13 @@
+                           (ie_is_security_inst && seu_mem_req) ? seu_mem_wdata :
+                           ex_mem_wdata_o;
+ 
+-    assign rib_ex_req_o = (fnld_busy) ? fnld_mem_req :
++    assign rib_ex_req_o = (reject || lifecycle || mc_stall) ? 1'b0 : ldmeta_ex ? 1'b1 : (fnld_busy) ? fnld_mem_req :
+                          (fnst_busy) ? fnst_mem_req :
+                          (ldptr_busy) ? ldptr_mem_req :
+                          (ie_is_security_inst && seu_mem_req) ? seu_mem_req :
+                          ex_mem_req_o;
+ 
+-    assign rib_ex_we_o = (fnld_busy) ? fnld_mem_we :
++    assign rib_ex_we_o = (reject || lifecycle || mc_stall || ldmeta_ex) ? 1'b0 : (fnld_busy) ? fnld_mem_we :
+                         (fnst_busy) ? fnst_mem_we :
+                         (ldptr_busy) ? ldptr_mem_we :
+                         (ie_is_security_inst && seu_mem_req) ? seu_mem_we :
+@@ -554,7 +558,7 @@
+                                 seu_bnb_stack_ptr_id_o;
+ 
+ 
+-    assign tag_we_o = (fnld_busy && fnld_reg_tag_we) ? fnld_reg_tag_we :
++    assign tag_we_o = (reject || lifecycle || mc_stall || ldmeta_ex) ? 1'b0 : (fnld_busy && fnld_reg_tag_we) ? fnld_reg_tag_we :
+                       (ldptr_busy && ldptr_reg_tag_we) ? ldptr_reg_tag_we :
+                       (ie_is_security_inst ? seu_reg_tag_we : ex_tag_we_o);
+ 
+@@ -563,15 +567,15 @@
+                         (ie_is_security_inst ? seu_reg_tag_addr : ex_tag_addr_o);
+ 
+ 
+-    assign final_reg_we = (fnld_busy && fnld_reg_we) ? fnld_reg_we :
++    assign final_reg_we = trap_take ? 1'b1 : (reject || mc_stall) ? 1'b0 : lifecycle ? (finish_op && alloc_ex && !hfailed) : ldmeta_ex ? 1'b1 : (fnld_busy && fnld_reg_we) ? fnld_reg_we :
+                           (ldptr_busy && ldptr_reg_we) ? ldptr_reg_we :
+                           (ie_is_security_inst ? seu_reg_we : ex_reg_we_o);
+ 
+-    assign final_reg_waddr = (fnld_busy && fnld_reg_we) ? fnld_reg_waddr :
++    assign final_reg_waddr = trap_take ? 5'd30 : (lifecycle || ldmeta_ex) ? ie_inst_o[11:7] : (fnld_busy && fnld_reg_we) ? fnld_reg_waddr :
+                              (ldptr_busy && ldptr_reg_we) ? ldptr_reg_waddr :
+                              (ie_is_security_inst ? seu_reg_waddr : ex_reg_waddr_o);
+ 
+-    assign final_reg_wdata = (fnld_busy && fnld_reg_we) ? fnld_reg_wdata :
++    assign final_reg_wdata = trap_take ? ie_inst_addr_o : lifecycle ? hresult : ldmeta_ex ? mc_base : (fnld_busy && fnld_reg_we) ? fnld_reg_wdata :
+                          (ldptr_busy && ldptr_reg_we) ? ldptr_reg_wdata :
+                          (ie_is_security_inst ? seu_result : ex_reg_wdata_o);
+ 
+@@ -592,7 +596,7 @@
+         .rst(rst),
+         .jtag_reset_flag_i(jtag_reset_flag_i),
+         .pc_o(pc_pc_o),
+-        .hold_flag_i(ctrl_hold_flag_o),
++        .hold_flag_i(freeze ? `Hold_Pc : ctrl_hold_flag_o),
+         .jump_flag_i(ctrl_jump_flag_o),
+         .jump_addr_i(ctrl_jump_addr_o)
+     );
+@@ -600,8 +604,8 @@
+ 
+     ctrl u_ctrl(
+         .rst(rst),
+-        .jump_flag_i(ex_jump_flag_o),
+-        .jump_addr_i(ex_jump_addr_o),
++        .jump_flag_i(ex_jump_flag_o || trap_take),
++        .jump_addr_i(trap_take ? trap_pc_target : ex_jump_addr_o),
+         .hold_flag_ex_i(ex_hold_flag_o),
+         .hold_flag_rib_i(rib_hold_flag_i),
+         .hold_flag_o(ctrl_hold_flag_o),
+@@ -678,7 +682,7 @@
+     );
+ 
+ 
+-    if_id u_if_id(
++    if_id u_if_id(.freeze(freeze),
+         .clk(clk),
+         .rst(rst),
+         .inst_i(rib_pc_data_i),
+@@ -747,7 +751,7 @@
+     );
+ 
+ 
+-    id_ex u_id_ex(
++    id_ex u_id_ex(.freeze(freeze),
+         .clk(clk),
+         .rst(rst),
+         .inst_i(id_inst_o),
+@@ -825,7 +829,7 @@
+         .op2_i(ie_op2_o),
+         .op1_jump_i(ie_op1_jump_o),
+         .op2_jump_i(ie_op2_jump_o),
+-        .mem_rdata_i(rib_ex_data_i),
++        .mem_rdata_i(reject ? 32'h0 : rib_ex_data_i),
+         .mem_wdata_o(ex_mem_wdata_o),
+         .mem_raddr_o(ex_mem_raddr_o),
+         .mem_waddr_o(ex_mem_waddr_o),
+@@ -989,7 +993,7 @@
+         .mem_addr_o(seu_mem_addr),
+         .mem_wdata_o(seu_mem_wdata),
+         .mem_req_o(seu_mem_req),
+-        .mem_rdata_i(rib_ex_data_i),
++        .mem_rdata_i(reject ? 32'h0 : rib_ex_data_i),
+         .hold_flag_o(seu_hold_flag),
+ 
+         .bnb_index_we_o(seu_bnb_index_we_o),
+@@ -1070,7 +1074,7 @@
+         .rd_addr_i(ie_reg_waddr_o),
+ 
+ 
+-        .mem_rdata_i(rib_ex_data_i),
++        .mem_rdata_i(reject ? 32'h0 : rib_ex_data_i),
+         .mem_addr_o(ldptr_mem_addr),
+         .mem_req_o(ldptr_mem_req),
+         .mem_we_o(ldptr_mem_we),
+@@ -1123,7 +1127,7 @@
+         .rs1_tag_i(ie_reg1_tag_o),
+ 
+ 
+-        .mem_rdata_i(rib_ex_data_i),
++        .mem_rdata_i(reject ? 32'h0 : rib_ex_data_i),
+         .mem_addr_o(fnst_mem_addr),
+         .mem_wdata_o(fnst_mem_wdata),
+         .mem_req_o(fnst_mem_req),
+@@ -1163,7 +1167,7 @@
+         .rd_addr_i(ie_reg_waddr_o),
+ 
+ 
+-        .mem_rdata_i(rib_ex_data_i),
++        .mem_rdata_i(reject ? 32'h0 : rib_ex_data_i),
+         .mem_addr_o(fnld_mem_addr),
+         .mem_req_o(fnld_mem_req),
+         .mem_we_o(fnld_mem_we),
+@@ -1237,7 +1241,246 @@
+     );
+ 
+ 
++
++// =========================================================================
++// Table IV Full-CPU Integration (BASE_MODE vs SEHTAG with 256-entry HAT,
++// Rev4 handler / DIRECT option, 8-entry LRU MetaCache, LDMeta, real stall
++// counters, and optional mtvec hardware trap handler)
++// =========================================================================
++`ifdef BASE_MODE
++ assign hat_enable    = 1'b0;
++ assign hat_operation = 3'b000;
++ assign hat_addr      = 32'h0;
++ assign hat_size      = 16'h0;
++ assign hat_tag       = 4'h0;
++ assign hat_query_en  = 1'b0;
++ assign freeze        = 1'b0;
++ assign reject        = 1'b0;
++ assign lifecycle     = 1'b0;
++ assign finish_op     = 1'b0;
++ assign alloc_ex      = 1'b0;
++ assign ldmeta_ex     = 1'b0;
++ assign hfailed       = 1'b0;
++ assign hresult       = 32'h0;
++ wire [31:0] mc_base  = 32'h0;
++ assign mc_stall      = 1'b0;
++ assign mc_hit        = 1'b0;
++ wire   trap_take     = 1'b0;
++ wire [31:0] trap_pc_target = 32'h0;
++ reg  [31:0] sec_stall_cnt, non_sec_stall_cnt, fault_cnt_r, commit_ls_cnt, ldmeta_cnt;
++ wire [31:0] mc_hit_cnt  = 32'h0;
++ wire [31:0] mc_miss_cnt = 32'h0;
++ wire [15:0] issued = 16'h0;
++ wire        life   = 1'b0;
++ wire        hat_q_found = 1'b0;
++ wire [31:0] hat_q_base  = 32'h0;
++ wire [15:0] hat_q_size  = 16'h0;
++ wire [31:0] query_target = 32'h0;
++ wire        is_ls  = (ie_inst_o[6:0]==7'h03 || ie_inst_o[6:0]==7'h23);
++ always @(posedge clk) begin
++   if (!rst) begin
++     fault_o <= 0; fault_code_o <= 0; fault_pc_o <= 0;
++     sec_stall_cnt <= 0; non_sec_stall_cnt <= 0; fault_cnt_r <= 0;
++     commit_ls_cnt <= 0; ldmeta_cnt <= 0;
++   end else begin
++     if (ex_jump_flag_o || rib_hold_flag_i) non_sec_stall_cnt <= non_sec_stall_cnt + 32'd1;
++     if (is_ls) commit_ls_cnt <= commit_ls_cnt + 32'd1;
++   end
++ end
++`else
++ assign alloc_ex  = (ie_inst_o[6:0]==7'h0b && ie_inst_o[14:12]==3'd1);
++ wire   free_ex   = (ie_inst_o[6:0]==7'h0b && ie_inst_o[14:12]==3'd2);
++ assign ldmeta_ex = (ie_inst_o[6:0]==7'h0b && ie_inst_o[14:12]==3'd3);
++ assign lifecycle = alloc_ex || free_ex;
++
++ reg        pending;
++ wire       hdone, life;
++ wire [15:0] issued;
++ reg  [8:0] init_count;
++ wire       ready = (init_count == 9'd256);
++ wire       start = rst && ready && lifecycle && !pending;
++ assign     finish_op = lifecycle && pending && hdone;
++
++ `ifdef DIRECT
++ assign hat_enable    = start;
++ assign hat_operation = alloc_ex ? `OP_HALLOC : `OP_HFREE;
++ assign hat_addr      = free_ex  ? ie_reg1_rdata_o : 32'h0;
++ assign hat_size      = alloc_ex ? ie_reg1_rdata_o[15:0] : 16'h0;
++ assign hat_tag       = alloc_ex ? ie_reg2_rdata_o[3:0]  : 4'h0;
++ assign hdone         = hat_valid || hat_error;
++ assign hfailed       = hat_error;
++ assign hresult       = hat_alloc_addr;
++ `else
++ memory_security_instruction_handler bridge(
++   .clk(clk), .rst_n(rst),
++   .instruction_i(ie_inst_o), .instruction_valid_i(start),
++   .rs1_data_i(ie_reg1_rdata_o), .rs2_data_i(ie_reg2_rdata_o),
++   .rs1_tag_i(4'h0), .rs2_tag_i(4'h0),
++   .security_enable_o(hat_enable), .security_operation_o(hat_operation),
++   .security_addr_o(hat_addr), .security_size_o(hat_size), .security_tag_o(hat_tag),
++   .security_valid_i(hat_valid), .security_error_i(hat_error), .security_alloc_addr_i(hat_alloc_addr),
++   .result_o(hresult), .result_valid_o(hdone), .exception_o(hfailed)
++ );
++ `endif
++
++ // Per-register shadow metadata (origin, extent, generation snapshot)
++ reg [31:0] has_pid;
++ reg [15:0] version [0:31];
++ reg [31:0] origin  [0:31];
++ reg [15:0] extent  [0:31];
++ wire [4:0] source_reg = ie_inst_o[19:15];
++ wire [15:0] snap      = version[source_reg];
++ wire copy_pid = (ie_inst_o[6:0]==7'h13 && ie_inst_o[14:12]==3'd0 && has_pid[source_reg]);
++
++ // Real 8-entry LRU Hardware MetaCache
++ wire        hat_q_found;
++ wire [31:0] hat_q_base;
++ wire [15:0] hat_q_size;
++ wire        mc_refill_done, mc_freed, mc_life;
++ wire [31:0] mc_base, mc_hit_cnt, mc_miss_cnt;
++ wire [15:0] mc_size, mc_gen;
++
++ wire is_ls = (ie_inst_o[6:0]==7'h03 || ie_inst_o[6:0]==7'h23);
++ wire heap_address = (check_addr >= 32'h20000000 && check_addr < 32'h20004000);
++ wire checked_access = is_ls && (has_pid[source_reg] || heap_address);
++ wire [31:0] query_target = ldmeta_ex ? ie_reg1_rdata_o : check_addr;
++ wire mc_access_en = (ldmeta_ex || checked_access) && ready;
++
++ assign hat_query_en = ldmeta_ex || checked_access ||
++                       (safety_check_en && (ie_inst_o[6:0]==`INST_WRTAG || ie_inst_o[6:0]==`INST_LDPTR));
++
++ metacache_t4 u_mc_t4 (
++   .clk(clk), .rst(rst),
++   .en_i(mc_access_en),
++   .is_ldmeta_i(ldmeta_ex),
++   .query_addr_i(query_target),
++   .inv_en_i(finish_op && free_ex && !hfailed),
++   .inv_addr_i(ie_reg1_rdata_o),
++   .realloc_inv_en_i(finish_op && alloc_ex && !hfailed),
++   .realloc_inv_addr_i(hresult),
++   .hat_found_i(hat_q_found),
++   .hat_base_i(hat_q_base),
++   .hat_size_i(hat_q_size),
++   .hat_gen_i(hat_ptr_gen),
++   .hat_freed_i(hat_ptr_freed),
++   .hat_life_i(life),
++   .mc_hit_o(mc_hit),
++   .mc_stall_o(mc_stall),
++   .mc_refill_done_o(mc_refill_done),
++   .mc_base_o(mc_base),
++   .mc_size_o(mc_size),
++   .mc_gen_o(mc_gen),
++   .mc_freed_o(mc_freed),
++   .mc_life_o(mc_life),
++   .mc_hit_cnt_o(mc_hit_cnt),
++   .mc_miss_cnt_o(mc_miss_cnt)
++ );
++
++ // Freeze pipeline during HAT lifecycle ops OR real 3-cycle MetaCache miss refill
++ // Note: on LDMeta, also assert RIB_REQ via rib_ex_req_o (matching seu.v:272 LDBNB 2-cycle bus op)
++ assign freeze = (lifecycle && !finish_op) || mc_stall;
++
++ // Effective bounds/UAF/generation validation using real MetaCache + HAT state (Paper Eq. 9)
++ wire        eff_freed = mc_hit ? mc_freed : hat_ptr_freed;
++ wire        eff_life  = mc_hit ? mc_life  : life;
++ wire [15:0] eff_gen   = mc_hit ? mc_gen   : hat_ptr_gen;
++ wire        mismatch  = (snap != eff_gen);
++ wire [32:0] last_exclusive = {1'b0, check_addr} + (33'd1 << ie_inst_o[13:12]);
++ wire        bounds_ok = has_pid[source_reg] &&
++                         (check_addr >= origin[source_reg]) &&
++                         (last_exclusive <= ({1'b0, origin[source_reg]} + extent[source_reg]));
++ wire [3:0]  reason    = !bounds_ok ? `ERR_INVALID_PTR :
++                         (eff_freed || !eff_life) ? `ERR_USE_AFTER_FREE :
++                         mismatch ? `ERR_GEN_MISMATCH : 4'h0;
++ // Only reject once MetaCache refill (if any) has resolved!
++ assign reject = checked_access && !mc_stall && (reason != 4'h0);
++
++ // Optional hardware trap entry (mtvec) for Exp 10 (Bounds/UAF) & Exp 5 (double-free)
++ // When trap_take fires, hardware writes faulting PC into x30 (t5) so minimal trap handler
++ // can execute real RV32I recovery (addi x30, x30, 4; jalr x0, 0(x30)) and return cleanly!
++ `ifdef TRAP_HANDLER
++ wire fault_now = reject || (finish_op && hfailed);
++ wire trap_take = fault_now && (csr_mtvec_val != 32'h0);
++ wire [31:0] trap_pc_target = csr_mtvec_val;
++ `else
++ wire fault_now = reject || (finish_op && hfailed);
++ wire trap_take = 1'b0;
++ wire [31:0] trap_pc_target = 32'h0;
++ `endif
++
++ // Real hardware stall & event counters (strictly separated security vs non-security!)
++ reg [31:0] sec_stall_cnt, non_sec_stall_cnt, fault_cnt_r, commit_ls_cnt, ldmeta_cnt;
++ reg [1:0]  trap_flush_rem;
++ integer jpid;
++ always @(posedge clk) begin
++   if (!rst) begin
++     pending <= 0; init_count <= 0;
++     has_pid <= 0;
++     for (jpid = 0; jpid < 32; jpid = jpid + 1) begin
++       version[jpid] <= 0; origin[jpid] <= 0; extent[jpid] <= 0;
++     end
++     fault_o <= 0; fault_code_o <= 0; fault_pc_o <= 0;
++     sec_stall_cnt <= 0; non_sec_stall_cnt <= 0; fault_cnt_r <= 0;
++     commit_ls_cnt <= 0; ldmeta_cnt <= 0; trap_flush_rem <= 0;
++   end else begin
++     if (!ready) init_count <= init_count + 9'd1;
++     if (start) pending <= 1'b1;
++     if (finish_op) pending <= 1'b0;
++
++     if (final_reg_we && final_reg_waddr != 5'd0) begin
++       if (alloc_ex && finish_op && !hfailed) begin
++         has_pid[final_reg_waddr] <= 1'b1;
++         version[final_reg_waddr] <= issued;
++         origin[final_reg_waddr]  <= hresult;
++         extent[final_reg_waddr]  <= ie_reg1_rdata_o[15:0];
++       end else if (ldmeta_ex && !mc_stall) begin
++         has_pid[final_reg_waddr] <= hat_q_found || mc_hit;
++         version[final_reg_waddr] <= mc_gen;
++         origin[final_reg_waddr]  <= mc_base;
++         extent[final_reg_waddr]  <= mc_size;
++       end else if (copy_pid) begin
++         has_pid[final_reg_waddr] <= 1'b1;
++         version[final_reg_waddr] <= snap;
++         origin[final_reg_waddr]  <= origin[source_reg];
++         extent[final_reg_waddr]  <= extent[source_reg];
++       end else begin
++         has_pid[final_reg_waddr] <= 1'b0;
++         version[final_reg_waddr] <= 16'h0;
++         origin[final_reg_waddr]  <= 32'h0;
++         extent[final_reg_waddr]  <= 16'h0;
++       end
++     end
++
++     fault_o <= fault_now;
++     fault_code_o <= reject ? reason : (finish_op && hfailed) ? hat_error_type : 4'h0;
++     if (fault_now) begin
++       fault_pc_o  <= ie_inst_addr_o;
++       fault_cnt_r <= fault_cnt_r + 32'd1;
++     end
++
++     // Security pipeline stall counter: counts EVERY real frozen cycle (HAT FSM / MetaCache refill)
++     // plus 2 pipeline flush cycles on hardware trap entry (if TRAP_HANDLER enabled)
++     if (freeze) begin
++       sec_stall_cnt <= sec_stall_cnt + 32'd1;
++     end else if (trap_take) begin
++       sec_stall_cnt <= sec_stall_cnt + 32'd1;
++       trap_flush_rem <= 2'd2;
++     end else if (trap_flush_rem != 2'd0) begin
++       sec_stall_cnt <= sec_stall_cnt + 32'd1;
++       trap_flush_rem <= trap_flush_rem - 2'd1;
++     end else if (ex_jump_flag_o || rib_hold_flag_i) begin
++       non_sec_stall_cnt <= non_sec_stall_cnt + 32'd1;
++     end
++
++     if (is_ls && !freeze && !reject) commit_ls_cnt <= commit_ls_cnt + 32'd1;
++     if (ldmeta_ex && !freeze) ldmeta_cnt <= ldmeta_cnt + 32'd1;
++   end
++ end
++`endif
++
+     mcu_memory_security u_hat(
++        .issued(issued), .life(life),
++        .hat_q_found_o(hat_q_found), .hat_q_base_o(hat_q_base), .hat_q_size_o(hat_q_size),
+         .clk(clk),
+         .rst_n(rst),
+ 
+@@ -1257,23 +1500,9 @@
+ 
+         .ptr_freed_o(hat_ptr_freed),
+         .ptr_gen_o(hat_ptr_gen),
+-        .ptr_query_addr_i(check_addr),
++        .ptr_query_addr_i(query_target),
+         .ptr_query_en_i(hat_query_en)
+     );
+ 
+ 
+-    assign hat_query_en = safety_check_en &&
+-                          (ie_inst_o[6:0] == `INST_TYPE_L ||
+-                           ie_inst_o[6:0] == `INST_TYPE_S ||
+-                           ie_inst_o[6:0] == `INST_WRTAG ||
+-                           ie_inst_o[6:0] == `INST_LDPTR);
+-
+-
+-    assign hat_enable = 1'b0;
+-    assign hat_operation = 3'b000;
+-    assign hat_addr = 32'h0;
+-    assign hat_size = 16'h0;
+-    assign hat_tag = 4'h0;
+-
+-
+ endmodule
+--- orig/gen_dff.v
++++ table_iv/gen_dff.v
+@@ -131,3 +131,9 @@
+     assign qout = qout_r;
+ 
+ endmodule
++
++module held_dff #(parameter DW=32)(input clk,rst,freeze,flush,input [DW-1:0] def_val,din,output reg [DW-1:0] qout);
++ always @(posedge clk)
++  if(!rst) qout <= def_val;
++  else if(!freeze) qout <= flush ? def_val : din;
++endmodule
+--- orig/ram.v
++++ table_iv/ram.v
+@@ -16,17 +16,17 @@
+     output reg[`ExtTagBus] tag_o
+ );
+ 
+-    reg[`MemBus] _ram[0:`MemNum - 1];
+-    reg[`ExtTagBus] _ram_tag[0:`MemNum - 1];
++    reg[`MemBus] _ram[0:16383];
++    reg[`ExtTagBus] _ram_tag[0:16383];
+ 
+ 
+     always @ (posedge clk) begin
+         if (we_i == `WriteEnable) begin
+-            _ram[addr_i[31:2]] <= data_i;
++            _ram[addr_i[15:2]] <= data_i;
+         end
+ 
+         if (tag_we_i == `WriteEnable) begin
+-            _ram_tag[addr_i[31:2]] <= tag_i;
++            _ram_tag[addr_i[15:2]] <= tag_i;
+         end
+     end
+ 
+@@ -36,15 +36,15 @@
+             data_o = `ZeroWord;
+             tag_o = 4'h0;
+         end else begin
+-            data_o = _ram[addr_i[31:2]];
+-            tag_o = _ram_tag[addr_i[31:2]];
++            data_o = _ram[addr_i[15:2]];
++            tag_o = _ram_tag[addr_i[15:2]];
+         end
+     end
+ 
+ 
+     integer i;
+     initial begin
+-        for (i = 0; i < `MemNum; i = i + 1) begin
++        for (i = 0; i < 16384; i = i + 1) begin
+             _ram_tag[i] = 4'h0;
+         end
+     end

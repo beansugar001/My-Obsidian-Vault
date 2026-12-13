@@ -1,0 +1,48 @@
+
+D:\project\RISCV-63300\_analysis\table_iv_instruction_latency\build\exp05_hfree_df_trap_n1000_SEHTAG_TRAP.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	04600293          	li	t0,70
+   4:	fff28293          	addi	t0,t0,-1
+   8:	fe029ee3          	bnez	t0,4 <_start+0x4>
+   c:	00000297          	auipc	t0,0x0
+  10:	08428293          	addi	t0,t0,132 # 90 <trap_handler>
+  14:	30529073          	csrw	mtvec,t0
+  18:	00000d13          	li	s10,0
+  1c:	01000513          	li	a0,16
+  20:	00100593          	li	a1,1
+  24:	00b5140b          	0xb5140b
+  28:	00b5148b          	0xb5148b
+  2c:	cafe1637          	lui	a2,0xcafe1
+  30:	23460613          	addi	a2,a2,564 # cafe1234 <__global_pointer$+0xcafdf998>
+  34:	00c4a023          	sw	a2,0(s1)
+  38:	0004200b          	0x4200b
+  3c:	3e800293          	li	t0,1000
+  40:	00100f93          	li	t6,1
+  44:	fff28293          	addi	t0,t0,-1
+  48:	fe029ee3          	bnez	t0,44 <_start+0x44>
+  4c:	00200f93          	li	t6,2
+  50:	3e800293          	li	t0,1000
+  54:	00300f93          	li	t6,3
+  58:	0004200b          	0x4200b
+  5c:	fff28293          	addi	t0,t0,-1
+  60:	fe029ce3          	bnez	t0,58 <_start+0x58>
+  64:	00400f93          	li	t6,4
+  68:	0004a683          	lw	a3,0(s1)
+  6c:	00000e93          	li	t4,0
+  70:	00c69463          	bne	a3,a2,78 <_start+0x78>
+  74:	00100e93          	li	t4,1
+  78:	3e800e13          	li	t3,1000
+  7c:	00068d93          	mv	s11,a3
+  80:	00500f93          	li	t6,5
+  84:	0000006f          	j	84 <_start+0x84>
+  88:	00000013          	nop
+  8c:	00000013          	nop
+
+00000090 <trap_handler>:
+  90:	001d0d13          	addi	s10,s10,1
+  94:	004f0f13          	addi	t5,t5,4
+  98:	000f0067          	jr	t5

@@ -1,0 +1,26 @@
+# SEHTAG 论文 Table IV（指令级执行延迟）原文要求与实验覆盖矩阵
+
+- **论文原文**：`D:\论文\TDSC-2026-05-2160_Main_Manuscript.pdf`（Section VI-A, VI-B, Table IV, Eq. 9–11，第 9–10 页）
+- **原始只读仓库**：`D:\project\RISCV-63300\三方测试\Repo_Fanglongrui`（HEAD `189fff578a44b61a328af08e32e60ac890b19a91`，`git status --porcelain == ""`）
+- **历史已核验基线**：
+  - `整核HAT接入复测_20261213`：`417/417` SHA-256 核验通过，独立复跑返回 `HALT,0,597,8,000001ff,0000007b`（`22` 步 `END`）
+  - `TableXII_HAT容量与分配延迟复现`：`270/270` SHA-256 核验通过
+  - 原版 `V0 tinyriscv.v`：`hat_enable = 1'b0` 写死，组合 `ram.v` 下 `LW/SW` 净延迟 `1.000 cyc/op`
+
+## 论文要求与实验覆盖矩阵
+
+| 编号 | 论文要求 | 原文位置 | 已有证据 | 缺失内容（本轮前） | 本轮实验方法 | 验收条件 |
+|---|---|---|---|---|---|---|
+| R1 | 基准配置：`BASE`（关闭 SEHTAG 安全机制）与 `SEHTAG`（启用 4-bit 标签、8 项 MetaCache、256 项 HAT、8 项隔离队列）同核对照 | Sec. VI-A/B, p.9–10 | `Repo_Fanglongrui` 仅有无安全基线或 `hat_enable=0`；`instruction_latency.c` 依赖空壳 stub | 无真实同核 `BASE` 自由链表分配器与完整 `SEHTAG` 整核对照 | 同一套 `tinyriscv + 真实 rib.v + 64KB RAM`：`-DBASE_MODE` 跑语义等价自由链表 `alloc/free` 与普通 `LW/SW`；`SEHTAG` 跑真实 `halloc/hfree/LDMeta` 与受检 `LW/SW` | 两组同 ISA、同内存布局、同循环与空循环扣除；`BASE` 无安全停顿且非空操作占位 |
+| R2 | 10 项操作之 `halloc / free-pool`（BASE `7.0`, SEHTAG `11.2`, Extra `4.2`, Sec.stalls `3.0`） | Table IV, p.10 | Table X 曾测单次 `halloc` 封装 `9.5` / 直连 `6.5`（未扣空循环且缺 BASE 对照） | 缺少同核 BASE 自由链表 `7.0` 对照、空循环扣除 `T5` 及硬件 `sec_stall_cnt` | `exp01_halloc_freepool`：`BASE` 自由链表弹出 + `SEHTAG_WRAP` / `SEHTAG_DIRECT` 连续申请 `K=1/8/16` | 自检通过（非零无重叠地址），输出 `T1–T6` 与双口径对比 |
+| R3 | 10 项操作之 `halloc / quarantine reuse`（BASE `6.5`, SEHTAG `9.3`, Extra `2.8`, Sec.stalls `2.0`） | Table IV, p.10 | Table X Rev4 已证实淘汰 A0 后首次重用耗时 `7`（含提交 `8`），直连 `4` | 缺 BASE 自由链表热重用对照及整核 `T5/T6` 统计 | `exp02_halloc_qreuse`：先分配 A0..A8 并释放 A0..A8 淘汰 A0，再测首次重用 A0（验证 `s9 == s0`）及 BASE 链表弹出-压回对照 | `s9 == 0x20000000` 自检 PASS，记录 `T1–T6` 与隔离队列淘汰波形 |
+| R4 | 10 项操作之 `halloc / HAT near-full`（BASE `7.1`, SEHTAG `18.5`, Extra `11.4`, Sec.stalls `10.2`） | Table IV, p.10 | Table XII 已证实原版串行 HAT 仅 32 块池且扫描呈 `O(N)` 线性增长 | 整核中尚无 256 项池容量 + 多占用率（`75%/90%/95%/99%/N-1`）+ 随机空槽分布实测 | `exp03_nearfull`：256-bit 位图 HAT 实测 `75%/90%/95%/99%/N-1` 连续前占 + 20 轮随机空槽位置（隔离队列冲洗后真实空洞）+ BASE 近满对照 | 全部占用率自检 PASS，如实揭示串行 HAT 线性扫描与论文 `18.5` 的差异机理 |
+| R5 | 10 项操作之 `hfree / normal`（BASE `5.4`, SEHTAG `9.8`, Extra `4.4`, Sec.stalls `3.2`） | Table IV, p.10 | Table X 曾测 A0..A7 平均 `9.5`（含提交 `10.5`） | 缺同核 BASE 自由链表压回对照及按槽位敏感性对照 | `exp04_hfree_normal`：BASE 链表压回 + SEHTAG `K=8` 及 `slot0 / slot8` 对照 | `K=8` 全成功释放且无误报，记录 `T1–T6` |
+| R6 | 10 项操作之 `hfree / double-free`（BASE `N/A`, SEHTAG `7.5`, Extra `N/A`, Sec.stalls `2.5`） | Table IV, p.10 | Table X 已验证 Rev4 重复释放可检出不死锁 | 缺批量重复释放 `T5/T6` 及 `mtvec` 陷阱恢复对照 | `exp05_hfree_df`：测试快速硬件拒绝（`SEHTAG_WRAP`/`DIRECT`）与真实 `mtvec` 陷阱处理（`SEHTAG_TRAP`），每次验证相邻存活对象 `s1` 数据完好 | `faults == N`，`s1` 读回 `0xCAFE1234` 完好，零死锁 |
+| R7 | 10 项操作之 `LDMeta / hit`（BASE `N/A`, SEHTAG `2.0`, Extra `N/A`, Sec.stalls `0.1`） | Table IV, p.10 | `seu.v:272` 仅有 `LDBNB` 单周期总线发起，仓库无 `LDMeta` 整核验证 | 整核中无 `LDMeta` 指令、无真实 8 项 LRU `MetaCache` 命中信号与计数器 | `exp06_ldmeta_hit`：接入真实 8 项全相联 LRU `metacache_t4.v` 与真实 `rib.v`，分级实测 `100 / 1,000 / 10,000 / 100,000` 次（含 1,000 次预热） | `mc_hits == N, mc_misses == 0`，写回真实基址，完成 `100,000` 次实测 |
+| R8 | 10 项操作之 `LDMeta / miss`（BASE `N/A`, SEHTAG `5.2`, Extra `N/A`, Sec.stalls `3.2`） | Table IV, p.10 | Table XII 缓存 TB 使用测试台固定调度（非真实流水线回填） | 缺真实硬件 3 阶段 HAT 回填 FSM（零硬编码延迟）与真实 `mc_miss` 计数 | `exp07_ldmeta_miss`：9 个对象轮询（超过 8 项 LRU 容量）展开 9 条/轮消除 `%` 模运算开销，触发 100% 真实硬件 miss + 3 周期 FSM 回填，分级测至 `99,999` 次 | `mc_misses == N, mc_hits == 0`，真实 `sec_stall_cnt == 3 * N` |
+| R9 | 10 项操作之 `Checked load/store / hit`（BASE `2.0`, SEHTAG `2.1`, Extra `0.1`, Sec.stalls `0.1`） | Table IV, p.10 | V0 直连 `ram.v` 仅 `1.0 cyc/op`，未过 `rib.v` 且无受检逻辑 | 缺过真实 `rib.v`（`2.0 cyc/op`）的 LW/SW 分测及并行 MetaCache 命中校验 | `exp08_checked_ls_hit`：LW 与 SW 严格分测，BASE 与 SEHTAG 同跑至 `100,000` 次，验证读回数据一致且命中真实缓存 | `LW/SW` 数据自检 PASS，`mc_hits == N`，`T5` 与 `Sec.stalls` 均来自真实计数器 |
+| R10 | 10 项操作之 `Checked load/store / miss`（BASE `2.0`, SEHTAG `5.1`, Extra `3.1`, Sec.stalls `3.0`） | Table IV, p.10 | 无整核 miss 实测 | 缺 9 对象超工作集真实 miss + 回填 + 真实 RAM 读写提交完整链路 | `exp09_checked_ls_miss`：9 对象轮询 LW 与 SW 分测至 `99,999` 次，对比 BASE 同序列 `2.0` 与 SEHTAG miss 回填提交 | `mc_misses == N`，数据完整提交，真实 `sec_stall_cnt` 精确记录 |
+| R11 | 10 项操作之 `Bounds / UAF detection`（BASE `N/A`, SEHTAG `9.6`, Extra `N/A`, Sec.stalls `3.7`） | Table IV, p.10 | Table X 验证过旧指针拒绝与写入抑制，但未独立分测 Bounds vs UAF 及 `mtvec` 陷阱恢复周期 | 缺 Bounds（LW/SW）与 UAF（LW/SW）四类分测、目标内存/寄存器保护校验及陷阱返回周期 | `exp10_fault_detect`：独立测试 `bounds_sw / bounds_lw / uaf_sw / uaf_lw`（快速硬件拒绝 + 真实 `mtvec` 陷阱处理恢复双口径），严检被拒写不改 RAM、被拒读不改目标寄存器、恢复后存活对象正常读写 | `faults == N`，被拒写/读零污染，恢复后 `s1` 读写自检 PASS；Bounds 与 UAF 分开统计，不凭空合并 |
+| R12 | 论文计时方法：预热 `1,000` 次、正式 `100,000` 次、独立重复 `20` 轮、空循环扣除 Eq. 10–11、禁 UART | Sec. VI-B, p.9–10 | 原 `instruction_latency.c` 使用不存在的 `mcycle/0x7C0` 且链接空壳 stub | `iverilog` 仿真速度评估与 20 轮独立重复实测 | 实测 `iverilog` 吞吐（约 `4,300 cyc/s`），对 `LDMeta/Checked LS` 完成真实 `1,000` 预热 + `100,000` 正式操作实测；其余分级跑 `100/1,000/10,000`；另跑独立 `20` 轮重复（含 20 组随机空槽种子） | 如实标注每项实际完成次数与仿真速度，绝不外推或复制样本冒充 |
+| R13 | `T1–T6` 多口径计时、15 项单变量对照、数学一致性审计、13 项独立复核与 Table X 回归 | 任务规范 Sec. IX–XII | 仅 Table X 有部分封装 vs 直连数据 | 缺全套 `T1–T6` 同步观测、15 项单变量对照及独立复核脚本 | 测试台同步采集 `T1–T6`；运行 15 项单变量脚本；执行独立复核脚本（含 Table X 回归与独立临时目录重跑） | 15/15 单变量完备、Table X 回归 PASS、`Repo_Fanglongrui` 零改动 |
