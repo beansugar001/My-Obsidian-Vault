@@ -1,0 +1,109 @@
+11
+Fig. 5. Chip layout(left) and die photo(right) of the taped-out SEHTAG-
+enabled RISC-V chip in 55 nm technology
+response is obtained from one controlled RTL injection per
+attack mode; therefore, these results do not constitute a general
+worst-case execution-time bound.
+E. Runtime and Instruction Overhead
+We evaluate runtime overhead using the same benchmark
+inputs and compiler settings, reporting the percentage increase
+in execution time of SEHTAG relative to the unprotected
+baseline. The evaluated SPEC CPU2006 workloads exhibit
+a reported geometric-mean runtime overhead of 9.21%. The
+serial-checking configuration has an average reported overhead
+of 37.12%, indicating the performance benefit of overlapping
+metadata validation with normal instruction execution.
+Runtime overhead depends on metadata locality and the
+frequency of checked pointer accesses.
+Fig. 6 also includes results reported in prior studies. These
+literature results were obtained using different protection
+mechanisms, software environments, and evaluation platforms.
+They are presented as reference measurements rather than
+direct, same-platform comparisons with SEHTAG.
+Static instruction expansion is measured from the disassem-
+bly of the final executable and reported as the percentage
+increase in executable static-instruction count of SEHTAG
+relative to BASE. The same linking and section-exclusion rules
+are applied to both configurations.
+The reported geometric-mean static instruction expansion is
+1.16% (range: 0.87–1.33%).
+We additionally measure ELF.textsize and dynamic
+retired-instruction counts. Code-size overhead is reported as
+the percentage increase in.textbytes relative to BASE,
+while retired-instruction overhead is the percentage increase
+inminstretcounts. These metrics are reported separately
+because executable-section size may include padding and
+alignment bytes, whereas dynamic instruction counts depend
+on the executed program path.
+We executed MiBench [58] on the taped-out chip; Ta-
+ble VIII reports the tested parameters and throughput. The
+cycle/performance pairs correspond to the 16-MHz silicon test
+clock and cover checksum, cryptography, signal processing,
+string processing, sorting, and search workloads.
+Across five supplementary workloads,.textoverhead is
+0.56–1.30% and retired-instruction overhead is 0.31–1.02%;
+these are distinct from the final-ELF static instruction count
+in Fig. 7.
+401.bzip2
+462.libquantum
+470.lbm 458.sjeng473.astar
+456.hmmer
+429.mcf
+445.gobmk
+433.milc
+avg
+0
+20
+40
+60
+80
+100
+120Performance Overhead (%)
+Performance Overhead Comparison Across Different Methods
+This Work
+No Parallel Architecture
+ASan--
+PTAuth
+PACMem
+Fig. 6. Relative runtime overhead on SPEC CINT2006
+TABLE VIII
+MIBENCHRESULTS
+Program Input Size Iterations Unit Cost Performance
+CRC32 32KB 250 8 cyc/byte 2.0 MB/s
+AES enc 16KB 140 24 cyc/byte 0.67 MB/s
+AES dec 16KB 140 26 cyc/byte 0.62 MB/s
+Blowfish enc 16KB 120 40 cyc/byte 0.40 MB/s
+Blowfish dec 16KB 120 42 cyc/byte 0.38 MB/s
+SHA-1 32KB 70 48 cyc/byte 0.33 MB/s
+bitcount 8192 words 1200 7 cyc/word 2.29 Mword/s
+stringsearch 32KB + 32B 250 10 cyc/byte 1.6 MB/s
+qsort 4096 elems 5 0.40 s/run 0.40 s/run
+basicmath 100k ops 20 120 cyc/op 0.133 Mops/s
+FFT 512 points 250 110k cyc/FFT 145 FFT/s
+IFFT 512 points 250 120k cyc/IFFT 133 IFFT/s
+ADPCM enc 8000 samples 80 45 cyc/sample 356 ksps
+ADPCM dec 8000 samples 80 42 cyc/sample 381 ksps
+GSM enc 50 frames 8 260k cyc/frame 61.5 fps
+GSM dec 50 frames 8 220k cyc/frame 72.7 fps
+dijkstra 64×64 matrix 25 0.95M cyc/run 59 ms/run
+patricia 50k lookups 1 600 cyc/lookup 26.7k/s
+Compared with software instrumentation, SEHTAG per-
+forms most access-time metadata checks in hardware and
+requires explicit software support mainly for controlled alloca-
+tion, deallocation, and metadata-aware pointer transfers. The
+cross-platform software-instrumentation results in Fig. 6 are
+not used to establish a same-platform instruction-expansion
+comparison.
+F . Quarantine Saturation and Reuse
+We evaluate the behavior of the fixed-size quarantine queue
+under repeated allocation and deallocation. The default config-
+uration uses an 8-entry quarantine queue and a 4-entry recent-
+free structure.
+The test allocates nine 16-B objects and then releases them
+in a controlled sequence. We first fill the quarantine queue
+with eight freed objects. A subsequent deallocation triggers
+the full-queue policy, which releases the oldest quarantined
+block for later reuse and inserts the newly freed block into
+the queue.
+The experiment records queue occupancy, FIFO ordering,
+allocation/deallocation latency, and stale-pointer detection.

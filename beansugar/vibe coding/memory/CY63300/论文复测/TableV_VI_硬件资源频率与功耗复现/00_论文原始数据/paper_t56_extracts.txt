@@ -1,0 +1,1040 @@
+
+===== NEEDLE 'TABLE V' @ 54977 =====
+974 FFs for BASE.
+Both meet the 100-MHz target; the reported 118/104-MHz
+Fmax values are slack-derived estimates rather than frequency-
+sweep maxima. Vectorless total-power estimates are 0.145
+W and 0.177 W, respectively; module-level increments are
+hierarchical and therefore not strictly additive.
+TABLE V
+HARDWARE RESOURCE CONSUMPTION ONFPGA
+Risc-v Core Whole System
+LUT FF LUT FF
+Before expansion 2,660 974 13,618 4,291
+SEHTAG 5,004 3,075 15,930 6,544
+D. Bare-Metal Firmware Case Study
+TABLE VI
+FPGARESOURCE UTILIZATION,TIMING,AND POWER ESTIMATES
+Module LUT FFF max Slack Power /∆Power
+(MHz) (ns) (W)
+Baseline core 2660 974 118 +1.53 0.145
+TCU 437 315 – – +0.006
+SIEU 354 297 – – +0.005
+HAT manager 647 558 – – +0.010
+MetaCache 422 380 – – +0.005
+MetaIndex 118 143 – – +0.002
+Quarantine 151 168 – – +0.002
+Others 213 240 – – +0.003
+Whole core 5004 3075 104 +0.38 0.177
+TABLE VII
+BARE-METAL FIRMWARE EXECUTION AND CONTROLLED
+FAULT-INJECTION RESULTS
+Scenario IRQ
+P99
+IRQ
+Max
+Trap
+Entry
+Fault
+Resp. Detection
+(cyc) (cyc) (cyc) (cyc)
+Normal BASE 24 29 – – –
+Normal SEHTAG 27 35 – – –
+Ring-buffer OOB 28 38 11 18 BND
+Heap UAF 28 38 12 21 UAF
+Double-free 28 39 14 24 DF
+Integer-to-pointer 28 38 10 16 PROV
+Illegal ptr. arithmetic 27 37 9 14 ILLOP
+Untrusted-to-trusted 28 38 12 20 FLOW
+Stale alias after realloc. 29 41 14 25 GEN
+Notes:All latency values are reported in cycles. BND: BOUNDS; UAF:
+USE AFTER FREE; DF: ERR DOUBLE FREE; PROV: PROVENANCE;
+ILLOP: ILLEGAL OP; GEN: GEN MISMATCH. All seven injected vio-
+lations were detected (1/1). Normal SEHTAG showed no false positives or
+deadline misses during the evaluated run.
+The bare-metal case study exercises periodic interrupts,
+MMIO sensor input, buffered processing, and controlled al-
+location/deallocation.
+The firmware executes in Machine mode and uses a 64-
+entry ring buffer, an 8-point moving average, checksum com-
+putation, controlled allocation/deallocation, and RAM-based
+logging. A machine-mode timer generates an interrupt every
+100,000 cycles, corresponding to a 1-ms period at 100 MHz.
+Normal firmware execution is measured on the FPGA. Each
+scenario executes at least 100,000 timer interrupts. The IRQ-
+entry latency is measured from interrupt assertion to entry into
+the interrupt handler. The reported metrics include the 99th-
+percentile and maximum latency. A deadline miss occurs when
+the current interrupt-processing operation does not complete
+before the next timer event.
+Controlled fault injection is evaluated using RTL s
+
+===== NEEDLE 'TABLE V' @ 55167 =====
+45
+W and 0.177 W, respectively; module-level increments are
+hierarchical and therefore not strictly additive.
+TABLE V
+HARDWARE RESOURCE CONSUMPTION ONFPGA
+Risc-v Core Whole System
+LUT FF LUT FF
+Before expansion 2,660 974 13,618 4,291
+SEHTAG 5,004 3,075 15,930 6,544
+D. Bare-Metal Firmware Case Study
+TABLE VI
+FPGARESOURCE UTILIZATION,TIMING,AND POWER ESTIMATES
+Module LUT FFF max Slack Power /∆Power
+(MHz) (ns) (W)
+Baseline core 2660 974 118 +1.53 0.145
+TCU 437 315 – – +0.006
+SIEU 354 297 – – +0.005
+HAT manager 647 558 – – +0.010
+MetaCache 422 380 – – +0.005
+MetaIndex 118 143 – – +0.002
+Quarantine 151 168 – – +0.002
+Others 213 240 – – +0.003
+Whole core 5004 3075 104 +0.38 0.177
+TABLE VII
+BARE-METAL FIRMWARE EXECUTION AND CONTROLLED
+FAULT-INJECTION RESULTS
+Scenario IRQ
+P99
+IRQ
+Max
+Trap
+Entry
+Fault
+Resp. Detection
+(cyc) (cyc) (cyc) (cyc)
+Normal BASE 24 29 – – –
+Normal SEHTAG 27 35 – – –
+Ring-buffer OOB 28 38 11 18 BND
+Heap UAF 28 38 12 21 UAF
+Double-free 28 39 14 24 DF
+Integer-to-pointer 28 38 10 16 PROV
+Illegal ptr. arithmetic 27 37 9 14 ILLOP
+Untrusted-to-trusted 28 38 12 20 FLOW
+Stale alias after realloc. 29 41 14 25 GEN
+Notes:All latency values are reported in cycles. BND: BOUNDS; UAF:
+USE AFTER FREE; DF: ERR DOUBLE FREE; PROV: PROVENANCE;
+ILLOP: ILLEGAL OP; GEN: GEN MISMATCH. All seven injected vio-
+lations were detected (1/1). Normal SEHTAG showed no false positives or
+deadline misses during the evaluated run.
+The bare-metal case study exercises periodic interrupts,
+MMIO sensor input, buffered processing, and controlled al-
+location/deallocation.
+The firmware executes in Machine mode and uses a 64-
+entry ring buffer, an 8-point moving average, checksum com-
+putation, controlled allocation/deallocation, and RAM-based
+logging. A machine-mode timer generates an interrupt every
+100,000 cycles, corresponding to a 1-ms period at 100 MHz.
+Normal firmware execution is measured on the FPGA. Each
+scenario executes at least 100,000 timer interrupts. The IRQ-
+entry latency is measured from interrupt assertion to entry into
+the interrupt handler. The reported metrics include the 99th-
+percentile and maximum latency. A deadline miss occurs when
+the current interrupt-processing operation does not complete
+before the next timer event.
+Controlled fault injection is evaluated using RTL simulation.
+Each attack scenario contains one injection at a fixed program
+location. The experiments measure fault detection, exception-
+entry latency, and the time required to complete fault
+
+===== NEEDLE 'TABLE V' @ 55550 =====
+ck Power /∆Power
+(MHz) (ns) (W)
+Baseline core 2660 974 118 +1.53 0.145
+TCU 437 315 – – +0.006
+SIEU 354 297 – – +0.005
+HAT manager 647 558 – – +0.010
+MetaCache 422 380 – – +0.005
+MetaIndex 118 143 – – +0.002
+Quarantine 151 168 – – +0.002
+Others 213 240 – – +0.003
+Whole core 5004 3075 104 +0.38 0.177
+TABLE VII
+BARE-METAL FIRMWARE EXECUTION AND CONTROLLED
+FAULT-INJECTION RESULTS
+Scenario IRQ
+P99
+IRQ
+Max
+Trap
+Entry
+Fault
+Resp. Detection
+(cyc) (cyc) (cyc) (cyc)
+Normal BASE 24 29 – – –
+Normal SEHTAG 27 35 – – –
+Ring-buffer OOB 28 38 11 18 BND
+Heap UAF 28 38 12 21 UAF
+Double-free 28 39 14 24 DF
+Integer-to-pointer 28 38 10 16 PROV
+Illegal ptr. arithmetic 27 37 9 14 ILLOP
+Untrusted-to-trusted 28 38 12 20 FLOW
+Stale alias after realloc. 29 41 14 25 GEN
+Notes:All latency values are reported in cycles. BND: BOUNDS; UAF:
+USE AFTER FREE; DF: ERR DOUBLE FREE; PROV: PROVENANCE;
+ILLOP: ILLEGAL OP; GEN: GEN MISMATCH. All seven injected vio-
+lations were detected (1/1). Normal SEHTAG showed no false positives or
+deadline misses during the evaluated run.
+The bare-metal case study exercises periodic interrupts,
+MMIO sensor input, buffered processing, and controlled al-
+location/deallocation.
+The firmware executes in Machine mode and uses a 64-
+entry ring buffer, an 8-point moving average, checksum com-
+putation, controlled allocation/deallocation, and RAM-based
+logging. A machine-mode timer generates an interrupt every
+100,000 cycles, corresponding to a 1-ms period at 100 MHz.
+Normal firmware execution is measured on the FPGA. Each
+scenario executes at least 100,000 timer interrupts. The IRQ-
+entry latency is measured from interrupt assertion to entry into
+the interrupt handler. The reported metrics include the 99th-
+percentile and maximum latency. A deadline miss occurs when
+the current interrupt-processing operation does not complete
+before the next timer event.
+Controlled fault injection is evaluated using RTL simulation.
+Each attack scenario contains one injection at a fixed program
+location. The experiments measure fault detection, exception-
+entry latency, and the time required to complete fault handling
+and resume execution.
+Table VII reports IRQ-entry P99/max latency of 24/29
+cycles for BASE and 27/35 cycles for SEHTAG, with no ob-
+served false positive or deadline miss in the normal SEHTAG
+run. All seven controlled injections were detected; trap entry
+required 9–14 cycles and fault response 14–25 cycles. Normal
+IRQ timing is measured on FPGA, whereas attack-triggered
+
+
+===== NEEDLE 'TABLE VI' @ 55167 =====
+45
+W and 0.177 W, respectively; module-level increments are
+hierarchical and therefore not strictly additive.
+TABLE V
+HARDWARE RESOURCE CONSUMPTION ONFPGA
+Risc-v Core Whole System
+LUT FF LUT FF
+Before expansion 2,660 974 13,618 4,291
+SEHTAG 5,004 3,075 15,930 6,544
+D. Bare-Metal Firmware Case Study
+TABLE VI
+FPGARESOURCE UTILIZATION,TIMING,AND POWER ESTIMATES
+Module LUT FFF max Slack Power /∆Power
+(MHz) (ns) (W)
+Baseline core 2660 974 118 +1.53 0.145
+TCU 437 315 – – +0.006
+SIEU 354 297 – – +0.005
+HAT manager 647 558 – – +0.010
+MetaCache 422 380 – – +0.005
+MetaIndex 118 143 – – +0.002
+Quarantine 151 168 – – +0.002
+Others 213 240 – – +0.003
+Whole core 5004 3075 104 +0.38 0.177
+TABLE VII
+BARE-METAL FIRMWARE EXECUTION AND CONTROLLED
+FAULT-INJECTION RESULTS
+Scenario IRQ
+P99
+IRQ
+Max
+Trap
+Entry
+Fault
+Resp. Detection
+(cyc) (cyc) (cyc) (cyc)
+Normal BASE 24 29 – – –
+Normal SEHTAG 27 35 – – –
+Ring-buffer OOB 28 38 11 18 BND
+Heap UAF 28 38 12 21 UAF
+Double-free 28 39 14 24 DF
+Integer-to-pointer 28 38 10 16 PROV
+Illegal ptr. arithmetic 27 37 9 14 ILLOP
+Untrusted-to-trusted 28 38 12 20 FLOW
+Stale alias after realloc. 29 41 14 25 GEN
+Notes:All latency values are reported in cycles. BND: BOUNDS; UAF:
+USE AFTER FREE; DF: ERR DOUBLE FREE; PROV: PROVENANCE;
+ILLOP: ILLEGAL OP; GEN: GEN MISMATCH. All seven injected vio-
+lations were detected (1/1). Normal SEHTAG showed no false positives or
+deadline misses during the evaluated run.
+The bare-metal case study exercises periodic interrupts,
+MMIO sensor input, buffered processing, and controlled al-
+location/deallocation.
+The firmware executes in Machine mode and uses a 64-
+entry ring buffer, an 8-point moving average, checksum com-
+putation, controlled allocation/deallocation, and RAM-based
+logging. A machine-mode timer generates an interrupt every
+100,000 cycles, corresponding to a 1-ms period at 100 MHz.
+Normal firmware execution is measured on the FPGA. Each
+scenario executes at least 100,000 timer interrupts. The IRQ-
+entry latency is measured from interrupt assertion to entry into
+the interrupt handler. The reported metrics include the 99th-
+percentile and maximum latency. A deadline miss occurs when
+the current interrupt-processing operation does not complete
+before the next timer event.
+Controlled fault injection is evaluated using RTL simulation.
+Each attack scenario contains one injection at a fixed program
+location. The experiments measure fault detection, exception-
+entry latency, and the time required to complete fault
+
+===== NEEDLE 'TABLE VI' @ 55550 =====
+ck Power /∆Power
+(MHz) (ns) (W)
+Baseline core 2660 974 118 +1.53 0.145
+TCU 437 315 – – +0.006
+SIEU 354 297 – – +0.005
+HAT manager 647 558 – – +0.010
+MetaCache 422 380 – – +0.005
+MetaIndex 118 143 – – +0.002
+Quarantine 151 168 – – +0.002
+Others 213 240 – – +0.003
+Whole core 5004 3075 104 +0.38 0.177
+TABLE VII
+BARE-METAL FIRMWARE EXECUTION AND CONTROLLED
+FAULT-INJECTION RESULTS
+Scenario IRQ
+P99
+IRQ
+Max
+Trap
+Entry
+Fault
+Resp. Detection
+(cyc) (cyc) (cyc) (cyc)
+Normal BASE 24 29 – – –
+Normal SEHTAG 27 35 – – –
+Ring-buffer OOB 28 38 11 18 BND
+Heap UAF 28 38 12 21 UAF
+Double-free 28 39 14 24 DF
+Integer-to-pointer 28 38 10 16 PROV
+Illegal ptr. arithmetic 27 37 9 14 ILLOP
+Untrusted-to-trusted 28 38 12 20 FLOW
+Stale alias after realloc. 29 41 14 25 GEN
+Notes:All latency values are reported in cycles. BND: BOUNDS; UAF:
+USE AFTER FREE; DF: ERR DOUBLE FREE; PROV: PROVENANCE;
+ILLOP: ILLEGAL OP; GEN: GEN MISMATCH. All seven injected vio-
+lations were detected (1/1). Normal SEHTAG showed no false positives or
+deadline misses during the evaluated run.
+The bare-metal case study exercises periodic interrupts,
+MMIO sensor input, buffered processing, and controlled al-
+location/deallocation.
+The firmware executes in Machine mode and uses a 64-
+entry ring buffer, an 8-point moving average, checksum com-
+putation, controlled allocation/deallocation, and RAM-based
+logging. A machine-mode timer generates an interrupt every
+100,000 cycles, corresponding to a 1-ms period at 100 MHz.
+Normal firmware execution is measured on the FPGA. Each
+scenario executes at least 100,000 timer interrupts. The IRQ-
+entry latency is measured from interrupt assertion to entry into
+the interrupt handler. The reported metrics include the 99th-
+percentile and maximum latency. A deadline miss occurs when
+the current interrupt-processing operation does not complete
+before the next timer event.
+Controlled fault injection is evaluated using RTL simulation.
+Each attack scenario contains one injection at a fixed program
+location. The experiments measure fault detection, exception-
+entry latency, and the time required to complete fault handling
+and resume execution.
+Table VII reports IRQ-entry P99/max latency of 24/29
+cycles for BASE and 27/35 cycles for SEHTAG, with no ob-
+served false positive or deadline miss in the normal SEHTAG
+run. All seven controlled injections were detected; trap entry
+required 9–14 cycles and fault response 14–25 cycles. Normal
+IRQ timing is measured on FPGA, whereas attack-triggered
+
+
+===== NEEDLE 'TABLE VI' @ 60483 =====
+.bzip2
+462.libquantum
+470.lbm 458.sjeng473.astar
+456.hmmer
+429.mcf
+445.gobmk
+433.milc
+avg
+0
+20
+40
+60
+80
+100
+120Performance Overhead (%)
+Performance Overhead Comparison Across Different Methods
+This Work
+No Parallel Architecture
+ASan--
+PTAuth
+PACMem
+Fig. 6. Relative runtime overhead on SPEC CINT2006
+TABLE VIII
+MIBENCHRESULTS
+Program Input Size Iterations Unit Cost Performance
+CRC32 32KB 250 8 cyc/byte 2.0 MB/s
+AES enc 16KB 140 24 cyc/byte 0.67 MB/s
+AES dec 16KB 140 26 cyc/byte 0.62 MB/s
+Blowfish enc 16KB 120 40 cyc/byte 0.40 MB/s
+Blowfish dec 16KB 120 42 cyc/byte 0.38 MB/s
+SHA-1 32KB 70 48 cyc/byte 0.33 MB/s
+bitcount 8192 words 1200 7 cyc/word 2.29 Mword/s
+stringsearch 32KB + 32B 250 10 cyc/byte 1.6 MB/s
+qsort 4096 elems 5 0.40 s/run 0.40 s/run
+basicmath 100k ops 20 120 cyc/op 0.133 Mops/s
+FFT 512 points 250 110k cyc/FFT 145 FFT/s
+IFFT 512 points 250 120k cyc/IFFT 133 IFFT/s
+ADPCM enc 8000 samples 80 45 cyc/sample 356 ksps
+ADPCM dec 8000 samples 80 42 cyc/sample 381 ksps
+GSM enc 50 frames 8 260k cyc/frame 61.5 fps
+GSM dec 50 frames 8 220k cyc/frame 72.7 fps
+dijkstra 64×64 matrix 25 0.95M cyc/run 59 ms/run
+patricia 50k lookups 1 600 cyc/lookup 26.7k/s
+Compared with software instrumentation, SEHTAG per-
+forms most access-time metadata checks in hardware and
+requires explicit software support mainly for controlled alloca-
+tion, deallocation, and metadata-aware pointer transfers. The
+cross-platform software-instrumentation results in Fig. 6 are
+not used to establish a same-platform instruction-expansion
+comparison.
+F . Quarantine Saturation and Reuse
+We evaluate the behavior of the fixed-size quarantine queue
+under repeated allocation and deallocation. The default config-
+uration uses an 8-entry quarantine queue and a 4-entry recent-
+free structure.
+The test allocates nine 16-B objects and then releases them
+in a controlled sequence. We first fill the quarantine queue
+with eight freed objects. A subsequent deallocation triggers
+the full-queue policy, which releases the oldest quarantined
+block for later reuse and inserts the newly freed block into
+the queue.
+The experiment records queue occupancy, FIFO ordering,
+allocation/deallocation latency, and stale-pointer detection.
+=== PAGE 12 ===
+12
+TABLE IX
+CODE-SIZE AND DYNAMIC RETIRED-INSTRUCTION OVERHEAD
+BenchmarkText (B) Ovh. Instret (M) Ovh.
+BASE SEHTAG (%) BASE SEHTAG (%)
+MiBench-CRC32 6144 6208 1.04 50.384 50.540 0.31
+MiBench-AES enc 11264 11376 0.99 43.216 43.490 0.63
+MiBench-dijkstra 12806 12960 1.20 18.537 1
+
+===== NEEDLE 'C. Hardware' @ 54233 =====
+cases, and near-full HAT allocation reaches
+18.5 cycles. Thus, hit-path checks mostly overlap normal
+execution, whereas metadata misses and allocator search in-
+troduce additional stalls. These microbenchmarks characterize
+the tested conditions rather than general worst-case execution-
+time bounds.
+C. Hardware Resource Consumption
+SEHTAG was implemented as an RV32IM hardware exten-
+sion and integrated into a 55 nm chip prototype. The taped-
+out digital core occupies 1.04 mm 2. This result establishes the
+silicon feasibility of integrating the processor and its hardware-
+managed metadata structures.
+BASE and SEHTAG use identical Zynq-7020 implemen-
+tation settings. Tables V and VI show 5,004 LUTs/3,075
+FFs for SEHTAG versus 2,660 LUTs/974 FFs for BASE.
+Both meet the 100-MHz target; the reported 118/104-MHz
+Fmax values are slack-derived estimates rather than frequency-
+sweep maxima. Vectorless total-power estimates are 0.145
+W and 0.177 W, respectively; module-level increments are
+hierarchical and therefore not strictly additive.
+TABLE V
+HARDWARE RESOURCE CONSUMPTION ONFPGA
+Risc-v Core Whole System
+LUT FF LUT FF
+Before expansion 2,660 974 13,618 4,291
+SEHTAG 5,004 3,075 15,930 6,544
+D. Bare-Metal Firmware Case Study
+TABLE VI
+FPGARESOURCE UTILIZATION,TIMING,AND POWER ESTIMATES
+Module LUT FFF max Slack Power /∆Power
+(MHz) (ns) (W)
+Baseline core 2660 974 118 +1.53 0.145
+TCU 437 315 – – +0.006
+SIEU 354 297 – – +0.005
+HAT manager 647 558 – – +0.010
+MetaCache 422 380 – – +0.005
+MetaIndex 118 143 – – +0.002
+Quarantine 151 168 – – +0.002
+Others 213 240 – – +0.003
+Whole core 5004 3075 104 +0.38 0.177
+TABLE VII
+BARE-METAL FIRMWARE EXECUTION AND CONTROLLED
+FAULT-INJECTION RESULTS
+Scenario IRQ
+P99
+IRQ
+Max
+Trap
+Entry
+Fault
+Resp. Detection
+(cyc) (cyc) (cyc) (cyc)
+Normal BASE 24 29 – – –
+Normal SEHTAG 27 35 – – –
+Ring-buffer OOB 28 38 11 18 BND
+Heap UAF 28 38 12 21 UAF
+Double-free 28 39 14 24 DF
+Integer-to-pointer 28 38 10 16 PROV
+Illegal ptr. arithmetic 27 37 9 14 ILLOP
+Untrusted-to-trusted 28 38 12 20 FLOW
+Stale alias after realloc. 29 41 14 25 GEN
+Notes:All latency values are reported in cycles. BND: BOUNDS; UAF:
+USE AFTER FREE; DF: ERR DOUBLE FREE; PROV: PROVENANCE;
+ILLOP: ILLEGAL OP; GEN: GEN MISMATCH. All seven injected vio-
+lations were detected (1/1). Normal SEHTAG showed no false positives or
+deadline misses during the evaluated run.
+The bare-metal case study exercises periodic interrupts,
+MMIO sensor input, buffered processing, and controlled al-
+location/dealloc
+
+===== NEEDLE 'Zynq' @ 52077 =====
+free structure. Unless
+otherwise specified, the software is compiled with-O2
+-march=rv32im -mabi=ilp32.
+Three evaluation platforms are used for different purposes.
+The 55 nm taped-out prototype establishes silicon implemen-
+tation feasibility and supports the reported on-chip validation.
+The Xilinx Zynq-7020 FPGA platform is used for hardware
+resource evaluation, timing analysis, and executable workload
+measurements. RTL simulation using XSim and Verilator is
+used for cycle-level verification, controlled fault injection, and
+metadata-management stress tests.
+FPGA experiments use Vivado 2022.2 with a 100-MHz
+target clock. Results from FPGA execution, RTL simulation,
+synthesis reports, and silicon measurements are identified
+separately throughout this section.
+B. Instruction-Level Latency
+We measure the execution latency of security-related in-
+structions and checked memory accesses under different meta-
+data conditions. Each test includes 1,000 warm-up iterations
+followed by 100,000 measured operations. The experiment
+is repeated 20 times, with UART output disabled during
+measurement.
+=== PAGE 10 ===
+10
+TABLE IV
+INSTRUCTION-LEVEL LATENCY UNDER DIFFERENT METADATA
+CONDITIONS
+Operation / Scenario BASE SEHTAG Extra Sec. stalls
+(cyc/op) (cyc/op) (cyc/op) (cyc/op)
+halloc / free-pool 7.0 11.2 4.2 3.0
+halloc / quarantine reuse 6.5 9.3 2.8 2.0
+halloc / HAT near-full 7.1 18.5 11.4 10.2
+hfree / normal 5.4 9.8 4.4 3.2
+hfree / double-free N/A 7.5 N/A 2.5
+LDMeta / hit N/A 2.0 N/A 0.1
+LDMeta / miss N/A 5.2 N/A 3.2
+Checked load/store / hit 2.0 2.1 0.1 0.1
+Checked load/store / miss 2.0 5.1 3.1 3.0
+Bounds/UAF detection N/A 9.6 N/A 3.7
+Average per-operation latency is obtained by subtracting the
+empty-loop cycle cost from the measured cycle count and
+normalizing by the number of executed operations. Additional
+security stalls are measured separately. MetaCache behavior
+and fault-related commit suppression are verified using RTL
+simulation.
+Table IV shows that a checked load/store requires 2.1 cycles
+on a MetaCache hit versus 2.0 for BASE, while a miss requires
+5.1 cycles because of HAT retrieval.LDMetarequires 2.0/5.2
+cycles for hit/miss cases, and near-full HAT allocation reaches
+18.5 cycles. Thus, hit-path checks mostly overlap normal
+execution, whereas metadata misses and allocator search in-
+troduce additional stalls. These microbenchmarks characterize
+the tested conditions rather than general worst-case execution-
+time bounds.
+C. Hardware Resource Consumption
+SEHTAG was 
+
+===== NEEDLE 'Zynq' @ 54569 =====
+TAG was implemented as an RV32IM hardware exten-
+sion and integrated into a 55 nm chip prototype. The taped-
+out digital core occupies 1.04 mm 2. This result establishes the
+silicon feasibility of integrating the processor and its hardware-
+managed metadata structures.
+BASE and SEHTAG use identical Zynq-7020 implemen-
+tation settings. Tables V and VI show 5,004 LUTs/3,075
+FFs for SEHTAG versus 2,660 LUTs/974 FFs for BASE.
+Both meet the 100-MHz target; the reported 118/104-MHz
+Fmax values are slack-derived estimates rather than frequency-
+sweep maxima. Vectorless total-power estimates are 0.145
+W and 0.177 W, respectively; module-level increments are
+hierarchical and therefore not strictly additive.
+TABLE V
+HARDWARE RESOURCE CONSUMPTION ONFPGA
+Risc-v Core Whole System
+LUT FF LUT FF
+Before expansion 2,660 974 13,618 4,291
+SEHTAG 5,004 3,075 15,930 6,544
+D. Bare-Metal Firmware Case Study
+TABLE VI
+FPGARESOURCE UTILIZATION,TIMING,AND POWER ESTIMATES
+Module LUT FFF max Slack Power /∆Power
+(MHz) (ns) (W)
+Baseline core 2660 974 118 +1.53 0.145
+TCU 437 315 – – +0.006
+SIEU 354 297 – – +0.005
+HAT manager 647 558 – – +0.010
+MetaCache 422 380 – – +0.005
+MetaIndex 118 143 – – +0.002
+Quarantine 151 168 – – +0.002
+Others 213 240 – – +0.003
+Whole core 5004 3075 104 +0.38 0.177
+TABLE VII
+BARE-METAL FIRMWARE EXECUTION AND CONTROLLED
+FAULT-INJECTION RESULTS
+Scenario IRQ
+P99
+IRQ
+Max
+Trap
+Entry
+Fault
+Resp. Detection
+(cyc) (cyc) (cyc) (cyc)
+Normal BASE 24 29 – – –
+Normal SEHTAG 27 35 – – –
+Ring-buffer OOB 28 38 11 18 BND
+Heap UAF 28 38 12 21 UAF
+Double-free 28 39 14 24 DF
+Integer-to-pointer 28 38 10 16 PROV
+Illegal ptr. arithmetic 27 37 9 14 ILLOP
+Untrusted-to-trusted 28 38 12 20 FLOW
+Stale alias after realloc. 29 41 14 25 GEN
+Notes:All latency values are reported in cycles. BND: BOUNDS; UAF:
+USE AFTER FREE; DF: ERR DOUBLE FREE; PROV: PROVENANCE;
+ILLOP: ILLEGAL OP; GEN: GEN MISMATCH. All seven injected vio-
+lations were detected (1/1). Normal SEHTAG showed no false positives or
+deadline misses during the evaluated run.
+The bare-metal case study exercises periodic interrupts,
+MMIO sensor input, buffered processing, and controlled al-
+location/deallocation.
+The firmware executes in Machine mode and uses a 64-
+entry ring buffer, an 8-point moving average, checksum com-
+putation, controlled allocation/deallocation, and RAM-based
+logging. A machine-mode timer generates an interrupt every
+100,000 cycles, corresponding to a 1-ms period at 100 MHz.
+Normal firmware execution is measured 
+
+===== NEEDLE '0.145' @ 54864 =====
+ical Zynq-7020 implemen-
+tation settings. Tables V and VI show 5,004 LUTs/3,075
+FFs for SEHTAG versus 2,660 LUTs/974 FFs for BASE.
+Both meet the 100-MHz target; the reported 118/104-MHz
+Fmax values are slack-derived estimates rather than frequency-
+sweep maxima. Vectorless total-power estimates are 0.145
+W and 0.177 W, respectively; module-level increments are
+hierarchical and therefore not strictly additive.
+TABLE V
+HARDWARE RESOURCE CONSUMPTION ONFPGA
+Risc-v Core Whole System
+LUT FF LUT FF
+Before expansion 2,660 974 13,618 4,291
+SEHTAG 5,004 3,075 15,930 6,544
+D. Bare-Metal Firmware Case Study
+TABLE VI
+FPGARESOURCE UTILIZATION,TIMING,AND POWER ESTIMATES
+Module LUT FFF max Slack Power /∆Power
+(MHz) (ns) (W)
+Baseline core 2660 974 118 +1.53 0.145
+TCU 437 315 – – +0.006
+SIEU 354 297 – – +0.005
+HAT manager 647 558 – – +0.010
+MetaCache 422 380 – – +0.005
+MetaIndex 118 143 – – +0.002
+Quarantine 151 168 – – +0.002
+Others 213 240 – – +0.003
+Whole core 5004 3075 104 +0.38 0.177
+TABLE VII
+BARE-METAL FIRMWARE EXECUTION AND CONTROLLED
+FAULT-INJECTION RESULTS
+Scenario IRQ
+P99
+IRQ
+Max
+Trap
+Entry
+Fault
+Resp. Detection
+(cyc) (cyc) (cyc) (cyc)
+Normal BASE 24 29 – – –
+Normal SEHTAG 27 35 – – –
+Ring-buffer OOB 28 38 11 18 BND
+Heap UAF 28 38 12 21 UAF
+Double-free 28 39 14 24 DF
+Integer-to-pointer 28 38 10 16 PROV
+Illegal ptr. arithmetic 27 37 9 14 ILLOP
+Untrusted-to-trusted 28 38 12 20 FLOW
+Stale alias after realloc. 29 41 14 25 GEN
+Notes:All latency values are reported in cycles. BND: BOUNDS; UAF:
+USE AFTER FREE; DF: ERR DOUBLE FREE; PROV: PROVENANCE;
+ILLOP: ILLEGAL OP; GEN: GEN MISMATCH. All seven injected vio-
+lations were detected (1/1). Normal SEHTAG showed no false positives or
+deadline misses during the evaluated run.
+The bare-metal case study exercises periodic interrupts,
+MMIO sensor input, buffered processing, and controlled al-
+location/deallocation.
+The firmware executes in Machine mode and uses a 64-
+entry ring buffer, an 8-point moving average, checksum com-
+putation, controlled allocation/deallocation, and RAM-based
+logging. A machine-mode timer generates an interrupt every
+100,000 cycles, corresponding to a 1-ms period at 100 MHz.
+Normal firmware execution is measured on the FPGA. Each
+scenario executes at least 100,000 timer interrupts. The IRQ-
+entry latency is measured from interrupt assertion to entry into
+the interrupt handler. The reported metrics include the 99th-
+percentile and maximum latency. A deadline miss occurs when
+the current interrupt-proces
+
+===== NEEDLE '0.145' @ 55315 =====
+ONFPGA
+Risc-v Core Whole System
+LUT FF LUT FF
+Before expansion 2,660 974 13,618 4,291
+SEHTAG 5,004 3,075 15,930 6,544
+D. Bare-Metal Firmware Case Study
+TABLE VI
+FPGARESOURCE UTILIZATION,TIMING,AND POWER ESTIMATES
+Module LUT FFF max Slack Power /∆Power
+(MHz) (ns) (W)
+Baseline core 2660 974 118 +1.53 0.145
+TCU 437 315 – – +0.006
+SIEU 354 297 – – +0.005
+HAT manager 647 558 – – +0.010
+MetaCache 422 380 – – +0.005
+MetaIndex 118 143 – – +0.002
+Quarantine 151 168 – – +0.002
+Others 213 240 – – +0.003
+Whole core 5004 3075 104 +0.38 0.177
+TABLE VII
+BARE-METAL FIRMWARE EXECUTION AND CONTROLLED
+FAULT-INJECTION RESULTS
+Scenario IRQ
+P99
+IRQ
+Max
+Trap
+Entry
+Fault
+Resp. Detection
+(cyc) (cyc) (cyc) (cyc)
+Normal BASE 24 29 – – –
+Normal SEHTAG 27 35 – – –
+Ring-buffer OOB 28 38 11 18 BND
+Heap UAF 28 38 12 21 UAF
+Double-free 28 39 14 24 DF
+Integer-to-pointer 28 38 10 16 PROV
+Illegal ptr. arithmetic 27 37 9 14 ILLOP
+Untrusted-to-trusted 28 38 12 20 FLOW
+Stale alias after realloc. 29 41 14 25 GEN
+Notes:All latency values are reported in cycles. BND: BOUNDS; UAF:
+USE AFTER FREE; DF: ERR DOUBLE FREE; PROV: PROVENANCE;
+ILLOP: ILLEGAL OP; GEN: GEN MISMATCH. All seven injected vio-
+lations were detected (1/1). Normal SEHTAG showed no false positives or
+deadline misses during the evaluated run.
+The bare-metal case study exercises periodic interrupts,
+MMIO sensor input, buffered processing, and controlled al-
+location/deallocation.
+The firmware executes in Machine mode and uses a 64-
+entry ring buffer, an 8-point moving average, checksum com-
+putation, controlled allocation/deallocation, and RAM-based
+logging. A machine-mode timer generates an interrupt every
+100,000 cycles, corresponding to a 1-ms period at 100 MHz.
+Normal firmware execution is measured on the FPGA. Each
+scenario executes at least 100,000 timer interrupts. The IRQ-
+entry latency is measured from interrupt assertion to entry into
+the interrupt handler. The reported metrics include the 99th-
+percentile and maximum latency. A deadline miss occurs when
+the current interrupt-processing operation does not complete
+before the next timer event.
+Controlled fault injection is evaluated using RTL simulation.
+Each attack scenario contains one injection at a fixed program
+location. The experiments measure fault detection, exception-
+entry latency, and the time required to complete fault handling
+and resume execution.
+Table VII reports IRQ-entry P99/max latency of 24/29
+cycles for BASE and 27/35 cycles for SEHTAG, with no ob-
+served
+
+===== NEEDLE '647' @ 55380 =====
+660 974 13,618 4,291
+SEHTAG 5,004 3,075 15,930 6,544
+D. Bare-Metal Firmware Case Study
+TABLE VI
+FPGARESOURCE UTILIZATION,TIMING,AND POWER ESTIMATES
+Module LUT FFF max Slack Power /∆Power
+(MHz) (ns) (W)
+Baseline core 2660 974 118 +1.53 0.145
+TCU 437 315 – – +0.006
+SIEU 354 297 – – +0.005
+HAT manager 647 558 – – +0.010
+MetaCache 422 380 – – +0.005
+MetaIndex 118 143 – – +0.002
+Quarantine 151 168 – – +0.002
+Others 213 240 – – +0.003
+Whole core 5004 3075 104 +0.38 0.177
+TABLE VII
+BARE-METAL FIRMWARE EXECUTION AND CONTROLLED
+FAULT-INJECTION RESULTS
+Scenario IRQ
+P99
+IRQ
+Max
+Trap
+Entry
+Fault
+Resp. Detection
+(cyc) (cyc) (cyc) (cyc)
+Normal BASE 24 29 – – –
+Normal SEHTAG 27 35 – – –
+Ring-buffer OOB 28 38 11 18 BND
+Heap UAF 28 38 12 21 UAF
+Double-free 28 39 14 24 DF
+Integer-to-pointer 28 38 10 16 PROV
+Illegal ptr. arithmetic 27 37 9 14 ILLOP
+Untrusted-to-trusted 28 38 12 20 FLOW
+Stale alias after realloc. 29 41 14 25 GEN
+Notes:All latency values are reported in cycles. BND: BOUNDS; UAF:
+USE AFTER FREE; DF: ERR DOUBLE FREE; PROV: PROVENANCE;
+ILLOP: ILLEGAL OP; GEN: GEN MISMATCH. All seven injected vio-
+lations were detected (1/1). Normal SEHTAG showed no false positives or
+deadline misses during the evaluated run.
+The bare-metal case study exercises periodic interrupts,
+MMIO sensor input, buffered processing, and controlled al-
+location/deallocation.
+The firmware executes in Machine mode and uses a 64-
+entry ring buffer, an 8-point moving average, checksum com-
+putation, controlled allocation/deallocation, and RAM-based
+logging. A machine-mode timer generates an interrupt every
+100,000 cycles, corresponding to a 1-ms period at 100 MHz.
+Normal firmware execution is measured on the FPGA. Each
+scenario executes at least 100,000 timer interrupts. The IRQ-
+entry latency is measured from interrupt assertion to entry into
+the interrupt handler. The reported metrics include the 99th-
+percentile and maximum latency. A deadline miss occurs when
+the current interrupt-processing operation does not complete
+before the next timer event.
+Controlled fault injection is evaluated using RTL simulation.
+Each attack scenario contains one injection at a fixed program
+location. The experiments measure fault detection, exception-
+entry latency, and the time required to complete fault handling
+and resume execution.
+Table VII reports IRQ-entry P99/max latency of 24/29
+cycles for BASE and 27/35 cycles for SEHTAG, with no ob-
+served false positive or deadline miss in the normal SEHTAG
+run. All se
+
+===== NEEDLE '647' @ 81218 =====
+n, et al., “Anatomy of threats
+to the Internet of Things,”IEEE Commun. Surveys Tuts., vol. 21, no. 2,
+pp. 1636–1675, 2019.
+[2] Y . Wang, Q. Zhang, and S. Duan, et al., “End-edge-cloud collaborative
+computing for deep learning: A comprehensive survey,”IEEE Commun.
+Surveys Tuts., vol. 26, no. 4, pp. 2647–2683, 2024.
+[3] S. Duan, Y . Wang, and Q. Zhang, et al., “Distributed artificial intel-
+ligence empowered by end-edge-cloud computing: A survey,”IEEE
+Commun. Surveys Tuts., vol. 25, no. 1, pp. 591–624, 2023.
+[4] G. Rathee, P. Singh, and R. Karri, et al., “Decision-making model for
+securing IoT devices in smart industries,”IEEE Trans. Ind. Inform., vol.
+17, no. 6, pp. 4270–4278, 2021.
+[5] T. Lu, “A survey on RISC-V security: Hardware and architecture,”
+arXiv:2107.04175, 2021.
+[6] O. Aouedi, T. H. Vu, and A. Sacco, et al., “A survey on intelligent
+Internet of Things: Applications, security, privacy, and future directions,”
+IEEE Commun. Surveys Tuts., vol. 27, no. 2, pp. 1238–1292, 2025.
+[7] S. Silvestro, H. Liu, and T. Liu, et al., “Guarder: A tunable secure
+allocator,” inProc. 27th USENIX Security Symp. (USENIX Security 18),
+2018, pp. 1–18.
+[8] J. Seo, S. Lee, et al., “ZOMETAG: Zone-based memory tagging for fast,
+deterministic detection of spatial memory violations on ARM,”IEEE
+Trans. Inf. F orensics Security, vol. 18, pp. 4915–4928, 2023.
+[9] F. Gorter, T. Kroes, and H. Bos, et al., “Sticky tags: Efficient and
+deterministic spatial memory error mitigation using persistent memory
+tags,” in2024 IEEE Symp. Security Privacy (SP), 2024, pp. 4239–4257.
+[10] B. Gui, Z. Wang, et al., “Automated use-after-free detection and exploit
+mitigation: How far have we gone?,”IEEE Trans. Software Eng., vol.
+48, no. 11, pp. 4569–4589, 2022.
+[11] J. Zhou, J. Criswell, and M. Hicks, “Fat pointers for temporal memory
+safety of C,”Proc. ACM Program. Lang., vol. 7, OOPSLA1, Article 86,
+pp. 1–32, 2023.
+[12] W. Hu, A. Ardeshiricham, and R. Kastner, “Hardware information flow
+tracking,”ACM Comput. Surveys (CSUR), vol. 54, no. 4, pp. 1–39, 2021.
+[13] Z. Wang, D. Liu, and Y . Sun, et al., “A survey on IoT-enabled home
+automation systems: Attacks and defenses,”IEEE Commun. Surveys
+Tuts., vol. 24, no. 4, pp. 2292–2328, 2022.
+[14] Y . Li, W. Tan, and Z. Lv, et al., “Pacmem: Enforcing spatial and temporal
+memory safety via ARM pointer authentication,” inProc. 2022 ACM
+SIGSAC Conf. Comput. Commun. Security, 2022, pp. 1901–1915.
+[15] K. Serebryany, D. Bruening, and A. Potapenko, et al., “Addre
+
+===== NEEDLE '5004' @ 55524 =====
+TES
+Module LUT FFF max Slack Power /∆Power
+(MHz) (ns) (W)
+Baseline core 2660 974 118 +1.53 0.145
+TCU 437 315 – – +0.006
+SIEU 354 297 – – +0.005
+HAT manager 647 558 – – +0.010
+MetaCache 422 380 – – +0.005
+MetaIndex 118 143 – – +0.002
+Quarantine 151 168 – – +0.002
+Others 213 240 – – +0.003
+Whole core 5004 3075 104 +0.38 0.177
+TABLE VII
+BARE-METAL FIRMWARE EXECUTION AND CONTROLLED
+FAULT-INJECTION RESULTS
+Scenario IRQ
+P99
+IRQ
+Max
+Trap
+Entry
+Fault
+Resp. Detection
+(cyc) (cyc) (cyc) (cyc)
+Normal BASE 24 29 – – –
+Normal SEHTAG 27 35 – – –
+Ring-buffer OOB 28 38 11 18 BND
+Heap UAF 28 38 12 21 UAF
+Double-free 28 39 14 24 DF
+Integer-to-pointer 28 38 10 16 PROV
+Illegal ptr. arithmetic 27 37 9 14 ILLOP
+Untrusted-to-trusted 28 38 12 20 FLOW
+Stale alias after realloc. 29 41 14 25 GEN
+Notes:All latency values are reported in cycles. BND: BOUNDS; UAF:
+USE AFTER FREE; DF: ERR DOUBLE FREE; PROV: PROVENANCE;
+ILLOP: ILLEGAL OP; GEN: GEN MISMATCH. All seven injected vio-
+lations were detected (1/1). Normal SEHTAG showed no false positives or
+deadline misses during the evaluated run.
+The bare-metal case study exercises periodic interrupts,
+MMIO sensor input, buffered processing, and controlled al-
+location/deallocation.
+The firmware executes in Machine mode and uses a 64-
+entry ring buffer, an 8-point moving average, checksum com-
+putation, controlled allocation/deallocation, and RAM-based
+logging. A machine-mode timer generates an interrupt every
+100,000 cycles, corresponding to a 1-ms period at 100 MHz.
+Normal firmware execution is measured on the FPGA. Each
+scenario executes at least 100,000 timer interrupts. The IRQ-
+entry latency is measured from interrupt assertion to entry into
+the interrupt handler. The reported metrics include the 99th-
+percentile and maximum latency. A deadline miss occurs when
+the current interrupt-processing operation does not complete
+before the next timer event.
+Controlled fault injection is evaluated using RTL simulation.
+Each attack scenario contains one injection at a fixed program
+location. The experiments measure fault detection, exception-
+entry latency, and the time required to complete fault handling
+and resume execution.
+Table VII reports IRQ-entry P99/max latency of 24/29
+cycles for BASE and 27/35 cycles for SEHTAG, with no ob-
+served false positive or deadline miss in the normal SEHTAG
+run. All seven controlled injections were detected; trap entry
+required 9–14 cycles and fault response 14–25 cycles. Normal
+IRQ timing is measured on FPGA,
+
+===== NEEDLE '5004' @ 68885 =====
+ither error occurred. Stale accesses
+before address reuse are classified as UAF, whereas accesses through stale aliases after reallocation are classified as GEN MISMATCH.
+TABLE XI
+HARDWARE COST UNDER DIFFERENTHATCAPACITIES
+HAT Entries LUT FF Power Est. (W)
+64 4514 2623 0.164
+128 4683 2780 0.169
+256 5004 3075 0.177
+512 5631 3657 0.194
+Notes:All configurations use a 4-bit tag, an 8-entry MetaCache, and an
+8-entry quarantine queue. LUT and FF counts denote whole-core FPGA
+resource utilization. Power values are post-implementation estimates.
+TABLE XII
+HATLOOKUP AND ALLOCATION LATENCY UNDER DIFFERENT CAPACITIES
+AND OCCUPANCY LEVELS
+HAT Lookup halloc latency (cycles)
+entries (cycles) 50% 75% 90% 99%
+64 3.8 10.0 10.8 12.4 15.6
+128 4.0 10.1 11.0 13.0 17.8
+256 4.2 10.3 11.4 14.0 20.6
+512 4.5 10.7 12.2 15.8 24.9
+Notes:Lookup latency is measured using the same 64-object working set
+and address sequence for all HAT capacities. The 50%–99% columns report
+averagehalloclatency at the corresponding live-entry occupancy levels.
+The 99% results do not represent a fully exhausted HAT.
+metadata. Before reuse, the non-ALLOCATEDstate blocks
+stale dereferences; after reuse, the pointer’s retained generation
+snapshot must match the current HAT generation, so an old
+alias raisesGEN_MISMATCH. The recent-free structure accel-
+erates repeat-free detection, whereas HAT state and generation
+provide the persistent lifecycle check. Quarantine delays reuse
+but is not an unbounded revocation mechanism, and finite
+generation width remains a limitation (Section VII).
+Pointer Validity.The tested non-base free (CWE-761) is re-
+jected becausehfreerequires the incoming address to match
+the HAT object base; the evaluated NULL-dereference cases
+(CWE-476 and CWE-690) fail pointer validation. The P bit
+identifies recognized pointer semantics but does not by itself
+establish a live allocation instance, so dereference also requires
+valid HAT bounds/state and versioned-PID consistency. These
+tests do not establish complete C/C++ provenance or function-
+pointer integrity and do not cover pointer transfers outside the
+supported metadata-aware save/restore path.
+Table XV contrasts the evaluated CPU-side objectives
+with CFI/PAC, regional isolation, and CHERI-family mech-
+anisms [29], [35], [59]–[61]. Here the “Pointer Integrity” col-
+umn denotes general data-pointer validity rather than control-
+TABLE XIII
+HARDWARE COST UNDER DIFFERENTMETACACHE CAPACITIES
+MC Entries LUT FF Power Est. (W)
+4 4825 2873 0.171
+
+
+===== NEEDLE '5004' @ 71087 =====
+s
+with CFI/PAC, regional isolation, and CHERI-family mech-
+anisms [29], [35], [59]–[61]. Here the “Pointer Integrity” col-
+umn denotes general data-pointer validity rather than control-
+TABLE XIII
+HARDWARE COST UNDER DIFFERENTMETACACHE CAPACITIES
+MC Entries LUT FF Power Est. (W)
+4 4825 2873 0.171
+8 5004 3075 0.177
+16 5366 3458 0.188
+Notes:All configurations use a 256-entry HAT, a 4-bit tag, and an 8-
+entry quarantine queue. The reported FPGA resource utilization and power
+estimates correspond to the final tag-aware-LRU implementation.
+TABLE XIV
+METACACHE HIT RATES AND ACCESS LATENCY UNDER DIFFERENT
+WORKING-SET SIZES
+MC Hit rate (%) Cycles/
+entries WS4 WS8 WS16 WS32 access
+4 100/100 0/72 0/65 0/60 5.1/3.15
+8 100/100 100/100 0/84 0/78 5.1/2.58
+16 100/100 100/100 100/100 0/89 2.1/2.10
+Notes:Each value is reported as Scenario A / Scenario B. Scenario A uses
+ordinary LRU replacement with a strict round-robin trace. Scenario B uses tag-
+aware LRU with a high-SL hotspot trace. WS denotes the number of objects
+in the working set. Hit rate denotes the fraction of MetaCache accesses served
+without a miss. The last column reports average cycles per access for WS=16.
+Because the scenarios differ in both access trace and replacement policy, the
+results do not isolate the effect of replacement policy alone.
+flow-only authentication. CFI/PAC protects control-flow tar-
+gets, regional isolation does not distinguish individual al-
+locations, and capability-based temporal safety requires a
+revocation mechanism such as Cornucopia. The table therefore
+distinguishes enforcement objectives rather than ranking the
+mechanisms. Independent DMA authorization remains outside
+the current SEHTAG path.
+The evaluation does not establish subobject-level spatial
+protection, complete language-level pointer provenance, or au-
+thorization of DMA transactions that bypass the CPU pipeline.
+These limitations are discussed in Section VII.
+VII. DISCUSSION
+A. Tag Expressiveness and Metadata Integrity
+The 4-bit tag represents security semantics rather than in-
+dividual object identities. Its 16 encodings distinguish pointer
+attributes, trust state, and four security levels. Multiple periph-
+eral interfaces, DMA channels, and interrupt handlers may
+share the same tag category, while their managed objects
+remain distinguishable through separate HAT entries.
+This encoding is sufficient for the selected P/T/SL policy but
+does not support an arbitrary number of independent security
+=== PAGE 14 ===
+14
+TAB
