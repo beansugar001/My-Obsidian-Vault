@@ -1,0 +1,2074 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Tue Dec 15 22:44:44 2026
+| Host         : LAPTOP-IQ9Q39V6 running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 20 -input_pins -file setup.rpt
+| Design       : tinyriscv
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -3.819ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[4][15]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.371ns  (logic 3.865ns (28.905%)  route 9.506ns (71.095%))
+  Logic Levels:           18  (CARRY4=6 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.173ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.519ns = ( 11.519 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.033 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.033    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_0
+    SLICE_X29Y61                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CI
+    SLICE_X29Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.147 r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.147    u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1_n_0
+    SLICE_X29Y62                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/CI
+    SLICE_X29Y62         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    14.403 r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/O[2]
+                         net (fo=8, routed)           0.675    15.077    u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1_n_5
+    SLICE_X28Y64         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[4][15]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.519    11.519    u_bnbcache/clk
+    SLICE_X28Y64         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[4][15]/C
+                         clock pessimism              0.014    11.533    
+                         clock uncertainty           -0.035    11.498    
+    SLICE_X28Y64         FDRE (Setup_fdre_C_D)       -0.239    11.259    u_bnbcache/bnb_lookup_gen_reg[4][15]
+  -------------------------------------------------------------------
+                         required time                         11.259    
+                         arrival time                         -15.077    
+  -------------------------------------------------------------------
+                         slack                                 -3.819    
+
+Slack (VIOLATED) :        -3.798ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[1][13]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.357ns  (logic 3.844ns (28.779%)  route 9.513ns (71.221%))
+  Logic Levels:           18  (CARRY4=6 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.172ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.520ns = ( 11.520 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.033 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.033    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_0
+    SLICE_X29Y61                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CI
+    SLICE_X29Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.147 r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.147    u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1_n_0
+    SLICE_X29Y62                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/CI
+    SLICE_X29Y62         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.235    14.382 r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/O[0]
+                         net (fo=8, routed)           0.682    15.063    u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1_n_7
+    SLICE_X28Y62         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[1][13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.520    11.520    u_bnbcache/clk
+    SLICE_X28Y62         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[1][13]/C
+                         clock pessimism              0.014    11.534    
+                         clock uncertainty           -0.035    11.499    
+    SLICE_X28Y62         FDRE (Setup_fdre_C_D)       -0.233    11.266    u_bnbcache/bnb_lookup_gen_reg[1][13]
+  -------------------------------------------------------------------
+                         required time                         11.266    
+                         arrival time                         -15.063    
+  -------------------------------------------------------------------
+                         slack                                 -3.798    
+
+Slack (VIOLATED) :        -3.786ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[2][15]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.380ns  (logic 3.865ns (28.887%)  route 9.515ns (71.113%))
+  Logic Levels:           18  (CARRY4=6 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.177ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.515ns = ( 11.515 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.033 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.033    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_0
+    SLICE_X29Y61                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CI
+    SLICE_X29Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.147 r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.147    u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1_n_0
+    SLICE_X29Y62                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/CI
+    SLICE_X29Y62         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    14.403 r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/O[2]
+                         net (fo=8, routed)           0.683    15.086    u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1_n_5
+    SLICE_X26Y64         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[2][15]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.515    11.515    u_bnbcache/clk
+    SLICE_X26Y64         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[2][15]/C
+                         clock pessimism              0.014    11.529    
+                         clock uncertainty           -0.035    11.494    
+    SLICE_X26Y64         FDRE (Setup_fdre_C_D)       -0.194    11.300    u_bnbcache/bnb_lookup_gen_reg[2][15]
+  -------------------------------------------------------------------
+                         required time                         11.300    
+                         arrival time                         -15.086    
+  -------------------------------------------------------------------
+                         slack                                 -3.786    
+
+Slack (VIOLATED) :        -3.782ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[5][14]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.352ns  (logic 3.957ns (29.636%)  route 9.395ns (70.364%))
+  Logic Levels:           18  (CARRY4=6 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.173ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.519ns = ( 11.519 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.033 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.033    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_0
+    SLICE_X29Y61                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CI
+    SLICE_X29Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.147 r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.147    u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1_n_0
+    SLICE_X29Y62                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/CI
+    SLICE_X29Y62         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348    14.495 r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/O[1]
+                         net (fo=8, routed)           0.563    15.058    u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1_n_6
+    SLICE_X31Y64         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[5][14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.519    11.519    u_bnbcache/clk
+    SLICE_X31Y64         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[5][14]/C
+                         clock pessimism              0.014    11.533    
+                         clock uncertainty           -0.035    11.498    
+    SLICE_X31Y64         FDRE (Setup_fdre_C_D)       -0.222    11.276    u_bnbcache/bnb_lookup_gen_reg[5][14]
+  -------------------------------------------------------------------
+                         required time                         11.276    
+                         arrival time                         -15.058    
+  -------------------------------------------------------------------
+                         slack                                 -3.782    
+
+Slack (VIOLATED) :        -3.778ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[7][14]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.346ns  (logic 3.957ns (29.650%)  route 9.389ns (70.350%))
+  Logic Levels:           18  (CARRY4=6 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.173ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.519ns = ( 11.519 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.033 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.033    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_0
+    SLICE_X29Y61                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CI
+    SLICE_X29Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.147 r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.147    u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1_n_0
+    SLICE_X29Y62                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/CI
+    SLICE_X29Y62         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348    14.495 r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/O[1]
+                         net (fo=8, routed)           0.557    15.052    u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1_n_6
+    SLICE_X30Y63         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[7][14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.519    11.519    u_bnbcache/clk
+    SLICE_X30Y63         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[7][14]/C
+                         clock pessimism              0.014    11.533    
+                         clock uncertainty           -0.035    11.498    
+    SLICE_X30Y63         FDRE (Setup_fdre_C_D)       -0.224    11.274    u_bnbcache/bnb_lookup_gen_reg[7][14]
+  -------------------------------------------------------------------
+                         required time                         11.274    
+                         arrival time                         -15.052    
+  -------------------------------------------------------------------
+                         slack                                 -3.778    
+
+Slack (VIOLATED) :        -3.770ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            wb_reason_reg[2]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.712ns  (logic 3.518ns (25.656%)  route 10.194ns (74.344%))
+  Logic Levels:           18  (CARRY4=3 LUT3=2 LUT4=4 LUT5=2 LUT6=7)
+  Clock Path Skew:        -0.053ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.538ns = ( 11.538 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.115ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 r  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          0.854     3.078    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X55Y64                                                      r  u_id_ex/inst_ff/ext_tags[31][3]_i_30/I2
+    SLICE_X55Y64         LUT6 (Prop_lut6_I2_O)        0.124     3.202 f  u_id_ex/inst_ff/ext_tags[31][3]_i_30/O
+                         net (fo=35, routed)          0.767     3.969    u_id_ex/inst_ff/ext_tags[31][3]_i_30_n_0
+    SLICE_X56Y64                                                      f  u_id_ex/inst_ff/rib_ex_addr_o[31]_INST_0_i_19/I0
+    SLICE_X56Y64         LUT5 (Prop_lut5_I0_O)        0.124     4.093 r  u_id_ex/inst_ff/rib_ex_addr_o[31]_INST_0_i_19/O
+                         net (fo=7, routed)           0.317     4.410    u_id_ex/inst_ff/qout_reg[5]_4
+    SLICE_X56Y64                                                      r  u_id_ex/inst_ff/rib_ex_addr_o[31]_INST_0_i_15/I0
+    SLICE_X56Y64         LUT6 (Prop_lut6_I0_O)        0.124     4.534 r  u_id_ex/inst_ff/rib_ex_addr_o[31]_INST_0_i_15/O
+                         net (fo=6, routed)           0.441     4.974    u_id_ex/inst_ff/rib_ex_addr_o[31]_INST_0_i_15_n_0
+    SLICE_X58Y64                                                      r  u_id_ex/inst_ff/rib_ex_addr_o[31]_INST_0_i_8/I1
+    SLICE_X58Y64         LUT6 (Prop_lut6_I1_O)        0.124     5.098 r  u_id_ex/inst_ff/rib_ex_addr_o[31]_INST_0_i_8/O
+                         net (fo=62, routed)          0.505     5.604    u_id_ex/inst_ff/rib_ex_addr_o[31]_INST_0_i_8_n_0
+    SLICE_X57Y65                                                      r  u_id_ex/inst_ff/rib_ex_addr_o[31]_INST_0_i_3/I3
+    SLICE_X57Y65         LUT4 (Prop_lut4_I3_O)        0.124     5.728 r  u_id_ex/inst_ff/rib_ex_addr_o[31]_INST_0_i_3/O
+                         net (fo=103, routed)         0.704     6.432    u_id_ex/inst_ff/ex_mem_we_o
+    SLICE_X57Y65                                                      r  u_id_ex/inst_ff/rib_ex_addr_o[4]_INST_0_i_1/I1
+    SLICE_X57Y65         LUT4 (Prop_lut4_I1_O)        0.124     6.556 r  u_id_ex/inst_ff/rib_ex_addr_o[4]_INST_0_i_1/O
+                         net (fo=6, routed)           0.433     6.988    u_id_ex/inst_ff/qout_reg[13]_rep__2_15
+    SLICE_X61Y65                                                      r  u_id_ex/inst_ff/qoff[4]_i_1/I1
+    SLICE_X61Y65         LUT3 (Prop_lut3_I1_O)        0.124     7.112 r  u_id_ex/inst_ff/qoff[4]_i_1/O
+                         net (fo=19, routed)          0.951     8.064    u_mc_t4/FSM_onehot_state_reg[1]_i_9_0[4]
+    SLICE_X66Y67                                                      r  u_mc_t4/wb_base[29]_i_39/I1
+    SLICE_X66Y67         LUT4 (Prop_lut4_I1_O)        0.124     8.188 r  u_mc_t4/wb_base[29]_i_39/O
+                         net (fo=1, routed)           0.000     8.188    u_mc_t4/wb_base[29]_i_39_n_0
+    SLICE_X66Y67                                                      r  u_mc_t4/wb_base_reg[29]_i_12/S[2]
+    SLICE_X66Y67         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     8.568 r  u_mc_t4/wb_base_reg[29]_i_12/CO[3]
+                         net (fo=34, routed)          1.488    10.055    u_mc_t4/match_n_20
+    SLICE_X84Y70                                                      r  u_mc_t4/age[1][0]_i_6/I2
+    SLICE_X84Y70         LUT3 (Prop_lut3_I2_O)        0.124    10.179 r  u_mc_t4/age[1][0]_i_6/O
+                         net (fo=2, routed)           0.570    10.749    u_mc_t4/match_n[2]
+    SLICE_X84Y67                                                      r  u_mc_t4/FSM_onehot_state[1]_i_3/I5
+    SLICE_X84Y67         LUT6 (Prop_lut6_I5_O)        0.124    10.873 r  u_mc_t4/FSM_onehot_state[1]_i_3/O
+                         net (fo=1, routed)           0.439    11.313    u_mc_t4/FSM_onehot_state[1]_i_3_n_0
+    SLICE_X85Y64                                                      r  u_mc_t4/FSM_onehot_state[1]_i_2/I0
+    SLICE_X85Y64         LUT5 (Prop_lut5_I0_O)        0.124    11.437 r  u_mc_t4/FSM_onehot_state[1]_i_2/O
+                         net (fo=53, routed)          1.144    12.580    u_mc_t4/mc_hit
+    SLICE_X82Y64                                                      r  u_mc_t4/wb_gen[8]_i_1/I4
+    SLICE_X82Y64         LUT6 (Prop_lut6_I4_O)        0.124    12.704 r  u_mc_t4/wb_gen[8]_i_1/O
+                         net (fo=2, routed)           0.435    13.140    u_mc_t4/gen_reg[6][15]_0[8]
+    SLICE_X82Y63                                                      r  u_mc_t4/wb_reason[3]_i_63/I3
+    SLICE_X82Y63         LUT4 (Prop_lut4_I3_O)        0.124    13.264 r  u_mc_t4/wb_reason[3]_i_63/O
+                         net (fo=1, routed)           0.507    13.771    u_mc_t4/wb_reason[3]_i_63_n_0
+    SLICE_X81Y63                                                      r  u_mc_t4/wb_reason[3]_i_29/I4
+    SLICE_X81Y63         LUT6 (Prop_lut6_I4_O)        0.124    13.895 r  u_mc_t4/wb_reason[3]_i_29/O
+                         net (fo=1, routed)           0.000    13.895    u_mc_t4/wb_reason[3]_i_29_n_0
+    SLICE_X81Y63                                                      r  u_mc_t4/wb_reason_reg[3]_i_9/S[2]
+    SLICE_X81Y63         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.398    14.293 r  u_mc_t4/wb_reason_reg[3]_i_9/CO[3]
+                         net (fo=1, routed)           0.000    14.293    u_mc_t4/wb_reason_reg[3]_i_9_n_0
+    SLICE_X81Y64                                                      r  u_mc_t4/wb_reason_reg[3]_i_4/CI
+    SLICE_X81Y64         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.157    14.450 r  u_mc_t4/wb_reason_reg[3]_i_4/CO[1]
+                         net (fo=2, routed)           0.640    15.089    u_mc_t4/mismatch
+    SLICE_X81Y65                                                      r  u_mc_t4/wb_reason[2]_i_1/I2
+    SLICE_X81Y65         LUT6 (Prop_lut6_I2_O)        0.329    15.418 r  u_mc_t4/wb_reason[2]_i_1/O
+                         net (fo=1, routed)           0.000    15.418    u_mc_t4_n_124
+    SLICE_X81Y65         FDRE                                         r  wb_reason_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.538    11.538    clk
+    SLICE_X81Y65         FDRE                                         r  wb_reason_reg[2]/C
+                         clock pessimism              0.115    11.653    
+                         clock uncertainty           -0.035    11.618    
+    SLICE_X81Y65         FDRE (Setup_fdre_C_D)        0.031    11.649    wb_reason_reg[2]
+  -------------------------------------------------------------------
+                         required time                         11.649    
+                         arrival time                         -15.418    
+  -------------------------------------------------------------------
+                         slack                                 -3.770    
+
+Slack (VIOLATED) :        -3.769ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[7][12]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.284ns  (logic 3.824ns (28.786%)  route 9.460ns (71.214%))
+  Logic Levels:           17  (CARRY4=5 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.174ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.518ns = ( 11.518 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.033 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.033    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_0
+    SLICE_X29Y61                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CI
+    SLICE_X29Y61         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    14.362 r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/O[3]
+                         net (fo=8, routed)           0.629    14.990    u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1_n_4
+    SLICE_X27Y60         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[7][12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.518    11.518    u_bnbcache/clk
+    SLICE_X27Y60         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[7][12]/C
+                         clock pessimism              0.014    11.532    
+                         clock uncertainty           -0.035    11.497    
+    SLICE_X27Y60         FDRE (Setup_fdre_C_D)       -0.275    11.222    u_bnbcache/bnb_lookup_gen_reg[7][12]
+  -------------------------------------------------------------------
+                         required time                         11.222    
+                         arrival time                         -14.990    
+  -------------------------------------------------------------------
+                         slack                                 -3.769    
+
+Slack (VIOLATED) :        -3.767ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[6][12]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.317ns  (logic 3.824ns (28.715%)  route 9.493ns (71.285%))
+  Logic Levels:           17  (CARRY4=5 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.171ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.521ns = ( 11.521 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.033 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.033    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_0
+    SLICE_X29Y61                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CI
+    SLICE_X29Y61         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    14.362 r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/O[3]
+                         net (fo=8, routed)           0.662    15.023    u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1_n_4
+    SLICE_X28Y61         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[6][12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.521    11.521    u_bnbcache/clk
+    SLICE_X28Y61         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[6][12]/C
+                         clock pessimism              0.014    11.535    
+                         clock uncertainty           -0.035    11.500    
+    SLICE_X28Y61         FDRE (Setup_fdre_C_D)       -0.243    11.257    u_bnbcache/bnb_lookup_gen_reg[6][12]
+  -------------------------------------------------------------------
+                         required time                         11.257    
+                         arrival time                         -15.023    
+  -------------------------------------------------------------------
+                         slack                                 -3.767    
+
+Slack (VIOLATED) :        -3.726ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[6][13]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.262ns  (logic 3.844ns (28.986%)  route 9.418ns (71.014%))
+  Logic Levels:           18  (CARRY4=6 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.173ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.519ns = ( 11.519 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.033 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.033    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_0
+    SLICE_X29Y61                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CI
+    SLICE_X29Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.147 r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.147    u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1_n_0
+    SLICE_X29Y62                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/CI
+    SLICE_X29Y62         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.235    14.382 r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/O[0]
+                         net (fo=8, routed)           0.586    14.968    u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1_n_7
+    SLICE_X29Y63         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[6][13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.519    11.519    u_bnbcache/clk
+    SLICE_X29Y63         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[6][13]/C
+                         clock pessimism              0.014    11.533    
+                         clock uncertainty           -0.035    11.498    
+    SLICE_X29Y63         FDRE (Setup_fdre_C_D)       -0.256    11.242    u_bnbcache/bnb_lookup_gen_reg[6][13]
+  -------------------------------------------------------------------
+                         required time                         11.242    
+                         arrival time                         -14.968    
+  -------------------------------------------------------------------
+                         slack                                 -3.726    
+
+Slack (VIOLATED) :        -3.724ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[1][15]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.277ns  (logic 3.865ns (29.111%)  route 9.412ns (70.889%))
+  Logic Levels:           18  (CARRY4=6 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.172ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.520ns = ( 11.520 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.033 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.033    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_0
+    SLICE_X29Y61                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CI
+    SLICE_X29Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.147 r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.147    u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1_n_0
+    SLICE_X29Y62                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/CI
+    SLICE_X29Y62         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    14.403 r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/O[2]
+                         net (fo=8, routed)           0.580    14.983    u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1_n_5
+    SLICE_X28Y62         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[1][15]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.520    11.520    u_bnbcache/clk
+    SLICE_X28Y62         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[1][15]/C
+                         clock pessimism              0.014    11.534    
+                         clock uncertainty           -0.035    11.499    
+    SLICE_X28Y62         FDRE (Setup_fdre_C_D)       -0.240    11.259    u_bnbcache/bnb_lookup_gen_reg[1][15]
+  -------------------------------------------------------------------
+                         required time                         11.259    
+                         arrival time                         -14.983    
+  -------------------------------------------------------------------
+                         slack                                 -3.724    
+
+Slack (VIOLATED) :        -3.705ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[7][11]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.222ns  (logic 3.751ns (28.368%)  route 9.471ns (71.631%))
+  Logic Levels:           17  (CARRY4=5 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.174ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.518ns = ( 11.518 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.033 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.033    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_0
+    SLICE_X29Y61                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CI
+    SLICE_X29Y61         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    14.289 r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/O[2]
+                         net (fo=8, routed)           0.640    14.928    u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1_n_5
+    SLICE_X27Y60         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[7][11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.518    11.518    u_bnbcache/clk
+    SLICE_X27Y60         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[7][11]/C
+                         clock pessimism              0.014    11.532    
+                         clock uncertainty           -0.035    11.497    
+    SLICE_X27Y60         FDRE (Setup_fdre_C_D)       -0.273    11.224    u_bnbcache/bnb_lookup_gen_reg[7][11]
+  -------------------------------------------------------------------
+                         required time                         11.224    
+                         arrival time                         -14.928    
+  -------------------------------------------------------------------
+                         slack                                 -3.705    
+
+Slack (VIOLATED) :        -3.703ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[3][6]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.258ns  (logic 3.729ns (28.127%)  route 9.529ns (71.873%))
+  Logic Levels:           16  (CARRY4=4 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.170ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.522ns = ( 11.522 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348    14.267 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/O[1]
+                         net (fo=8, routed)           0.697    14.964    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_6
+    SLICE_X28Y60         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[3][6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.522    11.522    u_bnbcache/clk
+    SLICE_X28Y60         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[3][6]/C
+                         clock pessimism              0.014    11.536    
+                         clock uncertainty           -0.035    11.501    
+    SLICE_X28Y60         FDRE (Setup_fdre_C_D)       -0.240    11.261    u_bnbcache/bnb_lookup_gen_reg[3][6]
+  -------------------------------------------------------------------
+                         required time                         11.261    
+                         arrival time                         -14.964    
+  -------------------------------------------------------------------
+                         slack                                 -3.703    
+
+Slack (VIOLATED) :        -3.695ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[4][10]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.274ns  (logic 3.843ns (28.951%)  route 9.431ns (71.049%))
+  Logic Levels:           17  (CARRY4=5 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.175ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.517ns = ( 11.517 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.033 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.033    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_0
+    SLICE_X29Y61                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CI
+    SLICE_X29Y61         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348    14.381 r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/O[1]
+                         net (fo=8, routed)           0.600    14.980    u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1_n_6
+    SLICE_X26Y61         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[4][10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.517    11.517    u_bnbcache/clk
+    SLICE_X26Y61         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[4][10]/C
+                         clock pessimism              0.014    11.531    
+                         clock uncertainty           -0.035    11.496    
+    SLICE_X26Y61         FDRE (Setup_fdre_C_D)       -0.210    11.286    u_bnbcache/bnb_lookup_gen_reg[4][10]
+  -------------------------------------------------------------------
+                         required time                         11.286    
+                         arrival time                         -14.980    
+  -------------------------------------------------------------------
+                         slack                                 -3.695    
+
+Slack (VIOLATED) :        -3.694ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[6][9]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.250ns  (logic 3.730ns (28.151%)  route 9.520ns (71.849%))
+  Logic Levels:           17  (CARRY4=5 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.171ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.521ns = ( 11.521 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.033 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.033    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_0
+    SLICE_X29Y61                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CI
+    SLICE_X29Y61         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.235    14.268 r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/O[0]
+                         net (fo=8, routed)           0.689    14.956    u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1_n_7
+    SLICE_X28Y61         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[6][9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.521    11.521    u_bnbcache/clk
+    SLICE_X28Y61         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[6][9]/C
+                         clock pessimism              0.014    11.535    
+                         clock uncertainty           -0.035    11.500    
+    SLICE_X28Y61         FDRE (Setup_fdre_C_D)       -0.237    11.263    u_bnbcache/bnb_lookup_gen_reg[6][9]
+  -------------------------------------------------------------------
+                         required time                         11.263    
+                         arrival time                         -14.956    
+  -------------------------------------------------------------------
+                         slack                                 -3.694    
+
+Slack (VIOLATED) :        -3.690ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[5][10]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.234ns  (logic 3.843ns (29.039%)  route 9.391ns (70.961%))
+  Logic Levels:           17  (CARRY4=5 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.175ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.517ns = ( 11.517 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.033 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.033    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_0
+    SLICE_X29Y61                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CI
+    SLICE_X29Y61         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348    14.381 r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/O[1]
+                         net (fo=8, routed)           0.559    14.940    u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1_n_6
+    SLICE_X27Y61         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[5][10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.517    11.517    u_bnbcache/clk
+    SLICE_X27Y61         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[5][10]/C
+                         clock pessimism              0.014    11.531    
+                         clock uncertainty           -0.035    11.496    
+    SLICE_X27Y61         FDRE (Setup_fdre_C_D)       -0.246    11.250    u_bnbcache/bnb_lookup_gen_reg[5][10]
+  -------------------------------------------------------------------
+                         required time                         11.250    
+                         arrival time                         -14.940    
+  -------------------------------------------------------------------
+                         slack                                 -3.690    
+
+Slack (VIOLATED) :        -3.684ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[5][15]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.239ns  (logic 3.865ns (29.194%)  route 9.374ns (70.806%))
+  Logic Levels:           18  (CARRY4=6 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.173ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.519ns = ( 11.519 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.033 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.033    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_0
+    SLICE_X29Y61                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CI
+    SLICE_X29Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.147 r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.147    u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1_n_0
+    SLICE_X29Y62                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/CI
+    SLICE_X29Y62         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    14.403 r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/O[2]
+                         net (fo=8, routed)           0.543    14.945    u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1_n_5
+    SLICE_X28Y63         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[5][15]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.519    11.519    u_bnbcache/clk
+    SLICE_X28Y63         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[5][15]/C
+                         clock pessimism              0.014    11.533    
+                         clock uncertainty           -0.035    11.498    
+    SLICE_X28Y63         FDRE (Setup_fdre_C_D)       -0.236    11.262    u_bnbcache/bnb_lookup_gen_reg[5][15]
+  -------------------------------------------------------------------
+                         required time                         11.262    
+                         arrival time                         -14.945    
+  -------------------------------------------------------------------
+                         slack                                 -3.684    
+
+Slack (VIOLATED) :        -3.681ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[6][15]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.236ns  (logic 3.865ns (29.200%)  route 9.371ns (70.800%))
+  Logic Levels:           18  (CARRY4=6 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.173ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.519ns = ( 11.519 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.033 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.033    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_0
+    SLICE_X29Y61                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CI
+    SLICE_X29Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.147 r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.147    u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1_n_0
+    SLICE_X29Y62                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/CI
+    SLICE_X29Y62         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    14.403 r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/O[2]
+                         net (fo=8, routed)           0.540    14.942    u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1_n_5
+    SLICE_X29Y63         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[6][15]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.519    11.519    u_bnbcache/clk
+    SLICE_X29Y63         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[6][15]/C
+                         clock pessimism              0.014    11.533    
+                         clock uncertainty           -0.035    11.498    
+    SLICE_X29Y63         FDRE (Setup_fdre_C_D)       -0.236    11.262    u_bnbcache/bnb_lookup_gen_reg[6][15]
+  -------------------------------------------------------------------
+                         required time                         11.262    
+                         arrival time                         -14.942    
+  -------------------------------------------------------------------
+                         slack                                 -3.681    
+
+Slack (VIOLATED) :        -3.669ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[4][13]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.219ns  (logic 3.844ns (29.079%)  route 9.375ns (70.921%))
+  Logic Levels:           18  (CARRY4=6 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.173ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.519ns = ( 11.519 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.033 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.033    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_0
+    SLICE_X29Y61                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CI
+    SLICE_X29Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.147 r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.147    u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1_n_0
+    SLICE_X29Y62                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/CI
+    SLICE_X29Y62         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.235    14.382 r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/O[0]
+                         net (fo=8, routed)           0.543    14.925    u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1_n_7
+    SLICE_X28Y64         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[4][13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.519    11.519    u_bnbcache/clk
+    SLICE_X28Y64         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[4][13]/C
+                         clock pessimism              0.014    11.533    
+                         clock uncertainty           -0.035    11.498    
+    SLICE_X28Y64         FDRE (Setup_fdre_C_D)       -0.242    11.256    u_bnbcache/bnb_lookup_gen_reg[4][13]
+  -------------------------------------------------------------------
+                         required time                         11.256    
+                         arrival time                         -14.925    
+  -------------------------------------------------------------------
+                         slack                                 -3.669    
+
+Slack (VIOLATED) :        -3.668ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[7][13]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.254ns  (logic 3.844ns (29.004%)  route 9.410ns (70.996%))
+  Logic Levels:           18  (CARRY4=6 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.173ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.519ns = ( 11.519 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.033 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.033    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_0
+    SLICE_X29Y61                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CI
+    SLICE_X29Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.147 r  u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    14.147    u_bnbcache/bnb_lookup_gen_reg[6][12]_i_1_n_0
+    SLICE_X29Y62                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/CI
+    SLICE_X29Y62         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.235    14.382 r  u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1/O[0]
+                         net (fo=8, routed)           0.578    14.960    u_bnbcache/bnb_lookup_gen_reg[6][15]_i_1_n_7
+    SLICE_X30Y63         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[7][13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.519    11.519    u_bnbcache/clk
+    SLICE_X30Y63         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[7][13]/C
+                         clock pessimism              0.014    11.533    
+                         clock uncertainty           -0.035    11.498    
+    SLICE_X30Y63         FDRE (Setup_fdre_C_D)       -0.206    11.292    u_bnbcache/bnb_lookup_gen_reg[7][13]
+  -------------------------------------------------------------------
+                         required time                         11.292    
+                         arrival time                         -14.960    
+  -------------------------------------------------------------------
+                         slack                                 -3.668    
+
+Slack (VIOLATED) :        -3.663ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnbcache/bnb_lookup_gen_reg[4][8]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        13.230ns  (logic 3.710ns (28.043%)  route 9.520ns (71.957%))
+  Logic Levels:           16  (CARRY4=4 LUT3=2 LUT4=2 LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.169ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.523ns = ( 11.523 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.706ns
+    Clock Pessimism Removal (CPR):    0.014ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6855, unset)         1.706     1.706    u_id_ex/inst_ff/clk
+    SLICE_X54Y63         FDRE                                         r  u_id_ex/inst_ff/qout_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y63         FDRE (Prop_fdre_C_Q)         0.518     2.224 f  u_id_ex/inst_ff/qout_reg[2]/Q
+                         net (fo=45, routed)          1.140     3.364    u_id_ex/inst_ff/ie_inst_o[2]
+    SLICE_X54Y59                                                      f  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/I0
+    SLICE_X54Y59         LUT6 (Prop_lut6_I0_O)        0.124     3.488 r  u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4/O
+                         net (fo=67, routed)          1.149     4.637    u_id_ex/inst_ff/bnb_lookup_ptr_id[7][31]_i_4_n_0
+    SLICE_X40Y50                                                      r  u_id_ex/inst_ff/entry_addr[2]_i_162/I0
+    SLICE_X40Y50         LUT4 (Prop_lut4_I0_O)        0.124     4.761 r  u_id_ex/inst_ff/entry_addr[2]_i_162/O
+                         net (fo=1, routed)           0.627     5.388    u_fnld/seu_bnb_lookup_alloc_ptr_id_o[19]
+    SLICE_X40Y49                                                      r  u_fnld/entry_addr[2]_i_110/I5
+    SLICE_X40Y49         LUT6 (Prop_lut6_I5_O)        0.124     5.512 r  u_fnld/entry_addr[2]_i_110/O
+                         net (fo=8, routed)           1.313     6.826    u_bnbcache/bnb_lookup_alloc_ptr_id[19]
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr[1]_i_41/I4
+    SLICE_X26Y49         LUT6 (Prop_lut6_I4_O)        0.124     6.950 r  u_bnbcache/entry_addr[1]_i_41/O
+                         net (fo=1, routed)           0.000     6.950    u_bnbcache/entry_addr[1]_i_41_n_0
+    SLICE_X26Y49                                                      r  u_bnbcache/entry_addr_reg[1]_i_23/S[2]
+    SLICE_X26Y49         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.380     7.330 r  u_bnbcache/entry_addr_reg[1]_i_23/CO[3]
+                         net (fo=1, routed)           0.001     7.330    u_bnbcache/entry_addr_reg[1]_i_23_n_0
+    SLICE_X26Y50                                                      r  u_bnbcache/entry_addr_reg[1]_i_16/CI
+    SLICE_X26Y50         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229     7.559 r  u_bnbcache/entry_addr_reg[1]_i_16/CO[2]
+                         net (fo=1, routed)           0.554     8.113    u_bnbcache/alloc_addr_o35_out
+    SLICE_X29Y51                                                      r  u_bnbcache/entry_addr[1]_i_9/I3
+    SLICE_X29Y51         LUT4 (Prop_lut4_I3_O)        0.310     8.423 r  u_bnbcache/entry_addr[1]_i_9/O
+                         net (fo=3, routed)           0.611     9.034    u_bnbcache/entry_addr[1]_i_9_n_0
+    SLICE_X30Y52                                                      r  u_bnbcache/entry_addr[2]_i_8/I5
+    SLICE_X30Y52         LUT6 (Prop_lut6_I5_O)        0.124     9.158 r  u_bnbcache/entry_addr[2]_i_8/O
+                         net (fo=3, routed)           0.579     9.737    u_bnbcache/entry_addr[2]_i_8_n_0
+    SLICE_X27Y51                                                      r  u_bnbcache/entry_addr[2]_i_5/I2
+    SLICE_X27Y51         LUT3 (Prop_lut3_I2_O)        0.124     9.861 r  u_bnbcache/entry_addr[2]_i_5/O
+                         net (fo=3, routed)           0.698    10.559    u_bnbcache/entry_addr[2]_i_5_n_0
+    SLICE_X27Y52                                                      r  u_bnbcache/entry_addr[1]_i_2/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.683 r  u_bnbcache/entry_addr[1]_i_2/O
+                         net (fo=3, routed)           0.166    10.848    u_id_ex/inst_ff/bnb_lookup_alloc_addr[1]
+    SLICE_X27Y52                                                      r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/I1
+    SLICE_X27Y52         LUT5 (Prop_lut5_I1_O)        0.124    10.972 r  u_id_ex/inst_ff/bnb_lookup_valid[7]_i_8/O
+                         net (fo=2, routed)           0.461    11.434    u_fnld/seu_bnb_lookup_addr_we_o[1]
+    SLICE_X26Y55                                                      r  u_fnld/bnb_lookup_valid[7]_i_4/I2
+    SLICE_X26Y55         LUT6 (Prop_lut6_I2_O)        0.124    11.558 r  u_fnld/bnb_lookup_valid[7]_i_4/O
+                         net (fo=159, routed)         0.757    12.314    u_bnbcache/bnb_lookup_addr_we[1]
+    SLICE_X29Y55                                                      r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/I2
+    SLICE_X29Y55         LUT6 (Prop_lut6_I2_O)        0.124    12.438 r  u_bnbcache/bnb_lookup_gen[6][0]_i_3/O
+                         net (fo=2, routed)           0.452    12.891    u_bnbcache/bnb_lookup_gen[6][0]_i_3_n_0
+    SLICE_X31Y58                                                      r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/I2
+    SLICE_X31Y58         LUT3 (Prop_lut3_I2_O)        0.124    13.015 r  u_bnbcache/bnb_lookup_gen[6][4]_i_2/O
+                         net (fo=1, routed)           0.324    13.339    u_bnbcache/bnb_lookup_gen[0]
+    SLICE_X29Y59                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CYINIT
+    SLICE_X29Y59         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    13.919 r  u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    13.919    u_bnbcache/bnb_lookup_gen_reg[6][4]_i_1_n_0
+    SLICE_X29Y60                                                      r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/CI
+    SLICE_X29Y60         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    14.248 r  u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1/O[3]
+                         net (fo=8, routed)           0.688    14.936    u_bnbcache/bnb_lookup_gen_reg[6][8]_i_1_n_4
+    SLICE_X29Y58         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[4][8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=6855, unset)         1.523    11.523    u_bnbcache/clk
+    SLICE_X29Y58         FDRE                                         r  u_bnbcache/bnb_lookup_gen_reg[4][8]/C
+                         clock pessimism              0.014    11.537    
+                         clock uncertainty           -0.035    11.502    
+    SLICE_X29Y58         FDRE (Setup_fdre_C_D)       -0.229    11.273    u_bnbcache/bnb_lookup_gen_reg[4][8]
+  -------------------------------------------------------------------
+                         required time                         11.273    
+                         arrival time                         -14.936    
+  -------------------------------------------------------------------
+                         slack                                 -3.663    
+
+
+
+

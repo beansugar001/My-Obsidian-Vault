@@ -1,0 +1,23 @@
+from pathlib import Path
+import sys,os,json,statistics as st,csv
+os.chdir(Path(__file__).resolve().parent/'CY_A/offline')
+sys.path.insert(0,os.getcwd())
+from merge import audit,stats,dump
+from prep.host import validate
+os.chdir(Path(__file__).resolve().parent/'CY_A/offline')
+dest=Path('../out/extra')
+print('smoke verified',len(audit('A','smoke')))
+a=audit('A','full')
+print('all logs verified',len(a))
+s=list(stats(a.values()))
+for row in s:
+ n,p,w=map(row.get,['cap','policy','ws'])
+ v=[r['module_cyc'] for (c,po,ws,k),r in a.items() if (c,po,ws)==(n,p,w) and k.startswith('s')]
+ row.update(module_mean_cyc=st.mean(v),module_sd_cyc=st.stdev(v),round_pct=a[n,p,w,'round']['pct'],pairs_pct=a[n,p,w,'pairs']['pct'])
+ if p==4:print(n,w,'mean %.4f sd %.4f range %.4f..%.4f diff %+.4f cyc %.4f'%(row['mean'],row['sd'],row['low'],row['high'],row['mean_minus_paper'],row['module_mean_cyc']))
+(dest/'module-summary.csv').write_bytes(dump(s))
+(dest/'module-detail.csv').write_bytes(dump(list(a.values())))
+rec=json.loads(Path('return_A_host.json').read_text())
+os.chdir('prep')
+h=validate(rec,'A')
+print('host checks verified',len(rec['rows']),h)

@@ -1,0 +1,85 @@
+`include "defines.v"
+
+/* Drop-in parameterized adapter wiring hat_core_param into tinyriscv Full-CPU.
+ * Controlled via compile-time macros:
+ *   `HAT_ALLOC_MODE (0=V1, 1=V2, 2=V3, 3=V4, 4=V5)
+ *   `HAT_PARALLEL_WIDTH (default 16)
+ *   `HAT_GROUP_SIZE (default 16)
+ *   `HAT_PIPE_STAGE (default 0)
+ *   `HAT_MATCH_MODE (0=serial, 1=V6, 2=V7 OID)
+ *   `HAT_MATCH_WIDTH (default 16)
+ */
+`ifndef HAT_ALLOC_MODE
+`define HAT_ALLOC_MODE 0
+`endif
+`ifndef HAT_PARALLEL_WIDTH
+`define HAT_PARALLEL_WIDTH 16
+`endif
+`ifndef HAT_GROUP_SIZE
+`define HAT_GROUP_SIZE 16
+`endif
+`ifndef HAT_PIPE_STAGE
+`define HAT_PIPE_STAGE 0
+`endif
+`ifndef HAT_MATCH_MODE
+`define HAT_MATCH_MODE 0
+`endif
+`ifndef HAT_MATCH_WIDTH
+`define HAT_MATCH_WIDTH 16
+`endif
+
+module mcu_memory_security (
+    input  wire                   clk,
+    input  wire                   rst_n,
+    input  wire                   enable_i,
+    input  wire [2:0]             operation_i,
+    input  wire [`ADDR_WIDTH-1:0] addr_i,
+    input  wire [`SIZE_WIDTH-1:0] size_i,
+    input  wire [`TAG_WIDTH-1:0]  tag_i,
+    input  wire [`ADDR_WIDTH-1:0] stack_ptr_i,
+    input  wire                   oid_valid_i,
+    input  wire [9:0]             oid_i,
+    output wire [`ADDR_WIDTH-1:0] alloc_addr_o,
+    output wire                   valid_o,
+    output wire                   error_o,
+    output wire [3:0]             error_type_o,
+    output wire                   stack_overflow_o,
+    output wire                   life,
+    output wire [15:0]            issued,
+    output wire                   ptr_freed_o,
+    output wire                   hat_q_found_o,
+    output wire [`ADDR_WIDTH-1:0] hat_q_base_o,
+    output wire [`SIZE_WIDTH-1:0] hat_q_size_o,
+    output wire [`GEN_WIDTH-1:0]  ptr_gen_o,
+    input  wire [`ADDR_WIDTH-1:0] ptr_query_addr_i,
+    input  wire                   ptr_query_en_i,
+    input  wire                   ptr_query_oid_en_i,
+    input  wire [9:0]             ptr_query_oid_i,
+    output wire [3:0] qtag,output wire [9:0]             last_slot_o
+);
+    hat_core_param #(
+        .HAT_ENTRIES(256),
+        .POOL_BLOCK_SIZE(64),
+        .POOL_SHIFT(6),
+        .ALLOC_MODE(`HAT_ALLOC_MODE),
+        .PARALLEL_WIDTH(`HAT_PARALLEL_WIDTH),
+        .GROUP_SIZE(`HAT_GROUP_SIZE),
+        .PIPE_STAGE(`HAT_PIPE_STAGE),
+        .MATCH_MODE(`HAT_MATCH_MODE),
+        .MATCH_WIDTH(`HAT_MATCH_WIDTH),
+        .ENABLE_COMB_QUERY(1)
+    ) u_hat_par (
+        .clk(clk), .rst_n(rst_n),
+        .enable_i(enable_i), .operation_i(operation_i),
+        .addr_i(addr_i), .size_i(size_i), .tag_i(tag_i), .stack_ptr_i(stack_ptr_i),
+        .oid_valid_i(oid_valid_i), .oid_i(oid_i),
+        .alloc_addr_o(alloc_addr_o), .valid_o(valid_o), .error_o(error_o),
+        .error_type_o(error_type_o), .stack_overflow_o(stack_overflow_o),
+        .life(life), .issued(issued), .ptr_freed_o(ptr_freed_o),
+        .hat_q_found_o(hat_q_found_o), .hat_q_base_o(hat_q_base_o), .hat_q_size_o(hat_q_size_o),
+        .ptr_gen_o(ptr_gen_o), .ptr_query_addr_i(ptr_query_addr_i), .ptr_query_en_i(ptr_query_en_i),
+        .ptr_query_oid_en_i(ptr_query_oid_en_i), .ptr_query_oid_i(ptr_query_oid_i),
+        .qtag(qtag),.last_slot_o(last_slot_o), .search_groups_o(), .live_count_o(),
+        .quarantine_count_o(), .bitmap_consistent_o()
+    );
+endmodule

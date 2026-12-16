@@ -1,0 +1,11 @@
+#!/bin/bash
+source /home/h3c/cyA-y8zzuEH6/env.sh
+key=$1
+shift
+x=out/extra
+test ! -e "$x/$key.log" || exit 2
+echo "$(date -Is) $key start" >> "$x/execution.txt"
+/usr/bin/time -v -o "$x/$key.time.txt" python team.py "$@" > "$x/$key.log" 2>&1
+rc=$?
+echo "$(date -Is) $key end rc=$rc" >> "$x/execution.txt"
+exit "$rc"

@@ -1,0 +1,1 @@
+你负责 CY63300 角色 B。读取当前目录 README.md、TASK.md、BASELINE.md、offline/METHOD.md 与 offline/prep/SCOPE.md。先核对角色和环境，直接执行本角色全部自动实验，然后按 TASK.md 对照真实报告完成至少一项可验证的优化尝试，仅在候选副本上改 RTL。遇到失败保留首轮日志，继续可独立完成的项目。不要上板、调整数据迎合论文或把负时序裕量当作达标。保存证据，填写 NOTES.md，最后运行 python team.py pack，报告回传 ZIP 路径、未完成项、各实验实际数值及与基线的差距。

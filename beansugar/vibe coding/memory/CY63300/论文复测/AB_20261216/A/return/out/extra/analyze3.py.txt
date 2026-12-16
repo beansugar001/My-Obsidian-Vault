@@ -1,0 +1,48 @@
+import csv,json,re,sys,pathlib,math,statistics as st
+from pathlib import Path as P
+out=P('out')
+def find(pattern,s):return re.search(pattern,s,re.M).group(1)
+def extract(k):
+ d=out/k
+ read=lambda n:(d/n).read_text(errors='replace')
+ t,u,p,s,r,h,dr,log=[read(f+'.rpt' if f!='console' else f+'.log') for f in ('timing','util','power','setup','route','hold','drc','console')]
+ vs=find(r'WNS\(ns\)[^\n]*\n[^\n]*\n\s*([ 0-9.\-]+)',t).split()
+ a=dict(zip('WNS TNS setup_fail setup_total WHS THS hold_fail hold_total WPWS TPWS pw_fail pw_total'.split(),map(float,vs)))
+ for name in ('loops','no_clock','unconstrained_internal_endpoints','no_input_delay','no_output_delay','multiple_clock','generated_clocks'):
+  match=re.search(r'checking '+name+r' \((\d+)\)',t)
+  if match:a[name]=int(match[1])
+ for name,key in zip(['LUT','FF','BRAM','DSP'],['Slice LUTs','Slice Registers','Block RAM Tile','DSPs']):
+  a[name]=float(find(r'\|\s*'+key+r'\s*\*?\s*\|\s*([\d.]+)',u))
+ for name,key in zip(['dynamic','static','total'],['Dynamic','Device Static','Total On-Chip Power']):
+  a[name]=float(find(key+r' \(W\)\s*\|\s*([\d.]+)',p))
+ a['confidence']=find(r'Confidence Level\s*\|\s*(\w+)',p)
+ a['period']=float(find(r'period\s+([\d.]+)',read('clock.xdc')))
+ a['target']=round(1000/a['period'])
+ a['src']=find(r'Source:\s+(\S+)',s)
+ a['dst']=find(r'Destination:\s+(\S+)',s)
+ a['logic_levels']=int(find(r'Logic Levels:\s+(\d+)',s))
+ a['data'],a['logic'],a['route']=map(float,re.search(r'Data Path Delay:\s+([\d.]+)ns\s+\(logic\s+([\d.]+)ns .*?route\s+([\d.]+)ns',s).groups())
+ nets=re.findall(r'net \(fo=(\d+), routed\)\s+[\d.-]+\s+[\d.-]+\s+(\S+)',s.split('Slack (')[1].split('data arrival time')[0])
+ a['fanout'],a['net']=max((int(n),v) for n,v in nets)
+ a['rss_kib']=int(find(r'Maximum resident set size \(kbytes\): (\d+)',(out/'extra'/f'{k}.time.txt').read_text()))
+ a['elapsed']=find(r'Elapsed \(wall clock\) time .*?: ([0-9:.]+)',(out/'extra'/f'{k}.time.txt').read_text())
+ a['peak_MB']=max(float(x) for x in re.findall(r'peak = ([\d.]+)',log))
+ a['hold_src']=find(r'Source:\s+(\S+)',h)
+ a['hold_dst']=find(r'Destination:\s+(\S+)',h)
+ a['hold_check']=float(find(r'Slack \([A-Z]+\)\s*:\s*([-.\d]+)ns',h))
+ a['reg']=len(json.loads(read('reg.json')))
+ a['done']='TEAM_DONE' in log.splitlines()
+ a['critical']=len(re.findall('^CRITICAL WARNING:',log,re.M))
+ a['errors']=len(re.findall('^ERROR:',log,re.M))
+ for label,rule in [('routable','of routable nets'),('fully','of fully routed nets'),('routing_errors','of nets with routing errors')]:
+  a[label]=int(find(rule+r'\.+\s*:\s*(\d+)',r))
+ a['drc']=int(find(r'Checks found:\s*(\d+)',dr))
+ a['severity']=' / '.join(sorted(set(re.findall(r'^\| [A-Z0-9_-]+\s*\|\s*([^|]+?)\s*\|',dr,re.M))))
+ a['loop_warnings']=log.count('inferred exception to break timing loop')
+ a['clk']=find(r'^clk\s+(\{[^\n]+)',t).strip()
+ return a
+keys='ref base retime fanout postroute retime75 retime104 candidate candidate104'.split()
+vals={k:extract(k) for k in keys if (out/'extra'/f'{k}.time.txt').exists() and (out/k/'power.rpt').exists() and (out/'extra'/f'{k}.time.txt').stat().st_size}
+if __name__=='__main__':
+ for k,a in vals.items():print(k,a)
+

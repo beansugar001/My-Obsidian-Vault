@@ -1,0 +1,14 @@
+import time,subprocess,os,sys
+root=int(sys.argv[1])
+print("time,processes,vivado_instances,rss_sum_kib,cpu_seconds_total,used_kib")
+while os.path.exists('/proc/%d'%root):
+ raw=subprocess.check_output(['ps','-eo','pid=,ppid=,rss=,cputimes=,comm=']).decode().splitlines()
+ procs={int(p):(int(pp),int(mem),int(cpu),cmd) for p,pp,mem,cpu,cmd in (r.split(None,4) for r in raw)}
+ keep={root}
+ while True:
+  tmp=keep|{p for p in procs if procs[p][0] in keep}
+  if keep==tmp:break
+  keep=tmp
+ rows=[procs[p] for p in keep if p in procs and p!=os.getpid()]
+ print(time.strftime('%FT%T%z'),len(rows),sum('vivado'==c for _,_,_,c in rows),sum(x[1] for x in rows),sum(x[2] for x in rows),subprocess.check_output(['du','-sk','CY_A']).split()[0].decode(),sep=',',flush=True)
+ time.sleep(5)

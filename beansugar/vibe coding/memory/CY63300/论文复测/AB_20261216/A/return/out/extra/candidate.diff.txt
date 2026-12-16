@@ -1,0 +1,14 @@
+--- fpga/rtl/v7_xil/tinyriscv.v	2026-12-15 18:19:50.000000000 -0500
++++ fpga/rtl/candidate/tinyriscv.v	2026-12-15 08:32:41.563785970 -0500
+@@ -587,7 +587,10 @@
+                          (ie_is_security_inst ? seu_result : ex_reg_wdata_o);
+ 
+ 
+-    assign check_addr = (ex_mem_we_o == `WriteEnable) ? ex_mem_waddr_o : ex_mem_raddr_o;
++    // SB, SH and SW drive the same effective address on both EX address ports.
++    // Other operations use the read port. Keep the guarded write enable off
++    // the metadata query path. The bus mux and all fault controls stay intact.
++    assign check_addr = ex_mem_raddr_o;
+ 
+ 
+     assign ex_opcode = ie_inst_o[6:0];

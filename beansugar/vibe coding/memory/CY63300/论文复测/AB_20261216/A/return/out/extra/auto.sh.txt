@@ -1,0 +1,26 @@
+#!/bin/bash
+source /home/h3c/cyA-y8zzuEH6/env.sh
+{
+date -Is
+cat /etc/centos-release
+lscpu | head -23
+free -h
+df -h .
+gcc --version
+python -V
+iverilog -V
+vvp -V
+cat ROLE; echo
+sha256sum ../CY_A.zip
+sha256sum -c SHA256.txt
+} > out/extra/environment.txt 2>&1
+bash ../do.sh list list
+bash ../do.sh check check
+pre=$?
+JOBS=4 bash ../do.sh offline offline &
+off=$!
+if [ "$pre" = 0 ]; then
+  printf '%s\n' ref base retime fanout postroute retime104 retime75 | xargs -n1 -P4 bash -c 'bash ../do.sh "$1" run "$1"' _
+fi
+wait $off
+date -Is > ../auto.done

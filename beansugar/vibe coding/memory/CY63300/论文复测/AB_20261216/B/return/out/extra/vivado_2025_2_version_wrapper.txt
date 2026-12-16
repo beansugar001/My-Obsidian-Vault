@@ -1,0 +1,11 @@
+@echo off
+rem Compatibility wrapper for Vivado 2025.2. Its "-version" call prints the
+rem version but exits 1, which breaks callers that require exit status 0.
+rem Only that informational call is normalized; every real batch invocation
+rem forwards directly to the installed Vivado with its original exit code.
+if /I "%~1"=="-version" (
+  call "D:\Vivado\2025.2\Vivado\bin\vivado.bat" %*
+  exit /b 0
+)
+call "D:\Vivado\2025.2\Vivado\bin\vivado.bat" %*
+exit /b %errorlevel%
