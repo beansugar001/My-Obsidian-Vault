@@ -1,0 +1,192 @@
+{
+  "source_pdf": "D:\\论文\\TDSC-2026-05-2160_Main_Manuscript.pdf",
+  "platform_setup": {
+    "page": "p.9 (Section VI-A) & p.10 (Section VI-C)",
+    "fpga_family": "Xilinx Zynq-7000 SoC",
+    "fpga_device_paper": "Xilinx Zynq-7020 (exact package/speed grade NOT disclosed in paper)",
+    "default_device_this_study": "xc7z020clg400-1",
+    "vivado_version": "Vivado 2022.2",
+    "target_clock_mhz": 100.0,
+    "target_period_ns": 10.0,
+    "cpu_base": "Single-core Tinyriscv RV32IM bare-metal Machine mode",
+    "default_sehtag_cfg": "4-bit tag, 256-entry HAT, 8-entry MetaCache (tag-aware LRU), 8-entry quarantine queue, 4-entry recent-free table",
+    "power_method_paper": "Vectorless post-implementation total-power estimates (p.10 Sec. VI-C)",
+    "fmax_method_paper": "Slack-derived Fmax estimates from 100-MHz target (118 MHz Slack +1.53 ns, 104 MHz Slack +0.38 ns; NOT frequency-sweep maxima)",
+    "unknown_conditions": [
+      "Exact Zynq-7020 package (clg400 vs clg484) and speed grade (-1 / -2 / -3)",
+      "Exact Whole-System SoC peripheral list & whether Zynq PS7/AXI/DDR/UART/SPI are included in Table V Whole System (13,618 / 15,930 LUT)",
+      "Vivado synthesis/implementation strategy names (default vs PerfOptimized)",
+      "Whether HAT is mapped to BRAM, LUTRAM, or Flip-Flops in the author's Vivado design",
+      "Exact power operating voltage, ambient temperature, switching activity / toggle rate, and I/O load",
+      "Exact 4/16-entry MetaCache and 64/128/512-entry HAT Fmax values",
+      "Author's unreleased FPGA-version RTL (public Repo_Fanglongrui has hat_enable=0 hardcoded)"
+    ]
+  },
+  "table_v": {
+    "page": "p.10, Table V: HARDWARE RESOURCE CONSUMPTION ON FPGA",
+    "rows": [
+      {
+        "scope": "RISC-V Core",
+        "config": "Before expansion (BASE)",
+        "lut": 2660,
+        "ff": 974
+      },
+      {
+        "scope": "RISC-V Core",
+        "config": "SEHTAG",
+        "lut": 5004,
+        "ff": 3075
+      },
+      {
+        "scope": "Whole System",
+        "config": "Before expansion (BASE)",
+        "lut": 13618,
+        "ff": 4291
+      },
+      {
+        "scope": "Whole System",
+        "config": "SEHTAG",
+        "lut": 15930,
+        "ff": 6544
+      }
+    ]
+  },
+  "table_vi": {
+    "page": "p.10, Table VI: FPGA RESOURCE UTILIZATION, TIMING, AND POWER ESTIMATES",
+    "rows": [
+      {
+        "module": "Baseline core",
+        "lut": 2660,
+        "ff": 974,
+        "fmax_mhz": 118.0,
+        "slack_ns": 1.53,
+        "power_w": 0.145,
+        "delta_power_w": null
+      },
+      {
+        "module": "TCU",
+        "lut": 437,
+        "ff": 315,
+        "fmax_mhz": null,
+        "slack_ns": null,
+        "power_w": null,
+        "delta_power_w": 0.006
+      },
+      {
+        "module": "SIEU",
+        "lut": 354,
+        "ff": 297,
+        "fmax_mhz": null,
+        "slack_ns": null,
+        "power_w": null,
+        "delta_power_w": 0.005
+      },
+      {
+        "module": "HAT manager",
+        "lut": 647,
+        "ff": 558,
+        "fmax_mhz": null,
+        "slack_ns": null,
+        "power_w": null,
+        "delta_power_w": 0.01
+      },
+      {
+        "module": "MetaCache",
+        "lut": 422,
+        "ff": 380,
+        "fmax_mhz": null,
+        "slack_ns": null,
+        "power_w": null,
+        "delta_power_w": 0.005
+      },
+      {
+        "module": "MetaIndex",
+        "lut": 118,
+        "ff": 143,
+        "fmax_mhz": null,
+        "slack_ns": null,
+        "power_w": null,
+        "delta_power_w": 0.002
+      },
+      {
+        "module": "Quarantine",
+        "lut": 151,
+        "ff": 168,
+        "fmax_mhz": null,
+        "slack_ns": null,
+        "power_w": null,
+        "delta_power_w": 0.002
+      },
+      {
+        "module": "Others",
+        "lut": 213,
+        "ff": 240,
+        "fmax_mhz": null,
+        "slack_ns": null,
+        "power_w": null,
+        "delta_power_w": 0.003
+      },
+      {
+        "module": "Whole core",
+        "lut": 5004,
+        "ff": 3075,
+        "fmax_mhz": 104.0,
+        "slack_ns": 0.38,
+        "power_w": 0.177,
+        "delta_power_w": null
+      }
+    ]
+  },
+  "table_xi": {
+    "page": "p.13, Table XI: HARDWARE COST UNDER DIFFERENT HAT CAPACITIES",
+    "rows": [
+      {
+        "hat_entries": 64,
+        "lut": 4514,
+        "ff": 2623,
+        "power_w": 0.164
+      },
+      {
+        "hat_entries": 128,
+        "lut": 4683,
+        "ff": 2780,
+        "power_w": 0.169
+      },
+      {
+        "hat_entries": 256,
+        "lut": 5004,
+        "ff": 3075,
+        "power_w": 0.177
+      },
+      {
+        "hat_entries": 512,
+        "lut": 5631,
+        "ff": 3657,
+        "power_w": 0.194
+      }
+    ]
+  },
+  "table_xiii": {
+    "page": "p.13, Table XIII: HARDWARE COST UNDER DIFFERENT METACACHE CAPACITIES",
+    "rows": [
+      {
+        "mc_entries": 4,
+        "lut": 4825,
+        "ff": 2873,
+        "power_w": 0.171
+      },
+      {
+        "mc_entries": 8,
+        "lut": 5004,
+        "ff": 3075,
+        "power_w": 0.177
+      },
+      {
+        "mc_entries": 16,
+        "lut": 5366,
+        "ff": 3458,
+        "power_w": 0.188
+      }
+    ]
+  }
+}

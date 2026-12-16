@@ -1,0 +1,284 @@
+{
+  "pass_count": 10,
+  "total_checks": 10,
+  "checklist": [
+    {
+      "id": 1,
+      "item": "烧录固件与离线锁定 AES-128 RevC (1536 B, Page 0-2) 一致",
+      "status": "PASS",
+      "evidence": "sha256=886adce61376020f4845a69e0d904b875d7f64753a6e1b11c5f0a86c041d1b30, startup_image_match=True"
+    },
+    {
+      "id": 2,
+      "item": "启动地址有效",
+      "status": "PASS",
+      "evidence": "entry=0x00000000"
+    },
+    {
+      "id": 3,
+      "item": "完成标志与镜像标志均为 0x41455332",
+      "status": "PASS",
+      "evidence": "magic=0x41455332, mirror_magic=0x41455332"
+    },
+    {
+      "id": 4,
+      "item": "完成轮数 rounds_done 等于 140",
+      "status": "PASS",
+      "evidence": "rounds_target=140, rounds_done=140"
+    },
+    {
+      "id": 5,
+      "item": "完整 16 KiB (16,384 B) AES 密文及首块 16 B 与独立软件参考 b140.bin 逐字节一致",
+      "status": "PASS",
+      "evidence": "full_cipher_sha256=4f9c58ff16c27b52d833c7f3e1784678ed03e45bd59ff9a492cb5815e4e1b02d, first_block=0629de3a297af2234985df7031108d6d"
+    },
+    {
+      "id": 6,
+      "item": "boot_seq 等于 result_seq（同次启动闭环）",
+      "status": "PASS",
+      "evidence": "boot_seq=0x07D5C022, result_seq=0x07D5C022, seq_diff=0"
+    },
+    {
+      "id": 7,
+      "item": "stage 等于 4 且停泊终态正确",
+      "status": "PASS",
+      "evidence": "stage=4, park_addr=0x000005F4, raw_ra=0x000005F4, pre_park_cyc=177962298"
+    },
+    {
+      "id": 8,
+      "item": "计时起点/终点/差值一致且双读邮箱相同",
+      "status": "PASS",
+      "evidence": "cyc_start=51945, cyc_end=177962266, cyc_delta=177910321, dual_read_match=True"
+    },
+    {
+      "id": 9,
+      "item": "单会话零 resumereq 调试证据与 STM32 连续采样无异常重入/复位",
+      "status": "PASS",
+      "evidence": "zero_resumereq=True, start_ra_snapshot=0x4C80688A, STM32 seg_01 samples=32399 mean=15.527ms max=46.0ms gaps=0 all_events_covered=True"
+    },
+    {
+      "id": 10,
+      "item": "Page 1-2 擦回 0xFF、Page 0 V2C 完整恢复、64 KiB 哈希一致且 2/2 基线通过",
+      "status": "PASS",
+      "evidence": "restored_sha256=08e4c87c985e56ce9beb09fd967dd7b4ad3b602dcd62f3a4a1002c64ddb4098a, byte_equal=True, runtime_baseline_2of2=True"
+    }
+  ],
+  "performance": {
+    "program": "AES-128 enc (FIPS-197 T-table, RevC)",
+    "clock_note": "以下吞吐率与执行时间均按论文 16 MHz 条件折算（未独立外部仪器测频）",
+    "workload": "16 KiB (16,384 B) x 140 rounds",
+    "total_bytes": 2293760,
+    "total_cycles": 177910321,
+    "cycles_per_byte": 77.562745,
+    "cycles_per_round": 1270788.007143,
+    "throughput_MB_s_at_16MHz_converted": 0.206285,
+    "throughput_MiB_s_at_16MHz_converted": 0.196728,
+    "exec_time_sec_at_16MHz_converted": 11.119395,
+    "paper_ref_cycles_per_byte": 24.0,
+    "paper_ref_MB_s_table": 0.67,
+    "paper_ref_MB_s_exact_16_div_24": 0.666667,
+    "diff_vs_paper_cpb": 53.562745,
+    "rel_err_vs_paper_cpb_pct": 223.1781,
+    "diff_vs_paper_MB_s_table": -0.463715,
+    "rel_err_vs_paper_MB_s_table_pct": -69.2113,
+    "rel_err_vs_paper_MB_s_exact_pct": -69.0573,
+    "hist_aes14_preserved_cycles": 177910321,
+    "diff_vs_hist_aes14_cycles": 0,
+    "rtl_140round_extrap_cycles": 177910321,
+    "diff_vs_rtl_140round_extrap_cycles": 0,
+    "iss_140round_instret": 142070321,
+    "iss_inst_per_byte": 61.937745,
+    "effective_cpi": 1.252269
+  },
+  "stm32_summary": {
+    "csv_path": "D:\\project\\RISCV-63300\\_analysis\\cy63300_table8_20261215\\aes128\\board_runs_aes128\\20261215_104504_073693\\stm32_capture_auto\\seg_01\\stm32_capture_samples.csv",
+    "sample_count": 32399,
+    "first_sample_time": "2026-12-15 10:49:01.775",
+    "last_sample_time": "2026-12-15 10:57:24.813",
+    "total_coverage_sec": 503.038,
+    "mean_interval_ms": 15.527,
+    "median_interval_ms": 16.0,
+    "p95_interval_ms": 17.0,
+    "max_interval_ms": 46.0,
+    "min_interval_ms": 11.0,
+    "gap_threshold_ms": 100.0,
+    "gap_count": 0,
+    "gaps": [],
+    "transition_count": 2,
+    "transitions": [
+      {
+        "host_time": "2026-12-15 10:49:01.775",
+        "rel_ms": 1,
+        "state": [
+          1,
+          1,
+          1
+        ],
+        "event": "START"
+      },
+      {
+        "host_time": "2026-12-15 10:49:36.071",
+        "rel_ms": 34297,
+        "from_state": [
+          1,
+          1,
+          1
+        ],
+        "to_state": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "host_time": "2026-12-15 10:49:53.900",
+        "rel_ms": 52126,
+        "from_state": [
+          0,
+          0,
+          0
+        ],
+        "to_state": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "limitation_note": "STM32 polling records digital GPIO levels (PA0/PB8/PB9) over SWD at ~15-20 ms intervals; low-frequency digital sampling cannot exclude sub-millisecond transient voltage sags or glitches shorter than the sampling interval.",
+    "event_coverage": {
+      "daplink_user_confirmed": {
+        "event_time": "2026-12-15 10:55:16",
+        "within_capture_window": true,
+        "nearest_sample_time": "2026-12-15 10:55:16.007",
+        "delta_ms": 7.0,
+        "nearest_state": [
+          1,
+          1,
+          1
+        ]
+      },
+      "ocd_sample_start": {
+        "event_time": "2026-12-15 10:55:47.071",
+        "within_capture_window": true,
+        "nearest_sample_time": "2026-12-15 10:55:47.066",
+        "delta_ms": -5.0,
+        "nearest_state": [
+          1,
+          1,
+          1
+        ]
+      },
+      "ocd_init_begin": {
+        "event_time": "2026-12-15 10:55:47.103",
+        "within_capture_window": true,
+        "nearest_sample_time": "2026-12-15 10:55:47.096",
+        "delta_ms": -7.0,
+        "nearest_state": [
+          1,
+          1,
+          1
+        ]
+      },
+      "ocd_init_done": {
+        "event_time": "2026-12-15 10:55:47.231",
+        "within_capture_window": true,
+        "nearest_sample_time": "2026-12-15 10:55:47.235",
+        "delta_ms": 4.0,
+        "nearest_state": [
+          1,
+          1,
+          1
+        ]
+      },
+      "ocd_halt_begin": {
+        "event_time": "2026-12-15 10:55:47.231",
+        "within_capture_window": true,
+        "nearest_sample_time": "2026-12-15 10:55:47.235",
+        "delta_ms": 4.0,
+        "nearest_state": [
+          1,
+          1,
+          1
+        ]
+      },
+      "ocd_halt_done": {
+        "event_time": "2026-12-15 10:55:47.252",
+        "within_capture_window": true,
+        "nearest_sample_time": "2026-12-15 10:55:47.251",
+        "delta_ms": -1.0,
+        "nearest_state": [
+          1,
+          1,
+          1
+        ]
+      },
+      "ocd_read_mba_begin": {
+        "event_time": "2026-12-15 10:55:47.273",
+        "within_capture_window": true,
+        "nearest_sample_time": "2026-12-15 10:55:47.267",
+        "delta_ms": -6.0,
+        "nearest_state": [
+          1,
+          1,
+          1
+        ]
+      },
+      "ocd_read_mbb_done": {
+        "event_time": "2026-12-15 10:55:48.127",
+        "within_capture_window": true,
+        "nearest_sample_time": "2026-12-15 10:55:48.126",
+        "delta_ms": -1.0,
+        "nearest_state": [
+          1,
+          1,
+          1
+        ]
+      },
+      "ocd_read_img_done": {
+        "event_time": "2026-12-15 10:55:56.202",
+        "within_capture_window": true,
+        "nearest_sample_time": "2026-12-15 10:55:56.197",
+        "delta_ms": -5.0,
+        "nearest_state": [
+          1,
+          1,
+          1
+        ]
+      },
+      "ocd_read_cipher_done": {
+        "event_time": "2026-12-15 10:57:22.245",
+        "within_capture_window": true,
+        "nearest_sample_time": "2026-12-15 10:57:22.251",
+        "delta_ms": 6.0,
+        "nearest_state": [
+          1,
+          1,
+          1
+        ]
+      },
+      "ocd_shutdown_begin": {
+        "event_time": "2026-12-15 10:57:22.261",
+        "within_capture_window": true,
+        "nearest_sample_time": "2026-12-15 10:57:22.267",
+        "delta_ms": 6.0,
+        "nearest_state": [
+          1,
+          1,
+          1
+        ]
+      },
+      "ocd_sample_end": {
+        "event_time": "2026-12-15 10:57:22.270",
+        "within_capture_window": true,
+        "nearest_sample_time": "2026-12-15 10:57:22.267",
+        "delta_ms": -3.0,
+        "nearest_state": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  }
+}

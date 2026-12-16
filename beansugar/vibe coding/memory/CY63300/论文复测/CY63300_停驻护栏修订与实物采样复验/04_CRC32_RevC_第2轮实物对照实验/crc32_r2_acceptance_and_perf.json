@@ -1,0 +1,104 @@
+{
+  "pass_count": 10,
+  "total_checks": 10,
+  "checklist": [
+    {
+      "id": 1,
+      "item": "实际烧录固件与第一轮RevC完全一致",
+      "status": "PASS",
+      "evidence": "candidate_sha256=bacb5fefd0b1e2d4e39a5eb8faedacc380d02a2e55e442c8ffa053bf016c18f4, startup_page_sha256=bacb5fefd0b1e2d4e39a5eb8faedacc380d02a2e55e442c8ffa053bf016c18f4"
+    },
+    {
+      "id": 2,
+      "item": "本轮启动地址有效",
+      "status": "PASS",
+      "evidence": "entry=0x00000000 (clean cold boot 0x00000000)"
+    },
+    {
+      "id": 3,
+      "item": "完成标志和镜像完成标志符合固件定义(0x43524332)",
+      "status": "PASS",
+      "evidence": "magic=0x43524332, mirror_magic=0x43524332"
+    },
+    {
+      "id": 4,
+      "item": "rounds_done等于250",
+      "status": "PASS",
+      "evidence": "rounds_target=250, rounds_done=250"
+    },
+    {
+      "id": 5,
+      "item": "crc_result等于0xA45CBD14",
+      "status": "PASS",
+      "evidence": "crc=0xA45CBD14 (matches zlib.crc32(block_32k * 250))"
+    },
+    {
+      "id": 6,
+      "item": "boot_seq等于result_seq",
+      "status": "PASS",
+      "evidence": "boot_seq=0x07D54322, result_seq=0x07D54322, seq_diff=0"
+    },
+    {
+      "id": 7,
+      "item": "stage等于4且终态信息正确",
+      "status": "PASS",
+      "evidence": "stage=4, park_addr=0x000001F4, raw_ra=0x000001F4, pre_park_cyc=71765805"
+    },
+    {
+      "id": 8,
+      "item": "计时起点、终点和差值一致，双读邮箱相同",
+      "status": "PASS",
+      "evidence": "cyc_start=85038, cyc_end=71765788, cyc_delta=71680750, dual_read_match=True (sha=33cb865aed9fb8f5...)"
+    },
+    {
+      "id": 9,
+      "item": "正式采样过程中未发现非预期重新运行、复位及结果覆盖并保存证据",
+      "status": "PASS",
+      "evidence": "zero_resumereq=True (dmcontrol_writes=['0x80000001'], resumereq=0), start_ra_snapshot=0x4C80688A (cold boot, non-reentry), STM32 seg_62 8224 samples continuous (1,1,1) across DAPLink+OpenOCD init/read/exit (0 gaps, mean=15.484ms, max=27.0ms)"
+    },
+    {
+      "id": 10,
+      "item": "V2C完整恢复，Flash哈希一致，原始功能验证通过",
+      "status": "PASS",
+      "evidence": "{\"restored_bytes\": 65536, \"byte_equal_to_preflight\": true, \"restored_sha256\": \"08e4c87c985e56ce9beb09fd967dd7b4ad3b602dcd62f3a4a1002c64ddb4098a\", \"expected_v2c_sha256\": \"08e4c87c985e56ce9beb09fd967dd7b4ad3b602dcd62f3a4a1002c64ddb4098a\", \"runtime_baseline_2_of_2\": true, \"restore_completed_exists\": true, \"restore_pending_exists\": false}"
+    }
+  ],
+  "performance": {
+    "program": "CRC32 (IEEE, RevC Round 2)",
+    "clock_note": "以下吞吐率与执行时间均按论文 16 MHz 条件折算（未独立外部仪器测频）",
+    "workload": "32 KiB (32,768 B) x 250 rounds",
+    "total_bytes": 8192000,
+    "total_cycles": 71680750,
+    "cycles_per_byte": 8.750092,
+    "cycles_per_round": 286723.0,
+    "throughput_MB_s_at_16MHz_converted": 1.828552,
+    "throughput_MiB_s_at_16MHz_converted": 1.743843,
+    "exec_time_sec_at_16MHz_converted": 4.480047,
+    "paper_ref_cycles_per_byte": 8.0,
+    "paper_ref_MB_s": 2.0,
+    "paper_ref_MiB_s_converted": 1.907349,
+    "diff_vs_paper_cpb": 0.750092,
+    "rel_err_vs_paper_cpb_pct": 9.3761,
+    "diff_vs_paper_MB_s": -0.171448,
+    "rel_err_vs_paper_MB_s_pct": -8.5724,
+    "diff_vs_hist_round1_revc_cycles": 0,
+    "diff_vs_hist_viii14_cycles": 1,
+    "rtl_revc_1round_cycles": 286723,
+    "rtl_revc_1round_cpb": 8.750092,
+    "diff_cpb_vs_rtl_revc_1round": 0.0,
+    "rtl_revc_250round_linear_extrap": 71680750,
+    "diff_cycles_vs_rtl_revc_250round_extrap": 0,
+    "iss_250round_instret": 57344751,
+    "iss_inst_per_byte": 7.000092,
+    "effective_cpi": 1.249997
+  },
+  "v2c_restore": {
+    "restored_bytes": 65536,
+    "byte_equal_to_preflight": true,
+    "restored_sha256": "08e4c87c985e56ce9beb09fd967dd7b4ad3b602dcd62f3a4a1002c64ddb4098a",
+    "expected_v2c_sha256": "08e4c87c985e56ce9beb09fd967dd7b4ad3b602dcd62f3a4a1002c64ddb4098a",
+    "runtime_baseline_2_of_2": true,
+    "restore_completed_exists": true,
+    "restore_pending_exists": false
+  }
+}

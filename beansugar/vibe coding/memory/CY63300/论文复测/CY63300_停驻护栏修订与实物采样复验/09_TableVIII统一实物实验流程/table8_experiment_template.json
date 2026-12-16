@@ -1,0 +1,68 @@
+{
+  "schema_version": "cy63300_table8_sop_v1.0_20261215",
+  "target_chip": {
+    "name": "CY63300",
+    "board": "CJPCBT021-G",
+    "wafer_id": "A81000A00069",
+    "jtag_tap_id": "0x1E200A6F",
+    "nominal_clock_hz": 16000000,
+    "observed_baremetal_boot_clock_note": "Empirical cold-boot wall-clock progress on this board without PLL setup is ~1.08 MHz (~15x slower than 16 MHz paper clock); always budget manual cold-boot wait time as >= (estimated_cycles / 1,000,000) * 1.4 seconds. Hardware cycle counts (cyc/unit) are clock-frequency independent.",
+    "clock_caveat": "16 MHz nominal paper clock; throughput/time converted at 16 MHz unless independently measured by external instrument",
+    "v2c_baseline_sha256": "08e4c87c985e56ce9beb09fd967dd7b4ad3b602dcd62f3a4a1002c64ddb4098a"
+  },
+  "benchmark_config": {
+    "item_id": "VIII-XX",
+    "program_name": "TEMPLATE_BENCHMARK",
+    "paper_input_size": "e.g. 32KB / 16KB",
+    "paper_iterations": 1,
+    "paper_unit_cost": 0.0,
+    "paper_unit_name": "cyc/byte",
+    "paper_performance": "e.g. 2.0 MB/s",
+    "max_flash_pages": 1,
+    "max_flash_bytes": 512,
+    "park_entry_offset_hex": "0x1F0",
+    "park_addr_offset_hex": "0x1F4",
+    "mailbox_base_hex": "0x2000F000",
+    "mailbox_words": 16,
+    "complete_magic_hex": "0x4D425832",
+    "output_buffer_base_hex": null,
+    "output_buffer_bytes": 0,
+    "expected_output_sha256": null,
+    "estimated_exec_sec_at_16mhz": 5.0,
+    "recommended_cold_boot_wait_sec": 30
+  },
+  "mandatory_firmware_rules": [
+    "First instruction at offset 0 MUST be: auipc s1, 0 (0x00000497)",
+    "Zero subword memory ops (0 sb/sh/lb/lh/lbu/lhu); 32-bit aligned lw/sw only",
+    "Zero mcycle (0xB00) reads; use cycle (0xC00, rdcycle) only",
+    "Zero tp (x4) references and zero non-x1 jr/jalr; standard ret (0x00008067) only",
+    "Position-independent across 0x00000000, 0x00080000, 0x00100000 (all ROM tables addressed via s1 + offset)",
+    "Immediately clear complete_magic & mirror_magic to 0 at _start, save start_ra_snapshot, increment boot_seq",
+    "Write result_seq=boot_seq, stage=4, pre_park_cyc, then complete_magic and mirror_magic at completion",
+    "Place park_entry (jal ra, park) + triple 0x0000006F at last 16 bytes of allocated Flash page(s) with 0x00000013 NOP padding and ZERO 0xFFFFFFFF words"
+  ],
+  "mandatory_sampling_protocol": {
+    "sampler": "raw_sba_sampler_v2.py (Zero-resumereq Raw-DMI single halt + SBA dual read)",
+    "forbid_riscv_target_create": true,
+    "forbid_riscv013_examine": true,
+    "forbid_resumereq": true,
+    "forbid_dmcontrol_zero": true,
+    "forbid_dpc_write": true,
+    "forbid_reset": true,
+    "single_session_full_dmi_trace": true,
+    "stm32_continuous_coverage": "Start before power-off; hold >=2.5s after sampling OpenOCD exits; report mean/median/p95/max intervals, gaps, and digital polling limitations",
+    "unconditional_v2c_restore": "Erase pages >=1 back to 0xFF (if used), restore Page 0 V2C, verify 65536 B byte-for-byte & SHA-256, run 2/2 V2C runtime baseline"
+  },
+  "acceptance_gates": [
+    "1. Candidate firmware static audit PASS (size, 0 subword, 0 FF, 3-base PIC, RevC park tail)",
+    "2. Independent software reference output generated & SHA-256 locked",
+    "3. Full-workload ISS verification PASS across 3 bases + slip/ra-jump/restart tests",
+    "4. Dual-reference RTL (tinyriscv-master + Repo_Fanglongrui) representative regression PASS across 3 bases",
+    "5. Fresh 65,536 B Flash backup & V2C baseline PASS before requesting user burn authorization",
+    "6. Explicit single-round user burn authorization obtained (never reuse prior authorization)",
+    "7. Approved pages programmed & full 64 KiB readback verified byte-for-byte",
+    "8. Clean manual cold boot (>=5s off, power-on wait >= 3x estimated exec time, then DAPLink replug) with STM32 continuous capture",
+    "9. Single-session Zero-resumereq Raw-DMI SBA dual-read PASS: magic==mirror_magic, entry valid, boot_seq==result_seq, stage==4, rounds_done==target, full output/checksum match, delta_ok, dual_read_match, dmi_audit.zero_resumereq_verified==true",
+    "10. Unconditional 65,536 B V2C restore PASS (byte-equal + SHA-256 match + 2/2 runtime baseline + 0 restore_pending.json)"
+  ]
+}
