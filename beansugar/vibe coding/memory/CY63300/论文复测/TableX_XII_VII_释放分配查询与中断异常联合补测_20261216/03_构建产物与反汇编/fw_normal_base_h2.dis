@@ -1,0 +1,176 @@
+
+D:\project\RISCV-63300\_analysis\joint_t10_t12_t7_20261216\04_table_vii\build\fw_normal_base_h2.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	09600293          	li	t0,150
+   4:	fff28293          	addi	t0,t0,-1
+   8:	fe029ee3          	bnez	t0,4 <_start+0x4>
+   c:	00000f13          	li	t5,0
+  10:	00000f93          	li	t6,0
+  14:	20010137          	lui	sp,0x20010
+  18:	c0010113          	addi	sp,sp,-1024 # 2000fc00 <__global_pointer$+0x2000e1a0>
+  1c:	30000d37          	lui	s10,0x30000
+  20:	2000edb7          	lui	s11,0x2000e
+  24:	20000937          	lui	s2,0x20000
+  28:	200004b7          	lui	s1,0x20000
+  2c:	04048493          	addi	s1,s1,64 # 20000040 <__global_pointer$+0x1fffe5e0>
+  30:	200007b7          	lui	a5,0x20000
+  34:	04078793          	addi	a5,a5,64 # 20000040 <__global_pointer$+0x1fffe5e0>
+  38:	20000837          	lui	a6,0x20000
+  3c:	08080813          	addi	a6,a6,128 # 20000080 <__global_pointer$+0x1fffe620>
+  40:	200008b7          	lui	a7,0x20000
+  44:	0c088893          	addi	a7,a7,192 # 200000c0 <__global_pointer$+0x1fffe660>
+  48:	00092023          	sw	zero,0(s2) # 20000000 <__global_pointer$+0x1fffe5a0>
+  4c:	00092223          	sw	zero,4(s2)
+  50:	00092423          	sw	zero,8(s2)
+  54:	00092623          	sw	zero,12(s2)
+  58:	00092823          	sw	zero,16(s2)
+  5c:	00092a23          	sw	zero,20(s2)
+  60:	00092c23          	sw	zero,24(s2)
+  64:	00092e23          	sw	zero,28(s2)
+  68:	00090993          	mv	s3,s2
+  6c:	00000a13          	li	s4,0
+  70:	00000a93          	li	s5,0
+  74:	00000b13          	li	s6,0
+  78:	00000b93          	li	s7,0
+  7c:	00000c13          	li	s8,0
+  80:	00000c93          	li	s9,0
+  84:	00cd2283          	lw	t0,12(s10) # 3000000c <__global_pointer$+0x2fffe5ac>
+  88:	005da023          	sw	t0,0(s11) # 2000e000 <__global_pointer$+0x2000c5a0>
+  8c:	01cd2303          	lw	t1,28(s10)
+  90:	006da223          	sw	t1,4(s11)
+  94:	000da423          	sw	zero,8(s11)
+  98:	000da623          	sw	zero,12(s11)
+  9c:	00000297          	auipc	t0,0x0
+  a0:	0c428293          	addi	t0,t0,196 # 160 <isr_entry>
+  a4:	30529073          	csrw	mtvec,t0
+  a8:	08000293          	li	t0,128
+  ac:	30429073          	csrw	mie,t0
+  b0:	00800293          	li	t0,8
+  b4:	3002a073          	csrs	mstatus,t0
+  b8:	00100293          	li	t0,1
+  bc:	005d2423          	sw	t0,8(s10)
+
+000000c0 <main_loop>:
+  c0:	000da283          	lw	t0,0(s11)
+  c4:	065a7863          	bgeu	s4,t0,134 <finish_fw>
+  c8:	00092283          	lw	t0,0(s2)
+  cc:	00492303          	lw	t1,4(s2)
+  d0:	006282b3          	add	t0,t0,t1
+  d4:	00892303          	lw	t1,8(s2)
+  d8:	006282b3          	add	t0,t0,t1
+  dc:	00c92303          	lw	t1,12(s2)
+  e0:	006282b3          	add	t0,t0,t1
+  e4:	01092303          	lw	t1,16(s2)
+  e8:	006282b3          	add	t0,t0,t1
+  ec:	01492303          	lw	t1,20(s2)
+  f0:	006282b3          	add	t0,t0,t1
+  f4:	01892303          	lw	t1,24(s2)
+  f8:	006282b3          	add	t0,t0,t1
+  fc:	01c92303          	lw	t1,28(s2)
+ 100:	006282b3          	add	t0,t0,t1
+ 104:	0032da93          	srli	s5,t0,0x3
+ 108:	015b4b33          	xor	s6,s6,s5
+ 10c:	017b0b33          	add	s6,s6,s7
+ 110:	015da823          	sw	s5,16(s11)
+ 114:	016daa23          	sw	s6,20(s11)
+ 118:	003bf293          	andi	t0,s7,3
+ 11c:	00029863          	bnez	t0,12c <skip_dyn_alloc>
+ 120:	0157a023          	sw	s5,0(a5)
+ 124:	0007ae83          	lw	t4,0(a5)
+ 128:	01db4b33          	xor	s6,s6,t4
+
+0000012c <skip_dyn_alloc>:
+ 12c:	001b8b93          	addi	s7,s7,1
+
+00000130 <fault_insn>:
+ 130:	f91ff06f          	j	c0 <main_loop>
+
+00000134 <finish_fw>:
+ 134:	30047073          	csrci	mstatus,8
+ 138:	016d2823          	sw	s6,16(s10)
+ 13c:	015d2a23          	sw	s5,20(s10)
+ 140:	017d2c23          	sw	s7,24(s10)
+ 144:	038d2023          	sw	s8,32(s10)
+ 148:	00200293          	li	t0,2
+ 14c:	005d2423          	sw	t0,8(s10)
+ 150:	0000006f          	j	150 <finish_fw+0x1c>
+ 154:	00000013          	nop
+ 158:	00000013          	nop
+ 15c:	00000013          	nop
+
+00000160 <isr_entry>:
+ 160:	fd010113          	addi	sp,sp,-48
+ 164:	00512023          	sw	t0,0(sp)
+ 168:	00612223          	sw	t1,4(sp)
+ 16c:	00712423          	sw	t2,8(sp)
+ 170:	01c12623          	sw	t3,12(sp)
+ 174:	01d12823          	sw	t4,16(sp)
+ 178:	00a12a23          	sw	a0,20(sp)
+ 17c:	00b12c23          	sw	a1,24(sp)
+ 180:	00c12e23          	sw	a2,28(sp)
+ 184:	02d12023          	sw	a3,32(sp)
+ 188:	02112223          	sw	ra,36(sp)
+
+0000018c <isr_body>:
+ 18c:	000d2023          	sw	zero,0(s10)
+ 190:	004d2283          	lw	t0,4(s10)
+ 194:	0059a023          	sw	t0,0(s3)
+ 198:	00498993          	addi	s3,s3,4
+ 19c:	0099e463          	bltu	s3,s1,1a4 <isr_body+0x18>
+ 1a0:	00090993          	mv	s3,s2
+ 1a4:	001a0a13          	addi	s4,s4,1
+ 1a8:	005b4b33          	xor	s6,s6,t0
+ 1ac:	00012283          	lw	t0,0(sp)
+ 1b0:	00412303          	lw	t1,4(sp)
+ 1b4:	00812383          	lw	t2,8(sp)
+ 1b8:	00c12e03          	lw	t3,12(sp)
+ 1bc:	01012e83          	lw	t4,16(sp)
+ 1c0:	01412503          	lw	a0,20(sp)
+ 1c4:	01812583          	lw	a1,24(sp)
+ 1c8:	01c12603          	lw	a2,28(sp)
+ 1cc:	02012683          	lw	a3,32(sp)
+ 1d0:	02412083          	lw	ra,36(sp)
+ 1d4:	03010113          	addi	sp,sp,48
+
+000001d8 <isr_mret>:
+ 1d8:	30200073          	mret
+
+000001dc <fault_hat_entry>:
+ 1dc:	fe810113          	addi	sp,sp,-24
+ 1e0:	00512023          	sw	t0,0(sp)
+ 1e4:	00612223          	sw	t1,4(sp)
+ 1e8:	00712423          	sw	t2,8(sp)
+ 1ec:	01d12623          	sw	t4,12(sp)
+ 1f0:	000f0293          	mv	t0,t5
+ 1f4:	005da423          	sw	t0,8(s11)
+ 1f8:	001c0c13          	addi	s8,s8,1
+ 1fc:	018da623          	sw	s8,12(s11)
+ 200:	00428f93          	addi	t6,t0,4
+ 204:	00000f13          	li	t5,0
+ 208:	00012283          	lw	t0,0(sp)
+ 20c:	00412303          	lw	t1,4(sp)
+ 210:	00812383          	lw	t2,8(sp)
+ 214:	00c12e83          	lw	t4,12(sp)
+ 218:	01810113          	addi	sp,sp,24
+ 21c:	000f8067          	jr	t6
+
+00000220 <fault_tcu_entry>:
+ 220:	00612223          	sw	t1,4(sp)
+ 224:	00712423          	sw	t2,8(sp)
+ 228:	01d12623          	sw	t4,12(sp)
+ 22c:	005da623          	sw	t0,12(s11)
+ 230:	ffcf8313          	addi	t1,t6,-4
+ 234:	006da423          	sw	t1,8(s11)
+ 238:	34201073          	csrw	mcause,zero
+ 23c:	001c0c13          	addi	s8,s8,1
+ 240:	00c12e83          	lw	t4,12(sp)
+ 244:	00812383          	lw	t2,8(sp)
+ 248:	00412303          	lw	t1,4(sp)
+ 24c:	00012283          	lw	t0,0(sp)
+ 250:	03010113          	addi	sp,sp,48
+ 254:	000f8067          	jr	t6
+	...

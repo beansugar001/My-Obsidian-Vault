@@ -1,0 +1,570 @@
+TOTAL_PAGES: 16
+
+================ PAGE 10 ================
+10
+TABLE IV
+INSTRUCTION-LEVEL LATENCY UNDER DIFFERENT METADATA
+CONDITIONS
+Operation / Scenario BASE SEHTAG Extra Sec. stalls
+(cyc/op) (cyc/op) (cyc/op) (cyc/op)
+halloc / free-pool 7.0 11.2 4.2 3.0
+halloc / quarantine reuse 6.5 9.3 2.8 2.0
+halloc / HAT near-full 7.1 18.5 11.4 10.2
+hfree / normal 5.4 9.8 4.4 3.2
+hfree / double-free N/A 7.5 N/A 2.5
+LDMeta / hit N/A 2.0 N/A 0.1
+LDMeta / miss N/A 5.2 N/A 3.2
+Checked load/store / hit 2.0 2.1 0.1 0.1
+Checked load/store / miss 2.0 5.1 3.1 3.0
+Bounds/UAF detection N/A 9.6 N/A 3.7
+Average per-operation latency is obtained by subtracting the
+empty-loop cycle cost from the measured cycle count and
+normalizing by the number of executed operations. Additional
+security stalls are measured separately. MetaCache behavior
+and fault-related commit suppression are verified using RTL
+simulation.
+Table IV shows that a checked load/store requires 2.1 cycles
+on a MetaCache hit versus 2.0 for BASE, while a miss requires
+5.1 cycles because of HAT retrieval.LDMetarequires 2.0/5.2
+cycles for hit/miss cases, and near-full HAT allocation reaches
+18.5 cycles. Thus, hit-path checks mostly overlap normal
+execution, whereas metadata misses and allocator search in-
+troduce additional stalls. These microbenchmarks characterize
+the tested conditions rather than general worst-case execution-
+time bounds.
+C. Hardware Resource Consumption
+SEHTAG was implemented as an RV32IM hardware exten-
+sion and integrated into a 55 nm chip prototype. The taped-
+out digital core occupies 1.04 mm 2. This result establishes the
+silicon feasibility of integrating the processor and its hardware-
+managed metadata structures.
+BASE and SEHTAG use identical Zynq-7020 implemen-
+tation settings. Tables V and VI show 5,004 LUTs/3,075
+FFs for SEHTAG versus 2,660 LUTs/974 FFs for BASE.
+Both meet the 100-MHz target; the reported 118/104-MHz
+Fmax values are slack-derived estimates rather than frequency-
+sweep maxima. Vectorless total-power estimates are 0.145
+W and 0.177 W, respectively; module-level increments are
+hierarchical and therefore not strictly additive.
+TABLE V
+HARDWARE RESOURCE CONSUMPTION ONFPGA
+Risc-v Core Whole System
+LUT FF LUT FF
+Before expansion 2,660 974 13,618 4,291
+SEHTAG 5,004 3,075 15,930 6,544
+D. Bare-Metal Firmware Case Study
+TABLE VI
+FPGARESOURCE UTILIZATION,TIMING,AND POWER ESTIMATES
+Module LUT FFF max Slack Power /∆Power
+(MHz) (ns) (W)
+Baseline core 2660 974 118 +1.53 0.145
+TCU 437 315 – – +0.006
+SIEU 354 297 – – +0.005
+HAT manager 647 558 – – +0.010
+MetaCache 422 380 – – +0.005
+MetaIndex 118 143 – – +0.002
+Quarantine 151 168 – – +0.002
+Others 213 240 – – +0.003
+Whole core 5004 3075 104 +0.38 0.177
+TABLE VII
+BARE-METAL FIRMWARE EXECUTION AND CONTROLLED
+FAULT-INJECTION RESULTS
+Scenario IRQ
+P99
+IRQ
+Max
+Trap
+Entry
+Fault
+Resp. Detection
+(cyc) (cyc) (cyc) (cyc)
+Normal BASE 24 29 – – –
+Normal SEHTAG 27 35 – – –
+Ring-buffer OOB 28 38 11 18 BND
+Heap UAF 28 38 12 21 UAF
+Double-free 28 39 14 24 DF
+Integer-to-pointer 28 38 10 16 PROV
+Illegal ptr. arithmetic 27 37 9 14 ILLOP
+Untrusted-to-trusted 28 38 12 20 FLOW
+Stale alias after realloc. 29 41 14 25 GEN
+Notes:All latency values are reported in cycles. BND: BOUNDS; UAF:
+USE AFTER FREE; DF: ERR DOUBLE FREE; PROV: PROVENANCE;
+ILLOP: ILLEGAL OP; GEN: GEN MISMATCH. All seven injected vio-
+lations were detected (1/1). Normal SEHTAG showed no false positives or
+deadline misses during the evaluated run.
+The bare-metal case study exercises periodic interrupts,
+MMIO sensor input, buffered processing, and controlled al-
+location/deallocation.
+The firmware executes in Machine mode and uses a 64-
+entry ring buffer, an 8-point moving average, checksum com-
+putation, controlled allocation/deallocation, and RAM-based
+logging. A machine-mode timer generates an interrupt every
+100,000 cycles, corresponding to a 1-ms period at 100 MHz.
+Normal firmware execution is measured on the FPGA. Each
+scenario executes at least 100,000 timer interrupts. The IRQ-
+entry latency is measured from interrupt assertion to entry into
+the interrupt handler. The reported metrics include the 99th-
+percentile and maximum latency. A deadline miss occurs when
+the current interrupt-processing operation does not complete
+before the next timer event.
+Controlled fault injection is evaluated using RTL simulation.
+Each attack scenario contains one injection at a fixed program
+location. The experiments measure fault detection, exception-
+entry latency, and the time required to complete fault handling
+and resume execution.
+Table VII reports IRQ-entry P99/max latency of 24/29
+cycles for BASE and 27/35 cycles for SEHTAG, with no ob-
+served false positive or deadline miss in the normal SEHTAG
+run. All seven controlled injections were detected; trap entry
+required 9–14 cycles and fault response 14–25 cycles. Normal
+IRQ timing is measured on FPGA, whereas attack-triggered
+================ PAGE 11 ================
+11
+Fig. 5. Chip layout(left) and die photo(right) of the taped-out SEHTAG-
+enabled RISC-V chip in 55 nm technology
+response is obtained from one controlled RTL injection per
+attack mode; therefore, these results do not constitute a general
+worst-case execution-time bound.
+E. Runtime and Instruction Overhead
+We evaluate runtime overhead using the same benchmark
+inputs and compiler settings, reporting the percentage increase
+in execution time of SEHTAG relative to the unprotected
+baseline. The evaluated SPEC CPU2006 workloads exhibit
+a reported geometric-mean runtime overhead of 9.21%. The
+serial-checking configuration has an average reported overhead
+of 37.12%, indicating the performance benefit of overlapping
+metadata validation with normal instruction execution.
+Runtime overhead depends on metadata locality and the
+frequency of checked pointer accesses.
+Fig. 6 also includes results reported in prior studies. These
+literature results were obtained using different protection
+mechanisms, software environments, and evaluation platforms.
+They are presented as reference measurements rather than
+direct, same-platform comparisons with SEHTAG.
+Static instruction expansion is measured from the disassem-
+bly of the final executable and reported as the percentage
+increase in executable static-instruction count of SEHTAG
+relative to BASE. The same linking and section-exclusion rules
+are applied to both configurations.
+The reported geometric-mean static instruction expansion is
+1.16% (range: 0.87–1.33%).
+We additionally measure ELF.textsize and dynamic
+retired-instruction counts. Code-size overhead is reported as
+the percentage increase in.textbytes relative to BASE,
+while retired-instruction overhead is the percentage increase
+inminstretcounts. These metrics are reported separately
+because executable-section size may include padding and
+alignment bytes, whereas dynamic instruction counts depend
+on the executed program path.
+We executed MiBench [58] on the taped-out chip; Ta-
+ble VIII reports the tested parameters and throughput. The
+cycle/performance pairs correspond to the 16-MHz silicon test
+clock and cover checksum, cryptography, signal processing,
+string processing, sorting, and search workloads.
+Across five supplementary workloads,.textoverhead is
+0.56–1.30% and retired-instruction overhead is 0.31–1.02%;
+these are distinct from the final-ELF static instruction count
+in Fig. 7.
+401.bzip2
+462.libquantum
+470.lbm 458.sjeng473.astar
+456.hmmer
+429.mcf
+445.gobmk
+433.milc
+avg
+0
+20
+40
+60
+80
+100
+120Performance Overhead (%)
+Performance Overhead Comparison Across Different Methods
+This Work
+No Parallel Architecture
+ASan--
+PTAuth
+PACMem
+Fig. 6. Relative runtime overhead on SPEC CINT2006
+TABLE VIII
+MIBENCHRESULTS
+Program Input Size Iterations Unit Cost Performance
+CRC32 32KB 250 8 cyc/byte 2.0 MB/s
+AES enc 16KB 140 24 cyc/byte 0.67 MB/s
+AES dec 16KB 140 26 cyc/byte 0.62 MB/s
+Blowfish enc 16KB 120 40 cyc/byte 0.40 MB/s
+Blowfish dec 16KB 120 42 cyc/byte 0.38 MB/s
+SHA-1 32KB 70 48 cyc/byte 0.33 MB/s
+bitcount 8192 words 1200 7 cyc/word 2.29 Mword/s
+stringsearch 32KB + 32B 250 10 cyc/byte 1.6 MB/s
+qsort 4096 elems 5 0.40 s/run 0.40 s/run
+basicmath 100k ops 20 120 cyc/op 0.133 Mops/s
+FFT 512 points 250 110k cyc/FFT 145 FFT/s
+IFFT 512 points 250 120k cyc/IFFT 133 IFFT/s
+ADPCM enc 8000 samples 80 45 cyc/sample 356 ksps
+ADPCM dec 8000 samples 80 42 cyc/sample 381 ksps
+GSM enc 50 frames 8 260k cyc/frame 61.5 fps
+GSM dec 50 frames 8 220k cyc/frame 72.7 fps
+dijkstra 64×64 matrix 25 0.95M cyc/run 59 ms/run
+patricia 50k lookups 1 600 cyc/lookup 26.7k/s
+Compared with software instrumentation, SEHTAG per-
+forms most access-time metadata checks in hardware and
+requires explicit software support mainly for controlled alloca-
+tion, deallocation, and metadata-aware pointer transfers. The
+cross-platform software-instrumentation results in Fig. 6 are
+not used to establish a same-platform instruction-expansion
+comparison.
+F . Quarantine Saturation and Reuse
+We evaluate the behavior of the fixed-size quarantine queue
+under repeated allocation and deallocation. The default config-
+uration uses an 8-entry quarantine queue and a 4-entry recent-
+free structure.
+The test allocates nine 16-B objects and then releases them
+in a controlled sequence. We first fill the quarantine queue
+with eight freed objects. A subsequent deallocation triggers
+the full-queue policy, which releases the oldest quarantined
+block for later reuse and inserts the newly freed block into
+the queue.
+The experiment records queue occupancy, FIFO ordering,
+allocation/deallocation latency, and stale-pointer detection.
+================ PAGE 12 ================
+12
+TABLE IX
+CODE-SIZE AND DYNAMIC RETIRED-INSTRUCTION OVERHEAD
+BenchmarkText (B) Ovh. Instret (M) Ovh.
+BASE SEHTAG (%) BASE SEHTAG (%)
+MiBench-CRC32 6144 6208 1.04 50.384 50.540 0.31
+MiBench-AES enc 11264 11376 0.99 43.216 43.490 0.63
+MiBench-dijkstra 12806 12960 1.20 18.537 18.726 1.02
+SPEC-429.mcf 28810 29184 1.30 100.472 101.330 0.85
+SPEC-462.libquantum 24074 24208 0.56 80.193 80.696 0.63
+Notes:Text denotes the size of the.textsection in bytes. Instret denotes dynamically
+retired instructions in millions. Ovh. denotes the percentage overhead of SEHTAG relative
+to BASE.
+401.bzip2
+462.libquantum
+470.lbm458.sjeng473.astar
+456.hmmer
+429.mcf
+445.gobmk
+433.milc
+avg
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+1.2
+1.4
+1.6
+Instruction Expansion (%)
+1.19%
+0.87%
+1.20%
+0.98%
+1.17%
+1.27%
+1.33%
+1.23%
+1.16% 1.16%
+Instruction Expansion
+Fig. 7. Instruction expansion on SPEC CINT2006
+RTL simulation is used to verify metadata transitions and the
+suppression of invalid memory-access commits.
+When the queue reaches its eight-entry capacity, the oldest
+block is released according to the FIFO policy. The observed
+average operation latency is 9.6 cycles during queue filling and
+11.2 cycles when deallocation triggers a full-queue transition.
+The first subsequent allocation reuses the oldest released
+block and requires an average of 8.4 cycles. Stale accesses
+before reuse are rejected through the use-after-free checking
+path. After reallocation, an old alias is rejected because its
+retained generation snapshot differs from the current HAT
+generation.
+No allocator error or FIFO-order violation is observed in
+the evaluated sequence. The results show that queue saturation
+does not overwrite live object metadata and that stale-pointer
+validation remains active after address reuse.
+G. HAT Capacity Sensitivity
+We evaluate the hardware cost and access behavior of HAT
+configurations containing 64, 128, 256, and 512 entries. The
+tag width, MetaCache capacity, and quarantine configuration
+are kept unchanged.
+Hardware resource consumption and power are obtained
+from FPGA implementation reports. Lookup latency is mea-
+sured using a common 64-object working set. Allocation
+latency is evaluated at approximately 50%, 75%, 90%, and
+99% live-entry occupancy for each HAT configuration.
+Increasing the HAT capacity from 64 to 512 entries raises
+the whole-core LUT usage from 4,514 to 5,631 and FF usage
+from 2,623 to 3,657. The corresponding vectorless power
+estimate increases from 0.164 W to 0.194 W.
+The average lookup latency increases from 3.8 to 4.5 cycles
+across the evaluated configurations. Allocation latency also
+increases with HAT occupancy. For the default 256-entry HAT,
+the averagehalloclatency increases from 10.3 cycles at
+approximately 50% occupancy to 20.6 cycles at approximately
+99% occupancy.
+These results quantify the capacity–resource trade-off and
+show that allocation latency is sensitive to the availability of
+HAT entries. When no eligible HAT slot is available, allocation
+is designed to fail rather than overwrite live metadata. Full-
+table allocation failure is a defined behavior of the architecture
+and is not presented as a separately measured full-capacity
+latency result.
+H. MetaCache Capacity and Thrashing Behavior
+We evaluate MetaCache configurations containing 4, 8, and
+16 entries while keeping the HAT capacity fixed at 256 entries.
+The experiments use deterministic object-access traces with
+different working-set sizes.
+The first scenario uses ordinary LRU replacement and
+a strict round-robin access trace to expose capacity-related
+thrashing. The second scenario uses the final tag-aware LRU
+policy and an access trace containing two frequently accessed
+high-security-level objects. Both scenarios use the same object
+sets for a given working-set size.
+For a 16-object working set, the 8-entry MetaCache yields
+0%/84% hit rates and 5.1/2.58-cycle average access latency
+in the round-robin/high-SL-hotspot scenarios, respectively. A
+16-entry cache holds the complete working set and reaches
+100% in both cases at approximately 2.1 cycles per access.
+Because both the trace and replacement policy differ between
+scenarios, the results characterize capacity/thrashing behavior
+rather than isolate replacement policy alone.
+I. Security Evaluation
+Juliet cases exercise object-level out-of-bounds access, use-
+after-free, double-free, invalid pointer operations, and selected
+information-flow violations within the CPU path; the bare-
+metal case study separately tests interrupt-driven execution. In
+Table VII, the PROV label denotes the tested integer-to-pointer
+validity violation rather than complete C/C++ provenance.
+Spatial Memory Safety.The evaluated heap/stack overflow,
+underwrite, over-read, and under-read cases (CWE-121, -122, -
+124, -126, and -127) were detected. Heap accesses are checked
+against the full registered HAT range, while stack tests use the
+stack-region metadata established during trusted initialization.
+The guarantee is at registered-object/region granularity; field-
+to-field corruption within one registered object is outside the
+default protection granularity unless subobjects are registered
+separately. These Juliet cases demonstrate representative be-
+havior rather than exhaustive spatial coverage.
+Temporal Memory Safety.The tested double-free (CWE-
+415) and use-after-free (CWE-416) cases were detected.
+hfreevalidates recent-free history, HAT state, and the magic
+marker before entering quarantine and invalidating cached
+================ PAGE 13 ================
+13
+TABLE X
+QUARANTINE SATURATION AND REUSE RESULTS
+Stage / Scenario Queue Full-Queue Policy / Result Avg. P99 Max Stale Detected Fault / Error-Order
+Occ. (cycles) (cycles) (cycles) Attempts
+Free A0–A7 8/8 Enqueue only; FIFO=A0–A7 9.6 10 11 8 8/8 UAF; 0/0
+Free A8 (full) 8/8 Release A0; head=A1, tail=A8 11.2 12 13 1 1/1 UAF; 0/0
+First halloc reuse 8/8 Return A0; queue=A1–A8 8.4 9 10 1 1/1 GEN MISMATCH; 0/0
+Notes:The quarantine capacity is eight entries, and the recent-free structure contains four entries. Average, P99, and maximum latency are reported in
+cycles per operation. Error-Order denotes allocator errors and FIFO-order violations, respectively; 0/0 indicates that neither error occurred. Stale accesses
+before address reuse are classified as UAF, whereas accesses through stale aliases after reallocation are classified as GEN MISMATCH.
+TABLE XI
+HARDWARE COST UNDER DIFFERENTHATCAPACITIES
+HAT Entries LUT FF Power Est. (W)
+64 4514 2623 0.164
+128 4683 2780 0.169
+256 5004 3075 0.177
+512 5631 3657 0.194
+Notes:All configurations use a 4-bit tag, an 8-entry MetaCache, and an
+8-entry quarantine queue. LUT and FF counts denote whole-core FPGA
+resource utilization. Power values are post-implementation estimates.
+TABLE XII
+HATLOOKUP AND ALLOCATION LATENCY UNDER DIFFERENT CAPACITIES
+AND OCCUPANCY LEVELS
+HAT Lookup halloc latency (cycles)
+entries (cycles) 50% 75% 90% 99%
+64 3.8 10.0 10.8 12.4 15.6
+128 4.0 10.1 11.0 13.0 17.8
+256 4.2 10.3 11.4 14.0 20.6
+512 4.5 10.7 12.2 15.8 24.9
+Notes:Lookup latency is measured using the same 64-object working set
+and address sequence for all HAT capacities. The 50%–99% columns report
+averagehalloclatency at the corresponding live-entry occupancy levels.
+The 99% results do not represent a fully exhausted HAT.
+metadata. Before reuse, the non-ALLOCATEDstate blocks
+stale dereferences; after reuse, the pointer’s retained generation
+snapshot must match the current HAT generation, so an old
+alias raisesGEN_MISMATCH. The recent-free structure accel-
+erates repeat-free detection, whereas HAT state and generation
+provide the persistent lifecycle check. Quarantine delays reuse
+but is not an unbounded revocation mechanism, and finite
+generation width remains a limitation (Section VII).
+Pointer Validity.The tested non-base free (CWE-761) is re-
+jected becausehfreerequires the incoming address to match
+the HAT object base; the evaluated NULL-dereference cases
+(CWE-476 and CWE-690) fail pointer validation. The P bit
+identifies recognized pointer semantics but does not by itself
+establish a live allocation instance, so dereference also requires
+valid HAT bounds/state and versioned-PID consistency. These
+tests do not establish complete C/C++ provenance or function-
+pointer integrity and do not cover pointer transfers outside the
+supported metadata-aware save/restore path.
+Table XV contrasts the evaluated CPU-side objectives
+with CFI/PAC, regional isolation, and CHERI-family mech-
+anisms [29], [35], [59]–[61]. Here the “Pointer Integrity” col-
+umn denotes general data-pointer validity rather than control-
+TABLE XIII
+HARDWARE COST UNDER DIFFERENTMETACACHE CAPACITIES
+MC Entries LUT FF Power Est. (W)
+4 4825 2873 0.171
+8 5004 3075 0.177
+16 5366 3458 0.188
+Notes:All configurations use a 256-entry HAT, a 4-bit tag, and an 8-
+entry quarantine queue. The reported FPGA resource utilization and power
+estimates correspond to the final tag-aware-LRU implementation.
+TABLE XIV
+METACACHE HIT RATES AND ACCESS LATENCY UNDER DIFFERENT
+WORKING-SET SIZES
+MC Hit rate (%) Cycles/
+entries WS4 WS8 WS16 WS32 access
+4 100/100 0/72 0/65 0/60 5.1/3.15
+8 100/100 100/100 0/84 0/78 5.1/2.58
+16 100/100 100/100 100/100 0/89 2.1/2.10
+Notes:Each value is reported as Scenario A / Scenario B. Scenario A uses
+ordinary LRU replacement with a strict round-robin trace. Scenario B uses tag-
+aware LRU with a high-SL hotspot trace. WS denotes the number of objects
+in the working set. Hit rate denotes the fraction of MetaCache accesses served
+without a miss. The last column reports average cycles per access for WS=16.
+Because the scenarios differ in both access trace and replacement policy, the
+results do not isolate the effect of replacement policy alone.
+flow-only authentication. CFI/PAC protects control-flow tar-
+gets, regional isolation does not distinguish individual al-
+locations, and capability-based temporal safety requires a
+revocation mechanism such as Cornucopia. The table therefore
+distinguishes enforcement objectives rather than ranking the
+mechanisms. Independent DMA authorization remains outside
+the current SEHTAG path.
+The evaluation does not establish subobject-level spatial
+protection, complete language-level pointer provenance, or au-
+thorization of DMA transactions that bypass the CPU pipeline.
+These limitations are discussed in Section VII.
+VII. DISCUSSION
+A. Tag Expressiveness and Metadata Integrity
+The 4-bit tag represents security semantics rather than in-
+dividual object identities. Its 16 encodings distinguish pointer
+attributes, trust state, and four security levels. Multiple periph-
+eral interfaces, DMA channels, and interrupt handlers may
+share the same tag category, while their managed objects
+remain distinguishable through separate HAT entries.
+This encoding is sufficient for the selected P/T/SL policy but
+does not support an arbitrary number of independent security
+================ PAGE 14 ================
+14
+TABLE XV
+COMPARISON WITH OTHER SOLUTIONS
+Mechanism / Related Work Spatial Temporal Pointer
+Safety Safety Integrity
+SEHTAG✓ ✓ ✓
+CFI / PAC (RetTag [59], PACStack [60])× × ×
+Regional isolation (Dorami [61])× × ×
+CHERI (Base architecture [29])✓×∆
+CHERI + temporal patch (Cornucopia [35])✓ ✓∆
+Notes:✓: protection supported in the corresponding category;×: protection
+not provided in the corresponding category;∆: partial protection.
+CFI/PAC primarily protects control-flow targets rather than general data point-
+ers. PMP provides regional isolation rather than object-level spatial protection.
+CHERI enforces capability bounds but requires additional mechanisms for
+temporal revocation. Cornucopia adds a revocation mechanism to CHERI.
+domains. More complex policies may require additional tag
+bits, object metadata fields, or a different policy representation.
+The integrity of the tag and object metadata is protected by
+the hardware-controlled metadata plane. Ordinary application
+memory writes cannot directly update tag storage, the HAT,
+MetaCache, or protected PID metadata. Trusted initialization
+and controlled metadata-management paths establish and up-
+date these structures.
+SEHTAG does not assume that the tag field is cryptograph-
+ically unforgeable. Its integrity depends on the hardware pro-
+tection boundary and the restriction of metadata-management
+operations. An adversary who can replace trusted firmware or
+obtain unrestricted control over these operations is outside the
+current threat model.
+B. Temporal V ersioning and Storage Scalability
+The 16-bit generation field distinguishes successive alloca-
+tion instances associated with a HAT entry. The generation
+snapshot is retained in the pointer’s versioned PID and is
+compared with the current HAT generation during access
+validation.
+The default 256-entry HAT requires 512 B of logical genera-
+tion storage. Register-side PID metadata requires an additional
+128 B, while protected pointer-spill metadata requires 4 B per
+materialized pointer slot. These values describe logical storage
+requirements and should not be interpreted as independent
+FPGA or silicon area measurements.
+Generation-based detection is limited by the finite counter
+width. A 16-bit generation field provides 65,536 possible
+version values. After wrap-around, a sufficiently old pointer
+may theoretically share the same generation value as a later
+allocation instance. Therefore, the current design does not
+provide unbounded temporal revocation.
+The 8-bit magic value is used for state validation and is not
+treated as a unique allocation identifier. Temporal validation
+relies on HAT state, allocation/free consistency, and generation
+matching.
+C. Multi-Core and DMA Extension
+The current implementation targets a single-core OS-less
+RV32 processor. The HAT, MetaIndex, MetaCache, and quar-
+antine controller are coupled to the local processor pipeline.
+No cross-core metadata coherence protocol is implemented or
+evaluated.
+Extending SEHTAG to multiple cores would require a
+shared or coherent HAT, atomic lifecycle-state updates, and
+cross-core invalidation of cached metadata. In particular, al-
+location, deallocation, and generation updates must be visible
+to all cores before a stale access is permitted to commit.
+Independent DMA transactions are unchecked; bus-side
+validation of DMA descriptors, ranges, and write targets would
+be required to extend the protection boundary. Such integration
+is not implemented or evaluated in the current prototype.
+Compared with the most closely related designs, SEHTAG
+adopts a different trade-off in metadata placement and enforce-
+ment scope. SHORE primarily accelerates compiler-assisted
+spatial bounds checking, whereas HWST128 carries wider
+pointer-associated metadata to support both spatial and tempo-
+ral safety [62], [63]. SEHTAG instead propagates a compact
+4-bit P/T/SL tag and keeps object bounds, allocation state, and
+generation information in the HAT and protected PID path.
+CHERIvoke provides temporal revocation using CHERI capa-
+bilities, quarantine, and periodic memory sweeping [65], while
+SEHTAG performs access-time lifecycle validation without re-
+quiring a capability ISA or a revocation sweep, subject to finite
+generation and table-capacity limits. DMAAUTH protects a
+complementary path by authorizing DMA transactions at the
+bus level [64]; the current SEHTAG prototype checks only
+CPU-mediated accesses and therefore does not replace DMA-
+side authorization. These differences position SEHTAG as a
+compact CPU-side memory-safety mechanism for resource-
+constrained OS-less RV32 systems rather than as a universally
+stronger alternative to these prior designs.
+D. Limitations and Future Work
+Spatial protection is enforced at the granularity of registered
+objects. The current implementation does not automatically
+detect a field overflow that remains within the bounds of the
+containing object. Subobject protection would require addi-
+tional metadata or explicit registration of smaller protection
+regions.
+Pointer-validity checking does not implement complete
+C/C++ provenance semantics. The current metadata propaga-
+tion path supports defined pointer operations and metadata-
+aware pointer save/restore. Arbitrary byte-wise pointer copies,
+unrestricted pointer reconstruction, and general function-
+pointer integrity are not covered by the stated guarantee.
+Only CPU-mediated operations are checked; DMA and
+unrestricted malicious firmware execution remain outside the
+trusted-init and protected-metadata assumptions.
+Temporal versioning uses a finite generation counter. Gen-
+eration wrap-around may eventually permit a sufficiently old
+pointer to share the version of a later allocation instance. The
+fixed-size quarantine queue delays reuse but cannot indepen-
+dently eliminate all stale references.
+Multi-core coherence, RV64 scaling, subobject metadata,
+wider generation management, and DMA-side authorization
+remain future work.

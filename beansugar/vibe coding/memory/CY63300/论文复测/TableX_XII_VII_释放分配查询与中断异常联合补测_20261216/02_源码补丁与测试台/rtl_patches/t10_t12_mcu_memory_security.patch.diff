@@ -1,0 +1,31 @@
+--- D:\project\RISCV-63300\_analysis\metacache_repro\run_20261213\rtl\mcu_memory_security.v
++++ D:\project\RISCV-63300\_analysis\joint_t10_t12_t7_20261216\rtl\t10_t12_cpu\mcu_memory_security.v
+@@ -9,6 +9,15 @@
+  *   `HAT_MATCH_MODE (0=serial, 1=V6, 2=V7 OID)
+  *   `HAT_MATCH_WIDTH (default 16)
+  */
++`ifndef HAT_ENTRIES
++`define HAT_ENTRIES 256
++`endif
++`ifndef HAT_BLOCK_SIZE
++`define HAT_BLOCK_SIZE 64
++`endif
++`ifndef HAT_POOL_SHIFT
++`define HAT_POOL_SHIFT 6
++`endif
+ `ifndef HAT_ALLOC_MODE
+ `define HAT_ALLOC_MODE 0
+ `endif
+@@ -58,9 +67,9 @@
+     output wire [3:0] qtag,output wire [9:0]             last_slot_o
+ );
+     hat_core_param #(
+-        .HAT_ENTRIES(256),
+-        .POOL_BLOCK_SIZE(64),
+-        .POOL_SHIFT(6),
++        .HAT_ENTRIES(`HAT_ENTRIES),
++        .POOL_BLOCK_SIZE(`HAT_BLOCK_SIZE),
++        .POOL_SHIFT(`HAT_POOL_SHIFT),
+         .ALLOC_MODE(`HAT_ALLOC_MODE),
+         .PARALLEL_WIDTH(`HAT_PARALLEL_WIDTH),
+         .GROUP_SIZE(`HAT_GROUP_SIZE),

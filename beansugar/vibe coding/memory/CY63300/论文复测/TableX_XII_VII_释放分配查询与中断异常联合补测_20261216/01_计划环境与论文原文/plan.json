@@ -1,0 +1,245 @@
+{
+  "created_at": "2026-12-16T10:21:17.797485",
+  "workspace": "D:\\project\\RISCV-63300\\_analysis\\joint_t10_t12_t7_20261216",
+  "archive_target": "D:\\obsidianvaults\\笔记\\beansugar\\vibe coding\\memory\\CY63300\\论文复测\\TableX_XII_VII_释放分配查询与中断异常联合补测_20261216",
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "verilator": "NOT_INSTALLED",
+    "riscv_gcc": "riscv-none-embed-gcc.exe (xPack GNU RISC-V Embedded GCC, 64-bit) 8.3.0",
+    "python": "3.10.7",
+    "logical_cpus": 16
+  },
+  "readonly_repo": {
+    "path": "D:\\project\\RISCV-63300\\三方测试\\Repo_Fanglongrui",
+    "git_head": "189fff578a44b61a328af08e32e60ac890b19a91",
+    "git_status_porcelain": ""
+  },
+  "memory_and_bus_model": {
+    "rom": "32 KB / 16 KB 0-wait synchronous/combinational fetch on RIB s0 (0x00000000)",
+    "ram": "64 KB 0-wait SRAM on RIB s2 (0x20000000..0x2000FFFF)",
+    "rib": "Untouched original Repo_Fanglongrui rib.v (1-port hold_flag_o)",
+    "clock_nominal": "100 MHz (10 ns sim period; all metrics reported in processor cycles, NOT claiming FPGA Fmax=100 MHz)"
+  },
+  "paper_unknowns": [
+    "Table X: exact EX vs commit timing boundary, exact source of fractional Stage B (11.2) / Stage C (8.4) means across deterministic sequences, compiler flags & firmware wrapper",
+    "Table XII: exact allocation search architecture (width/tree/cursor policy) and rounding rule for 99% live count; exact 64-object lookup address sequence, replacement weights, and why lookup increases 3.8->4.5 with HAT capacity under fixed 64-object working set",
+    "Table VII: exact FPGA board/clock/peripheral latency for normal IRQ (BASE 24/29, SEHTAG 27/35), exact ISR register-save prologue/epilogue and trap handler body, exact fault injection PCs and start-of-timing cycle for trap entry (9-14) and recovery (14-25), exact per-class hardware cause-code mapping for PROV vs BND and ILLOP vs FLOW"
+  ],
+  "experiments_planned": {
+    "Table_X": {
+      "configs": [
+        "V1_serial_fullcpu (Rev5a-like serial free)",
+        "V8A_comb_wrap_fullcpu (OID direct + V4 hier bitmap)",
+        "V2_W4_fullcpu (4-way alloc + serial/V6 free)"
+      ],
+      "params": {
+        "quarantine_depth": 8,
+        "recent_free_depth": 4,
+        "objects": "9 x 16 B",
+        "rounds_per_config": 1000,
+        "ops_per_config": "8,000 A0-A7 + 1,000 A8 + 1,000 reuse"
+      },
+      "timing_tiers": [
+        "EX_latency (inst valid EX -> done)",
+        "Commit_latency (EX -> WB/commit)",
+        "Full_visibility_latency (metadata+queue update complete)",
+        "T1_HAT_module_only"
+      ]
+    },
+    "Table_XII_Alloc": {
+      "primary_arch": "V2_W4_fullcpu (4-way grouped parallel in real tinyriscv CPU)",
+      "baselines": [
+        "V1_serial_fullcpu",
+        "V4_hier_g16_p0_fullcpu"
+      ],
+      "grid": "4 capacities (64, 128, 256, 512) x 4 occupancies (50%, 75%, 90%, 99%) x 1,000 layouts = 16,000 formal hallocs",
+      "layouts": [
+        "uniform_random (primary 1,000/cell)",
+        "contiguous_prefix",
+        "clustered_holes",
+        "full_exhaustion_rejection (separate)",
+        "real_instruction_init_vs_tb_preset_crosscheck"
+      ]
+    },
+    "Table_XII_Lookup": {
+      "platform": "Full-CPU RTL (tinyriscv + 8-entry MetaCache + 64/128/256/512 HAT)",
+      "group1": "Historical 1,024-op 64-object uniform sequence across 4 caps",
+      "group2": "10 independent seeds x 1,024 ops = 10,240 paired ops/cap (cold-start vs warmed-up separated)",
+      "trajectories": [
+        "uniform_random",
+        "sequential",
+        "hotspot_80_20",
+        "zipf_locality"
+      ],
+      "arch_controls": [
+        "V7_OID_direct (O(1))",
+        "V6_match16_scattered (capacity-sensitive control)"
+      ]
+    },
+    "Table_VII": {
+      "platforms": [
+        "BASE (v7_tag BASE_MODE)",
+        "SEHTAG_V7 (v7_tag + TRAP_HANDLER)",
+        "SEHTAG_V3 (v3_tag regression)"
+      ],
+      "firmware": "Complete Machine-mode bare-metal workload: MMIO sensor input, 64-entry ring buffer, 8-pt moving average, checksum, controlled halloc/hfree, RAM log",
+      "fault_classes": [
+        "BND",
+        "UAF",
+        "DF",
+        "PROV",
+        "ILLOP",
+        "FLOW",
+        "GEN"
+      ],
+      "handler_ablation": [
+        "minimal_handler (historical baseline)",
+        "diagnostic_handler (+3 insn)",
+        "full_save_restore_handler (complete context save/log/restore)"
+      ],
+      "irq_matrix_9rows": {
+        "formal_100k_period_runs": "Exact 100,000-cycle timer interval across all 9 rows (honest actual N completed within wall-clock budget + resumable scripts; NEVER substituting accelerated runs as formal 10^10-cycle runs)",
+        "accelerated_100k_irq_control": "Explicitly labeled '加速对照': 100,000 real IRQs per row x 9 rows = 900,000 IRQs (period=200+/-35, nearest-rank ceil(0.99*N), BOTH T0->T4 and T0->T5_body, independent runs per row!)"
+      }
+    }
+  },
+  "rtl_hashes": {
+    "repo_orig_core": {
+      "bnbcache.v": "9a64abc9049d7da760c551c422092031e05a3ea3fc82f236a5ed094275029a1b",
+      "clint.v": "ca55907b2372050bdfb67f81fbb9f096a814269387cd61f363f01e714364715f",
+      "csr_reg.v": "b4d7414e118cfed799bf8bb667983b84a28a001f61a36ec33c2cf17c6d8ebd11",
+      "ctrl.v": "a5c787e1d9abcd89ada200af85545a42effa55fc51bc6957779ee9469989297c",
+      "defines.v": "9af1c8b470ec89a3240f0753b15ef50804839cf81a19df1f0a3d4c695229a90e",
+      "div.v": "8bcd088b45e1957622ea62fcf8c6f8cab883c2cc1cb2bdfcf53f10da3fe7641e",
+      "ex.v": "2422b4327675ea53d99b55526485fe8654474ddf791b894e223d6c3a7a7f970a",
+      "fnld.v": "74a00ef487019147c740b01926ba9f5b94da7b62f6a28ae7cb0940808d5992c9",
+      "fnst.v": "4e3e974d542762fd6ae1b835f1974c41ce4e84e7ee833ff40752a82641fda904",
+      "id.v": "8dfacc1dca3782b4b4cca97e6ddffb9865e702e9f245d89306164c8194bbe762",
+      "id_ex.v": "572fdd874cb45e5151714bda22776a799323875b53142399106e200e4c0a2ea8",
+      "if_id.v": "ccbc7054d8d4fb5174ebc9221ebeddc65d7336bc77dcd10271225c6ce24809ee",
+      "ldptr.v": "d1441613cc487e5011fa01851ec4a856876ea83f01e99f4e98a04d89fa2cd92f",
+      "mcu_memory_security.v": "17060fc3352815b8bde7b3375f622ca97079c164e02a9e51f0dfe0677782cbdb",
+      "mcu_security_system.v": "67456af02f25b151a2b0af3e2d1c8c6ba1c68c1dd197d430e4db846fb2b6464c",
+      "memory_security_instruction_handler.v": "aa909d838473e5b5f8abc735da33d53bf890f50639ccbf5bdb52402aa08784bc",
+      "pc_reg.v": "7fff38b46702a477e8a6a84f94492ec97ace7839f83093d0dd72a00c312882cc",
+      "regs.v": "6b634976e5dbe5e977ee71a543f5b9a7b0ae13428f3dfe5b8f3a66fa534f8e39",
+      "rib.v": "994a9b8bff5664b23967eac1213e452164b3a112df83299c56c95c6d1d56b122",
+      "seu.v": "af1d047f4b7f4ba1823a51a30b7623245461ed6384f2d90d1ee60f4af5767649",
+      "tcu.v": "207b74b9389458c79fbeb3f117255a08f4ba2abd72dc03193a47092c2810d639",
+      "tinyriscv.v": "7c212e016be4729216c0bfc042ec8772222aabf9ab3c1a831a5bfd4608e949e2"
+    },
+    "hist_parallel_cpu": {
+      "bnbcache.v": "9a64abc9049d7da760c551c422092031e05a3ea3fc82f236a5ed094275029a1b",
+      "clint.v": "ca55907b2372050bdfb67f81fbb9f096a814269387cd61f363f01e714364715f",
+      "csr_reg.v": "b4d7414e118cfed799bf8bb667983b84a28a001f61a36ec33c2cf17c6d8ebd11",
+      "ctrl.v": "a5c787e1d9abcd89ada200af85545a42effa55fc51bc6957779ee9469989297c",
+      "defines.v": "9af1c8b470ec89a3240f0753b15ef50804839cf81a19df1f0a3d4c695229a90e",
+      "div.v": "8bcd088b45e1957622ea62fcf8c6f8cab883c2cc1cb2bdfcf53f10da3fe7641e",
+      "ex.v": "2422b4327675ea53d99b55526485fe8654474ddf791b894e223d6c3a7a7f970a",
+      "fnld.v": "74a00ef487019147c740b01926ba9f5b94da7b62f6a28ae7cb0940808d5992c9",
+      "fnst.v": "4e3e974d542762fd6ae1b835f1974c41ce4e84e7ee833ff40752a82641fda904",
+      "gen_dff.v": "490afdbc5fa4ff206b9f1e392740ffe55623602c3fcef22962b3751f23893bad",
+      "hat_core_param.v": "df3b1315c9262b751be9222b5c436d1da6b5319fe5e03b78facc752874a4c688",
+      "id.v": "10a52a40ebdd50ae01562f12bb2f67a4a20e9dc8a30bdb34e430ebd48e2d943e",
+      "id_ex.v": "ee5bef5e45b6ebb97b1c80aa0e57f068f5d5bc1604c52b2031c99b9991acc12c",
+      "if_id.v": "ac35c6cebe9f0cc8e08412567c6360b32bdf763b7301c31e52dfb6ed64ba0c74",
+      "ldptr.v": "d1441613cc487e5011fa01851ec4a856876ea83f01e99f4e98a04d89fa2cd92f",
+      "mcu_memory_security.v": "ad9834f258835086189d10992ecd03ece56520e83cf5d414e932b577092728fe",
+      "mcu_security_system.v": "67456af02f25b151a2b0af3e2d1c8c6ba1c68c1dd197d430e4db846fb2b6464c",
+      "memory_security_instruction_handler.v": "6021ac32bc08aa370c871f831c9ab0a166c3949e6592c195fdc7569f7ee5a822",
+      "metacache_t4.v": "355c3418f5f1f8b2de9edcd6cddecc0f1a5620fb4fd3cfed4ec1ffeec4a3a786",
+      "pc_reg.v": "7fff38b46702a477e8a6a84f94492ec97ace7839f83093d0dd72a00c312882cc",
+      "ram.v": "9ee9bdcb0773f0d4f0bba8277270eab9904357ef5fb8bac4ebc2194c6b1e067f",
+      "regs.v": "6b634976e5dbe5e977ee71a543f5b9a7b0ae13428f3dfe5b8f3a66fa534f8e39",
+      "rib.v": "994a9b8bff5664b23967eac1213e452164b3a112df83299c56c95c6d1d56b122",
+      "seu.v": "af1d047f4b7f4ba1823a51a30b7623245461ed6384f2d90d1ee60f4af5767649",
+      "tcu.v": "207b74b9389458c79fbeb3f117255a08f4ba2abd72dc03193a47092c2810d639",
+      "tinyriscv.v": "9996bce2974dc7741bddb536f2cd92aa38f729907bdf0427685d05d971cfad15"
+    },
+    "hist_metacache_cpu": {
+      "bnbcache.v": "9a64abc9049d7da760c551c422092031e05a3ea3fc82f236a5ed094275029a1b",
+      "clint.v": "ca55907b2372050bdfb67f81fbb9f096a814269387cd61f363f01e714364715f",
+      "combined.v": "4bc63e7612c96f00fc6ae4b98655166169dd8c4ef5f1612de2909a0e5765805a",
+      "csr_reg.v": "b4d7414e118cfed799bf8bb667983b84a28a001f61a36ec33c2cf17c6d8ebd11",
+      "ctrl.v": "a5c787e1d9abcd89ada200af85545a42effa55fc51bc6957779ee9469989297c",
+      "defines.v": "9af1c8b470ec89a3240f0753b15ef50804839cf81a19df1f0a3d4c695229a90e",
+      "div.v": "8bcd088b45e1957622ea62fcf8c6f8cab883c2cc1cb2bdfcf53f10da3fe7641e",
+      "ex.v": "2422b4327675ea53d99b55526485fe8654474ddf791b894e223d6c3a7a7f970a",
+      "fnld.v": "74a00ef487019147c740b01926ba9f5b94da7b62f6a28ae7cb0940808d5992c9",
+      "fnst.v": "4e3e974d542762fd6ae1b835f1974c41ce4e84e7ee833ff40752a82641fda904",
+      "gen_dff.v": "490afdbc5fa4ff206b9f1e392740ffe55623602c3fcef22962b3751f23893bad",
+      "hat_core_param.v": "a0cd949857be5fada8716ea7b40d3f8203846e5e580baf979f41d17cfd3f72fd",
+      "id.v": "10a52a40ebdd50ae01562f12bb2f67a4a20e9dc8a30bdb34e430ebd48e2d943e",
+      "id_ex.v": "ee5bef5e45b6ebb97b1c80aa0e57f068f5d5bc1604c52b2031c99b9991acc12c",
+      "if_id.v": "ac35c6cebe9f0cc8e08412567c6360b32bdf763b7301c31e52dfb6ed64ba0c74",
+      "ldptr.v": "d1441613cc487e5011fa01851ec4a856876ea83f01e99f4e98a04d89fa2cd92f",
+      "mcu_memory_security.v": "9869e55506e19dd08442f69e711b90b1de6510e00fc0b20a57bc7c536deebff0",
+      "mcu_security_system.v": "67456af02f25b151a2b0af3e2d1c8c6ba1c68c1dd197d430e4db846fb2b6464c",
+      "memory_security_instruction_handler.v": "6021ac32bc08aa370c871f831c9ab0a166c3949e6592c195fdc7569f7ee5a822",
+      "metacache_t4.v": "d25c645d7ba9a39b333a1289512f2ed1892ddb7ff36de8f5c7b3b6ec52389614",
+      "pc_reg.v": "7fff38b46702a477e8a6a84f94492ec97ace7839f83093d0dd72a00c312882cc",
+      "ram.v": "9ee9bdcb0773f0d4f0bba8277270eab9904357ef5fb8bac4ebc2194c6b1e067f",
+      "regs.v": "6b634976e5dbe5e977ee71a543f5b9a7b0ae13428f3dfe5b8f3a66fa534f8e39",
+      "rib.v": "994a9b8bff5664b23967eac1213e452164b3a112df83299c56c95c6d1d56b122",
+      "seu.v": "af1d047f4b7f4ba1823a51a30b7623245461ed6384f2d90d1ee60f4af5767649",
+      "tcu.v": "207b74b9389458c79fbeb3f117255a08f4ba2abd72dc03193a47092c2810d639",
+      "tinyriscv.v": "79638151a0e28f49e3ac4b7730f66d6a291bb3cdeedd948c196557bc8ecda560"
+    },
+    "hist_t7_v7tag": {
+      "bnbcache.v": "9a64abc9049d7da760c551c422092031e05a3ea3fc82f236a5ed094275029a1b",
+      "clint.v": "00b457973cc1f82d40d0cba58fdace0d0f6b7094bfae2f3583510d4001c6ad10",
+      "combined.v": "246ebacf441a031cc87bc036a9f0d8eb198adf45f1a0f44768bdcc024f05850e",
+      "csr_reg.v": "b4d7414e118cfed799bf8bb667983b84a28a001f61a36ec33c2cf17c6d8ebd11",
+      "ctrl.v": "a5c787e1d9abcd89ada200af85545a42effa55fc51bc6957779ee9469989297c",
+      "defines.v": "9af1c8b470ec89a3240f0753b15ef50804839cf81a19df1f0a3d4c695229a90e",
+      "div.v": "8bcd088b45e1957622ea62fcf8c6f8cab883c2cc1cb2bdfcf53f10da3fe7641e",
+      "ex.v": "f664d64be54ef128ad78e1cfe6c4fbc8e8a111d23806ba7973615ab7c45c6a71",
+      "fnld.v": "74a00ef487019147c740b01926ba9f5b94da7b62f6a28ae7cb0940808d5992c9",
+      "fnst.v": "4e3e974d542762fd6ae1b835f1974c41ce4e84e7ee833ff40752a82641fda904",
+      "gen_dff.v": "490afdbc5fa4ff206b9f1e392740ffe55623602c3fcef22962b3751f23893bad",
+      "id.v": "10a52a40ebdd50ae01562f12bb2f67a4a20e9dc8a30bdb34e430ebd48e2d943e",
+      "id_ex.v": "ee5bef5e45b6ebb97b1c80aa0e57f068f5d5bc1604c52b2031c99b9991acc12c",
+      "if_id.v": "ac35c6cebe9f0cc8e08412567c6360b32bdf763b7301c31e52dfb6ed64ba0c74",
+      "ldptr.v": "d1441613cc487e5011fa01851ec4a856876ea83f01e99f4e98a04d89fa2cd92f",
+      "mcu_memory_security.v": "b14ca4d59c28eb32cf1b00cf9c1ede4182db2cd1438b2a60566d6399bebf8dc3",
+      "mcu_security_system.v": "67456af02f25b151a2b0af3e2d1c8c6ba1c68c1dd197d430e4db846fb2b6464c",
+      "memory_security_instruction_handler.v": "6021ac32bc08aa370c871f831c9ab0a166c3949e6592c195fdc7569f7ee5a822",
+      "metacache_t4.v": "3cba54524bf38d59a75f0aa403fd9817a8e295ac0eee2ffcced3782ece6f21ee",
+      "pc_reg.v": "7fff38b46702a477e8a6a84f94492ec97ace7839f83093d0dd72a00c312882cc",
+      "ram.v": "9ee9bdcb0773f0d4f0bba8277270eab9904357ef5fb8bac4ebc2194c6b1e067f",
+      "regs.v": "6b634976e5dbe5e977ee71a543f5b9a7b0ae13428f3dfe5b8f3a66fa534f8e39",
+      "rib.v": "994a9b8bff5664b23967eac1213e452164b3a112df83299c56c95c6d1d56b122",
+      "seu.v": "af1d047f4b7f4ba1823a51a30b7623245461ed6384f2d90d1ee60f4af5767649",
+      "tcu.v": "207b74b9389458c79fbeb3f117255a08f4ba2abd72dc03193a47092c2810d639",
+      "tinyriscv.v": "5c9f77ab34fa7627d1d6c35010bbb0b9c97122a16c71c197d8083eba31695075"
+    },
+    "hist_t7_v3tag": {
+      "bnbcache.v": "9a64abc9049d7da760c551c422092031e05a3ea3fc82f236a5ed094275029a1b",
+      "clint.v": "00b457973cc1f82d40d0cba58fdace0d0f6b7094bfae2f3583510d4001c6ad10",
+      "combined.v": "246ebacf441a031cc87bc036a9f0d8eb198adf45f1a0f44768bdcc024f05850e",
+      "csr_reg.v": "b4d7414e118cfed799bf8bb667983b84a28a001f61a36ec33c2cf17c6d8ebd11",
+      "ctrl.v": "a5c787e1d9abcd89ada200af85545a42effa55fc51bc6957779ee9469989297c",
+      "defines.v": "9af1c8b470ec89a3240f0753b15ef50804839cf81a19df1f0a3d4c695229a90e",
+      "div.v": "8bcd088b45e1957622ea62fcf8c6f8cab883c2cc1cb2bdfcf53f10da3fe7641e",
+      "ex.v": "b9a470fe6f7f730cf6b8c48f5f54871b0a59a1672755a41874a5d5799376d5bb",
+      "fnld.v": "74a00ef487019147c740b01926ba9f5b94da7b62f6a28ae7cb0940808d5992c9",
+      "fnst.v": "4e3e974d542762fd6ae1b835f1974c41ce4e84e7ee833ff40752a82641fda904",
+      "gen_dff.v": "490afdbc5fa4ff206b9f1e392740ffe55623602c3fcef22962b3751f23893bad",
+      "id.v": "10a52a40ebdd50ae01562f12bb2f67a4a20e9dc8a30bdb34e430ebd48e2d943e",
+      "id_ex.v": "ee5bef5e45b6ebb97b1c80aa0e57f068f5d5bc1604c52b2031c99b9991acc12c",
+      "if_id.v": "ac35c6cebe9f0cc8e08412567c6360b32bdf763b7301c31e52dfb6ed64ba0c74",
+      "ldptr.v": "d1441613cc487e5011fa01851ec4a856876ea83f01e99f4e98a04d89fa2cd92f",
+      "mcu_memory_security.v": "b14ca4d59c28eb32cf1b00cf9c1ede4182db2cd1438b2a60566d6399bebf8dc3",
+      "mcu_security_system.v": "67456af02f25b151a2b0af3e2d1c8c6ba1c68c1dd197d430e4db846fb2b6464c",
+      "memory_security_instruction_handler.v": "6021ac32bc08aa370c871f831c9ab0a166c3949e6592c195fdc7569f7ee5a822",
+      "metacache_t4.v": "3cba54524bf38d59a75f0aa403fd9817a8e295ac0eee2ffcced3782ece6f21ee",
+      "pc_reg.v": "7fff38b46702a477e8a6a84f94492ec97ace7839f83093d0dd72a00c312882cc",
+      "ram.v": "9ee9bdcb0773f0d4f0bba8277270eab9904357ef5fb8bac4ebc2194c6b1e067f",
+      "regs.v": "6b634976e5dbe5e977ee71a543f5b9a7b0ae13428f3dfe5b8f3a66fa534f8e39",
+      "rib.v": "994a9b8bff5664b23967eac1213e452164b3a112df83299c56c95c6d1d56b122",
+      "seu.v": "af1d047f4b7f4ba1823a51a30b7623245461ed6384f2d90d1ee60f4af5767649",
+      "tcu.v": "207b74b9389458c79fbeb3f117255a08f4ba2abd72dc03193a47092c2810d639",
+      "tinyriscv.v": "0c84fb72f7d61bb24eae08a262ccdfd6af5e65156e4a9991ff5a7635f2fcad2f"
+    }
+  }
+}
