@@ -1,0 +1,228 @@
+
+D:\project\RISCV-63300\_analysis\cy63300_table8_batch2_20261215\bitcount\bitcount_revC_r1200_w8192\bitcount_revC_r1200_w8192.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00000497          	auipc	s1,0x0
+   4:	2000f437          	lui	s0,0x2000f
+   8:	00042023          	sw	zero,0(s0) # 2000f000 <park+0x2000ec0c>
+   c:	02042e23          	sw	zero,60(s0)
+  10:	02142a23          	sw	ra,52(s0)
+  14:	02442283          	lw	t0,36(s0)
+  18:	00128293          	addi	t0,t0,1
+  1c:	02542223          	sw	t0,36(s0)
+  20:	00942223          	sw	s1,4(s0)
+  24:	00100313          	addi	t1,zero,1
+  28:	02642623          	sw	t1,44(s0)
+  2c:	3f448313          	addi	t1,s1,1012 # 3f4 <park>
+  30:	02642823          	sw	t1,48(s0)
+  34:	00042823          	sw	zero,16(s0)
+  38:	20004ab7          	lui	s5,0x20004
+  3c:	00002b37          	lui	s6,0x2
+  40:	01642423          	sw	s6,8(s0)
+  44:	4b000c13          	addi	s8,zero,1200
+  48:	01842623          	sw	s8,12(s0)
+  4c:	002b1293          	slli	t0,s6,0x2
+  50:	005a8b33          	add	s6,s5,t0
+  54:	000a8293          	addi	t0,s5,0 # 20004000 <park+0x20003c0c>
+  58:	12345337          	lui	t1,0x12345
+  5c:	67830313          	addi	t1,t1,1656 # 12345678 <park+0x12345284>
+  60:	001963b7          	lui	t2,0x196
+  64:	60d38393          	addi	t2,t2,1549 # 19660d <park+0x196219>
+  68:	3c6efe37          	lui	t3,0x3c6ef
+  6c:	35fe0e13          	addi	t3,t3,863 # 3c6ef35f <park+0x3c6eef6b>
+
+00000070 <fill_lcg>:
+  70:	02730333          	mul	t1,t1,t2
+  74:	01c30333          	add	t1,t1,t3
+  78:	0062a023          	sw	t1,0(t0)
+  7c:	00428293          	addi	t0,t0,4
+  80:	ff6298e3          	bne	t0,s6,70 <fill_lcg>
+  84:	2a800393          	addi	t2,zero,680
+  88:	007483b3          	add	t2,s1,t2
+  8c:	000a8293          	addi	t0,s5,0
+  90:	01000e13          	addi	t3,zero,16
+
+00000094 <copy_edge>:
+  94:	0003ae83          	lw	t4,0(t2)
+  98:	01d2a023          	sw	t4,0(t0)
+  9c:	00438393          	addi	t2,t2,4
+  a0:	00428293          	addi	t0,t0,4
+  a4:	fffe0e13          	addi	t3,t3,-1
+  a8:	fe0e16e3          	bne	t3,zero,94 <copy_edge>
+  ac:	fff00e93          	addi	t4,zero,-1
+  b0:	01daa223          	sw	t4,4(s5)
+  b4:	20001937          	lui	s2,0x20001
+  b8:	00092023          	sw	zero,0(s2) # 20001000 <park+0x20000c0c>
+  bc:	00100293          	addi	t0,zero,1
+  c0:	10000313          	addi	t1,zero,256
+
+000000c4 <build_lut>:
+  c4:	0012d393          	srli	t2,t0,0x1
+  c8:	00239393          	slli	t2,t2,0x2
+  cc:	007903b3          	add	t2,s2,t2
+  d0:	0003ae03          	lw	t3,0(t2)
+  d4:	0012fe93          	andi	t4,t0,1
+  d8:	01de0e33          	add	t3,t3,t4
+  dc:	00229f13          	slli	t5,t0,0x2
+  e0:	01e90f33          	add	t5,s2,t5
+  e4:	01cf2023          	sw	t3,0(t5)
+  e8:	00128293          	addi	t0,t0,1
+  ec:	fc629ce3          	bne	t0,t1,c4 <build_lut>
+  f0:	00200293          	addi	t0,zero,2
+  f4:	02542623          	sw	t0,44(s0)
+  f8:	00300293          	addi	t0,zero,3
+  fc:	02542623          	sw	t0,44(s0)
+ 100:	555559b7          	lui	s3,0x55555
+ 104:	55598993          	addi	s3,s3,1365 # 55555555 <park+0x55555161>
+ 108:	33333a37          	lui	s4,0x33333
+ 10c:	333a0a13          	addi	s4,s4,819 # 33333333 <park+0x33332f3f>
+ 110:	0f0f1db7          	lui	s11,0xf0f1
+ 114:	f0fd8d93          	addi	s11,s11,-241 # f0f0f0f <park+0xf0f0b1b>
+ 118:	010108b7          	lui	a7,0x1010
+ 11c:	10188893          	addi	a7,a7,257 # 1010101 <park+0x100fd0d>
+ 120:	00000b93          	addi	s7,zero,0
+ 124:	00000813          	addi	a6,zero,0
+ 128:	c0002cf3          	csrrs	s9,cycle,zero
+
+0000012c <swar_round>:
+ 12c:	000a8d13          	addi	s10,s5,0
+
+00000130 <swar_loop>:
+ 130:	000d2503          	lw	a0,0(s10)
+ 134:	004d2583          	lw	a1,4(s10)
+ 138:	00155293          	srli	t0,a0,0x1
+ 13c:	0132f2b3          	and	t0,t0,s3
+ 140:	40550533          	sub	a0,a0,t0
+ 144:	00255293          	srli	t0,a0,0x2
+ 148:	01457533          	and	a0,a0,s4
+ 14c:	0142f2b3          	and	t0,t0,s4
+ 150:	00550533          	add	a0,a0,t0
+ 154:	00455293          	srli	t0,a0,0x4
+ 158:	00550533          	add	a0,a0,t0
+ 15c:	01b57533          	and	a0,a0,s11
+ 160:	03150533          	mul	a0,a0,a7
+ 164:	01855513          	srli	a0,a0,0x18
+ 168:	00a80833          	add	a6,a6,a0
+ 16c:	0015d313          	srli	t1,a1,0x1
+ 170:	01337333          	and	t1,t1,s3
+ 174:	406585b3          	sub	a1,a1,t1
+ 178:	0025d313          	srli	t1,a1,0x2
+ 17c:	0145f5b3          	and	a1,a1,s4
+ 180:	01437333          	and	t1,t1,s4
+ 184:	006585b3          	add	a1,a1,t1
+ 188:	0045d313          	srli	t1,a1,0x4
+ 18c:	006585b3          	add	a1,a1,t1
+ 190:	01b5f5b3          	and	a1,a1,s11
+ 194:	031585b3          	mul	a1,a1,a7
+ 198:	0185d593          	srli	a1,a1,0x18
+ 19c:	00b80833          	add	a6,a6,a1
+ 1a0:	008d0d13          	addi	s10,s10,8
+ 1a4:	f96d16e3          	bne	s10,s6,130 <swar_loop>
+ 1a8:	001b8b93          	addi	s7,s7,1
+ 1ac:	01742823          	sw	s7,16(s0)
+ 1b0:	f78b9ee3          	bne	s7,s8,12c <swar_round>
+ 1b4:	c0002ff3          	csrrs	t6,cycle,zero
+ 1b8:	419f8f33          	sub	t5,t6,s9
+ 1bc:	01042a23          	sw	a6,20(s0)
+ 1c0:	01942c23          	sw	s9,24(s0)
+ 1c4:	01f42e23          	sw	t6,28(s0)
+ 1c8:	03e42023          	sw	t5,32(s0)
+ 1cc:	10040293          	addi	t0,s0,256
+ 1d0:	0102a023          	sw	a6,0(t0)
+ 1d4:	0192a223          	sw	s9,4(t0)
+ 1d8:	01f2a423          	sw	t6,8(t0)
+ 1dc:	01e2a623          	sw	t5,12(t0)
+ 1e0:	00000b93          	addi	s7,zero,0
+ 1e4:	00000793          	addi	a5,zero,0
+ 1e8:	c0002cf3          	csrrs	s9,cycle,zero
+
+000001ec <lut8_round>:
+ 1ec:	000a8d13          	addi	s10,s5,0
+
+000001f0 <lut8_loop>:
+ 1f0:	000d2503          	lw	a0,0(s10)
+ 1f4:	00251293          	slli	t0,a0,0x2
+ 1f8:	3fc2f293          	andi	t0,t0,1020
+ 1fc:	005902b3          	add	t0,s2,t0
+ 200:	0002a303          	lw	t1,0(t0)
+ 204:	00655293          	srli	t0,a0,0x6
+ 208:	3fc2f293          	andi	t0,t0,1020
+ 20c:	005902b3          	add	t0,s2,t0
+ 210:	0002a383          	lw	t2,0(t0)
+ 214:	00e55293          	srli	t0,a0,0xe
+ 218:	3fc2f293          	andi	t0,t0,1020
+ 21c:	005902b3          	add	t0,s2,t0
+ 220:	0002ae03          	lw	t3,0(t0)
+ 224:	01655293          	srli	t0,a0,0x16
+ 228:	3fc2f293          	andi	t0,t0,1020
+ 22c:	005902b3          	add	t0,s2,t0
+ 230:	0002ae83          	lw	t4,0(t0)
+ 234:	00730333          	add	t1,t1,t2
+ 238:	01de0e33          	add	t3,t3,t4
+ 23c:	01c30333          	add	t1,t1,t3
+ 240:	006787b3          	add	a5,a5,t1
+ 244:	004d0d13          	addi	s10,s10,4
+ 248:	fb6d14e3          	bne	s10,s6,1f0 <lut8_loop>
+ 24c:	001b8b93          	addi	s7,s7,1
+ 250:	f98b9ee3          	bne	s7,s8,1ec <lut8_round>
+ 254:	c0002ff3          	csrrs	t6,cycle,zero
+ 258:	419f8f33          	sub	t5,t6,s9
+ 25c:	10040293          	addi	t0,s0,256
+ 260:	00f2a823          	sw	a5,16(t0)
+ 264:	0192aa23          	sw	s9,20(t0)
+ 268:	01f2ac23          	sw	t6,24(t0)
+ 26c:	01e2ae23          	sw	t5,28(t0)
+ 270:	0107c333          	xor	t1,a5,a6
+ 274:	0262a023          	sw	t1,32(t0)
+ 278:	0372a223          	sw	s7,36(t0)
+ 27c:	02442303          	lw	t1,36(s0)
+ 280:	02642423          	sw	t1,40(s0)
+ 284:	00400293          	addi	t0,zero,4
+ 288:	02542623          	sw	t0,44(s0)
+ 28c:	c0002373          	csrrs	t1,cycle,zero
+ 290:	02642c23          	sw	t1,56(s0)
+ 294:	424353b7          	lui	t2,0x42435
+ 298:	e3238393          	addi	t2,t2,-462 # 42434e32 <park+0x42434a3e>
+ 29c:	00742023          	sw	t2,0(s0)
+ 2a0:	02742e23          	sw	t2,60(s0)
+ 2a4:	14c0006f          	jal	zero,3f0 <park_entry>
+
+000002a8 <edge_tbl>:
+	...
+ 2b0:	0001                	c.addi	zero,0
+ 2b2:	0000                	c.unimp
+ 2b4:	0000                	c.unimp
+ 2b6:	8000                	0x8000
+ 2b8:	0000                	c.unimp
+ 2ba:	0001                	c.addi	zero,0
+ 2bc:	5555                	c.li	a0,-11
+ 2be:	5555                	c.li	a0,-11
+ 2c0:	aaaa                	c.fsdsp	fa0,336(sp)
+ 2c2:	aaaa                	c.fsdsp	fa0,336(sp)
+ 2c4:	33333333          	0x33333333
+ 2c8:	cccc                	c.sw	a1,28(s1)
+ 2ca:	cccc                	c.sw	a1,28(s1)
+ 2cc:	0f0f0f0f          	0xf0f0f0f
+ 2d0:	f0f0                	c.fsw	fa2,100(s1)
+ 2d2:	f0f0                	c.fsw	fa2,100(s1)
+ 2d4:	00ff                	0xff
+ 2d6:	00ff                	0xff
+ 2d8:	0101                	c.addi	sp,0
+ 2da:	0101                	c.addi	sp,0
+ 2dc:	1111                	c.addi	sp,-28
+ 2de:	1111                	c.addi	sp,-28
+ 2e0:	ffff                	0xffff
+ 2e2:	7fff                	0x7fff
+ 2e4:	deadbeef          	jal	t4,fffdb8ce <park+0xfffdb4da>
+	...
+
+000003f0 <park_entry>:
+ 3f0:	004000ef          	jal	ra,3f4 <park>
+
+000003f4 <park>:
+ 3f4:	0000006f          	jal	zero,3f4 <park>
+ 3f8:	0000006f          	jal	zero,3f8 <park+0x4>
+ 3fc:	0000006f          	jal	zero,3fc <park+0x8>

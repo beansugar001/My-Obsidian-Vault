@@ -1,0 +1,153 @@
+
+D:\project\RISCV-63300\_analysis\cy63300_table8_batch2_20261215\clkfreq\clkfreq_revC_prod\clkfreq_revC_prod.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00000497          	auipc	s1,0x0
+   4:	2000f437          	lui	s0,0x2000f
+   8:	00042023          	sw	zero,0(s0) # 2000f000 <park+0x2000ee0c>
+   c:	02042e23          	sw	zero,60(s0)
+  10:	02142a23          	sw	ra,52(s0)
+  14:	02442283          	lw	t0,36(s0)
+  18:	00128293          	addi	t0,t0,1
+  1c:	02542223          	sw	t0,36(s0)
+  20:	00942223          	sw	s1,4(s0)
+  24:	00100313          	addi	t1,zero,1
+  28:	02642623          	sw	t1,44(s0)
+  2c:	1f448313          	addi	t1,s1,500 # 1f4 <park>
+  30:	02642823          	sw	t1,48(s0)
+  34:	00042823          	sw	zero,16(s0)
+  38:	00300993          	addi	s3,zero,3
+  3c:	01342423          	sw	s3,8(s0)
+  40:	00f00313          	addi	t1,zero,15
+  44:	00642623          	sw	t1,12(s0)
+  48:	40022937          	lui	s2,0x40022
+  4c:	80c90513          	addi	a0,s2,-2036 # 4002180c <park+0x40021618>
+  50:	fff00593          	addi	a1,zero,-1
+  54:	00100613          	addi	a2,zero,1
+  58:	154000ef          	jal	ra,1ac <upd_word>
+  5c:	40000937          	lui	s2,0x40000
+  60:	20090913          	addi	s2,s2,512 # 40000200 <park+0x4000000c>
+  64:	00490513          	addi	a0,s2,4
+  68:	ffe00593          	addi	a1,zero,-2
+  6c:	00000613          	addi	a2,zero,0
+  70:	13c000ef          	jal	ra,1ac <upd_word>
+  74:	06890513          	addi	a0,s2,104
+  78:	ff800593          	addi	a1,zero,-8
+  7c:	00000613          	addi	a2,zero,0
+  80:	12c000ef          	jal	ra,1ac <upd_word>
+  84:	06c90513          	addi	a0,s2,108
+  88:	ffc00593          	addi	a1,zero,-4
+  8c:	00000613          	addi	a2,zero,0
+  90:	11c000ef          	jal	ra,1ac <upd_word>
+  94:	00090513          	addi	a0,s2,0
+  98:	ffe00593          	addi	a1,zero,-2
+  9c:	00000613          	addi	a2,zero,0
+  a0:	10c000ef          	jal	ra,1ac <upd_word>
+  a4:	05890513          	addi	a0,s2,88
+  a8:	fff00593          	addi	a1,zero,-1
+  ac:	00100613          	addi	a2,zero,1
+  b0:	0fc000ef          	jal	ra,1ac <upd_word>
+  b4:	05c90513          	addi	a0,s2,92
+  b8:	fbe00593          	addi	a1,zero,-66
+  bc:	04000613          	addi	a2,zero,64
+  c0:	0ec000ef          	jal	ra,1ac <upd_word>
+  c4:	00492a03          	lw	s4,4(s2)
+  c8:	00000013          	addi	zero,zero,0
+  cc:	00000013          	addi	zero,zero,0
+  d0:	ffea7a13          	andi	s4,s4,-2
+  d4:	001a6c13          	ori	s8,s4,1
+  d8:	01492223          	sw	s4,4(s2)
+  dc:	00200293          	addi	t0,zero,2
+  e0:	02542623          	sw	t0,44(s0)
+  e4:	00040537          	lui	a0,0x40
+  e8:	0ec000ef          	jal	ra,1d4 <dwell>
+  ec:	03342623          	sw	s3,44(s0)
+  f0:	00098693          	addi	a3,s3,0
+  f4:	10040993          	addi	s3,s0,256
+  f8:	14040b13          	addi	s6,s0,320
+  fc:	00000b93          	addi	s7,zero,0
+ 100:	01892223          	sw	s8,4(s2)
+ 104:	c0002cf3          	csrrs	s9,cycle,zero
+ 108:	0199a023          	sw	s9,0(s3)
+ 10c:	000c8d13          	addi	s10,s9,0
+ 110:	001c4c13          	xori	s8,s8,1
+ 114:	1e000613          	addi	a2,zero,480
+ 118:	00c48633          	add	a2,s1,a2
+
+0000011c <scale_loop>:
+ 11c:	00062703          	lw	a4,0(a2)
+ 120:	00460613          	addi	a2,a2,4
+ 124:	00500793          	addi	a5,zero,5
+
+00000128 <rep_loop>:
+ 128:	00070513          	addi	a0,a4,0
+ 12c:	0a8000ef          	jal	ra,1d4 <dwell>
+ 130:	01892223          	sw	s8,4(s2)
+ 134:	c0002373          	csrrs	t1,cycle,zero
+ 138:	00498993          	addi	s3,s3,4
+ 13c:	0069a023          	sw	t1,0(s3)
+ 140:	41a303b3          	sub	t2,t1,s10
+ 144:	007b2023          	sw	t2,0(s6)
+ 148:	004b0b13          	addi	s6,s6,4
+ 14c:	00030d13          	addi	s10,t1,0
+ 150:	001c4c13          	xori	s8,s8,1
+ 154:	001b8b93          	addi	s7,s7,1
+ 158:	01742823          	sw	s7,16(s0)
+ 15c:	fff78793          	addi	a5,a5,-1
+ 160:	fc0794e3          	bne	a5,zero,128 <rep_loop>
+ 164:	fff68693          	addi	a3,a3,-1
+ 168:	fa069ae3          	bne	a3,zero,11c <scale_loop>
+ 16c:	419d0f33          	sub	t5,s10,s9
+ 170:	01e42a23          	sw	t5,20(s0)
+ 174:	01942c23          	sw	s9,24(s0)
+ 178:	01a42e23          	sw	s10,28(s0)
+ 17c:	03e42023          	sw	t5,32(s0)
+ 180:	02442303          	lw	t1,36(s0)
+ 184:	02642423          	sw	t1,40(s0)
+ 188:	00400293          	addi	t0,zero,4
+ 18c:	02542623          	sw	t0,44(s0)
+ 190:	c0002373          	csrrs	t1,cycle,zero
+ 194:	02642c23          	sw	t1,56(s0)
+ 198:	434c53b7          	lui	t2,0x434c5
+ 19c:	b3238393          	addi	t2,t2,-1230 # 434c4b32 <park+0x434c493e>
+ 1a0:	00742023          	sw	t2,0(s0)
+ 1a4:	02742e23          	sw	t2,60(s0)
+ 1a8:	0480006f          	jal	zero,1f0 <park_entry>
+
+000001ac <upd_word>:
+ 1ac:	00052283          	lw	t0,0(a0) # 40000 <park+0x3fe0c>
+ 1b0:	00000013          	addi	zero,zero,0
+ 1b4:	00000013          	addi	zero,zero,0
+ 1b8:	00b2f2b3          	and	t0,t0,a1
+ 1bc:	00c2e2b3          	or	t0,t0,a2
+ 1c0:	00000013          	addi	zero,zero,0
+ 1c4:	00552023          	sw	t0,0(a0)
+ 1c8:	00000013          	addi	zero,zero,0
+ 1cc:	00000013          	addi	zero,zero,0
+ 1d0:	00008067          	jalr	zero,0(ra)
+
+000001d4 <dwell>:
+ 1d4:	fff50513          	addi	a0,a0,-1
+ 1d8:	fe051ee3          	bne	a0,zero,1d4 <dwell>
+ 1dc:	00008067          	jalr	zero,0(ra)
+
+000001e0 <scales>:
+ 1e0:	8968                	0x8968
+ 1e2:	0009                	c.addi	zero,2
+ 1e4:	9c38                	0x9c38
+ 1e6:	001c                	0x1c
+ 1e8:	3870                	c.fld	fa2,240(s0)
+ 1ea:	0039                	c.addi	zero,14
+ 1ec:	0000                	c.unimp
+	...
+
+000001f0 <park_entry>:
+ 1f0:	004000ef          	jal	ra,1f4 <park>
+
+000001f4 <park>:
+ 1f4:	0000006f          	jal	zero,1f4 <park>
+ 1f8:	0000006f          	jal	zero,1f8 <park+0x4>
+ 1fc:	0000006f          	jal	zero,1fc <park+0x8>

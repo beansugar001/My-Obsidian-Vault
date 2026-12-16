@@ -1,0 +1,104 @@
+
+D:\project\RISCV-63300\_analysis\t13_fullcore_eval\fw\build\mc_base.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	20010117          	auipc	sp,0x20010
+   4:	ff010113          	addi	sp,sp,-16 # 2000fff0 <_stack_top>
+   8:	19000293          	li	t0,400
+   c:	20004317          	auipc	t1,0x20004
+  10:	ff430313          	addi	t1,t1,-12 # 20004000 <_data_end>
+  14:	20004397          	auipc	t2,0x20004
+  18:	fec38393          	addi	t2,t2,-20 # 20004000 <_data_end>
+  1c:	00737c63          	bgeu	t1,t2,34 <_start+0x34>
+  20:	0002ae03          	lw	t3,0(t0)
+  24:	01c32023          	sw	t3,0(t1)
+  28:	00428293          	addi	t0,t0,4
+  2c:	00430313          	addi	t1,t1,4
+  30:	fedff06f          	j	1c <_start+0x1c>
+  34:	20004297          	auipc	t0,0x20004
+  38:	fcc28293          	addi	t0,t0,-52 # 20004000 <_data_end>
+  3c:	20004317          	auipc	t1,0x20004
+  40:	fc430313          	addi	t1,t1,-60 # 20004000 <_data_end>
+  44:	0062f863          	bgeu	t0,t1,54 <_start+0x54>
+  48:	0002a023          	sw	zero,0(t0)
+  4c:	00428293          	addi	t0,t0,4
+  50:	ff5ff06f          	j	44 <_start+0x44>
+  54:	05000293          	li	t0,80
+  58:	fff28293          	addi	t0,t0,-1
+  5c:	fe029ee3          	bnez	t0,58 <_start+0x58>
+  60:	008000ef          	jal	ra,68 <main>
+  64:	0000006f          	j	64 <_start+0x64>
+
+00000068 <main>:
+  68:	00100713          	li	a4,1
+  6c:	300007b7          	lui	a5,0x30000
+  70:	00e7a023          	sw	a4,0(a5) # 30000000 <_stack_top+0xfff0010>
+  74:	c0002e73          	rdcycle	t3
+  78:	200007b7          	lui	a5,0x20000
+  7c:	00e7a023          	sw	a4,0(a5) # 20000000 <_data_lma+0x1ffffe70>
+  80:	00200713          	li	a4,2
+  84:	04e7a023          	sw	a4,64(a5)
+  88:	00300713          	li	a4,3
+  8c:	08e7a023          	sw	a4,128(a5)
+  90:	00400713          	li	a4,4
+  94:	0ce7a023          	sw	a4,192(a5)
+  98:	00500713          	li	a4,5
+  9c:	10e7a023          	sw	a4,256(a5)
+  a0:	00600713          	li	a4,6
+  a4:	14e7a023          	sw	a4,320(a5)
+  a8:	00700713          	li	a4,7
+  ac:	18e7a023          	sw	a4,384(a5)
+  b0:	00800713          	li	a4,8
+  b4:	1ce7a023          	sw	a4,448(a5)
+  b8:	00900713          	li	a4,9
+  bc:	20e7a023          	sw	a4,512(a5)
+  c0:	00a00713          	li	a4,10
+  c4:	24e7a023          	sw	a4,576(a5)
+  c8:	04000513          	li	a0,64
+  cc:	00000713          	li	a4,0
+  d0:	16c00313          	li	t1,364
+  d4:	19000613          	li	a2,400
+  d8:	200005b7          	lui	a1,0x20000
+  dc:	0005a783          	lw	a5,0(a1) # 20000000 <_data_lma+0x1ffffe70>
+  e0:	0405a883          	lw	a7,64(a1)
+  e4:	0805a803          	lw	a6,128(a1)
+  e8:	0c05a683          	lw	a3,192(a1)
+  ec:	011787b3          	add	a5,a5,a7
+  f0:	010787b3          	add	a5,a5,a6
+  f4:	00d787b3          	add	a5,a5,a3
+  f8:	00f70733          	add	a4,a4,a5
+  fc:	200006b7          	lui	a3,0x20000
+ 100:	00030793          	mv	a5,t1
+ 104:	00c0006f          	j	110 <main+0xa8>
+ 108:	0007a683          	lw	a3,0(a5)
+ 10c:	00478793          	addi	a5,a5,4
+ 110:	0006a683          	lw	a3,0(a3) # 20000000 <_data_lma+0x1ffffe70>
+ 114:	00d70733          	add	a4,a4,a3
+ 118:	fef618e3          	bne	a2,a5,108 <main+0xa0>
+ 11c:	fff50513          	addi	a0,a0,-1
+ 120:	fa051ee3          	bnez	a0,dc <main+0x74>
+ 124:	c00026f3          	rdcycle	a3
+ 128:	300007b7          	lui	a5,0x30000
+ 12c:	00200613          	li	a2,2
+ 130:	00c7a023          	sw	a2,0(a5) # 30000000 <_stack_top+0xfff0010>
+ 134:	00e7a223          	sw	a4,4(a5)
+ 138:	41c686b3          	sub	a3,a3,t3
+ 13c:	00d7a423          	sw	a3,8(a5)
+ 140:	000016b7          	lui	a3,0x1
+ 144:	04068693          	addi	a3,a3,64 # 1040 <_data_lma+0xeb0>
+ 148:	01000793          	li	a5,16
+ 14c:	00d70663          	beq	a4,a3,158 <main+0xf0>
+ 150:	0000e7b7          	lui	a5,0xe
+ 154:	ead78793          	addi	a5,a5,-339 # dead <_data_lma+0xdd1d>
+ 158:	30000737          	lui	a4,0x30000
+ 15c:	00f72023          	sw	a5,0(a4) # 30000000 <_stack_top+0xfff0010>
+ 160:	00000513          	li	a0,0
+ 164:	00008067          	ret
+
+00000168 <sw_base_addrs>:
+ 168:	20000000 20000040 20000080 200000c0     ... @.. ... ... 
+ 178:	20000100 20000140 20000180 200001c0     ... @.. ... ... 
+ 188:	20000200 20000240                       ... @.. 

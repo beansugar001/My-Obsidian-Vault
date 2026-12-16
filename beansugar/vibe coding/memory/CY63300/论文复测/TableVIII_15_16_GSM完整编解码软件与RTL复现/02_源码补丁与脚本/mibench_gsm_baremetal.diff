@@ -1,0 +1,170 @@
+--- mibench/inc/config.h
++++ port/inc/config.h
+@@ -1,34 +1,5 @@
+-/*
+- * Copyright 1992 by Jutta Degener and Carsten Bormann, Technische
+- * Universitaet Berlin.  See the accompanying file "COPYRIGHT" for
+- * details.  THERE IS ABSOLUTELY NO WARRANTY FOR THIS SOFTWARE.
+- */
+-
+-/*$Header: /home/mguthaus/.cvsroot/mibench/telecomm/gsm/inc/config.h,v 1.1.1.1 2000/11/06 19:54:25 mguthaus Exp $*/
+-
+-#ifndef	CONFIG_H
+-#define	CONFIG_H
+-
+-/*efine	SIGHANDLER_T	int 		/* signal handlers are void	*/
+-/*efine HAS_SYSV_SIGNAL	1		/* sigs not blocked/reset?	*/
+-
+-#define	HAS_STDLIB_H	1		/* /usr/include/stdlib.h	*/
+-/*efine	HAS_LIMITS_H	1		/* /usr/include/limits.h	*/
+-#define	HAS_FCNTL_H	1		/* /usr/include/fcntl.h		*/
+-/*efine	HAS_ERRNO_DECL	1		/* errno.h declares errno	*/
+-
+-#define	HAS_FSTAT 	1		/* fstat syscall		*/
+-#define	HAS_FCHMOD 	1		/* fchmod syscall		*/
+-#define	HAS_FCHOWN 	1		/* fchown syscall		*/
+-
+-#define	HAS_STRING_H 	1		/* /usr/include/string.h 	*/
+-/*efine	HAS_STRINGS_H	1		/* /usr/include/strings.h 	*/
+-
+-#define	HAS_UNISTD_H	1		/* /usr/include/unistd.h	*/
+-#define	HAS_UTIME	1		/* POSIX utime(path, times)	*/
+-/*efine	HAS_UTIMES	1		/* use utimes()	syscall instead	*/
+-#define	HAS_UTIME_H	1		/* UTIME header file		*/
+-/*efine	HAS_UTIMBUF	1		/* struct utimbuf		*/
+-/*efine	HAS_UTIMEUSEC   1		/* microseconds in utimbuf?	*/
+-
+-#endif	/* CONFIG_H */
++/* Bare-metal CY63300/RV32IM config.h derived from MiBench telecomm/gsm */
++#ifndef CONFIG_H
++#define CONFIG_H
++#define NDEBUG 1
++#endif
+--- mibench/inc/private.h
++++ port/inc/private.h
+@@ -260,4 +260,13 @@
+ 
+ #include "unproto.h"
+ 
++
++/* Bare-metal additions (zero algorithm change) */
++#include <stdint.h>
++#include <stddef.h>
++_Static_assert(sizeof(word) == 2, "GSM word must be 16-bit");
++_Static_assert(sizeof(longword) == 4, "GSM longword must be 32-bit");
++extern void gsm_state_init(struct gsm_state *S);
++extern void *gsm_bm_memcpy(void *dst, const void *src, size_t n);
++extern void *gsm_bm_memset(void *dst, int c, size_t n);
+ #endif	/* PRIVATE_H */
+--- mibench/src/add.c
++++ port/src/add.c
+@@ -10,8 +10,8 @@
+  *  See private.h for the more commonly used macro versions.
+  */
+ 
+-#include	<stdio.h>
+-#include	<assert.h>
++/* bare-metal: removed <stdio.h> */
++#define assert(x) ((void)0)
+ 
+ #include	"private.h"
+ #include	"gsm.h"
+--- mibench/src/code.c
++++ port/src/code.c
+@@ -10,10 +10,10 @@
+ 
+ 
+ #ifdef	HAS_STDLIB_H
+-#include	<stdlib.h>
++/* bare-metal: removed <stdlib.h> */
+ #else
+ #	include "proto.h"
+-	extern char	* memcpy P((char *, char *, int));
++	
+ #endif
+ 
+ #include	"private.h"
+@@ -94,6 +94,6 @@
+ 		dpp += 40;
+ 
+ 	}
+-	(void)memcpy( (char *)S->dp0, (char *)(S->dp0 + 160),
++	(void)gsm_bm_memcpy( (char *)S->dp0, (char *)(S->dp0 + 160),
+ 		120 * sizeof(*S->dp0) );
+ }
+--- mibench/src/decode.c
++++ port/src/decode.c
+@@ -6,7 +6,7 @@
+ 
+ /* $Header: /home/mguthaus/.cvsroot/mibench/telecomm/gsm/src/decode.c,v 1.1.1.1 2000/11/06 19:54:25 mguthaus Exp $ */
+ 
+-#include <stdio.h>
++/* bare-metal: removed <stdio.h> */
+ 
+ #include	"private.h"
+ #include	"gsm.h"
+--- mibench/src/long_term.c
++++ port/src/long_term.c
+@@ -6,8 +6,8 @@
+ 
+ /* $Header: /home/mguthaus/.cvsroot/mibench/telecomm/gsm/src/long_term.c,v 1.1.1.1 2000/11/06 19:54:26 mguthaus Exp $ */
+ 
+-#include <stdio.h>
+-#include <assert.h>
++/* bare-metal: removed <stdio.h> */
++#define assert(x) ((void)0)
+ 
+ #include "private.h"
+ 
+--- mibench/src/lpc.c
++++ port/src/lpc.c
+@@ -6,8 +6,8 @@
+ 
+ /* $Header: /home/mguthaus/.cvsroot/mibench/telecomm/gsm/src/lpc.c,v 1.1.1.1 2000/11/06 19:54:26 mguthaus Exp $ */
+ 
+-#include <stdio.h>
+-#include <assert.h>
++/* bare-metal: removed <stdio.h> */
++#define assert(x) ((void)0)
+ 
+ #include "private.h"
+ 
+--- mibench/src/preprocess.c
++++ port/src/preprocess.c
+@@ -6,8 +6,8 @@
+ 
+ /* $Header: /home/mguthaus/.cvsroot/mibench/telecomm/gsm/src/preprocess.c,v 1.1.1.1 2000/11/06 19:54:26 mguthaus Exp $ */
+ 
+-#include	<stdio.h>
+-#include	<assert.h>
++/* bare-metal: removed <stdio.h> */
++#define assert(x) ((void)0)
+ 
+ #include "private.h"
+ 
+--- mibench/src/rpe.c
++++ port/src/rpe.c
+@@ -6,8 +6,8 @@
+ 
+ /* $Header: /home/mguthaus/.cvsroot/mibench/telecomm/gsm/src/rpe.c,v 1.1.1.1 2000/11/06 19:54:26 mguthaus Exp $ */
+ 
+-#include <stdio.h>
+-#include <assert.h>
++/* bare-metal: removed <stdio.h> */
++#define assert(x) ((void)0)
+ 
+ #include "private.h"
+ 
+--- mibench/src/short_term.c
++++ port/src/short_term.c
+@@ -6,8 +6,8 @@
+ 
+ /* $Header: /home/mguthaus/.cvsroot/mibench/telecomm/gsm/src/short_term.c,v 1.1.1.1 2000/11/06 19:54:26 mguthaus Exp $ */
+ 
+-#include <stdio.h>
+-#include <assert.h>
++/* bare-metal: removed <stdio.h> */
++#define assert(x) ((void)0)
+ 
+ #include "private.h"
+ 

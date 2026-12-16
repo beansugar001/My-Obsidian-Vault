@@ -1,0 +1,89 @@
+--- orig/tinyriscv.v
++++ orig_on/tinyriscv.v
+@@ -563,15 +563,15 @@
+                         (ie_is_security_inst ? seu_reg_tag_addr : ex_tag_addr_o);
+ 
+ 
+-    assign final_reg_we = (fnld_busy && fnld_reg_we) ? fnld_reg_we :
++    assign final_reg_we = orig_lifecycle ? (orig_finish_op && orig_alloc_ex && !orig_hfailed) : (fnld_busy && fnld_reg_we) ? fnld_reg_we :
+                           (ldptr_busy && ldptr_reg_we) ? ldptr_reg_we :
+                           (ie_is_security_inst ? seu_reg_we : ex_reg_we_o);
+ 
+-    assign final_reg_waddr = (fnld_busy && fnld_reg_we) ? fnld_reg_waddr :
++    assign final_reg_waddr = orig_lifecycle ? ie_inst_o[11:7] : (fnld_busy && fnld_reg_we) ? fnld_reg_waddr :
+                              (ldptr_busy && ldptr_reg_we) ? ldptr_reg_waddr :
+                              (ie_is_security_inst ? seu_reg_waddr : ex_reg_waddr_o);
+ 
+-    assign final_reg_wdata = (fnld_busy && fnld_reg_we) ? fnld_reg_wdata :
++    assign final_reg_wdata = orig_lifecycle ? orig_hresult : (fnld_busy && fnld_reg_we) ? fnld_reg_wdata :
+                          (ldptr_busy && ldptr_reg_we) ? ldptr_reg_wdata :
+                          (ie_is_security_inst ? seu_result : ex_reg_wdata_o);
+ 
+@@ -592,7 +592,7 @@
+         .rst(rst),
+         .jtag_reset_flag_i(jtag_reset_flag_i),
+         .pc_o(pc_pc_o),
+-        .hold_flag_i(ctrl_hold_flag_o),
++        .hold_flag_i(orig_freeze ? `Hold_Pc : ctrl_hold_flag_o),
+         .jump_flag_i(ctrl_jump_flag_o),
+         .jump_addr_i(ctrl_jump_addr_o)
+     );
+@@ -678,7 +678,7 @@
+     );
+ 
+ 
+-    if_id u_if_id(
++    if_id u_if_id(.freeze(orig_freeze),
+         .clk(clk),
+         .rst(rst),
+         .inst_i(rib_pc_data_i),
+@@ -747,7 +747,7 @@
+     );
+ 
+ 
+-    id_ex u_id_ex(
++    id_ex u_id_ex(.freeze(orig_freeze),
+         .clk(clk),
+         .rst(rst),
+         .inst_i(id_inst_o),
+@@ -1269,11 +1269,35 @@
+                            ie_inst_o[6:0] == `INST_LDPTR);
+ 
+ 
+-    assign hat_enable = 1'b0;
+-    assign hat_operation = 3'b000;
+-    assign hat_addr = 32'h0;
+-    assign hat_size = 16'h0;
+-    assign hat_tag = 4'h0;
++    // ORIGINAL-ON: Live wiring of original register-array u_hat + handler (no constant hat_enable=0!)
++    wire orig_alloc_ex  = (ie_inst_o[6:0] == 7'h0b && ie_inst_o[14:12] == 3'd1);
++    wire orig_free_ex   = (ie_inst_o[6:0] == 7'h0b && ie_inst_o[14:12] == 3'd2);
++    wire orig_lifecycle = orig_alloc_ex || orig_free_ex;
++    reg  orig_pending;
++    wire orig_hdone, orig_hfailed;
++    wire [31:0] orig_hresult;
++    wire orig_start     = rst && orig_lifecycle && !orig_pending;
++    wire orig_finish_op = orig_lifecycle && orig_pending && orig_hdone;
++    wire orig_freeze    = orig_lifecycle && !orig_finish_op;
++
++    always @(posedge clk) begin
++        if (!rst) orig_pending <= 1'b0;
++        else begin
++            if (orig_start)     orig_pending <= 1'b1;
++            if (orig_finish_op) orig_pending <= 1'b0;
++        end
++    end
++
++    memory_security_instruction_handler u_orig_bridge(
++        .clk(clk), .rst_n(rst),
++        .instruction_i(ie_inst_o), .instruction_valid_i(orig_start),
++        .rs1_data_i(ie_reg1_rdata_o), .rs2_data_i(ie_reg2_rdata_o),
++        .rs1_tag_i(4'h0), .rs2_tag_i(4'h0),
++        .security_enable_o(hat_enable), .security_operation_o(hat_operation),
++        .security_addr_o(hat_addr), .security_size_o(hat_size), .security_tag_o(hat_tag),
++        .security_valid_i(hat_valid), .security_error_i(hat_error), .security_alloc_addr_i(hat_alloc_addr),
++        .result_o(orig_hresult), .result_valid_o(orig_hdone), .exception_o(orig_hfailed)
++    );
+ 
+ 
+ endmodule

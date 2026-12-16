@@ -1,0 +1,242 @@
+--- v3/ex.v
++++ v7/ex.v
+@@ -2,7 +2,7 @@
+ `include "defines.v"
+ 
+ 
+-module ex(
++module ex(input wire clk,
+ 
+     input wire rst,
+ 
+@@ -102,8 +102,7 @@
+ 
+     wire[1:0] mem_raddr_index;
+     wire[1:0] mem_waddr_index;
+-    wire[`DoubleRegBus] mul_temp;
+-    wire[`DoubleRegBus] mul_temp_invert;
++    reg[`DoubleRegBus] mul_temp;
+     wire[31:0] sr_shift;
+     wire[31:0] sri_shift;
+     wire[31:0] sr_shift_mask;
+@@ -115,8 +114,6 @@
+     wire op1_ge_op2_signed;
+     wire op1_ge_op2_unsigned;
+     wire op1_eq_op2;
+-    reg[`RegBus] mul_op1;
+-    reg[`RegBus] mul_op2;
+     wire[6:0] opcode;
+     wire[2:0] funct3;
+     wire[6:0] funct7;
+@@ -169,8 +166,10 @@
+     assign op1_ge_op2_unsigned = op1_i >= op2_i;
+     assign op1_eq_op2 = (op1_i == op2_i);
+ 
+-    assign mul_temp = mul_op1 * mul_op2;
+-    assign mul_temp_invert = ~mul_temp + 1;
++    // Signed 33-bit operands represent either RV32 signed or unsigned inputs.
++    wire signed [32:0] mul_a={((funct3==1 || funct3==2) && reg1_rdata_i[31]),reg1_rdata_i};
++    wire signed [32:0] mul_b={(funct3==1 && reg2_rdata_i[31]),reg2_rdata_i};
++    always @(posedge clk) mul_temp <= mul_a * mul_b;
+ 
+     assign mem_raddr_index = (reg1_rdata_i + {{20{inst_i[31]}}, inst_i[31:20]}) & 2'b11;
+     assign mem_waddr_index = (reg1_rdata_i + {{20{inst_i[31]}}, inst_i[31:25], inst_i[11:7]}) & 2'b11;
+@@ -242,33 +241,6 @@
+     assign jump_addr_o = (int_assert_i == `INT_ASSERT) ? int_addr_i :
+                      (safety_check_en_i && boundary_check_fail == `True) ? ((csr_mtvec_i != `ZeroWord) ? csr_mtvec_i : 32'h00000004) :
+                      (jump_addr | div_jump_addr);
+-
+-
+-    always @ (*) begin
+-        if ((opcode == `INST_TYPE_R_M) && (funct7 == 7'b0000001)) begin
+-            case (funct3)
+-                `INST_MUL, `INST_MULHU: begin
+-                    mul_op1 = reg1_rdata_i;
+-                    mul_op2 = reg2_rdata_i;
+-                end
+-                `INST_MULHSU: begin
+-                    mul_op1 = (reg1_rdata_i[31] == 1'b1)? (reg1_data_invert): reg1_rdata_i;
+-                    mul_op2 = reg2_rdata_i;
+-                end
+-                `INST_MULH: begin
+-                    mul_op1 = (reg1_rdata_i[31] == 1'b1)? (reg1_data_invert): reg1_rdata_i;
+-                    mul_op2 = (reg2_rdata_i[31] == 1'b1)? (reg2_data_invert): reg2_rdata_i;
+-                end
+-                default: begin
+-                    mul_op1 = reg1_rdata_i;
+-                    mul_op2 = reg2_rdata_i;
+-                end
+-            endcase
+-        end else begin
+-            mul_op1 = reg1_rdata_i;
+-            mul_op2 = reg2_rdata_i;
+-        end
+-    end
+ 
+ 
+     always @ (*) begin
+@@ -566,20 +538,7 @@
+                             mem_raddr_o = `ZeroWord;
+                             mem_waddr_o = `ZeroWord;
+                             mem_we = `WriteDisable;
+-                            case ({reg1_rdata_i[31], reg2_rdata_i[31]})
+-                                2'b00: begin
+-                                    reg_wdata = mul_temp[63:32];
+-                                end
+-                                2'b11: begin
+-                                    reg_wdata = mul_temp[63:32];
+-                                end
+-                                2'b10: begin
+-                                    reg_wdata = mul_temp_invert[63:32];
+-                                end
+-                                default: begin
+-                                    reg_wdata = mul_temp_invert[63:32];
+-                                end
+-                            endcase
++                            reg_wdata = mul_temp[63:32];
+                         end
+                         `INST_MULHSU: begin
+                             jump_flag = `JumpDisable;
+@@ -589,11 +548,7 @@
+                             mem_raddr_o = `ZeroWord;
+                             mem_waddr_o = `ZeroWord;
+                             mem_we = `WriteDisable;
+-                            if (reg1_rdata_i[31] == 1'b1) begin
+-                                reg_wdata = mul_temp_invert[63:32];
+-                            end else begin
+-                                reg_wdata = mul_temp[63:32];
+-                            end
++                            reg_wdata = mul_temp[63:32];
+                         end
+                         default: begin
+                             jump_flag = `JumpDisable;
+
+--- v3/tinyriscv.v
++++ v7/tinyriscv.v
+@@ -405,6 +405,10 @@
+     wire safety_check_en;
+ 
+ 
++    wire mul_insn=ie_inst_o[6:0]==7'h33 && ie_inst_o[31:25]==7'h01 && !ie_inst_o[14];
++    reg mul_valid;
++    wire mul_wait=mul_insn && !mul_valid;
++    always @(posedge clk) if(!rst)mul_valid<=0;else mul_valid<=mul_wait;
+     wire freeze, reject, lifecycle, finish_op, alloc_ex, ldmeta_ex, hfailed, mc_stall, mc_hit;
+     wire [31:0] hresult;
+     wire [31:0] csr_mtvec_val = csr_clint_csr_mtvec;
+@@ -558,7 +562,7 @@
+                                 seu_bnb_stack_ptr_id_o;
+ 
+ 
+-    assign tag_we_o = (reject || lifecycle || mc_stall || ldmeta_ex) ? 1'b0 : (fnld_busy && fnld_reg_tag_we) ? fnld_reg_tag_we :
++    assign tag_we_o = (mul_wait || reject || lifecycle || mc_stall || ldmeta_ex) ? 1'b0 : (fnld_busy && fnld_reg_tag_we) ? fnld_reg_tag_we :
+                       (ldptr_busy && ldptr_reg_tag_we) ? ldptr_reg_tag_we :
+                       (ie_is_security_inst ? seu_reg_tag_we : ex_tag_we_o);
+ 
+@@ -567,7 +571,7 @@
+                         (ie_is_security_inst ? seu_reg_tag_addr : ex_tag_addr_o);
+ 
+ 
+-    assign final_reg_we = trap_take ? 1'b1 : (reject || mc_stall) ? 1'b0 : lifecycle ? (finish_op && alloc_ex && !hfailed) : ldmeta_ex ? 1'b1 : (fnld_busy && fnld_reg_we) ? fnld_reg_we :
++    assign final_reg_we = mul_wait ? 1'b0 : trap_take ? 1'b1 : (reject || mc_stall) ? 1'b0 : lifecycle ? (finish_op && alloc_ex && !hfailed) : ldmeta_ex ? 1'b1 : (fnld_busy && fnld_reg_we) ? fnld_reg_we :
+                           (ldptr_busy && ldptr_reg_we) ? ldptr_reg_we :
+                           (ie_is_security_inst ? seu_reg_we : ex_reg_we_o);
+ 
+@@ -575,7 +579,7 @@
+                              (ldptr_busy && ldptr_reg_we) ? ldptr_reg_waddr :
+                              (ie_is_security_inst ? seu_reg_waddr : ex_reg_waddr_o);
+ 
+-    assign final_reg_wdata = trap_take ? ie_inst_addr_o : lifecycle ? hresult : ldmeta_ex ? mc_base : (fnld_busy && fnld_reg_we) ? fnld_reg_wdata :
++    assign final_reg_wdata = trap_take ? ie_inst_addr_o : lifecycle ? hresult : ldmeta_ex ? wb_base : (fnld_busy && fnld_reg_we) ? fnld_reg_wdata :
+                          (ldptr_busy && ldptr_reg_we) ? ldptr_reg_wdata :
+                          (ie_is_security_inst ? seu_result : ex_reg_wdata_o);
+ 
+@@ -817,7 +821,7 @@
+     );
+ 
+ 
+-    ex u_ex(
++    ex u_ex(.clk(clk),
+         .rst(rst),
+         .inst_i(ie_inst_o),
+         .inst_addr_i(ie_inst_addr_o),
+@@ -1353,13 +1357,20 @@
+  wire checked_access = is_ls && (has_pid[source_reg] || heap_address);
+  wire [31:0] query_target = ldmeta_ex ? ie_reg1_rdata_o : check_addr;
+  wire mc_access_en = (ldmeta_ex || checked_access) && ready;
++ reg wb_valid;
++ reg [3:0] wb_reason;
++ reg [31:0] wb_base;
++ reg [15:0] wb_gen,wb_size;
++ reg wb_found;
++ wire lookup_wait;
++ assign mc_stall=mc_access_en && !wb_valid;
+ 
+  assign hat_query_en = ldmeta_ex || checked_access ||
+                        (safety_check_en && (ie_inst_o[6:0]==`INST_WRTAG || ie_inst_o[6:0]==`INST_LDPTR));
+ 
+  metacache_t4 u_mc_t4 (
+    .clk(clk), .rst(rst),
+-   .en_i(mc_access_en),
++   .en_i(mc_access_en && !wb_valid),
+    .is_ldmeta_i(ldmeta_ex),
+    .query_addr_i(query_target),
+    .inv_en_i(finish_op && free_ex && !hfailed),
+@@ -1373,7 +1384,7 @@
+    .hat_freed_i(hat_ptr_freed),
+    .hat_life_i(life),
+    .mc_hit_o(mc_hit),
+-   .mc_stall_o(mc_stall),
++   .mc_stall_o(lookup_wait),
+    .mc_refill_done_o(mc_refill_done),
+    .mc_base_o(mc_base),
+    .mc_size_o(mc_size),
+@@ -1386,7 +1397,7 @@
+ 
+  // Freeze pipeline during HAT lifecycle ops OR real 3-cycle MetaCache miss refill
+  // Note: on LDMeta, also assert RIB_REQ via rib_ex_req_o (matching seu.v:272 LDBNB 2-cycle bus op)
+- assign freeze = (lifecycle && !finish_op) || mc_stall;
++ assign freeze = mul_wait || (lifecycle && !finish_op) || mc_stall;
+ 
+  // Effective bounds/UAF/generation validation using real MetaCache + HAT state (Paper Eq. 9)
+  wire        eff_freed = mc_hit ? mc_freed : hat_ptr_freed;
+@@ -1397,11 +1408,22 @@
+  wire        bounds_ok = has_pid[source_reg] &&
+                          (check_addr >= origin[source_reg]) &&
+                          (last_exclusive <= ({1'b0, origin[source_reg]} + extent[source_reg]));
+- wire [3:0]  reason    = !bounds_ok ? `ERR_INVALID_PTR :
++ wire [3:0]  raw_reason    = !bounds_ok ? `ERR_INVALID_PTR :
+                          (eff_freed || !eff_life) ? `ERR_USE_AFTER_FREE :
+                          mismatch ? `ERR_GEN_MISMATCH : 4'h0;
+  // Only reject once MetaCache refill (if any) has resolved!
+- assign reject = checked_access && !mc_stall && (reason != 4'h0);
++ wire [3:0] reason=wb_reason;
++ always @(posedge clk)begin
++  if(!rst)begin wb_valid<=0;wb_reason<=0;end
++  else begin
++   wb_valid<=mc_access_en && !wb_valid && !lookup_wait;
++   if(mc_access_en && !wb_valid && !lookup_wait)begin
++    wb_reason<=raw_reason;wb_base<=mc_base;wb_gen<=mc_gen;
++    wb_size<=mc_size;wb_found<=hat_q_found || mc_hit;
++   end
++  end
++ end
++ assign reject = wb_valid && checked_access && (wb_reason!=0);
+ 
+  // Optional hardware trap entry (mtvec) for Exp 10 (Bounds/UAF) & Exp 5 (double-free)
+  // When trap_take fires, hardware writes faulting PC into x30 (t5) so minimal trap handler
+@@ -1443,10 +1465,10 @@
+          extent[final_reg_waddr]  <= ie_reg1_rdata_o[15:0];
+          slot_id[final_reg_waddr] <= hat_last_slot;
+        end else if (ldmeta_ex && !mc_stall) begin
+-         has_pid[final_reg_waddr] <= hat_q_found || mc_hit;
+-         version[final_reg_waddr] <= mc_gen;
+-         origin[final_reg_waddr]  <= mc_base;
+-         extent[final_reg_waddr]  <= mc_size;
++         has_pid[final_reg_waddr] <= wb_found;
++         version[final_reg_waddr] <= wb_gen;
++         origin[final_reg_waddr]  <= wb_base;
++         extent[final_reg_waddr]  <= wb_size;
+          slot_id[final_reg_waddr] <= src_oid;
+        end else if (copy_pid) begin
+          has_pid[final_reg_waddr] <= 1'b1;
