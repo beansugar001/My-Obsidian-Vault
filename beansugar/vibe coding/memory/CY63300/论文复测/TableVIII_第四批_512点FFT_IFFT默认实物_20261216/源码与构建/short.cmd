@@ -1,0 +1,1 @@
+['D:\\project\\tools\\xpack-riscv-none-embed-gcc-8.3.0-2.3\\bin\\riscv-none-embed-gcc', '-march=rv32im', '-mabi=ilp32', '-O2', '-fwrapv', '-ffreestanding', '-nostdlib', '-msmall-data-limit=0', '-mcmodel=medany', '-Wl,--no-relax', '-DN=1', '-Tshort.ld', 'start.S', 'bench.c', '-o', 'short.elf']
