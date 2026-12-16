@@ -1,0 +1,1613 @@
+	.file	"gsm_decode.c"
+	.option nopic
+	.text
+	.section	.text.gsm_decode,"ax",@progbits
+	.align	2
+	.globl	gsm_decode
+	.type	gsm_decode, @function
+gsm_decode:
+addi t3,a1,0
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a5,t5,24
+	li	a4,13
+	srli	a3,a5,4
+	bne	a3,a4,.L3
+	addi	sp,sp,-176
+	sw	ra,172(sp)
+addi t3,a1,1
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	slli	a5,a5,2
+	andi	a5,a5,60
+	srli	a3,a4,6
+	andi	a4,a4,63
+addi t3,sp,42
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,2
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	or	a5,a5,a3
+addi t3,sp,40
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,3
+addi t3,sp,44
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,3
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a5,t5,24
+	slli	a4,a4,2
+	andi	a4,a4,28
+	srli	a3,a5,6
+	or	a4,a4,a3
+addi t3,sp,46
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,2
+	andi	a4,a4,15
+addi t3,sp,48
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,4
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	slli	a5,a5,2
+	andi	a5,a5,12
+	srli	a3,a4,6
+	or	a5,a5,a3
+addi t3,sp,50
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,3
+	andi	a5,a5,7
+addi t3,sp,52
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,5
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a5,t5,24
+	andi	a4,a4,7
+addi t3,sp,54
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,1
+addi t3,sp,8
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,6
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	slli	a5,a5,1
+	andi	a5,a5,2
+	srli	a3,a4,7
+	or	a5,a5,a3
+addi t3,sp,24
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,5
+	andi	a5,a5,3
+addi t3,sp,16
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,7
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a5,t5,24
+	slli	a4,a4,1
+	andi	a4,a4,62
+	srli	a3,a5,7
+	or	a4,a4,a3
+addi t3,sp,32
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,4
+	andi	a4,a4,7
+addi t3,sp,56
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,1
+	andi	a4,a4,7
+addi t3,sp,58
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,8
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	slli	a5,a5,2
+	andi	a5,a5,4
+	srli	a3,a4,6
+	or	a5,a5,a3
+addi t3,sp,60
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,3
+	andi	a4,a4,7
+addi t3,sp,64
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,9
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	andi	a5,a5,7
+addi t3,sp,62
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,5
+addi t3,sp,66
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,2
+	andi	a5,a5,7
+addi t3,sp,68
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,10
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a5,t5,24
+	slli	a4,a4,1
+	andi	a4,a4,6
+	srli	a3,a5,7
+	or	a4,a4,a3
+addi t3,sp,70
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,4
+	andi	a4,a4,7
+addi t3,sp,72
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,1
+	andi	a4,a4,7
+addi t3,sp,74
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,11
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	slli	a5,a5,2
+	andi	a5,a5,4
+	srli	a3,a4,6
+	or	a5,a5,a3
+addi t3,sp,76
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,3
+	andi	a5,a5,7
+addi t3,sp,78
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,12
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a5,t5,24
+	andi	a4,a4,7
+addi t3,sp,80
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,1
+addi t3,sp,10
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,13
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	slli	a5,a5,1
+	andi	a5,a5,2
+	srli	a3,a4,7
+	or	a5,a5,a3
+addi t3,sp,26
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,5
+	andi	a5,a5,3
+addi t3,sp,18
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,14
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a5,t5,24
+	slli	a4,a4,1
+	andi	a4,a4,62
+	srli	a3,a5,7
+	or	a4,a4,a3
+addi t3,sp,34
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,4
+	andi	a4,a4,7
+addi t3,sp,82
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,1
+	andi	a4,a4,7
+addi t3,sp,84
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,15
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	slli	a5,a5,2
+	andi	a5,a5,4
+	srli	a3,a4,6
+	or	a5,a5,a3
+addi t3,sp,86
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,3
+	andi	a4,a4,7
+addi t3,sp,90
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,16
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	andi	a5,a5,7
+addi t3,sp,88
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,5
+addi t3,sp,92
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,2
+	andi	a5,a5,7
+addi t3,sp,94
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,17
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a5,t5,24
+	slli	a4,a4,1
+	andi	a4,a4,6
+	srli	a3,a5,7
+	or	a4,a4,a3
+addi t3,sp,96
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,4
+	andi	a4,a4,7
+addi t3,sp,98
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,1
+	andi	a4,a4,7
+addi t3,sp,100
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,18
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	slli	a5,a5,2
+	andi	a5,a5,4
+	srli	a3,a4,6
+	or	a5,a5,a3
+addi t3,sp,102
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,3
+	andi	a5,a5,7
+addi t3,sp,104
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,19
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a5,t5,24
+	andi	a4,a4,7
+addi t3,sp,106
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,1
+addi t3,sp,12
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,20
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	slli	a5,a5,1
+	andi	a5,a5,2
+	srli	a3,a4,7
+	or	a5,a5,a3
+addi t3,sp,28
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,5
+	andi	a5,a5,3
+addi t3,sp,20
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,21
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a5,t5,24
+	slli	a4,a4,1
+	andi	a4,a4,62
+	srli	a3,a5,7
+	or	a4,a4,a3
+addi t3,sp,36
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,4
+	andi	a4,a4,7
+addi t3,sp,108
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,1
+	andi	a4,a4,7
+addi t3,sp,110
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,22
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	slli	a5,a5,2
+	andi	a5,a5,4
+	srli	a3,a4,6
+	or	a5,a5,a3
+addi t3,sp,112
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,3
+	andi	a4,a4,7
+addi t3,sp,116
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,23
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	andi	a5,a5,7
+addi t3,sp,114
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,5
+addi t3,sp,118
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,2
+	andi	a5,a5,7
+addi t3,sp,120
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,24
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a5,t5,24
+	slli	a4,a4,1
+	andi	a4,a4,6
+	srli	a3,a5,7
+	or	a4,a4,a3
+addi t3,sp,122
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,4
+	andi	a4,a4,7
+addi t3,sp,124
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,1
+	andi	a4,a4,7
+addi t3,sp,126
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,25
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	slli	a5,a5,2
+	andi	a5,a5,4
+	srli	a3,a4,6
+	or	a5,a5,a3
+addi t3,sp,128
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,3
+	andi	a5,a5,7
+addi t3,sp,130
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,26
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a5,t5,24
+	andi	a4,a4,7
+addi t3,sp,132
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,1
+addi t3,sp,14
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,27
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	slli	a5,a5,1
+	andi	a5,a5,2
+	srli	a3,a4,7
+	or	a5,a5,a3
+addi t3,sp,30
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,5
+	andi	a5,a5,3
+addi t3,sp,22
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,28
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a5,t5,24
+	slli	a4,a4,1
+	andi	a4,a4,62
+	srli	a3,a5,7
+	or	a4,a4,a3
+addi t3,sp,38
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,4
+	andi	a4,a4,7
+addi t3,sp,134
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,1
+	andi	a4,a4,7
+addi t3,sp,136
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,29
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	slli	a5,a5,2
+	andi	a5,a5,4
+	srli	a3,a4,6
+	or	a5,a5,a3
+addi t3,sp,138
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,3
+	andi	a5,a5,7
+	andi	a4,a4,7
+addi t3,sp,140
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,sp,142
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,30
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	mv	a7,a2
+	addi	a6,sp,56
+	srli	a5,a4,5
+addi t3,sp,144
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,2
+	andi	a5,a5,7
+addi t3,sp,146
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,31
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a5,t5,24
+	slli	a4,a4,1
+	andi	a4,a4,6
+	srli	a3,a5,7
+	or	a4,a4,a3
+addi t3,sp,148
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,4
+	andi	a4,a4,7
+addi t3,sp,150
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a4,a5,1
+	andi	a4,a4,7
+addi t3,sp,152
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,a1,32
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+srl t5,t5,t4
+slli t5,t5,24
+srli a4,t5,24
+	slli	a5,a5,2
+	andi	a5,a5,4
+	srli	a3,a4,6
+	or	a5,a5,a3
+addi t3,sp,154
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	srli	a5,a4,3
+	andi	a5,a5,7
+	andi	a4,a4,7
+addi t3,sp,156
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a5,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+addi t3,sp,158
+andi t4,t3,3
+slli t4,t4,3
+andi t3,t3,-4
+lw t5,0(t3)
+slli t6,a4,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t6,t6,t5
+srl t6,t6,t4
+slli t6,t6,16
+srli t6,t6,16
+sll t6,t6,t4
+xor t5,t5,t6
+sw t5,0(t3)
+	addi	a5,sp,32
+	addi	a4,sp,16
+	addi	a3,sp,24
+	addi	a2,sp,8
+	addi	a1,sp,40
+	call	Gsm_Decoder
+	lw	ra,172(sp)
+	li	a0,0
+	addi	sp,sp,176
+	jr	ra
+.L3:
+	li	a0,-1
+	ret
+	.size	gsm_decode, .-gsm_decode
+	.ident	"GCC: (xPack GNU RISC-V Embedded GCC, 64-bit) 8.3.0"
