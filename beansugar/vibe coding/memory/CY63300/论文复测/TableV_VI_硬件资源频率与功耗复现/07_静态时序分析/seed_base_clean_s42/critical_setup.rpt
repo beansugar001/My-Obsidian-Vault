@@ -1,0 +1,798 @@
+----------------
+; Command Info ;
+----------------
+Report Timing: Found 5 setup paths (5 violated).  Worst case slack is -7.062 
+
+Tcl Command:
+    report_timing -setup -file critical_setup.rpt -npaths 5 -detail full_path
+
+Options:
+    -setup 
+    -npaths 5 
+    -detail full_path 
+    -file {critical_setup.rpt} 
+
+Delay Model:
+    Slow 1100mV 85C Model
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Summary of Paths                                                                                                                                                    ;
++--------+----------------------------------------------+---------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                                    ; To Node                               ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+----------------------------------------------+---------------------------------------+--------------+-------------+--------------+------------+------------+
+; -7.062 ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[0] ; id_ex:u_id_ex|held_dff:op1_ff|qout[9] ; clk          ; clk         ; 10.000       ; -0.096     ; 16.866     ;
+; -7.031 ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[0] ; id_ex:u_id_ex|held_dff:op1_ff|qout[9] ; clk          ; clk         ; 10.000       ; -0.096     ; 16.835     ;
+; -7.015 ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[0] ; id_ex:u_id_ex|held_dff:op1_ff|qout[2] ; clk          ; clk         ; 10.000       ; -0.096     ; 16.819     ;
+; -7.001 ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[1] ; id_ex:u_id_ex|held_dff:op1_ff|qout[9] ; clk          ; clk         ; 10.000       ; -0.096     ; 16.805     ;
+; -6.991 ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[0] ; id_ex:u_id_ex|held_dff:op1_ff|qout[9] ; clk          ; clk         ; 10.000       ; -0.096     ; 16.795     ;
++--------+----------------------------------------------+---------------------------------------+--------------+-------------+--------------+------------+------------+
+
+Path #1: Setup slack is -7.062 (VIOLATED)
+===============================================================================
++-------------------------------------------------------------------+
+; Path Summary                                                      ;
++--------------------+----------------------------------------------+
+; Property           ; Value                                        ;
++--------------------+----------------------------------------------+
+; From Node          ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[0] ;
+; To Node            ; id_ex:u_id_ex|held_dff:op1_ff|qout[9]        ;
+; Launch Clock       ; clk                                          ;
+; Latch Clock        ; clk                                          ;
+; Data Arrival Time  ; 20.905                                       ;
+; Data Required Time ; 13.843                                       ;
+; Slack              ; -7.062 (VIOLATED)                            ;
++--------------------+----------------------------------------------+
+
++------------------------------------------------------------------------------------+
+; Statistics                                                                         ;
++------------------------+--------+-------+-------------+------------+-------+-------+
+; Property               ; Value  ; Count ; Total Delay ; % of Total ; Min   ; Max   ;
++------------------------+--------+-------+-------------+------------+-------+-------+
+; Setup Relationship     ; 10.000 ;       ;             ;            ;       ;       ;
+; Clock Skew             ; -0.096 ;       ;             ;            ;       ;       ;
+; Data Delay             ; 16.866 ;       ;             ;            ;       ;       ;
+; Number of Logic Levels ;        ; 30    ;             ;            ;       ;       ;
+; Physical Delays        ;        ;       ;             ;            ;       ;       ;
+;  Arrival Path          ;        ;       ;             ;            ;       ;       ;
+;   Clock                ;        ;       ;             ;            ;       ;       ;
+;    IC                  ;        ; 3     ; 2.552       ; 63         ; 0.000 ; 2.057 ;
+;    Cell                ;        ; 3     ; 1.487       ; 36         ; 0.382 ; 0.650 ;
+;   Data                 ;        ;       ;             ;            ;       ;       ;
+;    IC                  ;        ; 31    ; 9.713       ; 57         ; 0.000 ; 1.848 ;
+;    Cell                ;        ; 32    ; 7.153       ; 42         ; 0.000 ; 3.159 ;
+;    uTco                ;        ; 1     ; 0.000       ; 0          ; 0.000 ; 0.000 ;
+;  Required Path         ;        ;       ;             ;            ;       ;       ;
+;   Clock                ;        ;       ;             ;            ;       ;       ;
+;    IC                  ;        ; 3     ; 2.424       ; 63         ; 0.000 ; 1.959 ;
+;    Cell                ;        ; 3     ; 1.410       ; 36         ; 0.356 ; 0.650 ;
++------------------------+--------+-------+-------------+------------+-------+-------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++---------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                             ;
++----------+---------+----+------+--------+----------------------+----------------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location             ; Element                                      ;
++----------+---------+----+------+--------+----------------------+----------------------------------------------+
+; 0.000    ; 0.000   ;    ;      ;        ;                      ; launch edge time                             ;
+; 4.039    ; 4.039   ;    ;      ;        ;                      ; clock path                                   ;
+;   0.000  ;   0.000 ;    ;      ;        ;                      ; source latency                               ;
+;   0.000  ;   0.000 ;    ;      ; 1      ; PIN_AB27             ; clk                                          ;
+;   0.000  ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X89_Y23_N21   ; clk~input|i                                  ;
+;   0.650  ;   0.650 ; RR ; CELL ; 1      ; IOIBUF_X89_Y23_N21   ; clk~input|o                                  ;
+;   1.145  ;   0.495 ; RR ; IC   ; 1      ; CLKCTRL_G10          ; clk~inputCLKENA0|inclk                       ;
+;   1.527  ;   0.382 ; RR ; CELL ; 2057   ; CLKCTRL_G10          ; clk~inputCLKENA0|outclk                      ;
+;   3.584  ;   2.057 ; RR ; IC   ; 1      ; FF_X31_Y33_N35       ; u_id_ex|reg1_rdata_ff|qout[0]|clk            ;
+;   4.039  ;   0.455 ; RR ; CELL ; 1      ; FF_X31_Y33_N35       ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[0] ;
+; 20.905   ; 16.866  ;    ;      ;        ;                      ; data path                                    ;
+;   4.039  ;   0.000 ;    ; uTco ; 1      ; FF_X31_Y33_N35       ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[0] ;
+;   4.039  ;   0.000 ; FF ; CELL ; 17     ; FF_X31_Y33_N35       ; u_id_ex|reg1_rdata_ff|qout[0]|q              ;
+;   4.926  ;   0.887 ; FF ; IC   ; 2      ; LABCELL_X30_Y30_N0   ; u_ex|Add2~1|datac                            ;
+;   5.661  ;   0.735 ; FF ; CELL ; 1      ; LABCELL_X30_Y30_N0   ; u_ex|Add2~1|sumout                           ;
+;   7.509  ;   1.848 ; FF ; IC   ; 1      ; LABCELL_X31_Y33_N45  ; u_ex|mul_op1[0]~1|dataf                      ;
+;   7.582  ;   0.073 ; FF ; CELL ; 2      ; LABCELL_X31_Y33_N45  ; u_ex|mul_op1[0]~1|combout                    ;
+;   8.621  ;   1.039 ; FF ; IC   ; 36     ; DSP_X32_Y35_N0       ; u_ex|Mult0~mult_llmac|ay[0]                  ;
+;   11.780 ;   3.159 ; FF ; CELL ; 1      ; DSP_X32_Y35_N0       ; u_ex|Mult0~mult_llmac|resulta[19]            ;
+;   13.060 ;   1.280 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N33  ; u_ex|Mult0~404|datad                         ;
+;   13.605 ;   0.545 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N33  ; u_ex|Mult0~404|cout                          ;
+;   13.605 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N36  ; u_ex|Mult0~412|cin                           ;
+;   13.647 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N36  ; u_ex|Mult0~412|cout                          ;
+;   13.647 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N39  ; u_ex|Mult0~420|cin                           ;
+;   13.647 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N39  ; u_ex|Mult0~420|cout                          ;
+;   13.647 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N42  ; u_ex|Mult0~428|cin                           ;
+;   13.689 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N42  ; u_ex|Mult0~428|cout                          ;
+;   13.689 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N45  ; u_ex|Mult0~436|cin                           ;
+;   13.689 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N45  ; u_ex|Mult0~436|cout                          ;
+;   13.689 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N48  ; u_ex|Mult0~444|cin                           ;
+;   13.731 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N48  ; u_ex|Mult0~444|cout                          ;
+;   13.731 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N51  ; u_ex|Mult0~452|cin                           ;
+;   13.731 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N51  ; u_ex|Mult0~452|cout                          ;
+;   13.731 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N54  ; u_ex|Mult0~460|cin                           ;
+;   13.770 ;   0.039 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N54  ; u_ex|Mult0~460|cout                          ;
+;   13.770 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N57  ; u_ex|Mult0~468|cin                           ;
+;   13.770 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N57  ; u_ex|Mult0~468|cout                          ;
+;   13.770 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N30  ; u_ex|Mult0~476|cin                           ;
+;   13.897 ;   0.127 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N30  ; u_ex|Mult0~476|cout                          ;
+;   13.897 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N33  ; u_ex|Mult0~484|cin                           ;
+;   13.897 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N33  ; u_ex|Mult0~484|cout                          ;
+;   13.897 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N36  ; u_ex|Mult0~492|cin                           ;
+;   13.939 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N36  ; u_ex|Mult0~492|cout                          ;
+;   13.939 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N39  ; u_ex|Mult0~500|cin                           ;
+;   13.939 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N39  ; u_ex|Mult0~500|cout                          ;
+;   13.939 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N42  ; u_ex|Mult0~324|cin                           ;
+;   13.981 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N42  ; u_ex|Mult0~324|cout                          ;
+;   13.981 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N45  ; u_ex|Mult0~328|cin                           ;
+;   13.981 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N45  ; u_ex|Mult0~328|cout                          ;
+;   13.981 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N48  ; u_ex|Mult0~332|cin                           ;
+;   14.023 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N48  ; u_ex|Mult0~332|cout                          ;
+;   14.023 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N51  ; u_ex|Mult0~336|cin                           ;
+;   14.023 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N51  ; u_ex|Mult0~336|cout                          ;
+;   14.023 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N54  ; u_ex|Mult0~340|cin                           ;
+;   14.062 ;   0.039 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N54  ; u_ex|Mult0~340|cout                          ;
+;   14.062 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N57  ; u_ex|Mult0~344|cin                           ;
+;   14.062 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N57  ; u_ex|Mult0~344|cout                          ;
+;   14.062 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y33_N0   ; u_ex|Mult0~348|cin                           ;
+;   14.171 ;   0.109 ; FF ; CELL ; 1      ; LABCELL_X33_Y33_N0   ; u_ex|Mult0~348|cout                          ;
+;   14.171 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y33_N3   ; u_ex|Mult0~352|cin                           ;
+;   14.171 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y33_N3   ; u_ex|Mult0~352|cout                          ;
+;   14.171 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y33_N6   ; u_ex|Mult0~356|cin                           ;
+;   14.474 ;   0.303 ; FF ; CELL ; 2      ; LABCELL_X33_Y33_N6   ; u_ex|Mult0~356|sumout                        ;
+;   15.275 ;   0.801 ; FF ; IC   ; 2      ; MLABCELL_X34_Y34_N27 ; u_ex|Add4~33|datac                           ;
+;   16.031 ;   0.756 ; FR ; CELL ; 1      ; MLABCELL_X34_Y34_N27 ; u_ex|Add4~33|cout                            ;
+;   16.031 ;   0.000 ; RR ; IC   ; 2      ; MLABCELL_X34_Y34_N30 ; u_ex|Add4~37|cin                             ;
+;   16.371 ;   0.340 ; RF ; CELL ; 1      ; MLABCELL_X34_Y34_N30 ; u_ex|Add4~37|sumout                          ;
+;   17.562 ;   1.191 ; FF ; IC   ; 1      ; MLABCELL_X34_Y31_N42 ; u_ex|Mux118~0|dataf                          ;
+;   17.638 ;   0.076 ; FF ; CELL ; 3      ; MLABCELL_X34_Y31_N42 ; u_ex|Mux118~0|combout                        ;
+;   18.372 ;   0.734 ; FF ; IC   ; 1      ; MLABCELL_X34_Y32_N12 ; u_ex|reg_wdata_o~48|dataf                    ;
+;   18.445 ;   0.073 ; FF ; CELL ; 32     ; MLABCELL_X34_Y32_N12 ; u_ex|reg_wdata_o~48|combout                  ;
+;   19.165 ;   0.720 ; FF ; IC   ; 1      ; LABCELL_X31_Y32_N24  ; u_regs|rdata1_o[9]~222|dataf                 ;
+;   19.238 ;   0.073 ; FF ; CELL ; 2      ; LABCELL_X31_Y32_N24  ; u_regs|rdata1_o[9]~222|combout               ;
+;   20.451 ;   1.213 ; FF ; IC   ; 1      ; FF_X34_Y29_N32       ; u_id_ex|op1_ff|qout[9]|asdata                ;
+;   20.905 ;   0.454 ; FF ; CELL ; 1      ; FF_X34_Y29_N32       ; id_ex:u_id_ex|held_dff:op1_ff|qout[9]        ;
++----------+---------+----+------+--------+----------------------+----------------------------------------------+
+
++------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                   ;
++----------+---------+----+------+--------+--------------------+---------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location           ; Element                               ;
++----------+---------+----+------+--------+--------------------+---------------------------------------+
+; 10.000   ; 10.000  ;    ;      ;        ;                    ; latch edge time                       ;
+; 13.943   ; 3.943   ;    ;      ;        ;                    ; clock path                            ;
+;   10.000 ;   0.000 ;    ;      ;        ;                    ; source latency                        ;
+;   10.000 ;   0.000 ;    ;      ; 1      ; PIN_AB27           ; clk                                   ;
+;   10.000 ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X89_Y23_N21 ; clk~input|i                           ;
+;   10.650 ;   0.650 ; RR ; CELL ; 1      ; IOIBUF_X89_Y23_N21 ; clk~input|o                           ;
+;   11.115 ;   0.465 ; RR ; IC   ; 1      ; CLKCTRL_G10        ; clk~inputCLKENA0|inclk                ;
+;   11.471 ;   0.356 ; RR ; CELL ; 2057   ; CLKCTRL_G10        ; clk~inputCLKENA0|outclk               ;
+;   13.430 ;   1.959 ; RR ; IC   ; 1      ; FF_X34_Y29_N32     ; u_id_ex|op1_ff|qout[9]|clk            ;
+;   13.834 ;   0.404 ; RR ; CELL ; 1      ; FF_X34_Y29_N32     ; id_ex:u_id_ex|held_dff:op1_ff|qout[9] ;
+;   13.943 ;   0.109 ;    ;      ;        ;                    ; clock pessimism removed               ;
+; 13.843   ; -0.100  ;    ;      ;        ;                    ; clock uncertainty                     ;
+; 13.843   ; 0.000   ;    ; uTsu ; 1      ; FF_X34_Y29_N32     ; id_ex:u_id_ex|held_dff:op1_ff|qout[9] ;
++----------+---------+----+------+--------+--------------------+---------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #2: Setup slack is -7.031 (VIOLATED)
+===============================================================================
++-------------------------------------------------------------------+
+; Path Summary                                                      ;
++--------------------+----------------------------------------------+
+; Property           ; Value                                        ;
++--------------------+----------------------------------------------+
+; From Node          ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[0] ;
+; To Node            ; id_ex:u_id_ex|held_dff:op1_ff|qout[9]        ;
+; Launch Clock       ; clk                                          ;
+; Latch Clock        ; clk                                          ;
+; Data Arrival Time  ; 20.874                                       ;
+; Data Required Time ; 13.843                                       ;
+; Slack              ; -7.031 (VIOLATED)                            ;
++--------------------+----------------------------------------------+
+
++------------------------------------------------------------------------------------+
+; Statistics                                                                         ;
++------------------------+--------+-------+-------------+------------+-------+-------+
+; Property               ; Value  ; Count ; Total Delay ; % of Total ; Min   ; Max   ;
++------------------------+--------+-------+-------------+------------+-------+-------+
+; Setup Relationship     ; 10.000 ;       ;             ;            ;       ;       ;
+; Clock Skew             ; -0.096 ;       ;             ;            ;       ;       ;
+; Data Delay             ; 16.835 ;       ;             ;            ;       ;       ;
+; Number of Logic Levels ;        ; 30    ;             ;            ;       ;       ;
+; Physical Delays        ;        ;       ;             ;            ;       ;       ;
+;  Arrival Path          ;        ;       ;             ;            ;       ;       ;
+;   Clock                ;        ;       ;             ;            ;       ;       ;
+;    IC                  ;        ; 3     ; 2.552       ; 63         ; 0.000 ; 2.057 ;
+;    Cell                ;        ; 3     ; 1.487       ; 36         ; 0.382 ; 0.650 ;
+;   Data                 ;        ;       ;             ;            ;       ;       ;
+;    IC                  ;        ; 31    ; 9.715       ; 57         ; 0.000 ; 1.848 ;
+;    Cell                ;        ; 32    ; 7.120       ; 42         ; 0.000 ; 3.159 ;
+;    uTco                ;        ; 1     ; 0.000       ; 0          ; 0.000 ; 0.000 ;
+;  Required Path         ;        ;       ;             ;            ;       ;       ;
+;   Clock                ;        ;       ;             ;            ;       ;       ;
+;    IC                  ;        ; 3     ; 2.424       ; 63         ; 0.000 ; 1.959 ;
+;    Cell                ;        ; 3     ; 1.410       ; 36         ; 0.356 ; 0.650 ;
++------------------------+--------+-------+-------------+------------+-------+-------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++---------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                             ;
++----------+---------+----+------+--------+----------------------+----------------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location             ; Element                                      ;
++----------+---------+----+------+--------+----------------------+----------------------------------------------+
+; 0.000    ; 0.000   ;    ;      ;        ;                      ; launch edge time                             ;
+; 4.039    ; 4.039   ;    ;      ;        ;                      ; clock path                                   ;
+;   0.000  ;   0.000 ;    ;      ;        ;                      ; source latency                               ;
+;   0.000  ;   0.000 ;    ;      ; 1      ; PIN_AB27             ; clk                                          ;
+;   0.000  ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X89_Y23_N21   ; clk~input|i                                  ;
+;   0.650  ;   0.650 ; RR ; CELL ; 1      ; IOIBUF_X89_Y23_N21   ; clk~input|o                                  ;
+;   1.145  ;   0.495 ; RR ; IC   ; 1      ; CLKCTRL_G10          ; clk~inputCLKENA0|inclk                       ;
+;   1.527  ;   0.382 ; RR ; CELL ; 2057   ; CLKCTRL_G10          ; clk~inputCLKENA0|outclk                      ;
+;   3.584  ;   2.057 ; RR ; IC   ; 1      ; FF_X31_Y33_N35       ; u_id_ex|reg1_rdata_ff|qout[0]|clk            ;
+;   4.039  ;   0.455 ; RR ; CELL ; 1      ; FF_X31_Y33_N35       ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[0] ;
+; 20.874   ; 16.835  ;    ;      ;        ;                      ; data path                                    ;
+;   4.039  ;   0.000 ;    ; uTco ; 1      ; FF_X31_Y33_N35       ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[0] ;
+;   4.039  ;   0.000 ; FF ; CELL ; 17     ; FF_X31_Y33_N35       ; u_id_ex|reg1_rdata_ff|qout[0]|q              ;
+;   4.926  ;   0.887 ; FF ; IC   ; 2      ; LABCELL_X30_Y30_N0   ; u_ex|Add2~1|datac                            ;
+;   5.661  ;   0.735 ; FF ; CELL ; 1      ; LABCELL_X30_Y30_N0   ; u_ex|Add2~1|sumout                           ;
+;   7.509  ;   1.848 ; FF ; IC   ; 1      ; LABCELL_X31_Y33_N45  ; u_ex|mul_op1[0]~1|dataf                      ;
+;   7.582  ;   0.073 ; FF ; CELL ; 2      ; LABCELL_X31_Y33_N45  ; u_ex|mul_op1[0]~1|combout                    ;
+;   8.621  ;   1.039 ; FF ; IC   ; 36     ; DSP_X32_Y35_N0       ; u_ex|Mult0~mult_llmac|ay[0]                  ;
+;   11.780 ;   3.159 ; FF ; CELL ; 1      ; DSP_X32_Y35_N0       ; u_ex|Mult0~mult_llmac|resulta[19]            ;
+;   13.060 ;   1.280 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N33  ; u_ex|Mult0~404|datad                         ;
+;   13.605 ;   0.545 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N33  ; u_ex|Mult0~404|cout                          ;
+;   13.605 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N36  ; u_ex|Mult0~412|cin                           ;
+;   13.647 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N36  ; u_ex|Mult0~412|cout                          ;
+;   13.647 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N39  ; u_ex|Mult0~420|cin                           ;
+;   13.647 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N39  ; u_ex|Mult0~420|cout                          ;
+;   13.647 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N42  ; u_ex|Mult0~428|cin                           ;
+;   13.689 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N42  ; u_ex|Mult0~428|cout                          ;
+;   13.689 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N45  ; u_ex|Mult0~436|cin                           ;
+;   13.689 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N45  ; u_ex|Mult0~436|cout                          ;
+;   13.689 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N48  ; u_ex|Mult0~444|cin                           ;
+;   13.731 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N48  ; u_ex|Mult0~444|cout                          ;
+;   13.731 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N51  ; u_ex|Mult0~452|cin                           ;
+;   13.731 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N51  ; u_ex|Mult0~452|cout                          ;
+;   13.731 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N54  ; u_ex|Mult0~460|cin                           ;
+;   13.770 ;   0.039 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N54  ; u_ex|Mult0~460|cout                          ;
+;   13.770 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N57  ; u_ex|Mult0~468|cin                           ;
+;   13.770 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N57  ; u_ex|Mult0~468|cout                          ;
+;   13.770 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N30  ; u_ex|Mult0~476|cin                           ;
+;   14.234 ;   0.464 ; FF ; CELL ; 2      ; LABCELL_X33_Y34_N30  ; u_ex|Mult0~476|sumout                        ;
+;   15.037 ;   0.803 ; FF ; IC   ; 1      ; MLABCELL_X34_Y35_N51 ; u_ex|Add4~142|datad                          ;
+;   15.665 ;   0.628 ; FR ; CELL ; 1      ; MLABCELL_X34_Y35_N51 ; u_ex|Add4~142|cout                           ;
+;   15.665 ;   0.000 ; RR ; IC   ; 1      ; MLABCELL_X34_Y35_N54 ; u_ex|Add4~138|cin                            ;
+;   15.709 ;   0.044 ; RR ; CELL ; 1      ; MLABCELL_X34_Y35_N54 ; u_ex|Add4~138|cout                           ;
+;   15.709 ;   0.000 ; RR ; IC   ; 1      ; MLABCELL_X34_Y35_N57 ; u_ex|Add4~134|cin                            ;
+;   15.709 ;   0.000 ; RR ; CELL ; 1      ; MLABCELL_X34_Y35_N57 ; u_ex|Add4~134|cout                           ;
+;   15.709 ;   0.000 ; RR ; IC   ; 1      ; MLABCELL_X34_Y34_N0  ; u_ex|Add4~130|cin                            ;
+;   15.810 ;   0.101 ; RR ; CELL ; 1      ; MLABCELL_X34_Y34_N0  ; u_ex|Add4~130|cout                           ;
+;   15.810 ;   0.000 ; RR ; IC   ; 2      ; MLABCELL_X34_Y34_N3  ; u_ex|Add4~1|cin                              ;
+;   15.810 ;   0.000 ; RR ; CELL ; 1      ; MLABCELL_X34_Y34_N3  ; u_ex|Add4~1|cout                             ;
+;   15.810 ;   0.000 ; RR ; IC   ; 2      ; MLABCELL_X34_Y34_N6  ; u_ex|Add4~5|cin                              ;
+;   15.855 ;   0.045 ; RR ; CELL ; 1      ; MLABCELL_X34_Y34_N6  ; u_ex|Add4~5|cout                             ;
+;   15.855 ;   0.000 ; RR ; IC   ; 2      ; MLABCELL_X34_Y34_N9  ; u_ex|Add4~9|cin                              ;
+;   15.855 ;   0.000 ; RR ; CELL ; 1      ; MLABCELL_X34_Y34_N9  ; u_ex|Add4~9|cout                             ;
+;   15.855 ;   0.000 ; RR ; IC   ; 2      ; MLABCELL_X34_Y34_N12 ; u_ex|Add4~13|cin                             ;
+;   15.900 ;   0.045 ; RR ; CELL ; 1      ; MLABCELL_X34_Y34_N12 ; u_ex|Add4~13|cout                            ;
+;   15.900 ;   0.000 ; RR ; IC   ; 2      ; MLABCELL_X34_Y34_N15 ; u_ex|Add4~17|cin                             ;
+;   15.900 ;   0.000 ; RR ; CELL ; 1      ; MLABCELL_X34_Y34_N15 ; u_ex|Add4~17|cout                            ;
+;   15.900 ;   0.000 ; RR ; IC   ; 2      ; MLABCELL_X34_Y34_N18 ; u_ex|Add4~21|cin                             ;
+;   15.945 ;   0.045 ; RR ; CELL ; 1      ; MLABCELL_X34_Y34_N18 ; u_ex|Add4~21|cout                            ;
+;   15.945 ;   0.000 ; RR ; IC   ; 2      ; MLABCELL_X34_Y34_N21 ; u_ex|Add4~25|cin                             ;
+;   15.945 ;   0.000 ; RR ; CELL ; 1      ; MLABCELL_X34_Y34_N21 ; u_ex|Add4~25|cout                            ;
+;   15.945 ;   0.000 ; RR ; IC   ; 2      ; MLABCELL_X34_Y34_N24 ; u_ex|Add4~29|cin                             ;
+;   16.000 ;   0.055 ; RR ; CELL ; 1      ; MLABCELL_X34_Y34_N24 ; u_ex|Add4~29|cout                            ;
+;   16.000 ;   0.000 ; RR ; IC   ; 2      ; MLABCELL_X34_Y34_N27 ; u_ex|Add4~33|cin                             ;
+;   16.000 ;   0.000 ; RR ; CELL ; 1      ; MLABCELL_X34_Y34_N27 ; u_ex|Add4~33|cout                            ;
+;   16.000 ;   0.000 ; RR ; IC   ; 2      ; MLABCELL_X34_Y34_N30 ; u_ex|Add4~37|cin                             ;
+;   16.340 ;   0.340 ; RF ; CELL ; 1      ; MLABCELL_X34_Y34_N30 ; u_ex|Add4~37|sumout                          ;
+;   17.531 ;   1.191 ; FF ; IC   ; 1      ; MLABCELL_X34_Y31_N42 ; u_ex|Mux118~0|dataf                          ;
+;   17.607 ;   0.076 ; FF ; CELL ; 3      ; MLABCELL_X34_Y31_N42 ; u_ex|Mux118~0|combout                        ;
+;   18.341 ;   0.734 ; FF ; IC   ; 1      ; MLABCELL_X34_Y32_N12 ; u_ex|reg_wdata_o~48|dataf                    ;
+;   18.414 ;   0.073 ; FF ; CELL ; 32     ; MLABCELL_X34_Y32_N12 ; u_ex|reg_wdata_o~48|combout                  ;
+;   19.134 ;   0.720 ; FF ; IC   ; 1      ; LABCELL_X31_Y32_N24  ; u_regs|rdata1_o[9]~222|dataf                 ;
+;   19.207 ;   0.073 ; FF ; CELL ; 2      ; LABCELL_X31_Y32_N24  ; u_regs|rdata1_o[9]~222|combout               ;
+;   20.420 ;   1.213 ; FF ; IC   ; 1      ; FF_X34_Y29_N32       ; u_id_ex|op1_ff|qout[9]|asdata                ;
+;   20.874 ;   0.454 ; FF ; CELL ; 1      ; FF_X34_Y29_N32       ; id_ex:u_id_ex|held_dff:op1_ff|qout[9]        ;
++----------+---------+----+------+--------+----------------------+----------------------------------------------+
+
++------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                   ;
++----------+---------+----+------+--------+--------------------+---------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location           ; Element                               ;
++----------+---------+----+------+--------+--------------------+---------------------------------------+
+; 10.000   ; 10.000  ;    ;      ;        ;                    ; latch edge time                       ;
+; 13.943   ; 3.943   ;    ;      ;        ;                    ; clock path                            ;
+;   10.000 ;   0.000 ;    ;      ;        ;                    ; source latency                        ;
+;   10.000 ;   0.000 ;    ;      ; 1      ; PIN_AB27           ; clk                                   ;
+;   10.000 ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X89_Y23_N21 ; clk~input|i                           ;
+;   10.650 ;   0.650 ; RR ; CELL ; 1      ; IOIBUF_X89_Y23_N21 ; clk~input|o                           ;
+;   11.115 ;   0.465 ; RR ; IC   ; 1      ; CLKCTRL_G10        ; clk~inputCLKENA0|inclk                ;
+;   11.471 ;   0.356 ; RR ; CELL ; 2057   ; CLKCTRL_G10        ; clk~inputCLKENA0|outclk               ;
+;   13.430 ;   1.959 ; RR ; IC   ; 1      ; FF_X34_Y29_N32     ; u_id_ex|op1_ff|qout[9]|clk            ;
+;   13.834 ;   0.404 ; RR ; CELL ; 1      ; FF_X34_Y29_N32     ; id_ex:u_id_ex|held_dff:op1_ff|qout[9] ;
+;   13.943 ;   0.109 ;    ;      ;        ;                    ; clock pessimism removed               ;
+; 13.843   ; -0.100  ;    ;      ;        ;                    ; clock uncertainty                     ;
+; 13.843   ; 0.000   ;    ; uTsu ; 1      ; FF_X34_Y29_N32     ; id_ex:u_id_ex|held_dff:op1_ff|qout[9] ;
++----------+---------+----+------+--------+--------------------+---------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #3: Setup slack is -7.015 (VIOLATED)
+===============================================================================
++-------------------------------------------------------------------+
+; Path Summary                                                      ;
++--------------------+----------------------------------------------+
+; Property           ; Value                                        ;
++--------------------+----------------------------------------------+
+; From Node          ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[0] ;
+; To Node            ; id_ex:u_id_ex|held_dff:op1_ff|qout[2]        ;
+; Launch Clock       ; clk                                          ;
+; Latch Clock        ; clk                                          ;
+; Data Arrival Time  ; 20.858                                       ;
+; Data Required Time ; 13.843                                       ;
+; Slack              ; -7.015 (VIOLATED)                            ;
++--------------------+----------------------------------------------+
+
++------------------------------------------------------------------------------------+
+; Statistics                                                                         ;
++------------------------+--------+-------+-------------+------------+-------+-------+
+; Property               ; Value  ; Count ; Total Delay ; % of Total ; Min   ; Max   ;
++------------------------+--------+-------+-------------+------------+-------+-------+
+; Setup Relationship     ; 10.000 ;       ;             ;            ;       ;       ;
+; Clock Skew             ; -0.096 ;       ;             ;            ;       ;       ;
+; Data Delay             ; 16.819 ;       ;             ;            ;       ;       ;
+; Number of Logic Levels ;        ; 23    ;             ;            ;       ;       ;
+; Physical Delays        ;        ;       ;             ;            ;       ;       ;
+;  Arrival Path          ;        ;       ;             ;            ;       ;       ;
+;   Clock                ;        ;       ;             ;            ;       ;       ;
+;    IC                  ;        ; 3     ; 2.552       ; 63         ; 0.000 ; 2.057 ;
+;    Cell                ;        ; 3     ; 1.487       ; 36         ; 0.382 ; 0.650 ;
+;   Data                 ;        ;       ;             ;            ;       ;       ;
+;    IC                  ;        ; 24    ; 9.630       ; 57         ; 0.000 ; 1.848 ;
+;    Cell                ;        ; 25    ; 7.189       ; 42         ; 0.000 ; 3.159 ;
+;    uTco                ;        ; 1     ; 0.000       ; 0          ; 0.000 ; 0.000 ;
+;  Required Path         ;        ;       ;             ;            ;       ;       ;
+;   Clock                ;        ;       ;             ;            ;       ;       ;
+;    IC                  ;        ; 3     ; 2.424       ; 63         ; 0.000 ; 1.959 ;
+;    Cell                ;        ; 3     ; 1.410       ; 36         ; 0.356 ; 0.650 ;
++------------------------+--------+-------+-------------+------------+-------+-------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++---------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                             ;
++----------+---------+----+------+--------+----------------------+----------------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location             ; Element                                      ;
++----------+---------+----+------+--------+----------------------+----------------------------------------------+
+; 0.000    ; 0.000   ;    ;      ;        ;                      ; launch edge time                             ;
+; 4.039    ; 4.039   ;    ;      ;        ;                      ; clock path                                   ;
+;   0.000  ;   0.000 ;    ;      ;        ;                      ; source latency                               ;
+;   0.000  ;   0.000 ;    ;      ; 1      ; PIN_AB27             ; clk                                          ;
+;   0.000  ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X89_Y23_N21   ; clk~input|i                                  ;
+;   0.650  ;   0.650 ; RR ; CELL ; 1      ; IOIBUF_X89_Y23_N21   ; clk~input|o                                  ;
+;   1.145  ;   0.495 ; RR ; IC   ; 1      ; CLKCTRL_G10          ; clk~inputCLKENA0|inclk                       ;
+;   1.527  ;   0.382 ; RR ; CELL ; 2057   ; CLKCTRL_G10          ; clk~inputCLKENA0|outclk                      ;
+;   3.584  ;   2.057 ; RR ; IC   ; 1      ; FF_X31_Y33_N35       ; u_id_ex|reg1_rdata_ff|qout[0]|clk            ;
+;   4.039  ;   0.455 ; RR ; CELL ; 1      ; FF_X31_Y33_N35       ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[0] ;
+; 20.858   ; 16.819  ;    ;      ;        ;                      ; data path                                    ;
+;   4.039  ;   0.000 ;    ; uTco ; 1      ; FF_X31_Y33_N35       ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[0] ;
+;   4.039  ;   0.000 ; FF ; CELL ; 17     ; FF_X31_Y33_N35       ; u_id_ex|reg1_rdata_ff|qout[0]|q              ;
+;   4.926  ;   0.887 ; FF ; IC   ; 2      ; LABCELL_X30_Y30_N0   ; u_ex|Add2~1|datac                            ;
+;   5.661  ;   0.735 ; FF ; CELL ; 1      ; LABCELL_X30_Y30_N0   ; u_ex|Add2~1|sumout                           ;
+;   7.509  ;   1.848 ; FF ; IC   ; 1      ; LABCELL_X31_Y33_N45  ; u_ex|mul_op1[0]~1|dataf                      ;
+;   7.582  ;   0.073 ; FF ; CELL ; 2      ; LABCELL_X31_Y33_N45  ; u_ex|mul_op1[0]~1|combout                    ;
+;   8.621  ;   1.039 ; FF ; IC   ; 36     ; DSP_X32_Y35_N0       ; u_ex|Mult0~mult_llmac|ay[0]                  ;
+;   11.780 ;   3.159 ; FF ; CELL ; 1      ; DSP_X32_Y35_N0       ; u_ex|Mult0~mult_llmac|resulta[19]            ;
+;   13.060 ;   1.280 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N33  ; u_ex|Mult0~404|datad                         ;
+;   13.605 ;   0.545 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N33  ; u_ex|Mult0~404|cout                          ;
+;   13.605 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N36  ; u_ex|Mult0~412|cin                           ;
+;   13.647 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N36  ; u_ex|Mult0~412|cout                          ;
+;   13.647 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N39  ; u_ex|Mult0~420|cin                           ;
+;   13.647 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N39  ; u_ex|Mult0~420|cout                          ;
+;   13.647 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N42  ; u_ex|Mult0~428|cin                           ;
+;   13.689 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N42  ; u_ex|Mult0~428|cout                          ;
+;   13.689 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N45  ; u_ex|Mult0~436|cin                           ;
+;   13.689 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N45  ; u_ex|Mult0~436|cout                          ;
+;   13.689 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N48  ; u_ex|Mult0~444|cin                           ;
+;   13.731 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N48  ; u_ex|Mult0~444|cout                          ;
+;   13.731 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N51  ; u_ex|Mult0~452|cin                           ;
+;   13.731 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N51  ; u_ex|Mult0~452|cout                          ;
+;   13.731 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N54  ; u_ex|Mult0~460|cin                           ;
+;   13.770 ;   0.039 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N54  ; u_ex|Mult0~460|cout                          ;
+;   13.770 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N57  ; u_ex|Mult0~468|cin                           ;
+;   13.770 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N57  ; u_ex|Mult0~468|cout                          ;
+;   13.770 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N30  ; u_ex|Mult0~476|cin                           ;
+;   14.234 ;   0.464 ; FF ; CELL ; 2      ; LABCELL_X33_Y34_N30  ; u_ex|Mult0~476|sumout                        ;
+;   15.037 ;   0.803 ; FF ; IC   ; 1      ; MLABCELL_X34_Y35_N51 ; u_ex|Add4~142|datad                          ;
+;   15.665 ;   0.628 ; FR ; CELL ; 1      ; MLABCELL_X34_Y35_N51 ; u_ex|Add4~142|cout                           ;
+;   15.665 ;   0.000 ; RR ; IC   ; 1      ; MLABCELL_X34_Y35_N54 ; u_ex|Add4~138|cin                            ;
+;   15.709 ;   0.044 ; RR ; CELL ; 1      ; MLABCELL_X34_Y35_N54 ; u_ex|Add4~138|cout                           ;
+;   15.709 ;   0.000 ; RR ; IC   ; 1      ; MLABCELL_X34_Y35_N57 ; u_ex|Add4~134|cin                            ;
+;   15.709 ;   0.000 ; RR ; CELL ; 1      ; MLABCELL_X34_Y35_N57 ; u_ex|Add4~134|cout                           ;
+;   15.709 ;   0.000 ; RR ; IC   ; 1      ; MLABCELL_X34_Y34_N0  ; u_ex|Add4~130|cin                            ;
+;   15.810 ;   0.101 ; RR ; CELL ; 1      ; MLABCELL_X34_Y34_N0  ; u_ex|Add4~130|cout                           ;
+;   15.810 ;   0.000 ; RR ; IC   ; 2      ; MLABCELL_X34_Y34_N3  ; u_ex|Add4~1|cin                              ;
+;   15.810 ;   0.000 ; RR ; CELL ; 1      ; MLABCELL_X34_Y34_N3  ; u_ex|Add4~1|cout                             ;
+;   15.810 ;   0.000 ; RR ; IC   ; 2      ; MLABCELL_X34_Y34_N6  ; u_ex|Add4~5|cin                              ;
+;   15.855 ;   0.045 ; RR ; CELL ; 1      ; MLABCELL_X34_Y34_N6  ; u_ex|Add4~5|cout                             ;
+;   15.855 ;   0.000 ; RR ; IC   ; 2      ; MLABCELL_X34_Y34_N9  ; u_ex|Add4~9|cin                              ;
+;   16.008 ;   0.153 ; RF ; CELL ; 1      ; MLABCELL_X34_Y34_N9  ; u_ex|Add4~9|sumout                           ;
+;   16.627 ;   0.619 ; FF ; IC   ; 1      ; LABCELL_X33_Y34_N0   ; u_ex|Mux125~0|dataf                          ;
+;   16.703 ;   0.076 ; FF ; CELL ; 3      ; LABCELL_X33_Y34_N0   ; u_ex|Mux125~0|combout                        ;
+;   17.530 ;   0.827 ; FF ; IC   ; 1      ; MLABCELL_X34_Y32_N33 ; u_ex|reg_wdata_o~42|dataf                    ;
+;   17.601 ;   0.071 ; FF ; CELL ; 34     ; MLABCELL_X34_Y32_N33 ; u_ex|reg_wdata_o~42|combout                  ;
+;   18.581 ;   0.980 ; FF ; IC   ; 1      ; LABCELL_X31_Y33_N24  ; u_regs|rdata1_o[2]~175|datab                 ;
+;   19.057 ;   0.476 ; FF ; CELL ; 2      ; LABCELL_X31_Y33_N24  ; u_regs|rdata1_o[2]~175|combout               ;
+;   20.404 ;   1.347 ; FF ; IC   ; 1      ; FF_X34_Y29_N44       ; u_id_ex|op1_ff|qout[2]|asdata                ;
+;   20.858 ;   0.454 ; FF ; CELL ; 1      ; FF_X34_Y29_N44       ; id_ex:u_id_ex|held_dff:op1_ff|qout[2]        ;
++----------+---------+----+------+--------+----------------------+----------------------------------------------+
+
++------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                   ;
++----------+---------+----+------+--------+--------------------+---------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location           ; Element                               ;
++----------+---------+----+------+--------+--------------------+---------------------------------------+
+; 10.000   ; 10.000  ;    ;      ;        ;                    ; latch edge time                       ;
+; 13.943   ; 3.943   ;    ;      ;        ;                    ; clock path                            ;
+;   10.000 ;   0.000 ;    ;      ;        ;                    ; source latency                        ;
+;   10.000 ;   0.000 ;    ;      ; 1      ; PIN_AB27           ; clk                                   ;
+;   10.000 ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X89_Y23_N21 ; clk~input|i                           ;
+;   10.650 ;   0.650 ; RR ; CELL ; 1      ; IOIBUF_X89_Y23_N21 ; clk~input|o                           ;
+;   11.115 ;   0.465 ; RR ; IC   ; 1      ; CLKCTRL_G10        ; clk~inputCLKENA0|inclk                ;
+;   11.471 ;   0.356 ; RR ; CELL ; 2057   ; CLKCTRL_G10        ; clk~inputCLKENA0|outclk               ;
+;   13.430 ;   1.959 ; RR ; IC   ; 1      ; FF_X34_Y29_N44     ; u_id_ex|op1_ff|qout[2]|clk            ;
+;   13.834 ;   0.404 ; RR ; CELL ; 1      ; FF_X34_Y29_N44     ; id_ex:u_id_ex|held_dff:op1_ff|qout[2] ;
+;   13.943 ;   0.109 ;    ;      ;        ;                    ; clock pessimism removed               ;
+; 13.843   ; -0.100  ;    ;      ;        ;                    ; clock uncertainty                     ;
+; 13.843   ; 0.000   ;    ; uTsu ; 1      ; FF_X34_Y29_N44     ; id_ex:u_id_ex|held_dff:op1_ff|qout[2] ;
++----------+---------+----+------+--------+--------------------+---------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #4: Setup slack is -7.001 (VIOLATED)
+===============================================================================
++-------------------------------------------------------------------+
+; Path Summary                                                      ;
++--------------------+----------------------------------------------+
+; Property           ; Value                                        ;
++--------------------+----------------------------------------------+
+; From Node          ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[1] ;
+; To Node            ; id_ex:u_id_ex|held_dff:op1_ff|qout[9]        ;
+; Launch Clock       ; clk                                          ;
+; Latch Clock        ; clk                                          ;
+; Data Arrival Time  ; 20.844                                       ;
+; Data Required Time ; 13.843                                       ;
+; Slack              ; -7.001 (VIOLATED)                            ;
++--------------------+----------------------------------------------+
+
++------------------------------------------------------------------------------------+
+; Statistics                                                                         ;
++------------------------+--------+-------+-------------+------------+-------+-------+
+; Property               ; Value  ; Count ; Total Delay ; % of Total ; Min   ; Max   ;
++------------------------+--------+-------+-------------+------------+-------+-------+
+; Setup Relationship     ; 10.000 ;       ;             ;            ;       ;       ;
+; Clock Skew             ; -0.096 ;       ;             ;            ;       ;       ;
+; Data Delay             ; 16.805 ;       ;             ;            ;       ;       ;
+; Number of Logic Levels ;        ; 39    ;             ;            ;       ;       ;
+; Physical Delays        ;        ;       ;             ;            ;       ;       ;
+;  Arrival Path          ;        ;       ;             ;            ;       ;       ;
+;   Clock                ;        ;       ;             ;            ;       ;       ;
+;    IC                  ;        ; 3     ; 2.552       ; 63         ; 0.000 ; 2.057 ;
+;    Cell                ;        ; 3     ; 1.487       ; 36         ; 0.382 ; 0.650 ;
+;   Data                 ;        ;       ;             ;            ;       ;       ;
+;    IC                  ;        ; 40    ; 9.228       ; 54         ; 0.000 ; 1.393 ;
+;    Cell                ;        ; 41    ; 7.577       ; 45         ; 0.000 ; 3.064 ;
+;    uTco                ;        ; 1     ; 0.000       ; 0          ; 0.000 ; 0.000 ;
+;  Required Path         ;        ;       ;             ;            ;       ;       ;
+;   Clock                ;        ;       ;             ;            ;       ;       ;
+;    IC                  ;        ; 3     ; 2.424       ; 63         ; 0.000 ; 1.959 ;
+;    Cell                ;        ; 3     ; 1.410       ; 36         ; 0.356 ; 0.650 ;
++------------------------+--------+-------+-------------+------------+-------+-------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++---------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                             ;
++----------+---------+----+------+--------+----------------------+----------------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location             ; Element                                      ;
++----------+---------+----+------+--------+----------------------+----------------------------------------------+
+; 0.000    ; 0.000   ;    ;      ;        ;                      ; launch edge time                             ;
+; 4.039    ; 4.039   ;    ;      ;        ;                      ; clock path                                   ;
+;   0.000  ;   0.000 ;    ;      ;        ;                      ; source latency                               ;
+;   0.000  ;   0.000 ;    ;      ; 1      ; PIN_AB27             ; clk                                          ;
+;   0.000  ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X89_Y23_N21   ; clk~input|i                                  ;
+;   0.650  ;   0.650 ; RR ; CELL ; 1      ; IOIBUF_X89_Y23_N21   ; clk~input|o                                  ;
+;   1.145  ;   0.495 ; RR ; IC   ; 1      ; CLKCTRL_G10          ; clk~inputCLKENA0|inclk                       ;
+;   1.527  ;   0.382 ; RR ; CELL ; 2057   ; CLKCTRL_G10          ; clk~inputCLKENA0|outclk                      ;
+;   3.584  ;   2.057 ; RR ; IC   ; 1      ; FF_X31_Y33_N41       ; u_id_ex|reg1_rdata_ff|qout[1]|clk            ;
+;   4.039  ;   0.455 ; RR ; CELL ; 1      ; FF_X31_Y33_N41       ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[1] ;
+; 20.844   ; 16.805  ;    ;      ;        ;                      ; data path                                    ;
+;   4.039  ;   0.000 ;    ; uTco ; 1      ; FF_X31_Y33_N41       ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[1] ;
+;   4.039  ;   0.000 ; FF ; CELL ; 16     ; FF_X31_Y33_N41       ; u_id_ex|reg1_rdata_ff|qout[1]|q              ;
+;   5.023  ;   0.984 ; FF ; IC   ; 2      ; LABCELL_X30_Y30_N3   ; u_ex|Add2~5|datad                            ;
+;   5.634  ;   0.611 ; FR ; CELL ; 1      ; LABCELL_X30_Y30_N3   ; u_ex|Add2~5|cout                             ;
+;   5.634  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N6   ; u_ex|Add2~9|cin                              ;
+;   5.679  ;   0.045 ; RR ; CELL ; 1      ; LABCELL_X30_Y30_N6   ; u_ex|Add2~9|cout                             ;
+;   5.679  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N9   ; u_ex|Add2~13|cin                             ;
+;   5.679  ;   0.000 ; RR ; CELL ; 1      ; LABCELL_X30_Y30_N9   ; u_ex|Add2~13|cout                            ;
+;   5.679  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N12  ; u_ex|Add2~17|cin                             ;
+;   5.724  ;   0.045 ; RR ; CELL ; 1      ; LABCELL_X30_Y30_N12  ; u_ex|Add2~17|cout                            ;
+;   5.724  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N15  ; u_ex|Add2~21|cin                             ;
+;   5.724  ;   0.000 ; RR ; CELL ; 1      ; LABCELL_X30_Y30_N15  ; u_ex|Add2~21|cout                            ;
+;   5.724  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N18  ; u_ex|Add2~25|cin                             ;
+;   5.769  ;   0.045 ; RR ; CELL ; 1      ; LABCELL_X30_Y30_N18  ; u_ex|Add2~25|cout                            ;
+;   5.769  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N21  ; u_ex|Add2~29|cin                             ;
+;   5.769  ;   0.000 ; RR ; CELL ; 1      ; LABCELL_X30_Y30_N21  ; u_ex|Add2~29|cout                            ;
+;   5.769  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N24  ; u_ex|Add2~33|cin                             ;
+;   5.826  ;   0.057 ; RR ; CELL ; 1      ; LABCELL_X30_Y30_N24  ; u_ex|Add2~33|cout                            ;
+;   5.826  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N27  ; u_ex|Add2~37|cin                             ;
+;   5.826  ;   0.000 ; RR ; CELL ; 1      ; LABCELL_X30_Y30_N27  ; u_ex|Add2~37|cout                            ;
+;   5.826  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N30  ; u_ex|Add2~41|cin                             ;
+;   6.171  ;   0.345 ; RF ; CELL ; 1      ; LABCELL_X30_Y30_N30  ; u_ex|Add2~41|sumout                          ;
+;   7.295  ;   1.124 ; FF ; IC   ; 1      ; LABCELL_X31_Y32_N21  ; u_ex|mul_op1[10]~11|dataf                    ;
+;   7.368  ;   0.073 ; FF ; CELL ; 2      ; LABCELL_X31_Y32_N21  ; u_ex|mul_op1[10]~11|combout                  ;
+;   8.761  ;   1.393 ; FF ; IC   ; 33     ; DSP_X32_Y33_N0       ; u_ex|Mult0~515|by[10]                        ;
+;   11.825 ;   3.064 ; FF ; CELL ; 1      ; DSP_X32_Y33_N0       ; u_ex|Mult0~515|resulta[1]                    ;
+;   12.893 ;   1.068 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N33  ; u_ex|Mult0~404|datac                         ;
+;   13.544 ;   0.651 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N33  ; u_ex|Mult0~404|cout                          ;
+;   13.544 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N36  ; u_ex|Mult0~412|cin                           ;
+;   13.586 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N36  ; u_ex|Mult0~412|cout                          ;
+;   13.586 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N39  ; u_ex|Mult0~420|cin                           ;
+;   13.586 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N39  ; u_ex|Mult0~420|cout                          ;
+;   13.586 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N42  ; u_ex|Mult0~428|cin                           ;
+;   13.628 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N42  ; u_ex|Mult0~428|cout                          ;
+;   13.628 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N45  ; u_ex|Mult0~436|cin                           ;
+;   13.628 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N45  ; u_ex|Mult0~436|cout                          ;
+;   13.628 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N48  ; u_ex|Mult0~444|cin                           ;
+;   13.670 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N48  ; u_ex|Mult0~444|cout                          ;
+;   13.670 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N51  ; u_ex|Mult0~452|cin                           ;
+;   13.670 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N51  ; u_ex|Mult0~452|cout                          ;
+;   13.670 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N54  ; u_ex|Mult0~460|cin                           ;
+;   13.709 ;   0.039 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N54  ; u_ex|Mult0~460|cout                          ;
+;   13.709 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N57  ; u_ex|Mult0~468|cin                           ;
+;   13.709 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N57  ; u_ex|Mult0~468|cout                          ;
+;   13.709 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N30  ; u_ex|Mult0~476|cin                           ;
+;   13.836 ;   0.127 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N30  ; u_ex|Mult0~476|cout                          ;
+;   13.836 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N33  ; u_ex|Mult0~484|cin                           ;
+;   13.836 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N33  ; u_ex|Mult0~484|cout                          ;
+;   13.836 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N36  ; u_ex|Mult0~492|cin                           ;
+;   13.878 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N36  ; u_ex|Mult0~492|cout                          ;
+;   13.878 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N39  ; u_ex|Mult0~500|cin                           ;
+;   13.878 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N39  ; u_ex|Mult0~500|cout                          ;
+;   13.878 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N42  ; u_ex|Mult0~324|cin                           ;
+;   13.920 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N42  ; u_ex|Mult0~324|cout                          ;
+;   13.920 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N45  ; u_ex|Mult0~328|cin                           ;
+;   13.920 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N45  ; u_ex|Mult0~328|cout                          ;
+;   13.920 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N48  ; u_ex|Mult0~332|cin                           ;
+;   13.962 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N48  ; u_ex|Mult0~332|cout                          ;
+;   13.962 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N51  ; u_ex|Mult0~336|cin                           ;
+;   13.962 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N51  ; u_ex|Mult0~336|cout                          ;
+;   13.962 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N54  ; u_ex|Mult0~340|cin                           ;
+;   14.001 ;   0.039 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N54  ; u_ex|Mult0~340|cout                          ;
+;   14.001 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N57  ; u_ex|Mult0~344|cin                           ;
+;   14.001 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N57  ; u_ex|Mult0~344|cout                          ;
+;   14.001 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y33_N0   ; u_ex|Mult0~348|cin                           ;
+;   14.110 ;   0.109 ; FF ; CELL ; 1      ; LABCELL_X33_Y33_N0   ; u_ex|Mult0~348|cout                          ;
+;   14.110 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y33_N3   ; u_ex|Mult0~352|cin                           ;
+;   14.110 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y33_N3   ; u_ex|Mult0~352|cout                          ;
+;   14.110 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y33_N6   ; u_ex|Mult0~356|cin                           ;
+;   14.413 ;   0.303 ; FF ; CELL ; 2      ; LABCELL_X33_Y33_N6   ; u_ex|Mult0~356|sumout                        ;
+;   15.214 ;   0.801 ; FF ; IC   ; 2      ; MLABCELL_X34_Y34_N27 ; u_ex|Add4~33|datac                           ;
+;   15.970 ;   0.756 ; FR ; CELL ; 1      ; MLABCELL_X34_Y34_N27 ; u_ex|Add4~33|cout                            ;
+;   15.970 ;   0.000 ; RR ; IC   ; 2      ; MLABCELL_X34_Y34_N30 ; u_ex|Add4~37|cin                             ;
+;   16.310 ;   0.340 ; RF ; CELL ; 1      ; MLABCELL_X34_Y34_N30 ; u_ex|Add4~37|sumout                          ;
+;   17.501 ;   1.191 ; FF ; IC   ; 1      ; MLABCELL_X34_Y31_N42 ; u_ex|Mux118~0|dataf                          ;
+;   17.577 ;   0.076 ; FF ; CELL ; 3      ; MLABCELL_X34_Y31_N42 ; u_ex|Mux118~0|combout                        ;
+;   18.311 ;   0.734 ; FF ; IC   ; 1      ; MLABCELL_X34_Y32_N12 ; u_ex|reg_wdata_o~48|dataf                    ;
+;   18.384 ;   0.073 ; FF ; CELL ; 32     ; MLABCELL_X34_Y32_N12 ; u_ex|reg_wdata_o~48|combout                  ;
+;   19.104 ;   0.720 ; FF ; IC   ; 1      ; LABCELL_X31_Y32_N24  ; u_regs|rdata1_o[9]~222|dataf                 ;
+;   19.177 ;   0.073 ; FF ; CELL ; 2      ; LABCELL_X31_Y32_N24  ; u_regs|rdata1_o[9]~222|combout               ;
+;   20.390 ;   1.213 ; FF ; IC   ; 1      ; FF_X34_Y29_N32       ; u_id_ex|op1_ff|qout[9]|asdata                ;
+;   20.844 ;   0.454 ; FF ; CELL ; 1      ; FF_X34_Y29_N32       ; id_ex:u_id_ex|held_dff:op1_ff|qout[9]        ;
++----------+---------+----+------+--------+----------------------+----------------------------------------------+
+
++------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                   ;
++----------+---------+----+------+--------+--------------------+---------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location           ; Element                               ;
++----------+---------+----+------+--------+--------------------+---------------------------------------+
+; 10.000   ; 10.000  ;    ;      ;        ;                    ; latch edge time                       ;
+; 13.943   ; 3.943   ;    ;      ;        ;                    ; clock path                            ;
+;   10.000 ;   0.000 ;    ;      ;        ;                    ; source latency                        ;
+;   10.000 ;   0.000 ;    ;      ; 1      ; PIN_AB27           ; clk                                   ;
+;   10.000 ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X89_Y23_N21 ; clk~input|i                           ;
+;   10.650 ;   0.650 ; RR ; CELL ; 1      ; IOIBUF_X89_Y23_N21 ; clk~input|o                           ;
+;   11.115 ;   0.465 ; RR ; IC   ; 1      ; CLKCTRL_G10        ; clk~inputCLKENA0|inclk                ;
+;   11.471 ;   0.356 ; RR ; CELL ; 2057   ; CLKCTRL_G10        ; clk~inputCLKENA0|outclk               ;
+;   13.430 ;   1.959 ; RR ; IC   ; 1      ; FF_X34_Y29_N32     ; u_id_ex|op1_ff|qout[9]|clk            ;
+;   13.834 ;   0.404 ; RR ; CELL ; 1      ; FF_X34_Y29_N32     ; id_ex:u_id_ex|held_dff:op1_ff|qout[9] ;
+;   13.943 ;   0.109 ;    ;      ;        ;                    ; clock pessimism removed               ;
+; 13.843   ; -0.100  ;    ;      ;        ;                    ; clock uncertainty                     ;
+; 13.843   ; 0.000   ;    ; uTsu ; 1      ; FF_X34_Y29_N32     ; id_ex:u_id_ex|held_dff:op1_ff|qout[9] ;
++----------+---------+----+------+--------+--------------------+---------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #5: Setup slack is -6.991 (VIOLATED)
+===============================================================================
++-------------------------------------------------------------------+
+; Path Summary                                                      ;
++--------------------+----------------------------------------------+
+; Property           ; Value                                        ;
++--------------------+----------------------------------------------+
+; From Node          ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[0] ;
+; To Node            ; id_ex:u_id_ex|held_dff:op1_ff|qout[9]        ;
+; Launch Clock       ; clk                                          ;
+; Latch Clock        ; clk                                          ;
+; Data Arrival Time  ; 20.834                                       ;
+; Data Required Time ; 13.843                                       ;
+; Slack              ; -6.991 (VIOLATED)                            ;
++--------------------+----------------------------------------------+
+
++------------------------------------------------------------------------------------+
+; Statistics                                                                         ;
++------------------------+--------+-------+-------------+------------+-------+-------+
+; Property               ; Value  ; Count ; Total Delay ; % of Total ; Min   ; Max   ;
++------------------------+--------+-------+-------------+------------+-------+-------+
+; Setup Relationship     ; 10.000 ;       ;             ;            ;       ;       ;
+; Clock Skew             ; -0.096 ;       ;             ;            ;       ;       ;
+; Data Delay             ; 16.795 ;       ;             ;            ;       ;       ;
+; Number of Logic Levels ;        ; 40    ;             ;            ;       ;       ;
+; Physical Delays        ;        ;       ;             ;            ;       ;       ;
+;  Arrival Path          ;        ;       ;             ;            ;       ;       ;
+;   Clock                ;        ;       ;             ;            ;       ;       ;
+;    IC                  ;        ; 3     ; 2.552       ; 63         ; 0.000 ; 2.057 ;
+;    Cell                ;        ; 3     ; 1.487       ; 36         ; 0.382 ; 0.650 ;
+;   Data                 ;        ;       ;             ;            ;       ;       ;
+;    IC                  ;        ; 41    ; 9.131       ; 54         ; 0.000 ; 1.393 ;
+;    Cell                ;        ; 42    ; 7.664       ; 45         ; 0.000 ; 3.064 ;
+;    uTco                ;        ; 1     ; 0.000       ; 0          ; 0.000 ; 0.000 ;
+;  Required Path         ;        ;       ;             ;            ;       ;       ;
+;   Clock                ;        ;       ;             ;            ;       ;       ;
+;    IC                  ;        ; 3     ; 2.424       ; 63         ; 0.000 ; 1.959 ;
+;    Cell                ;        ; 3     ; 1.410       ; 36         ; 0.356 ; 0.650 ;
++------------------------+--------+-------+-------------+------------+-------+-------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++---------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                             ;
++----------+---------+----+------+--------+----------------------+----------------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location             ; Element                                      ;
++----------+---------+----+------+--------+----------------------+----------------------------------------------+
+; 0.000    ; 0.000   ;    ;      ;        ;                      ; launch edge time                             ;
+; 4.039    ; 4.039   ;    ;      ;        ;                      ; clock path                                   ;
+;   0.000  ;   0.000 ;    ;      ;        ;                      ; source latency                               ;
+;   0.000  ;   0.000 ;    ;      ; 1      ; PIN_AB27             ; clk                                          ;
+;   0.000  ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X89_Y23_N21   ; clk~input|i                                  ;
+;   0.650  ;   0.650 ; RR ; CELL ; 1      ; IOIBUF_X89_Y23_N21   ; clk~input|o                                  ;
+;   1.145  ;   0.495 ; RR ; IC   ; 1      ; CLKCTRL_G10          ; clk~inputCLKENA0|inclk                       ;
+;   1.527  ;   0.382 ; RR ; CELL ; 2057   ; CLKCTRL_G10          ; clk~inputCLKENA0|outclk                      ;
+;   3.584  ;   2.057 ; RR ; IC   ; 1      ; FF_X31_Y33_N35       ; u_id_ex|reg1_rdata_ff|qout[0]|clk            ;
+;   4.039  ;   0.455 ; RR ; CELL ; 1      ; FF_X31_Y33_N35       ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[0] ;
+; 20.834   ; 16.795  ;    ;      ;        ;                      ; data path                                    ;
+;   4.039  ;   0.000 ;    ; uTco ; 1      ; FF_X31_Y33_N35       ; id_ex:u_id_ex|held_dff:reg1_rdata_ff|qout[0] ;
+;   4.039  ;   0.000 ; FF ; CELL ; 17     ; FF_X31_Y33_N35       ; u_id_ex|reg1_rdata_ff|qout[0]|q              ;
+;   4.926  ;   0.887 ; FF ; IC   ; 2      ; LABCELL_X30_Y30_N0   ; u_ex|Add2~1|datac                            ;
+;   5.624  ;   0.698 ; FR ; CELL ; 1      ; LABCELL_X30_Y30_N0   ; u_ex|Add2~1|cout                             ;
+;   5.624  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N3   ; u_ex|Add2~5|cin                              ;
+;   5.624  ;   0.000 ; RR ; CELL ; 1      ; LABCELL_X30_Y30_N3   ; u_ex|Add2~5|cout                             ;
+;   5.624  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N6   ; u_ex|Add2~9|cin                              ;
+;   5.669  ;   0.045 ; RR ; CELL ; 1      ; LABCELL_X30_Y30_N6   ; u_ex|Add2~9|cout                             ;
+;   5.669  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N9   ; u_ex|Add2~13|cin                             ;
+;   5.669  ;   0.000 ; RR ; CELL ; 1      ; LABCELL_X30_Y30_N9   ; u_ex|Add2~13|cout                            ;
+;   5.669  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N12  ; u_ex|Add2~17|cin                             ;
+;   5.714  ;   0.045 ; RR ; CELL ; 1      ; LABCELL_X30_Y30_N12  ; u_ex|Add2~17|cout                            ;
+;   5.714  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N15  ; u_ex|Add2~21|cin                             ;
+;   5.714  ;   0.000 ; RR ; CELL ; 1      ; LABCELL_X30_Y30_N15  ; u_ex|Add2~21|cout                            ;
+;   5.714  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N18  ; u_ex|Add2~25|cin                             ;
+;   5.759  ;   0.045 ; RR ; CELL ; 1      ; LABCELL_X30_Y30_N18  ; u_ex|Add2~25|cout                            ;
+;   5.759  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N21  ; u_ex|Add2~29|cin                             ;
+;   5.759  ;   0.000 ; RR ; CELL ; 1      ; LABCELL_X30_Y30_N21  ; u_ex|Add2~29|cout                            ;
+;   5.759  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N24  ; u_ex|Add2~33|cin                             ;
+;   5.816  ;   0.057 ; RR ; CELL ; 1      ; LABCELL_X30_Y30_N24  ; u_ex|Add2~33|cout                            ;
+;   5.816  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N27  ; u_ex|Add2~37|cin                             ;
+;   5.816  ;   0.000 ; RR ; CELL ; 1      ; LABCELL_X30_Y30_N27  ; u_ex|Add2~37|cout                            ;
+;   5.816  ;   0.000 ; RR ; IC   ; 2      ; LABCELL_X30_Y30_N30  ; u_ex|Add2~41|cin                             ;
+;   6.161  ;   0.345 ; RF ; CELL ; 1      ; LABCELL_X30_Y30_N30  ; u_ex|Add2~41|sumout                          ;
+;   7.285  ;   1.124 ; FF ; IC   ; 1      ; LABCELL_X31_Y32_N21  ; u_ex|mul_op1[10]~11|dataf                    ;
+;   7.358  ;   0.073 ; FF ; CELL ; 2      ; LABCELL_X31_Y32_N21  ; u_ex|mul_op1[10]~11|combout                  ;
+;   8.751  ;   1.393 ; FF ; IC   ; 33     ; DSP_X32_Y33_N0       ; u_ex|Mult0~515|by[10]                        ;
+;   11.815 ;   3.064 ; FF ; CELL ; 1      ; DSP_X32_Y33_N0       ; u_ex|Mult0~515|resulta[1]                    ;
+;   12.883 ;   1.068 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N33  ; u_ex|Mult0~404|datac                         ;
+;   13.534 ;   0.651 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N33  ; u_ex|Mult0~404|cout                          ;
+;   13.534 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N36  ; u_ex|Mult0~412|cin                           ;
+;   13.576 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N36  ; u_ex|Mult0~412|cout                          ;
+;   13.576 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N39  ; u_ex|Mult0~420|cin                           ;
+;   13.576 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N39  ; u_ex|Mult0~420|cout                          ;
+;   13.576 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N42  ; u_ex|Mult0~428|cin                           ;
+;   13.618 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N42  ; u_ex|Mult0~428|cout                          ;
+;   13.618 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N45  ; u_ex|Mult0~436|cin                           ;
+;   13.618 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N45  ; u_ex|Mult0~436|cout                          ;
+;   13.618 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N48  ; u_ex|Mult0~444|cin                           ;
+;   13.660 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N48  ; u_ex|Mult0~444|cout                          ;
+;   13.660 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N51  ; u_ex|Mult0~452|cin                           ;
+;   13.660 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N51  ; u_ex|Mult0~452|cout                          ;
+;   13.660 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N54  ; u_ex|Mult0~460|cin                           ;
+;   13.699 ;   0.039 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N54  ; u_ex|Mult0~460|cout                          ;
+;   13.699 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y35_N57  ; u_ex|Mult0~468|cin                           ;
+;   13.699 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y35_N57  ; u_ex|Mult0~468|cout                          ;
+;   13.699 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N30  ; u_ex|Mult0~476|cin                           ;
+;   13.826 ;   0.127 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N30  ; u_ex|Mult0~476|cout                          ;
+;   13.826 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N33  ; u_ex|Mult0~484|cin                           ;
+;   13.826 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N33  ; u_ex|Mult0~484|cout                          ;
+;   13.826 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N36  ; u_ex|Mult0~492|cin                           ;
+;   13.868 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N36  ; u_ex|Mult0~492|cout                          ;
+;   13.868 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N39  ; u_ex|Mult0~500|cin                           ;
+;   13.868 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N39  ; u_ex|Mult0~500|cout                          ;
+;   13.868 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N42  ; u_ex|Mult0~324|cin                           ;
+;   13.910 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N42  ; u_ex|Mult0~324|cout                          ;
+;   13.910 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N45  ; u_ex|Mult0~328|cin                           ;
+;   13.910 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N45  ; u_ex|Mult0~328|cout                          ;
+;   13.910 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N48  ; u_ex|Mult0~332|cin                           ;
+;   13.952 ;   0.042 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N48  ; u_ex|Mult0~332|cout                          ;
+;   13.952 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N51  ; u_ex|Mult0~336|cin                           ;
+;   13.952 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N51  ; u_ex|Mult0~336|cout                          ;
+;   13.952 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N54  ; u_ex|Mult0~340|cin                           ;
+;   13.991 ;   0.039 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N54  ; u_ex|Mult0~340|cout                          ;
+;   13.991 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y34_N57  ; u_ex|Mult0~344|cin                           ;
+;   13.991 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y34_N57  ; u_ex|Mult0~344|cout                          ;
+;   13.991 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y33_N0   ; u_ex|Mult0~348|cin                           ;
+;   14.100 ;   0.109 ; FF ; CELL ; 1      ; LABCELL_X33_Y33_N0   ; u_ex|Mult0~348|cout                          ;
+;   14.100 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y33_N3   ; u_ex|Mult0~352|cin                           ;
+;   14.100 ;   0.000 ; FF ; CELL ; 1      ; LABCELL_X33_Y33_N3   ; u_ex|Mult0~352|cout                          ;
+;   14.100 ;   0.000 ; FF ; IC   ; 2      ; LABCELL_X33_Y33_N6   ; u_ex|Mult0~356|cin                           ;
+;   14.403 ;   0.303 ; FF ; CELL ; 2      ; LABCELL_X33_Y33_N6   ; u_ex|Mult0~356|sumout                        ;
+;   15.204 ;   0.801 ; FF ; IC   ; 2      ; MLABCELL_X34_Y34_N27 ; u_ex|Add4~33|datac                           ;
+;   15.960 ;   0.756 ; FR ; CELL ; 1      ; MLABCELL_X34_Y34_N27 ; u_ex|Add4~33|cout                            ;
+;   15.960 ;   0.000 ; RR ; IC   ; 2      ; MLABCELL_X34_Y34_N30 ; u_ex|Add4~37|cin                             ;
+;   16.300 ;   0.340 ; RF ; CELL ; 1      ; MLABCELL_X34_Y34_N30 ; u_ex|Add4~37|sumout                          ;
+;   17.491 ;   1.191 ; FF ; IC   ; 1      ; MLABCELL_X34_Y31_N42 ; u_ex|Mux118~0|dataf                          ;
+;   17.567 ;   0.076 ; FF ; CELL ; 3      ; MLABCELL_X34_Y31_N42 ; u_ex|Mux118~0|combout                        ;
+;   18.301 ;   0.734 ; FF ; IC   ; 1      ; MLABCELL_X34_Y32_N12 ; u_ex|reg_wdata_o~48|dataf                    ;
+;   18.374 ;   0.073 ; FF ; CELL ; 32     ; MLABCELL_X34_Y32_N12 ; u_ex|reg_wdata_o~48|combout                  ;
+;   19.094 ;   0.720 ; FF ; IC   ; 1      ; LABCELL_X31_Y32_N24  ; u_regs|rdata1_o[9]~222|dataf                 ;
+;   19.167 ;   0.073 ; FF ; CELL ; 2      ; LABCELL_X31_Y32_N24  ; u_regs|rdata1_o[9]~222|combout               ;
+;   20.380 ;   1.213 ; FF ; IC   ; 1      ; FF_X34_Y29_N32       ; u_id_ex|op1_ff|qout[9]|asdata                ;
+;   20.834 ;   0.454 ; FF ; CELL ; 1      ; FF_X34_Y29_N32       ; id_ex:u_id_ex|held_dff:op1_ff|qout[9]        ;
++----------+---------+----+------+--------+----------------------+----------------------------------------------+
+
++------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                   ;
++----------+---------+----+------+--------+--------------------+---------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location           ; Element                               ;
++----------+---------+----+------+--------+--------------------+---------------------------------------+
+; 10.000   ; 10.000  ;    ;      ;        ;                    ; latch edge time                       ;
+; 13.943   ; 3.943   ;    ;      ;        ;                    ; clock path                            ;
+;   10.000 ;   0.000 ;    ;      ;        ;                    ; source latency                        ;
+;   10.000 ;   0.000 ;    ;      ; 1      ; PIN_AB27           ; clk                                   ;
+;   10.000 ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X89_Y23_N21 ; clk~input|i                           ;
+;   10.650 ;   0.650 ; RR ; CELL ; 1      ; IOIBUF_X89_Y23_N21 ; clk~input|o                           ;
+;   11.115 ;   0.465 ; RR ; IC   ; 1      ; CLKCTRL_G10        ; clk~inputCLKENA0|inclk                ;
+;   11.471 ;   0.356 ; RR ; CELL ; 2057   ; CLKCTRL_G10        ; clk~inputCLKENA0|outclk               ;
+;   13.430 ;   1.959 ; RR ; IC   ; 1      ; FF_X34_Y29_N32     ; u_id_ex|op1_ff|qout[9]|clk            ;
+;   13.834 ;   0.404 ; RR ; CELL ; 1      ; FF_X34_Y29_N32     ; id_ex:u_id_ex|held_dff:op1_ff|qout[9] ;
+;   13.943 ;   0.109 ;    ;      ;        ;                    ; clock pessimism removed               ;
+; 13.843   ; -0.100  ;    ;      ;        ;                    ; clock uncertainty                     ;
+; 13.843   ; 0.000   ;    ; uTsu ; 1      ; FF_X34_Y29_N32     ; id_ex:u_id_ex|held_dff:op1_ff|qout[9] ;
++----------+---------+----+------+--------+--------------------+---------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+

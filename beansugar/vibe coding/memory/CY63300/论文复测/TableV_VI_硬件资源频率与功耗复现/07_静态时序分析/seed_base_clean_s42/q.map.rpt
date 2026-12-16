@@ -1,0 +1,1543 @@
+Analysis & Synthesis report for q
+Mon Dec 14 10:35:14 2026
+Quartus II 64-Bit Version 13.1.0 Build 162 10/23/2013 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis DSP Block Usage Summary
+  9. State Machine - |tinyriscv|clint:u_clint|csr_state
+ 10. State Machine - |tinyriscv|div:u_div|state
+ 11. Registers Removed During Synthesis
+ 12. Removed Registers Triggering Further Register Optimizations
+ 13. General Register Statistics
+ 14. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 15. Parameter Settings for User Entity Instance: if_id:u_if_id|held_dff:inst_ff
+ 16. Parameter Settings for User Entity Instance: if_id:u_if_id|held_dff:inst_addr_ff
+ 17. Parameter Settings for User Entity Instance: if_id:u_if_id|held_dff:int_ff
+ 18. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:inst_ff
+ 19. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:inst_addr_ff
+ 20. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg_we_ff
+ 21. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg_waddr_ff
+ 22. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg1_rdata_ff
+ 23. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg2_rdata_ff
+ 24. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:csr_we_ff
+ 25. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:csr_waddr_ff
+ 26. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:csr_rdata_ff
+ 27. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:op1_ff
+ 28. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:op2_ff
+ 29. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:op1_jump_ff
+ 30. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:op2_jump_ff
+ 31. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg1_tag_ff
+ 32. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg2_tag_ff
+ 33. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:tag_we_ff
+ 34. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:tag_addr_ff
+ 35. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg3_rdata_ff
+ 36. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg3_tag_ff
+ 37. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:op3_ff
+ 38. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:is_security_inst_ff
+ 39. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg1_sec_level_ff
+ 40. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg2_sec_level_ff
+ 41. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg3_sec_level_ff
+ 42. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg1_trust_ff
+ 43. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg2_trust_ff
+ 44. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg3_trust_ff
+ 45. Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:ext_tag_ff
+ 46. Port Connectivity Checks: "ex:u_ex"
+ 47. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:ext_tag_ff"
+ 48. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg3_trust_ff"
+ 49. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg2_trust_ff"
+ 50. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg1_trust_ff"
+ 51. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg3_sec_level_ff"
+ 52. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg2_sec_level_ff"
+ 53. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg1_sec_level_ff"
+ 54. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:is_security_inst_ff"
+ 55. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:op3_ff"
+ 56. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg3_tag_ff"
+ 57. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg3_rdata_ff"
+ 58. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:tag_addr_ff"
+ 59. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:tag_we_ff"
+ 60. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg2_tag_ff"
+ 61. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg1_tag_ff"
+ 62. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:op2_jump_ff"
+ 63. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:op1_jump_ff"
+ 64. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:op2_ff"
+ 65. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:op1_ff"
+ 66. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:csr_rdata_ff"
+ 67. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:csr_waddr_ff"
+ 68. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:csr_we_ff"
+ 69. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg2_rdata_ff"
+ 70. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg1_rdata_ff"
+ 71. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg_waddr_ff"
+ 72. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg_we_ff"
+ 73. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:inst_addr_ff"
+ 74. Port Connectivity Checks: "id_ex:u_id_ex|held_dff:inst_ff"
+ 75. Port Connectivity Checks: "id_ex:u_id_ex"
+ 76. Port Connectivity Checks: "id:u_id"
+ 77. Port Connectivity Checks: "if_id:u_if_id|held_dff:int_ff"
+ 78. Port Connectivity Checks: "if_id:u_if_id|held_dff:inst_addr_ff"
+ 79. Port Connectivity Checks: "if_id:u_if_id|held_dff:inst_ff"
+ 80. Port Connectivity Checks: "if_id:u_if_id"
+ 81. Port Connectivity Checks: "csr_reg:u_csr_reg"
+ 82. Port Connectivity Checks: "regs:u_regs"
+ 83. Port Connectivity Checks: "ctrl:u_ctrl"
+ 84. Elapsed Time Per Partition
+ 85. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                 ;
++---------------------------------+--------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Mon Dec 14 10:35:14 2026      ;
+; Quartus II 64-Bit Version       ; 13.1.0 Build 162 10/23/2013 SJ Web Edition ;
+; Revision Name                   ; q                                          ;
+; Top-level Entity Name           ; tinyriscv                                  ;
+; Family                          ; Cyclone V                                  ;
+; Logic utilization (in ALMs)     ; N/A                                        ;
+; Total registers                 ; 2057                                       ;
+; Total pins                      ; 259                                        ;
+; Total virtual pins              ; 32                                         ;
+; Total block memory bits         ; 0                                          ;
+; Total DSP Blocks                ; 3                                          ;
+; Total HSSI RX PCSs              ; 0                                          ;
+; Total HSSI PMA RX Deserializers ; 0                                          ;
+; Total HSSI TX PCSs              ; 0                                          ;
+; Total HSSI TX Channels          ; 0                                          ;
+; Total PLLs                      ; 0                                          ;
+; Total DLLs                      ; 0                                          ;
++---------------------------------+--------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CSEMA5F31C6       ;                    ;
+; Top-level entity name                                                           ; tinyriscv          ; q                  ;
+; Family name                                                                     ; Cyclone V          ; Cyclone IV GX      ;
+; Maximum processors allowed for parallel compilation                             ; 2                  ;                    ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation      ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                                       ; Off                ; Off                ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                                    ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; PowerPlay Power Optimization                                                    ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Synthesis Seed                                                                  ; 1                  ; 1                  ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 16          ;
+; Maximum allowed            ; 2           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 2           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ; < 0.1%      ;
+;     Processors 3-16        ;   0.0%      ;
++----------------------------+-------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                  ;
++----------------------------------+-----------------+------------------------------+-------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                              ; Library ;
++----------------------------------+-----------------+------------------------------+-------------------------------------------------------------------------------------------+---------+
+; clint.v                          ; yes             ; User Verilog HDL File        ; D:/project/RISCV-63300/_analysis/t56_hw_eval/07_sta_sweep/seed_base_clean_s42/clint.v     ;         ;
+; csr_reg.v                        ; yes             ; User Verilog HDL File        ; D:/project/RISCV-63300/_analysis/t56_hw_eval/07_sta_sweep/seed_base_clean_s42/csr_reg.v   ;         ;
+; ctrl.v                           ; yes             ; User Verilog HDL File        ; D:/project/RISCV-63300/_analysis/t56_hw_eval/07_sta_sweep/seed_base_clean_s42/ctrl.v      ;         ;
+; div.v                            ; yes             ; User Verilog HDL File        ; D:/project/RISCV-63300/_analysis/t56_hw_eval/07_sta_sweep/seed_base_clean_s42/div.v       ;         ;
+; ex.v                             ; yes             ; User Verilog HDL File        ; D:/project/RISCV-63300/_analysis/t56_hw_eval/07_sta_sweep/seed_base_clean_s42/ex.v        ;         ;
+; gen_dff.v                        ; yes             ; User Verilog HDL File        ; D:/project/RISCV-63300/_analysis/t56_hw_eval/07_sta_sweep/seed_base_clean_s42/gen_dff.v   ;         ;
+; id.v                             ; yes             ; User Verilog HDL File        ; D:/project/RISCV-63300/_analysis/t56_hw_eval/07_sta_sweep/seed_base_clean_s42/id.v        ;         ;
+; id_ex.v                          ; yes             ; User Verilog HDL File        ; D:/project/RISCV-63300/_analysis/t56_hw_eval/07_sta_sweep/seed_base_clean_s42/id_ex.v     ;         ;
+; if_id.v                          ; yes             ; User Verilog HDL File        ; D:/project/RISCV-63300/_analysis/t56_hw_eval/07_sta_sweep/seed_base_clean_s42/if_id.v     ;         ;
+; pc_reg.v                         ; yes             ; User Verilog HDL File        ; D:/project/RISCV-63300/_analysis/t56_hw_eval/07_sta_sweep/seed_base_clean_s42/pc_reg.v    ;         ;
+; regs.v                           ; yes             ; User Verilog HDL File        ; D:/project/RISCV-63300/_analysis/t56_hw_eval/07_sta_sweep/seed_base_clean_s42/regs.v      ;         ;
+; tinyriscv.v                      ; yes             ; User Verilog HDL File        ; D:/project/RISCV-63300/_analysis/t56_hw_eval/07_sta_sweep/seed_base_clean_s42/tinyriscv.v ;         ;
+; defines.v                        ; yes             ; Auto-Found Verilog HDL File  ; D:/project/RISCV-63300/_analysis/t56_hw_eval/07_sta_sweep/seed_base_clean_s42/defines.v   ;         ;
++----------------------------------+-----------------+------------------------------+-------------------------------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary             ;
++---------------------------------------------+-----------+
+; Resource                                    ; Usage     ;
++---------------------------------------------+-----------+
+; Estimate of Logic utilization (ALMs needed) ; 3417      ;
+;                                             ;           ;
+; Combinational ALUT usage for logic          ; 4022      ;
+;     -- 7 input functions                    ; 82        ;
+;     -- 6 input functions                    ; 1608      ;
+;     -- 5 input functions                    ; 750       ;
+;     -- 4 input functions                    ; 512       ;
+;     -- <=3 input functions                  ; 1070      ;
+;                                             ;           ;
+; Dedicated logic registers                   ; 2057      ;
+;                                             ;           ;
+; Virtual pins                                ; 32        ;
+; I/O pins                                    ; 259       ;
+; Total DSP Blocks                            ; 3         ;
+; Maximum fan-out node                        ; clk~input ;
+; Maximum fan-out                             ; 2057      ;
+; Total fan-out                               ; 28415     ;
+; Average fan-out                             ; 4.28      ;
++---------------------------------------------+-----------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                       ;
++--------------------------------+-------------------+--------------+-------------------+------------+------+--------------+-------------------------------------------------+--------------+
+; Compilation Hierarchy Node     ; LC Combinationals ; LC Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                             ; Library Name ;
++--------------------------------+-------------------+--------------+-------------------+------------+------+--------------+-------------------------------------------------+--------------+
+; |tinyriscv                     ; 4022 (32)         ; 2057 (0)     ; 0                 ; 3          ; 259  ; 32           ; |tinyriscv                                      ; work         ;
+;    |clint:u_clint|             ; 157 (157)         ; 110 (110)    ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|clint:u_clint                        ; work         ;
+;    |csr_reg:u_csr_reg|         ; 115 (115)         ; 352 (352)    ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|csr_reg:u_csr_reg                    ; work         ;
+;    |ctrl:u_ctrl|               ; 5 (5)             ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|ctrl:u_ctrl                          ; work         ;
+;    |div:u_div|                 ; 363 (363)         ; 238 (238)    ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|div:u_div                            ; work         ;
+;    |ex:u_ex|                   ; 1503 (1503)       ; 0 (0)        ; 0                 ; 3          ; 0    ; 0            ; |tinyriscv|ex:u_ex                              ; work         ;
+;    |id:u_id|                   ; 149 (149)         ; 0 (0)        ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|id:u_id                              ; work         ;
+;    |id_ex:u_id_ex|             ; 459 (0)           ; 261 (0)      ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|id_ex:u_id_ex                        ; work         ;
+;       |held_dff:csr_rdata_ff|  ; 160 (160)         ; 32 (32)      ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|id_ex:u_id_ex|held_dff:csr_rdata_ff  ; work         ;
+;       |held_dff:csr_waddr_ff|  ; 0 (0)             ; 12 (12)      ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|id_ex:u_id_ex|held_dff:csr_waddr_ff  ; work         ;
+;       |held_dff:csr_we_ff|     ; 2 (2)             ; 1 (1)        ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|id_ex:u_id_ex|held_dff:csr_we_ff     ; work         ;
+;       |held_dff:inst_ff|       ; 1 (1)             ; 29 (29)      ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|id_ex:u_id_ex|held_dff:inst_ff       ; work         ;
+;       |held_dff:op1_ff|        ; 91 (91)           ; 32 (32)      ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|id_ex:u_id_ex|held_dff:op1_ff        ; work         ;
+;       |held_dff:op1_jump_ff|   ; 39 (39)           ; 32 (32)      ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|id_ex:u_id_ex|held_dff:op1_jump_ff   ; work         ;
+;       |held_dff:op2_ff|        ; 127 (127)         ; 32 (32)      ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|id_ex:u_id_ex|held_dff:op2_ff        ; work         ;
+;       |held_dff:op2_jump_ff|   ; 27 (27)           ; 21 (21)      ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|id_ex:u_id_ex|held_dff:op2_jump_ff   ; work         ;
+;       |held_dff:reg1_rdata_ff| ; 0 (0)             ; 32 (32)      ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|id_ex:u_id_ex|held_dff:reg1_rdata_ff ; work         ;
+;       |held_dff:reg2_rdata_ff| ; 0 (0)             ; 32 (32)      ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|id_ex:u_id_ex|held_dff:reg2_rdata_ff ; work         ;
+;       |held_dff:reg_waddr_ff|  ; 11 (11)           ; 5 (5)        ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|id_ex:u_id_ex|held_dff:reg_waddr_ff  ; work         ;
+;       |held_dff:reg_we_ff|     ; 1 (1)             ; 1 (1)        ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|id_ex:u_id_ex|held_dff:reg_we_ff     ; work         ;
+;    |if_id:u_if_id|             ; 1 (0)             ; 72 (0)       ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|if_id:u_if_id                        ; work         ;
+;       |held_dff:inst_addr_ff|  ; 0 (0)             ; 32 (32)      ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|if_id:u_if_id|held_dff:inst_addr_ff  ; work         ;
+;       |held_dff:inst_ff|       ; 1 (1)             ; 32 (32)      ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|if_id:u_if_id|held_dff:inst_ff       ; work         ;
+;       |held_dff:int_ff|        ; 0 (0)             ; 8 (8)        ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|if_id:u_if_id|held_dff:int_ff        ; work         ;
+;    |pc_reg:u_pc_reg|           ; 35 (35)           ; 32 (32)      ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|pc_reg:u_pc_reg                      ; work         ;
+;    |regs:u_regs|               ; 1203 (1203)       ; 992 (992)    ; 0                 ; 0          ; 0    ; 0            ; |tinyriscv|regs:u_regs                          ; work         ;
++--------------------------------+-------------------+--------------+-------------------+------------+------+--------------+-------------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-----------------------------------------------------------------------------+
+; Analysis & Synthesis DSP Block Usage Summary                                ;
++---------------------+-------------+---------------------+-------------------+
+; Statistic           ; Number Used ; Available per Block ; Maximum Available ;
++---------------------+-------------+---------------------+-------------------+
+; Independent 18x18   ; 2           ; 2.00                ; --                ;
+; Sum of two 18x18    ; 1           ; 1.00                ; --                ;
+; DSP Block           ; 3           ; --                  ; --                ;
+; DSP 18-bit Element  ; 4           ; 2.00                ; --                ;
+; Unsigned Multiplier ; 4           ; --                  ; --                ;
++---------------------+-------------+---------------------+-------------------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |tinyriscv|clint:u_clint|csr_state                                                                                                           ;
++------------------------------+------------------------+------------------------------+----------------------+-------------------------+----------------------+
+; Name                         ; csr_state.S_CSR_MCAUSE ; csr_state.S_CSR_MSTATUS_MRET ; csr_state.S_CSR_MEPC ; csr_state.S_CSR_MSTATUS ; csr_state.S_CSR_IDLE ;
++------------------------------+------------------------+------------------------------+----------------------+-------------------------+----------------------+
+; csr_state.S_CSR_IDLE         ; 0                      ; 0                            ; 0                    ; 0                       ; 0                    ;
+; csr_state.S_CSR_MSTATUS      ; 0                      ; 0                            ; 0                    ; 1                       ; 1                    ;
+; csr_state.S_CSR_MEPC         ; 0                      ; 0                            ; 1                    ; 0                       ; 1                    ;
+; csr_state.S_CSR_MSTATUS_MRET ; 0                      ; 1                            ; 0                    ; 0                       ; 1                    ;
+; csr_state.S_CSR_MCAUSE       ; 1                      ; 0                            ; 0                    ; 0                       ; 1                    ;
++------------------------------+------------------------+------------------------------+----------------------+-------------------------+----------------------+
+
+
+Encoding Type:  One-Hot
++-----------------------------------------------------------------------------------------------+
+; State Machine - |tinyriscv|div:u_div|state                                                    ;
++-------------------+-----------------+------------------+-------------------+------------------+
+; Name              ; state.STATE_END ; state.STATE_CALC ; state.STATE_START ; state.STATE_IDLE ;
++-------------------+-----------------+------------------+-------------------+------------------+
+; state.STATE_IDLE  ; 0               ; 0                ; 0                 ; 0                ;
+; state.STATE_START ; 0               ; 0                ; 1                 ; 1                ;
+; state.STATE_CALC  ; 0               ; 1                ; 0                 ; 1                ;
+; state.STATE_END   ; 1               ; 0                ; 0                 ; 1                ;
++-------------------+-----------------+------------------+-------------------+------------------+
+
+
++-----------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                        ;
++-------------------------------------------------+---------------------------------------------------------+
+; Register name                                   ; Reason for Removal                                      ;
++-------------------------------------------------+---------------------------------------------------------+
+; fault_pc_o[1]~reg0                              ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[0]~reg0                              ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[2]~reg0                              ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[3]~reg0                              ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[4]~reg0                              ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[5]~reg0                              ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[6]~reg0                              ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[7]~reg0                              ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[8]~reg0                              ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[9]~reg0                              ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[10]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[11]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[12]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[13]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[14]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[15]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[16]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[17]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[18]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[19]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[20]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[21]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[22]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[23]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[24]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[25]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[26]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[27]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[28]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[29]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[30]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_pc_o[31]~reg0                             ; Stuck at GND due to stuck port data_in                  ;
+; fault_code_o[0]~reg0                            ; Stuck at GND due to stuck port data_in                  ;
+; fault_code_o[1]~reg0                            ; Stuck at GND due to stuck port data_in                  ;
+; fault_code_o[2]~reg0                            ; Stuck at GND due to stuck port data_in                  ;
+; fault_code_o[3]~reg0                            ; Stuck at GND due to stuck port data_in                  ;
+; fault_o~reg0                                    ; Stuck at GND due to stuck port data_in                  ;
+; clint:u_clint|waddr_o[2..5,7,10,11]             ; Stuck at GND due to stuck port data_in                  ;
+; id_ex:u_id_ex|held_dff:inst_ff|qout[9..11]      ; Lost fanout                                             ;
+; id_ex:u_id_ex|held_dff:op2_jump_ff|qout[21..31] ; Merged with id_ex:u_id_ex|held_dff:op2_jump_ff|qout[20] ;
+; clint:u_clint|waddr_o[9]                        ; Merged with clint:u_clint|waddr_o[8]                    ;
+; clint:u_clint|we_o                              ; Merged with clint:u_clint|waddr_o[8]                    ;
+; clint:u_clint|cause[31]                         ; Merged with clint:u_clint|cause[2]                      ;
+; clint:u_clint|cause[4..9,11..30]                ; Merged with clint:u_clint|cause[10]                     ;
+; clint:u_clint|cause[10]                         ; Stuck at GND due to stuck port data_in                  ;
+; div:u_div|count[31]                             ; Stuck at GND due to stuck port data_in                  ;
+; regs:u_regs|regs[0][0]                          ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][1]                          ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][2]                          ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][3]                          ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][4]                          ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][5]                          ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][6]                          ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][7]                          ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][8]                          ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][9]                          ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][10]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][11]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][12]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][13]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][14]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][15]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][16]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][17]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][18]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][19]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][20]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][21]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][22]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][23]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][24]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][25]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][26]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][27]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][28]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][29]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][30]                         ; Stuck at GND due to stuck port clock                    ;
+; regs:u_regs|regs[0][31]                         ; Stuck at GND due to stuck port clock                    ;
+; Total Number of Removed Registers = 121         ;                                                         ;
++-------------------------------------------------+---------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                               ;
++----------------------+---------------------------+----------------------------------------+
+; Register name        ; Reason for Removal        ; Registers Removed due to This Register ;
++----------------------+---------------------------+----------------------------------------+
+; fault_pc_o[5]~reg0   ; Stuck at GND              ; clint:u_clint|waddr_o[7]               ;
+;                      ; due to stuck port data_in ;                                        ;
+; fault_pc_o[9]~reg0   ; Stuck at GND              ; clint:u_clint|waddr_o[5]               ;
+;                      ; due to stuck port data_in ;                                        ;
+; fault_pc_o[11]~reg0  ; Stuck at GND              ; clint:u_clint|waddr_o[4]               ;
+;                      ; due to stuck port data_in ;                                        ;
+; fault_pc_o[13]~reg0  ; Stuck at GND              ; clint:u_clint|waddr_o[3]               ;
+;                      ; due to stuck port data_in ;                                        ;
+; fault_pc_o[15]~reg0  ; Stuck at GND              ; clint:u_clint|waddr_o[2]               ;
+;                      ; due to stuck port data_in ;                                        ;
+; fault_code_o[1]~reg0 ; Stuck at GND              ; clint:u_clint|waddr_o[11]              ;
+;                      ; due to stuck port data_in ;                                        ;
+; fault_code_o[3]~reg0 ; Stuck at GND              ; clint:u_clint|waddr_o[10]              ;
+;                      ; due to stuck port data_in ;                                        ;
++----------------------+---------------------------+----------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 2057  ;
+; Number of registers using Synchronous Clear  ; 1010  ;
+; Number of registers using Synchronous Load   ; 1269  ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 1573  ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                        ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                              ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------+
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |tinyriscv|pc_reg:u_pc_reg|pc_o[1]                      ;
+; 3:1                ; 71 bits   ; 142 LEs       ; 0 LEs                ; 142 LEs                ; Yes        ; |tinyriscv|if_id:u_if_id|held_dff:inst_addr_ff|qout[2]  ;
+; 3:1                ; 104 bits  ; 208 LEs       ; 0 LEs                ; 208 LEs                ; Yes        ; |tinyriscv|id_ex:u_id_ex|held_dff:csr_waddr_ff|qout[8]  ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |tinyriscv|div:u_div|reg_waddr_o[0]                     ;
+; 4:1                ; 30 bits   ; 60 LEs        ; 0 LEs                ; 60 LEs                 ; Yes        ; |tinyriscv|pc_reg:u_pc_reg|pc_o[4]                      ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 0 LEs                ; 64 LEs                 ; Yes        ; |tinyriscv|csr_reg:u_csr_reg|mtvec[25]                  ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 0 LEs                ; 64 LEs                 ; Yes        ; |tinyriscv|csr_reg:u_csr_reg|mie[19]                    ;
+; 4:1                ; 29 bits   ; 58 LEs        ; 0 LEs                ; 58 LEs                 ; Yes        ; |tinyriscv|csr_reg:u_csr_reg|plbr[13]                   ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |tinyriscv|csr_reg:u_csr_reg|plbr[29]                   ;
+; 4:1                ; 31 bits   ; 62 LEs        ; 0 LEs                ; 62 LEs                 ; Yes        ; |tinyriscv|csr_reg:u_csr_reg|bnbsp[4]                   ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 0 LEs                ; 64 LEs                 ; Yes        ; |tinyriscv|csr_reg:u_csr_reg|safety_ctrl[20]            ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; Yes        ; |tinyriscv|clint:u_clint|cause[1]                       ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; Yes        ; |tinyriscv|clint:u_clint|cause[0]                       ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[31][5]                      ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[30][9]                      ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[29][25]                     ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[28][21]                     ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[27][14]                     ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[26][24]                     ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[25][3]                      ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[24][5]                      ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[23][25]                     ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[22][19]                     ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[21][16]                     ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[20][17]                     ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[19][15]                     ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[18][20]                     ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[17][24]                     ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[16][28]                     ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[15][8]                      ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[14][4]                      ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[13][21]                     ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[12][24]                     ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[11][11]                     ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[10][4]                      ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[9][25]                      ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[8][22]                      ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[7][22]                      ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[6][22]                      ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[5][25]                      ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[4][20]                      ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[3][22]                      ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[2][22]                      ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[1][14]                      ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |tinyriscv|regs:u_regs|regs[0][22]                      ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; Yes        ; |tinyriscv|clint:u_clint|data_o[0]                      ;
+; 6:1                ; 5 bits    ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; Yes        ; |tinyriscv|id_ex:u_id_ex|held_dff:op2_jump_ff|qout[19]  ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; Yes        ; |tinyriscv|clint:u_clint|inst_addr[0]                   ;
+; 6:1                ; 32 bits   ; 128 LEs       ; 0 LEs                ; 128 LEs                ; Yes        ; |tinyriscv|csr_reg:u_csr_reg|mstatus[3]                 ;
+; 6:1                ; 32 bits   ; 128 LEs       ; 0 LEs                ; 128 LEs                ; Yes        ; |tinyriscv|csr_reg:u_csr_reg|mcause[26]                 ;
+; 6:1                ; 32 bits   ; 128 LEs       ; 0 LEs                ; 128 LEs                ; Yes        ; |tinyriscv|csr_reg:u_csr_reg|mepc[9]                    ;
+; 6:1                ; 32 bits   ; 128 LEs       ; 0 LEs                ; 128 LEs                ; Yes        ; |tinyriscv|csr_reg:u_csr_reg|mscratch[15]               ;
+; 8:1                ; 3 bits    ; 15 LEs        ; 15 LEs               ; 0 LEs                  ; Yes        ; |tinyriscv|id_ex:u_id_ex|held_dff:op2_jump_ff|qout[12]  ;
+; 7:1                ; 63 bits   ; 252 LEs       ; 63 LEs               ; 189 LEs                ; Yes        ; |tinyriscv|div:u_div|div_result[18]                     ;
+; 8:1                ; 30 bits   ; 150 LEs       ; 60 LEs               ; 90 LEs                 ; Yes        ; |tinyriscv|clint:u_clint|inst_addr[13]                  ;
+; 8:1                ; 31 bits   ; 155 LEs       ; 0 LEs                ; 155 LEs                ; Yes        ; |tinyriscv|div:u_div|minuend[22]                        ;
+; 8:1                ; 31 bits   ; 155 LEs       ; 0 LEs                ; 155 LEs                ; Yes        ; |tinyriscv|div:u_div|div_remain[28]                     ;
+; 9:1                ; 31 bits   ; 186 LEs       ; 0 LEs                ; 186 LEs                ; Yes        ; |tinyriscv|div:u_div|divisor_r[9]                       ;
+; 12:1               ; 9 bits    ; 72 LEs        ; 0 LEs                ; 72 LEs                 ; Yes        ; |tinyriscv|id_ex:u_id_ex|held_dff:op2_jump_ff|qout[1]   ;
+; 11:1               ; 30 bits   ; 210 LEs       ; 60 LEs               ; 150 LEs                ; Yes        ; |tinyriscv|div:u_div|dividend_r[25]                     ;
+; 12:1               ; 32 bits   ; 256 LEs       ; 64 LEs               ; 192 LEs                ; Yes        ; |tinyriscv|div:u_div|result_o[9]                        ;
+; 134:1              ; 5 bits    ; 445 LEs       ; 145 LEs              ; 300 LEs                ; Yes        ; |tinyriscv|id_ex:u_id_ex|held_dff:reg_waddr_ff|qout[1]  ;
+; 15:1               ; 32 bits   ; 320 LEs       ; 256 LEs              ; 64 LEs                 ; Yes        ; |tinyriscv|id_ex:u_id_ex|held_dff:csr_rdata_ff|qout[13] ;
+; 24:1               ; 12 bits   ; 192 LEs       ; 24 LEs               ; 168 LEs                ; Yes        ; |tinyriscv|id_ex:u_id_ex|held_dff:op1_jump_ff|qout[1]   ;
+; 24:1               ; 20 bits   ; 320 LEs       ; 40 LEs               ; 280 LEs                ; Yes        ; |tinyriscv|id_ex:u_id_ex|held_dff:op1_jump_ff|qout[20]  ;
+; 24:1               ; 19 bits   ; 304 LEs       ; 76 LEs               ; 228 LEs                ; Yes        ; |tinyriscv|id_ex:u_id_ex|held_dff:op2_ff|qout[13]       ;
+; 30:1               ; 12 bits   ; 240 LEs       ; 24 LEs               ; 216 LEs                ; Yes        ; |tinyriscv|id_ex:u_id_ex|held_dff:op1_ff|qout[8]        ;
+; 31:1               ; 20 bits   ; 400 LEs       ; 80 LEs               ; 320 LEs                ; Yes        ; |tinyriscv|id_ex:u_id_ex|held_dff:op1_ff|qout[31]       ;
+; 30:1               ; 4 bits    ; 80 LEs        ; 68 LEs               ; 12 LEs                 ; Yes        ; |tinyriscv|id_ex:u_id_ex|held_dff:op2_ff|qout[0]        ;
+; 31:1               ; 6 bits    ; 120 LEs       ; 102 LEs              ; 18 LEs                 ; Yes        ; |tinyriscv|id_ex:u_id_ex|held_dff:op2_ff|qout[6]        ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |tinyriscv|ex:u_ex|ShiftLeft1                           ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |tinyriscv|ex:u_ex|ShiftLeft1                           ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; No         ; |tinyriscv|ex:u_ex|div_jump_addr[1]                     ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |tinyriscv|ex:u_ex|ShiftRight3                          ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |tinyriscv|ex:u_ex|ShiftRight0                          ;
+; 3:1                ; 6 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |tinyriscv|ex:u_ex|ShiftRight3                          ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |tinyriscv|ex:u_ex|ShiftRight0                          ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |tinyriscv|ex:u_ex|ShiftRight0                          ;
+; 3:1                ; 84 bits   ; 168 LEs       ; 168 LEs              ; 0 LEs                  ; No         ; |tinyriscv|id:u_id|Selector11                           ;
+; 3:1                ; 7 bits    ; 14 LEs        ; 14 LEs               ; 0 LEs                  ; No         ; |tinyriscv|id:u_id|Selector11                           ;
+; 3:1                ; 12 bits   ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; No         ; |tinyriscv|id:u_id|Selector47                           ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |tinyriscv|div:u_div|state                              ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |tinyriscv|ctrl:u_ctrl|hold_flag_o[1]                   ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |tinyriscv|ex:u_ex|ShiftLeft0                           ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |tinyriscv|ex:u_ex|ShiftLeft0                           ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |tinyriscv|ex:u_ex|ShiftRight1                          ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |tinyriscv|ex:u_ex|ShiftRight1                          ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |tinyriscv|ex:u_ex|ShiftRight1                          ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |tinyriscv|ex:u_ex|ShiftRight1                          ;
+; 4:1                ; 31 bits   ; 62 LEs        ; 31 LEs               ; 31 LEs                 ; No         ; |tinyriscv|ex:u_ex|mul_op2[19]                          ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |tinyriscv|clint:u_clint|csr_state                      ;
+; 4:1                ; 37 bits   ; 74 LEs        ; 74 LEs               ; 0 LEs                  ; No         ; |tinyriscv|ex:u_ex|div_wdata[31]                        ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |tinyriscv|clint:u_clint|csr_state                      ;
+; 6:1                ; 5 bits    ; 20 LEs        ; 5 LEs                ; 15 LEs                 ; No         ; |tinyriscv|ex:u_ex|mul_op1[0]                           ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 32 LEs               ; 24 LEs                 ; No         ; |tinyriscv|ex:u_ex|mem_wdata_o                          ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 32 LEs               ; 24 LEs                 ; No         ; |tinyriscv|ex:u_ex|mem_wdata_o                          ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 32 LEs               ; 24 LEs                 ; No         ; |tinyriscv|ex:u_ex|mem_wdata_o                          ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 24 LEs               ; 32 LEs                 ; No         ; |tinyriscv|ex:u_ex|mem_wdata_o                          ;
+; 33:1               ; 32 bits   ; 704 LEs       ; 704 LEs              ; 0 LEs                  ; No         ; |tinyriscv|regs:u_regs|jtag_data_o[5]                   ;
+; 7:1                ; 26 bits   ; 104 LEs       ; 26 LEs               ; 78 LEs                 ; No         ; |tinyriscv|ex:u_ex|mul_op1[11]                          ;
+; 9:1                ; 5 bits    ; 30 LEs        ; 30 LEs               ; 0 LEs                  ; No         ; |tinyriscv|ex:u_ex|csr_wdata_o[3]                       ;
+; 8:1                ; 27 bits   ; 135 LEs       ; 135 LEs              ; 0 LEs                  ; No         ; |tinyriscv|ex:u_ex|csr_wdata_o[6]                       ;
+; 34:1               ; 32 bits   ; 704 LEs       ; 704 LEs              ; 0 LEs                  ; No         ; |tinyriscv|regs:u_regs|rdata2_o[27]                     ;
+; 34:1               ; 32 bits   ; 704 LEs       ; 704 LEs              ; 0 LEs                  ; No         ; |tinyriscv|regs:u_regs|rdata1_o[21]                     ;
+; 135:1              ; 32 bits   ; 2880 LEs      ; 512 LEs              ; 2368 LEs               ; No         ; |tinyriscv|ex:u_ex|Selector19                           ;
+; 131:1              ; 32 bits   ; 2784 LEs      ; 256 LEs              ; 2528 LEs               ; No         ; |tinyriscv|rib_ex_addr_o                                ;
+; 20:1               ; 4 bits    ; 52 LEs        ; 36 LEs               ; 16 LEs                 ; No         ; |tinyriscv|id:u_id|Selector12                           ;
+; 31:1               ; 5 bits    ; 100 LEs       ; 55 LEs               ; 45 LEs                 ; No         ; |tinyriscv|id:u_id|Selector9                            ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: if_id:u_if_id|held_dff:inst_ff ;
++----------------+-------+----------------------------------------------------+
+; Parameter Name ; Value ; Type                                               ;
++----------------+-------+----------------------------------------------------+
+; DW             ; 32    ; Signed Integer                                     ;
++----------------+-------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: if_id:u_if_id|held_dff:inst_addr_ff ;
++----------------+-------+---------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                    ;
++----------------+-------+---------------------------------------------------------+
+; DW             ; 32    ; Signed Integer                                          ;
++----------------+-------+---------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: if_id:u_if_id|held_dff:int_ff ;
++----------------+-------+---------------------------------------------------+
+; Parameter Name ; Value ; Type                                              ;
++----------------+-------+---------------------------------------------------+
+; DW             ; 8     ; Signed Integer                                    ;
++----------------+-------+---------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:inst_ff ;
++----------------+-------+----------------------------------------------------+
+; Parameter Name ; Value ; Type                                               ;
++----------------+-------+----------------------------------------------------+
+; DW             ; 32    ; Signed Integer                                     ;
++----------------+-------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:inst_addr_ff ;
++----------------+-------+---------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                    ;
++----------------+-------+---------------------------------------------------------+
+; DW             ; 32    ; Signed Integer                                          ;
++----------------+-------+---------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg_we_ff ;
++----------------+-------+------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                 ;
++----------------+-------+------------------------------------------------------+
+; DW             ; 1     ; Signed Integer                                       ;
++----------------+-------+------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg_waddr_ff ;
++----------------+-------+---------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                    ;
++----------------+-------+---------------------------------------------------------+
+; DW             ; 5     ; Signed Integer                                          ;
++----------------+-------+---------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg1_rdata_ff ;
++----------------+-------+----------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                     ;
++----------------+-------+----------------------------------------------------------+
+; DW             ; 32    ; Signed Integer                                           ;
++----------------+-------+----------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg2_rdata_ff ;
++----------------+-------+----------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                     ;
++----------------+-------+----------------------------------------------------------+
+; DW             ; 32    ; Signed Integer                                           ;
++----------------+-------+----------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:csr_we_ff ;
++----------------+-------+------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                 ;
++----------------+-------+------------------------------------------------------+
+; DW             ; 1     ; Signed Integer                                       ;
++----------------+-------+------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:csr_waddr_ff ;
++----------------+-------+---------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                    ;
++----------------+-------+---------------------------------------------------------+
+; DW             ; 32    ; Signed Integer                                          ;
++----------------+-------+---------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:csr_rdata_ff ;
++----------------+-------+---------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                    ;
++----------------+-------+---------------------------------------------------------+
+; DW             ; 32    ; Signed Integer                                          ;
++----------------+-------+---------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:op1_ff ;
++----------------+-------+---------------------------------------------------+
+; Parameter Name ; Value ; Type                                              ;
++----------------+-------+---------------------------------------------------+
+; DW             ; 32    ; Signed Integer                                    ;
++----------------+-------+---------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:op2_ff ;
++----------------+-------+---------------------------------------------------+
+; Parameter Name ; Value ; Type                                              ;
++----------------+-------+---------------------------------------------------+
+; DW             ; 32    ; Signed Integer                                    ;
++----------------+-------+---------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:op1_jump_ff ;
++----------------+-------+--------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                   ;
++----------------+-------+--------------------------------------------------------+
+; DW             ; 32    ; Signed Integer                                         ;
++----------------+-------+--------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:op2_jump_ff ;
++----------------+-------+--------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                   ;
++----------------+-------+--------------------------------------------------------+
+; DW             ; 32    ; Signed Integer                                         ;
++----------------+-------+--------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg1_tag_ff ;
++----------------+-------+--------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                   ;
++----------------+-------+--------------------------------------------------------+
+; DW             ; 1     ; Signed Integer                                         ;
++----------------+-------+--------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg2_tag_ff ;
++----------------+-------+--------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                   ;
++----------------+-------+--------------------------------------------------------+
+; DW             ; 1     ; Signed Integer                                         ;
++----------------+-------+--------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:tag_we_ff ;
++----------------+-------+------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                 ;
++----------------+-------+------------------------------------------------------+
+; DW             ; 1     ; Signed Integer                                       ;
++----------------+-------+------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:tag_addr_ff ;
++----------------+-------+--------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                   ;
++----------------+-------+--------------------------------------------------------+
+; DW             ; 5     ; Signed Integer                                         ;
++----------------+-------+--------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg3_rdata_ff ;
++----------------+-------+----------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                     ;
++----------------+-------+----------------------------------------------------------+
+; DW             ; 32    ; Signed Integer                                           ;
++----------------+-------+----------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg3_tag_ff ;
++----------------+-------+--------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                   ;
++----------------+-------+--------------------------------------------------------+
+; DW             ; 1     ; Signed Integer                                         ;
++----------------+-------+--------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:op3_ff ;
++----------------+-------+---------------------------------------------------+
+; Parameter Name ; Value ; Type                                              ;
++----------------+-------+---------------------------------------------------+
+; DW             ; 32    ; Signed Integer                                    ;
++----------------+-------+---------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:is_security_inst_ff ;
++----------------+-------+----------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                           ;
++----------------+-------+----------------------------------------------------------------+
+; DW             ; 1     ; Signed Integer                                                 ;
++----------------+-------+----------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg1_sec_level_ff ;
++----------------+-------+--------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                         ;
++----------------+-------+--------------------------------------------------------------+
+; DW             ; 2     ; Signed Integer                                               ;
++----------------+-------+--------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg2_sec_level_ff ;
++----------------+-------+--------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                         ;
++----------------+-------+--------------------------------------------------------------+
+; DW             ; 2     ; Signed Integer                                               ;
++----------------+-------+--------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg3_sec_level_ff ;
++----------------+-------+--------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                         ;
++----------------+-------+--------------------------------------------------------------+
+; DW             ; 2     ; Signed Integer                                               ;
++----------------+-------+--------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg1_trust_ff ;
++----------------+-------+----------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                     ;
++----------------+-------+----------------------------------------------------------+
+; DW             ; 1     ; Signed Integer                                           ;
++----------------+-------+----------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg2_trust_ff ;
++----------------+-------+----------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                     ;
++----------------+-------+----------------------------------------------------------+
+; DW             ; 1     ; Signed Integer                                           ;
++----------------+-------+----------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:reg3_trust_ff ;
++----------------+-------+----------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                     ;
++----------------+-------+----------------------------------------------------------+
+; DW             ; 1     ; Signed Integer                                           ;
++----------------+-------+----------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: id_ex:u_id_ex|held_dff:ext_tag_ff ;
++----------------+-------+-------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                  ;
++----------------+-------+-------------------------------------------------------+
+; DW             ; 4     ; Signed Integer                                        ;
++----------------+-------+-------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "ex:u_ex"                                                                                                                   ;
++------------------------+--------+----------+----------------------------------------------------------------------------------------------------------+
+; Port                   ; Type   ; Severity ; Details                                                                                                  ;
++------------------------+--------+----------+----------------------------------------------------------------------------------------------------------+
+; reg1_tag_i             ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; reg2_tag_i             ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; bnb_check_valid_i      ; Input  ; Info     ; Stuck at VCC                                                                                             ;
+; bnb_check_en_o         ; Output ; Info     ; Explicitly unconnected                                                                                   ;
+; seu_ready_i            ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; seu_result_i           ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; is_security_inst_i     ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; tcu_result_i           ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; tcu_result_tag_i       ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; tcu_illegal_op_i       ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; reg_tag_o              ; Output ; Info     ; Explicitly unconnected                                                                                   ;
+; tag_we_o               ; Output ; Info     ; Explicitly unconnected                                                                                   ;
+; tag_addr_o             ; Output ; Info     ; Explicitly unconnected                                                                                   ;
+; safety_check_en_i      ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; reg1_sec_level_i       ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; reg2_sec_level_i       ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; reg1_trust_i           ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; reg2_trust_i           ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; tcu_result_sec_level_i ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; tcu_result_trust_i     ; Input  ; Info     ; Stuck at GND                                                                                             ;
+; ext_tag_o              ; Output ; Info     ; Explicitly unconnected                                                                                   ;
+; reg_sec_level_o        ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed. ;
+; reg_trust_o            ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed. ;
++------------------------+--------+----------+----------------------------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:ext_tag_ff" ;
++---------+-------+----------+----------------------------------+
+; Port    ; Type  ; Severity ; Details                          ;
++---------+-------+----------+----------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                     ;
++---------+-------+----------+----------------------------------+
+
+
++------------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg3_trust_ff" ;
++---------+-------+----------+-------------------------------------+
+; Port    ; Type  ; Severity ; Details                             ;
++---------+-------+----------+-------------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                        ;
++---------+-------+----------+-------------------------------------+
+
+
++------------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg2_trust_ff" ;
++---------+-------+----------+-------------------------------------+
+; Port    ; Type  ; Severity ; Details                             ;
++---------+-------+----------+-------------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                        ;
++---------+-------+----------+-------------------------------------+
+
+
++------------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg1_trust_ff" ;
++---------+-------+----------+-------------------------------------+
+; Port    ; Type  ; Severity ; Details                             ;
++---------+-------+----------+-------------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                        ;
++---------+-------+----------+-------------------------------------+
+
+
++----------------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg3_sec_level_ff" ;
++---------+-------+----------+-----------------------------------------+
+; Port    ; Type  ; Severity ; Details                                 ;
++---------+-------+----------+-----------------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                            ;
++---------+-------+----------+-----------------------------------------+
+
+
++----------------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg2_sec_level_ff" ;
++---------+-------+----------+-----------------------------------------+
+; Port    ; Type  ; Severity ; Details                                 ;
++---------+-------+----------+-----------------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                            ;
++---------+-------+----------+-----------------------------------------+
+
+
++----------------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg1_sec_level_ff" ;
++---------+-------+----------+-----------------------------------------+
+; Port    ; Type  ; Severity ; Details                                 ;
++---------+-------+----------+-----------------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                            ;
++---------+-------+----------+-----------------------------------------+
+
+
++------------------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:is_security_inst_ff" ;
++---------+-------+----------+-------------------------------------------+
+; Port    ; Type  ; Severity ; Details                                   ;
++---------+-------+----------+-------------------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                              ;
++---------+-------+----------+-------------------------------------------+
+
+
++-----------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:op3_ff" ;
++---------+-------+----------+------------------------------+
+; Port    ; Type  ; Severity ; Details                      ;
++---------+-------+----------+------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                 ;
++---------+-------+----------+------------------------------+
+
+
++----------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg3_tag_ff" ;
++---------+-------+----------+-----------------------------------+
+; Port    ; Type  ; Severity ; Details                           ;
++---------+-------+----------+-----------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                      ;
++---------+-------+----------+-----------------------------------+
+
+
++------------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg3_rdata_ff" ;
++---------+-------+----------+-------------------------------------+
+; Port    ; Type  ; Severity ; Details                             ;
++---------+-------+----------+-------------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                        ;
++---------+-------+----------+-------------------------------------+
+
+
++----------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:tag_addr_ff" ;
++---------+-------+----------+-----------------------------------+
+; Port    ; Type  ; Severity ; Details                           ;
++---------+-------+----------+-----------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                      ;
++---------+-------+----------+-----------------------------------+
+
+
++--------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:tag_we_ff" ;
++---------+-------+----------+---------------------------------+
+; Port    ; Type  ; Severity ; Details                         ;
++---------+-------+----------+---------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                    ;
++---------+-------+----------+---------------------------------+
+
+
++----------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg2_tag_ff" ;
++---------+-------+----------+-----------------------------------+
+; Port    ; Type  ; Severity ; Details                           ;
++---------+-------+----------+-----------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                      ;
++---------+-------+----------+-----------------------------------+
+
+
++----------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg1_tag_ff" ;
++---------+-------+----------+-----------------------------------+
+; Port    ; Type  ; Severity ; Details                           ;
++---------+-------+----------+-----------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                      ;
++---------+-------+----------+-----------------------------------+
+
+
++----------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:op2_jump_ff" ;
++---------+-------+----------+-----------------------------------+
+; Port    ; Type  ; Severity ; Details                           ;
++---------+-------+----------+-----------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                      ;
++---------+-------+----------+-----------------------------------+
+
+
++----------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:op1_jump_ff" ;
++---------+-------+----------+-----------------------------------+
+; Port    ; Type  ; Severity ; Details                           ;
++---------+-------+----------+-----------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                      ;
++---------+-------+----------+-----------------------------------+
+
+
++-----------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:op2_ff" ;
++---------+-------+----------+------------------------------+
+; Port    ; Type  ; Severity ; Details                      ;
++---------+-------+----------+------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                 ;
++---------+-------+----------+------------------------------+
+
+
++-----------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:op1_ff" ;
++---------+-------+----------+------------------------------+
+; Port    ; Type  ; Severity ; Details                      ;
++---------+-------+----------+------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                 ;
++---------+-------+----------+------------------------------+
+
+
++-----------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:csr_rdata_ff" ;
++---------+-------+----------+------------------------------------+
+; Port    ; Type  ; Severity ; Details                            ;
++---------+-------+----------+------------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                       ;
++---------+-------+----------+------------------------------------+
+
+
++-----------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:csr_waddr_ff" ;
++---------+-------+----------+------------------------------------+
+; Port    ; Type  ; Severity ; Details                            ;
++---------+-------+----------+------------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                       ;
++---------+-------+----------+------------------------------------+
+
+
++--------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:csr_we_ff" ;
++---------+-------+----------+---------------------------------+
+; Port    ; Type  ; Severity ; Details                         ;
++---------+-------+----------+---------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                    ;
++---------+-------+----------+---------------------------------+
+
+
++------------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg2_rdata_ff" ;
++---------+-------+----------+-------------------------------------+
+; Port    ; Type  ; Severity ; Details                             ;
++---------+-------+----------+-------------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                        ;
++---------+-------+----------+-------------------------------------+
+
+
++------------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg1_rdata_ff" ;
++---------+-------+----------+-------------------------------------+
+; Port    ; Type  ; Severity ; Details                             ;
++---------+-------+----------+-------------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                        ;
++---------+-------+----------+-------------------------------------+
+
+
++-----------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg_waddr_ff" ;
++---------+-------+----------+------------------------------------+
+; Port    ; Type  ; Severity ; Details                            ;
++---------+-------+----------+------------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                       ;
++---------+-------+----------+------------------------------------+
+
+
++--------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:reg_we_ff" ;
++---------+-------+----------+---------------------------------+
+; Port    ; Type  ; Severity ; Details                         ;
++---------+-------+----------+---------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                    ;
++---------+-------+----------+---------------------------------+
+
+
++-----------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:inst_addr_ff" ;
++---------+-------+----------+------------------------------------+
+; Port    ; Type  ; Severity ; Details                            ;
++---------+-------+----------+------------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                       ;
++---------+-------+----------+------------------------------------+
+
+
++------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex|held_dff:inst_ff" ;
++----------------+-------+----------+------------------------+
+; Port           ; Type  ; Severity ; Details                ;
++----------------+-------+----------+------------------------+
+; def_val[31..1] ; Input ; Info     ; Stuck at GND           ;
+; def_val[0]     ; Input ; Info     ; Stuck at VCC           ;
++----------------+-------+----------+------------------------+
+
+
++-----------------------------------------------------------------+
+; Port Connectivity Checks: "id_ex:u_id_ex"                       ;
++--------------------+--------+----------+------------------------+
+; Port               ; Type   ; Severity ; Details                ;
++--------------------+--------+----------+------------------------+
+; freeze             ; Input  ; Info     ; Stuck at GND           ;
+; reg1_tag_i         ; Input  ; Info     ; Stuck at GND           ;
+; reg2_tag_i         ; Input  ; Info     ; Stuck at GND           ;
+; reg1_sec_level_i   ; Input  ; Info     ; Stuck at GND           ;
+; reg2_sec_level_i   ; Input  ; Info     ; Stuck at GND           ;
+; reg1_trust_i       ; Input  ; Info     ; Stuck at GND           ;
+; reg2_trust_i       ; Input  ; Info     ; Stuck at GND           ;
+; tag_we_i           ; Input  ; Info     ; Stuck at GND           ;
+; tag_addr_i         ; Input  ; Info     ; Stuck at GND           ;
+; ext_tag_i          ; Input  ; Info     ; Stuck at GND           ;
+; is_security_inst_i ; Input  ; Info     ; Stuck at GND           ;
+; is_security_inst_o ; Output ; Info     ; Explicitly unconnected ;
+; reg1_tag_o         ; Output ; Info     ; Explicitly unconnected ;
+; reg2_tag_o         ; Output ; Info     ; Explicitly unconnected ;
+; reg1_sec_level_o   ; Output ; Info     ; Explicitly unconnected ;
+; reg2_sec_level_o   ; Output ; Info     ; Explicitly unconnected ;
+; reg1_trust_o       ; Output ; Info     ; Explicitly unconnected ;
+; reg2_trust_o       ; Output ; Info     ; Explicitly unconnected ;
+; tag_we_o           ; Output ; Info     ; Explicitly unconnected ;
+; ext_tag_o          ; Output ; Info     ; Explicitly unconnected ;
+; tag_addr_o         ; Output ; Info     ; Explicitly unconnected ;
+; reg3_rdata_i       ; Input  ; Info     ; Stuck at GND           ;
+; reg3_tag_i         ; Input  ; Info     ; Stuck at GND           ;
+; op3_i              ; Input  ; Info     ; Stuck at GND           ;
+; reg3_rdata_o       ; Output ; Info     ; Explicitly unconnected ;
+; reg3_sec_level_i   ; Input  ; Info     ; Stuck at GND           ;
+; reg3_trust_i       ; Input  ; Info     ; Stuck at GND           ;
+; reg3_sec_level_o   ; Output ; Info     ; Explicitly unconnected ;
+; reg3_trust_o       ; Output ; Info     ; Explicitly unconnected ;
+; reg3_tag_o         ; Output ; Info     ; Explicitly unconnected ;
+; op3_o              ; Output ; Info     ; Explicitly unconnected ;
++--------------------+--------+----------+------------------------+
+
+
++-----------------------------------------------------------------+
+; Port Connectivity Checks: "id:u_id"                             ;
++--------------------+--------+----------+------------------------+
+; Port               ; Type   ; Severity ; Details                ;
++--------------------+--------+----------+------------------------+
+; is_security_inst_o ; Output ; Info     ; Explicitly unconnected ;
+; reg1_tag_i         ; Input  ; Info     ; Stuck at GND           ;
+; reg2_tag_i         ; Input  ; Info     ; Stuck at GND           ;
+; reg1_sec_level_i   ; Input  ; Info     ; Stuck at GND           ;
+; reg2_sec_level_i   ; Input  ; Info     ; Stuck at GND           ;
+; reg1_trust_i       ; Input  ; Info     ; Stuck at GND           ;
+; reg2_trust_i       ; Input  ; Info     ; Stuck at GND           ;
+; reg1_tag_o         ; Output ; Info     ; Explicitly unconnected ;
+; reg2_tag_o         ; Output ; Info     ; Explicitly unconnected ;
+; reg1_sec_level_o   ; Output ; Info     ; Explicitly unconnected ;
+; reg2_sec_level_o   ; Output ; Info     ; Explicitly unconnected ;
+; reg1_trust_o       ; Output ; Info     ; Explicitly unconnected ;
+; reg2_trust_o       ; Output ; Info     ; Explicitly unconnected ;
+; tag_we_o           ; Output ; Info     ; Explicitly unconnected ;
+; ext_tag_o          ; Output ; Info     ; Explicitly unconnected ;
+; tag_addr_o         ; Output ; Info     ; Explicitly unconnected ;
+; reg3_rdata_i       ; Input  ; Info     ; Stuck at GND           ;
+; reg3_tag_i         ; Input  ; Info     ; Stuck at GND           ;
+; reg3_sec_level_i   ; Input  ; Info     ; Stuck at GND           ;
+; reg3_sec_level_o   ; Output ; Info     ; Explicitly unconnected ;
+; reg3_trust_i       ; Input  ; Info     ; Stuck at GND           ;
+; reg3_trust_o       ; Output ; Info     ; Explicitly unconnected ;
+; reg3_raddr_o       ; Output ; Info     ; Explicitly unconnected ;
+; reg3_rdata_o       ; Output ; Info     ; Explicitly unconnected ;
+; reg3_tag_o         ; Output ; Info     ; Explicitly unconnected ;
+; op3_o              ; Output ; Info     ; Explicitly unconnected ;
++--------------------+--------+----------+------------------------+
+
+
++-----------------------------------------------------------+
+; Port Connectivity Checks: "if_id:u_if_id|held_dff:int_ff" ;
++---------+-------+----------+------------------------------+
+; Port    ; Type  ; Severity ; Details                      ;
++---------+-------+----------+------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                 ;
++---------+-------+----------+------------------------------+
+
+
++-----------------------------------------------------------------+
+; Port Connectivity Checks: "if_id:u_if_id|held_dff:inst_addr_ff" ;
++---------+-------+----------+------------------------------------+
+; Port    ; Type  ; Severity ; Details                            ;
++---------+-------+----------+------------------------------------+
+; def_val ; Input ; Info     ; Stuck at GND                       ;
++---------+-------+----------+------------------------------------+
+
+
++------------------------------------------------------------+
+; Port Connectivity Checks: "if_id:u_if_id|held_dff:inst_ff" ;
++----------------+-------+----------+------------------------+
+; Port           ; Type  ; Severity ; Details                ;
++----------------+-------+----------+------------------------+
+; def_val[31..1] ; Input ; Info     ; Stuck at GND           ;
+; def_val[0]     ; Input ; Info     ; Stuck at VCC           ;
++----------------+-------+----------+------------------------+
+
+
++-------------------------------------------+
+; Port Connectivity Checks: "if_id:u_if_id" ;
++--------+-------+----------+---------------+
+; Port   ; Type  ; Severity ; Details       ;
++--------+-------+----------+---------------+
+; freeze ; Input ; Info     ; Stuck at GND  ;
++--------+-------+----------+---------------+
+
+
++----------------------------------------------------------------+
+; Port Connectivity Checks: "csr_reg:u_csr_reg"                  ;
++-------------------+--------+----------+------------------------+
+; Port              ; Type   ; Severity ; Details                ;
++-------------------+--------+----------+------------------------+
+; plbr_o            ; Output ; Info     ; Explicitly unconnected ;
+; bnbsp_o           ; Output ; Info     ; Explicitly unconnected ;
+; alloc_new_ptr_i   ; Input  ; Info     ; Stuck at GND           ;
+; safety_check_en_o ; Output ; Info     ; Explicitly unconnected ;
++-------------------+--------+----------+------------------------+
+
+
++-----------------------------------------------------------------+
+; Port Connectivity Checks: "regs:u_regs"                         ;
++--------------------+--------+----------+------------------------+
+; Port               ; Type   ; Severity ; Details                ;
++--------------------+--------+----------+------------------------+
+; tag_we_i           ; Input  ; Info     ; Stuck at GND           ;
+; tag_addr_i         ; Input  ; Info     ; Stuck at GND           ;
+; ext_tag_i          ; Input  ; Info     ; Stuck at GND           ;
+; rdata1_tag_o       ; Output ; Info     ; Explicitly unconnected ;
+; rdata2_tag_o       ; Output ; Info     ; Explicitly unconnected ;
+; rdata1_sec_level_o ; Output ; Info     ; Explicitly unconnected ;
+; rdata2_sec_level_o ; Output ; Info     ; Explicitly unconnected ;
+; rdata1_trust_o     ; Output ; Info     ; Explicitly unconnected ;
+; rdata2_trust_o     ; Output ; Info     ; Explicitly unconnected ;
+; raddr3_i           ; Input  ; Info     ; Stuck at GND           ;
+; rdata3_o           ; Output ; Info     ; Explicitly unconnected ;
+; rdata3_tag_o       ; Output ; Info     ; Explicitly unconnected ;
+; rdata3_sec_level_o ; Output ; Info     ; Explicitly unconnected ;
+; rdata3_trust_o     ; Output ; Info     ; Explicitly unconnected ;
++--------------------+--------+----------+------------------------+
+
+
++---------------------------------------------------+
+; Port Connectivity Checks: "ctrl:u_ctrl"           ;
++-----------------+-------+----------+--------------+
+; Port            ; Type  ; Severity ; Details      ;
++-----------------+-------+----------+--------------+
+; hold_flag_seu_i ; Input ; Info     ; Stuck at GND ;
++-----------------+-------+----------+--------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:23     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Analysis & Synthesis
+    Info: Version 13.1.0 Build 162 10/23/2013 SJ Web Edition
+    Info: Copyright (C) 1991-2013 Altera Corporation. All rights reserved.
+    Info: Your use of Altera Corporation's design tools, logic functions 
+    Info: and other software and tools, and its AMPP partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Altera Program License 
+    Info: Subscription Agreement, Altera MegaCore Function License 
+    Info: Agreement, or other applicable license agreement, including, 
+    Info: without limitation, that your use is for the sole purpose of 
+    Info: programming logic devices manufactured by Altera and sold by 
+    Info: Altera or its authorized distributors.  Please refer to the 
+    Info: applicable agreement for further details.
+    Info: Processing started: Mon Dec 14 10:34:47 2026
+Info: Command: quartus_map q
+Info (20032): Parallel compilation is enabled and will use up to 2 processors
+Info (12021): Found 1 design units, including 1 entities, in source file clint.v
+    Info (12023): Found entity 1: clint
+Info (12021): Found 1 design units, including 1 entities, in source file csr_reg.v
+    Info (12023): Found entity 1: csr_reg
+Info (12021): Found 1 design units, including 1 entities, in source file ctrl.v
+    Info (12023): Found entity 1: ctrl
+Info (12021): Found 1 design units, including 1 entities, in source file div.v
+    Info (12023): Found entity 1: div
+Info (12021): Found 1 design units, including 1 entities, in source file ex.v
+    Info (12023): Found entity 1: ex
+Info (12021): Found 6 design units, including 6 entities, in source file gen_dff.v
+    Info (12023): Found entity 1: gen_pipe_dff
+    Info (12023): Found entity 2: gen_rst_0_dff
+    Info (12023): Found entity 3: gen_rst_1_dff
+    Info (12023): Found entity 4: gen_rst_def_dff
+    Info (12023): Found entity 5: gen_en_dff
+    Info (12023): Found entity 6: held_dff
+Info (12021): Found 1 design units, including 1 entities, in source file id.v
+    Info (12023): Found entity 1: id
+Info (12021): Found 1 design units, including 1 entities, in source file id_ex.v
+    Info (12023): Found entity 1: id_ex
+Info (12021): Found 1 design units, including 1 entities, in source file if_id.v
+    Info (12023): Found entity 1: if_id
+Info (12021): Found 1 design units, including 1 entities, in source file pc_reg.v
+    Info (12023): Found entity 1: pc_reg
+Info (12021): Found 1 design units, including 1 entities, in source file regs.v
+    Info (12023): Found entity 1: regs
+Info (12021): Found 1 design units, including 1 entities, in source file tinyriscv.v
+    Info (12023): Found entity 1: tinyriscv
+Info (12127): Elaborating entity "tinyriscv" for the top level hierarchy
+Info (12128): Elaborating entity "pc_reg" for hierarchy "pc_reg:u_pc_reg"
+Info (12128): Elaborating entity "ctrl" for hierarchy "ctrl:u_ctrl"
+Info (12128): Elaborating entity "regs" for hierarchy "regs:u_regs"
+Info (12128): Elaborating entity "csr_reg" for hierarchy "csr_reg:u_csr_reg"
+Info (12128): Elaborating entity "if_id" for hierarchy "if_id:u_if_id"
+Info (12128): Elaborating entity "held_dff" for hierarchy "if_id:u_if_id|held_dff:inst_ff"
+Info (12128): Elaborating entity "held_dff" for hierarchy "if_id:u_if_id|held_dff:int_ff"
+Info (12128): Elaborating entity "id" for hierarchy "id:u_id"
+Warning (10036): Verilog HDL or VHDL warning at id.v(84): object "rs3" assigned a value but never read
+Info (12128): Elaborating entity "id_ex" for hierarchy "id_ex:u_id_ex"
+Info (12128): Elaborating entity "held_dff" for hierarchy "id_ex:u_id_ex|held_dff:reg_we_ff"
+Info (12128): Elaborating entity "held_dff" for hierarchy "id_ex:u_id_ex|held_dff:reg_waddr_ff"
+Info (12128): Elaborating entity "held_dff" for hierarchy "id_ex:u_id_ex|held_dff:reg1_sec_level_ff"
+Info (12128): Elaborating entity "held_dff" for hierarchy "id_ex:u_id_ex|held_dff:ext_tag_ff"
+Info (12128): Elaborating entity "ex" for hierarchy "ex:u_ex"
+Warning (10036): Verilog HDL or VHDL warning at ex.v(123): object "rd" assigned a value but never read
+Warning (10036): Verilog HDL or VHDL warning at ex.v(144): object "mem_addr" assigned a value but never read
+Warning (10230): Verilog HDL assignment warning at ex.v(175): truncated value with size 32 to match size of target (2)
+Warning (10230): Verilog HDL assignment warning at ex.v(176): truncated value with size 32 to match size of target (2)
+Warning (10230): Verilog HDL assignment warning at ex.v(282): truncated value with size 32 to match size of target (5)
+Warning (10230): Verilog HDL assignment warning at ex.v(304): truncated value with size 32 to match size of target (5)
+Warning (10230): Verilog HDL assignment warning at ex.v(316): truncated value with size 32 to match size of target (5)
+Info (12128): Elaborating entity "div" for hierarchy "div:u_div"
+Warning (10036): Verilog HDL or VHDL warning at div.v(44): object "op_remu" assigned a value but never read
+Warning (10230): Verilog HDL assignment warning at div.v(62): truncated value with size 32 to match size of target (5)
+Warning (10230): Verilog HDL assignment warning at div.v(81): truncated value with size 32 to match size of target (5)
+Info (12128): Elaborating entity "clint" for hierarchy "clint:u_clint"
+Warning (10762): Verilog HDL Case Statement warning at clint.v(109): can't check case statement for completeness because the case expression has too many possible states
+Info (10264): Verilog HDL Case Statement information at clint.v(164): all case item expressions in this case statement are onehot
+Info (10264): Verilog HDL Case Statement information at clint.v(204): all case item expressions in this case statement are onehot
+Warning (10034): Output port "raddr_o" at clint.v(39) has no driver
+Warning (12241): 1 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "fault_o" is stuck at GND
+    Warning (13410): Pin "fault_code_o[0]" is stuck at GND
+    Warning (13410): Pin "fault_code_o[1]" is stuck at GND
+    Warning (13410): Pin "fault_code_o[2]" is stuck at GND
+    Warning (13410): Pin "fault_code_o[3]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[0]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[1]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[2]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[3]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[4]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[5]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[6]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[7]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[8]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[9]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[10]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[11]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[12]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[13]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[14]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[15]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[16]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[17]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[18]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[19]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[20]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[21]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[22]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[23]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[24]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[25]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[26]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[27]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[28]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[29]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[30]" is stuck at GND
+    Warning (13410): Pin "fault_pc_o[31]" is stuck at GND
+    Warning (13410): Pin "rib_ex_tag_o[0]" is stuck at GND
+    Warning (13410): Pin "rib_ex_tag_o[1]" is stuck at GND
+    Warning (13410): Pin "rib_ex_tag_o[2]" is stuck at GND
+    Warning (13410): Pin "rib_ex_tag_o[3]" is stuck at GND
+    Warning (13410): Pin "rib_ex_tag_we_o" is stuck at GND
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 3 registers lost all their fanouts during netlist optimizations.
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (15717): Design contains 32 virtual pins; timing numbers associated with paths containing virtual pins are estimates
+    Info (15719): Pin "jtag_reg_data_o[0]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[1]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[2]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[3]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[4]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[5]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[6]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[7]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[8]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[9]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[10]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[11]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[12]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[13]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[14]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[15]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[16]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[17]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[18]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[19]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[20]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[21]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[22]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[23]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[24]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[25]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[26]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[27]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[28]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[29]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[30]" is virtual output pin
+    Info (15719): Pin "jtag_reg_data_o[31]" is virtual output pin
+Warning (21074): Design contains 4 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "rib_ex_tag_i[0]"
+    Warning (15610): No output dependent on input pin "rib_ex_tag_i[1]"
+    Warning (15610): No output dependent on input pin "rib_ex_tag_i[2]"
+    Warning (15610): No output dependent on input pin "rib_ex_tag_i[3]"
+Info (21057): Implemented 5800 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 119 input pins
+    Info (21059): Implemented 140 output pins
+    Info (21061): Implemented 5538 logic cells
+    Info (21062): Implemented 3 DSP elements
+Info: Quartus II 64-Bit Analysis & Synthesis was successful. 0 errors, 62 warnings
+    Info: Peak virtual memory: 4715 megabytes
+    Info: Processing ended: Mon Dec 14 10:35:14 2026
+    Info: Elapsed time: 00:00:27
+    Info: Total CPU time (on all processors): 00:01:34
+
+
