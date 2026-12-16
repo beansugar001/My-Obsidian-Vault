@@ -1,0 +1,278 @@
+
+D:\project\RISCV-63300\_analysis\cy63300_cpu_freq_r2_20261216\crc32_aba\prod\crc32_aba_revC.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00000497          	auipc	s1,0x0
+   4:	2000f437          	lui	s0,0x2000f
+   8:	10040d93          	addi	s11,s0,256 # 2000f100 <park+0x2000ed0c>
+   c:	00042023          	sw	zero,0(s0)
+  10:	02042e23          	sw	zero,60(s0)
+  14:	020dae23          	sw	zero,60(s11)
+  18:	02142a23          	sw	ra,52(s0)
+  1c:	02442d03          	lw	s10,36(s0)
+  20:	001d0d13          	addi	s10,s10,1
+  24:	03a42223          	sw	s10,36(s0)
+  28:	00942223          	sw	s1,4(s0)
+  2c:	00100293          	li	t0,1
+  30:	02542623          	sw	t0,44(s0)
+  34:	3f448293          	addi	t0,s1,1012 # 3f4 <park>
+  38:	02542823          	sw	t0,48(s0)
+  3c:	20000937          	lui	s2,0x20000
+  40:	40090913          	addi	s2,s2,1024 # 20000400 <park+0x2000000c>
+  44:	200019b7          	lui	s3,0x20001
+  48:	000082b7          	lui	t0,0x8
+  4c:	00542423          	sw	t0,8(s0)
+  50:	00598b33          	add	s6,s3,t0
+  54:	0fa00a93          	li	s5,250
+  58:	01542623          	sw	s5,12(s0)
+  5c:	40022a37          	lui	s4,0x40022
+  60:	80ca0513          	addi	a0,s4,-2036 # 4002180c <park+0x40021418>
+  64:	fff00593          	li	a1,-1
+  68:	00100613          	li	a2,1
+  6c:	31c000ef          	jal	ra,388 <upd_word>
+  70:	40000a37          	lui	s4,0x40000
+  74:	200a0a13          	addi	s4,s4,512 # 40000200 <park+0x3ffffe0c>
+  78:	004a0513          	addi	a0,s4,4
+  7c:	ffe00593          	li	a1,-2
+  80:	00000613          	li	a2,0
+  84:	304000ef          	jal	ra,388 <upd_word>
+  88:	068a0513          	addi	a0,s4,104
+  8c:	ff800593          	li	a1,-8
+  90:	00000613          	li	a2,0
+  94:	2f4000ef          	jal	ra,388 <upd_word>
+  98:	06ca0513          	addi	a0,s4,108
+  9c:	ffc00593          	li	a1,-4
+  a0:	00000613          	li	a2,0
+  a4:	2e4000ef          	jal	ra,388 <upd_word>
+  a8:	000a0513          	mv	a0,s4
+  ac:	ffe00593          	li	a1,-2
+  b0:	00000613          	li	a2,0
+  b4:	2d4000ef          	jal	ra,388 <upd_word>
+  b8:	058a0513          	addi	a0,s4,88
+  bc:	fff00593          	li	a1,-1
+  c0:	00100613          	li	a2,1
+  c4:	2c4000ef          	jal	ra,388 <upd_word>
+  c8:	05ca0513          	addi	a0,s4,92
+  cc:	fbe00593          	li	a1,-66
+  d0:	04000613          	li	a2,64
+  d4:	2b4000ef          	jal	ra,388 <upd_word>
+  d8:	004a2283          	lw	t0,4(s4)
+  dc:	00000013          	nop
+  e0:	00000013          	nop
+  e4:	ffe2f293          	andi	t0,t0,-2
+  e8:	005a2223          	sw	t0,4(s4)
+  ec:	0012e113          	ori	sp,t0,1
+  f0:	00000293          	li	t0,0
+  f4:	edb88337          	lui	t1,0xedb88
+  f8:	32030313          	addi	t1,t1,800 # edb88320 <park+0xedb87f2c>
+  fc:	00090393          	mv	t2,s2
+
+00000100 <table>:
+ 100:	00028e13          	mv	t3,t0
+ 104:	00800e93          	li	t4,8
+
+00000108 <bitloop>:
+ 108:	001e7f13          	andi	t5,t3,1
+ 10c:	001e5e13          	srli	t3,t3,0x1
+ 110:	000f0463          	beqz	t5,118 <skip>
+ 114:	006e4e33          	xor	t3,t3,t1
+
+00000118 <skip>:
+ 118:	fffe8e93          	addi	t4,t4,-1
+ 11c:	fe0e96e3          	bnez	t4,108 <bitloop>
+ 120:	01c3a023          	sw	t3,0(t2)
+ 124:	00438393          	addi	t2,t2,4
+ 128:	00128293          	addi	t0,t0,1 # 8001 <park+0x7c0d>
+ 12c:	10000f93          	li	t6,256
+ 130:	fdf298e3          	bne	t0,t6,100 <table>
+ 134:	00000293          	li	t0,0
+ 138:	04030337          	lui	t1,0x4030
+ 13c:	20130313          	addi	t1,t1,513 # 4030201 <park+0x402fe0d>
+ 140:	a55a13b7          	lui	t2,0xa55a1
+ 144:	23438393          	addi	t2,t2,564 # a55a1234 <park+0xa55a0e40>
+ 148:	00098e13          	mv	t3,s3
+
+0000014c <fill>:
+ 14c:	0072ceb3          	xor	t4,t0,t2
+ 150:	01de2023          	sw	t4,0(t3)
+ 154:	006282b3          	add	t0,t0,t1
+ 158:	004e0e13          	addi	t3,t3,4
+ 15c:	ff6e18e3          	bne	t3,s6,14c <fill>
+ 160:	00200293          	li	t0,2
+ 164:	02542623          	sw	t0,44(s0)
+ 168:	1fc000ef          	jal	ra,364 <read_trim>
+ 16c:	04ada023          	sw	a0,64(s11)
+ 170:	04bda223          	sw	a1,68(s11)
+ 174:	00020537          	lui	a0,0x20
+ 178:	238000ef          	jal	ra,3b0 <dwell>
+ 17c:	00300293          	li	t0,3
+ 180:	02542623          	sw	t0,44(s0)
+ 184:	0dc000ef          	jal	ra,260 <run_crc32>
+ 188:	00ada023          	sw	a0,0(s11)
+ 18c:	018da223          	sw	s8,4(s11)
+ 190:	019da423          	sw	s9,8(s11)
+ 194:	418c82b3          	sub	t0,s9,s8
+ 198:	005da623          	sw	t0,12(s11)
+ 19c:	017da823          	sw	s7,16(s11)
+ 1a0:	01742823          	sw	s7,16(s0)
+ 1a4:	00a42a23          	sw	a0,20(s0)
+ 1a8:	01842c23          	sw	s8,24(s0)
+ 1ac:	01942e23          	sw	s9,28(s0)
+ 1b0:	02542023          	sw	t0,32(s0)
+ 1b4:	01e00513          	li	a0,30
+ 1b8:	00500593          	li	a1,5
+ 1bc:	148000ef          	jal	ra,304 <set_trim>
+ 1c0:	04ada423          	sw	a0,72(s11)
+ 1c4:	04bda623          	sw	a1,76(s11)
+ 1c8:	00020537          	lui	a0,0x20
+ 1cc:	1e4000ef          	jal	ra,3b0 <dwell>
+ 1d0:	090000ef          	jal	ra,260 <run_crc32>
+ 1d4:	00adaa23          	sw	a0,20(s11)
+ 1d8:	018dac23          	sw	s8,24(s11)
+ 1dc:	019dae23          	sw	s9,28(s11)
+ 1e0:	418c82b3          	sub	t0,s9,s8
+ 1e4:	025da023          	sw	t0,32(s11)
+ 1e8:	037da223          	sw	s7,36(s11)
+ 1ec:	178000ef          	jal	ra,364 <read_trim>
+ 1f0:	04ada823          	sw	a0,80(s11)
+ 1f4:	04bdaa23          	sw	a1,84(s11)
+ 1f8:	00000513          	li	a0,0
+ 1fc:	00100593          	li	a1,1
+ 200:	104000ef          	jal	ra,304 <set_trim>
+ 204:	00020537          	lui	a0,0x20
+ 208:	1a8000ef          	jal	ra,3b0 <dwell>
+ 20c:	054000ef          	jal	ra,260 <run_crc32>
+ 210:	02ada423          	sw	a0,40(s11)
+ 214:	038da623          	sw	s8,44(s11)
+ 218:	039da823          	sw	s9,48(s11)
+ 21c:	418c82b3          	sub	t0,s9,s8
+ 220:	025daa23          	sw	t0,52(s11)
+ 224:	037dac23          	sw	s7,56(s11)
+ 228:	13c000ef          	jal	ra,364 <read_trim>
+ 22c:	04adac23          	sw	a0,88(s11)
+ 230:	04bdae23          	sw	a1,92(s11)
+ 234:	03a42423          	sw	s10,40(s0)
+ 238:	00400293          	li	t0,4
+ 23c:	02542623          	sw	t0,44(s0)
+ 240:	c0002373          	rdcycle	t1
+ 244:	02642c23          	sw	t1,56(s0)
+ 248:	43524337          	lui	t1,0x43524
+ 24c:	33330313          	addi	t1,t1,819 # 43524333 <park+0x43523f3f>
+ 250:	00642023          	sw	t1,0(s0)
+ 254:	02642e23          	sw	t1,60(s0)
+ 258:	026dae23          	sw	t1,60(s11)
+ 25c:	1940006f          	j	3f0 <park_entry>
+
+00000260 <run_crc32>:
+ 260:	fff00513          	li	a0,-1
+ 264:	00000b93          	li	s7,0
+ 268:	002a2223          	sw	sp,4(s4)
+ 26c:	00114113          	xori	sp,sp,1
+ 270:	c0002c73          	rdcycle	s8
+
+00000274 <rounds>:
+ 274:	00098593          	mv	a1,s3
+
+00000278 <wordloop>:
+ 278:	0005a603          	lw	a2,0(a1)
+ 27c:	00c54533          	xor	a0,a0,a2
+ 280:	0ff57693          	andi	a3,a0,255
+ 284:	00269693          	slli	a3,a3,0x2
+ 288:	00d906b3          	add	a3,s2,a3
+ 28c:	0006a703          	lw	a4,0(a3)
+ 290:	00855513          	srli	a0,a0,0x8
+ 294:	00e54533          	xor	a0,a0,a4
+ 298:	0ff57693          	andi	a3,a0,255
+ 29c:	00269693          	slli	a3,a3,0x2
+ 2a0:	00d906b3          	add	a3,s2,a3
+ 2a4:	0006a703          	lw	a4,0(a3)
+ 2a8:	00855513          	srli	a0,a0,0x8
+ 2ac:	00e54533          	xor	a0,a0,a4
+ 2b0:	0ff57693          	andi	a3,a0,255
+ 2b4:	00269693          	slli	a3,a3,0x2
+ 2b8:	00d906b3          	add	a3,s2,a3
+ 2bc:	0006a703          	lw	a4,0(a3)
+ 2c0:	00855513          	srli	a0,a0,0x8
+ 2c4:	00e54533          	xor	a0,a0,a4
+ 2c8:	0ff57693          	andi	a3,a0,255
+ 2cc:	00269693          	slli	a3,a3,0x2
+ 2d0:	00d906b3          	add	a3,s2,a3
+ 2d4:	0006a703          	lw	a4,0(a3)
+ 2d8:	00855513          	srli	a0,a0,0x8
+ 2dc:	00e54533          	xor	a0,a0,a4
+ 2e0:	00458593          	addi	a1,a1,4
+ 2e4:	f9659ae3          	bne	a1,s6,278 <wordloop>
+ 2e8:	001b8b93          	addi	s7,s7,1
+ 2ec:	f95b94e3          	bne	s7,s5,274 <rounds>
+ 2f0:	c0002cf3          	rdcycle	s9
+ 2f4:	002a2223          	sw	sp,4(s4)
+ 2f8:	00114113          	xori	sp,sp,1
+ 2fc:	fff54513          	not	a0,a0
+ 300:	00008067          	ret
+
+00000304 <set_trim>:
+ 304:	400212b7          	lui	t0,0x40021
+ 308:	02c28293          	addi	t0,t0,44 # 4002102c <park+0x40020c38>
+ 30c:	0002a003          	lw	zero,0(t0)
+ 310:	00000013          	nop
+ 314:	00000013          	nop
+ 318:	40022337          	lui	t1,0x40022
+ 31c:	80030313          	addi	t1,t1,-2048 # 40021800 <park+0x4002140c>
+ 320:	00032023          	sw	zero,0(t1)
+ 324:	00000013          	nop
+ 328:	00000013          	nop
+ 32c:	400212b7          	lui	t0,0x40021
+ 330:	01c28293          	addi	t0,t0,28 # 4002101c <park+0x40020c28>
+ 334:	00a2a023          	sw	a0,0(t0)
+ 338:	00000013          	nop
+ 33c:	00000013          	nop
+ 340:	00a2a023          	sw	a0,0(t0)
+ 344:	00000013          	nop
+ 348:	00000013          	nop
+ 34c:	00b2a423          	sw	a1,8(t0)
+ 350:	00000013          	nop
+ 354:	00000013          	nop
+ 358:	00b2a423          	sw	a1,8(t0)
+ 35c:	00000013          	nop
+ 360:	00000013          	nop
+
+00000364 <read_trim>:
+ 364:	400212b7          	lui	t0,0x40021
+ 368:	01c28293          	addi	t0,t0,28 # 4002101c <park+0x40020c28>
+ 36c:	0002a503          	lw	a0,0(t0)
+ 370:	00000013          	nop
+ 374:	00000013          	nop
+ 378:	0082a583          	lw	a1,8(t0)
+ 37c:	00000013          	nop
+ 380:	00000013          	nop
+ 384:	00008067          	ret
+
+00000388 <upd_word>:
+ 388:	00052283          	lw	t0,0(a0) # 20000 <park+0x1fc0c>
+ 38c:	00000013          	nop
+ 390:	00000013          	nop
+ 394:	00b2f2b3          	and	t0,t0,a1
+ 398:	00c2e2b3          	or	t0,t0,a2
+ 39c:	00000013          	nop
+ 3a0:	00552023          	sw	t0,0(a0)
+ 3a4:	00000013          	nop
+ 3a8:	00000013          	nop
+ 3ac:	00008067          	ret
+
+000003b0 <dwell>:
+ 3b0:	fff50513          	addi	a0,a0,-1
+ 3b4:	fe051ee3          	bnez	a0,3b0 <dwell>
+ 3b8:	00008067          	ret
+
+Disassembly of section .park:
+
+000003f0 <park_entry>:
+ 3f0:	004000ef          	jal	ra,3f4 <park>
+
+000003f4 <park>:
+ 3f4:	0000006f          	j	3f4 <park>
+ 3f8:	0000006f          	j	3f8 <park+0x4>
+ 3fc:	0000006f          	j	3fc <park+0x8>
