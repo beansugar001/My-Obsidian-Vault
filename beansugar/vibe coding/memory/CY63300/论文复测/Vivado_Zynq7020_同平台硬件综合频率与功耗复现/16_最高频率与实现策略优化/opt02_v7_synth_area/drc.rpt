@@ -1,0 +1,219 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Tue Dec 15 15:18:32 2026
+| Host         : beansugar running 64-bit major release  (build 9200)
+| Command      : report_drc -file D:/project/RISCV-63300/_analysis/vivado_sehtag_20261215/runs/opt02_v7_synth_area/drc.rpt
+| Design       : tinyriscv
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Fully Routed
+---------------------------------------------------------------------------------------------------------------------------
+
+Report DRC
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: tinyriscv
+          Floorplan: design_1
+      Design limits: <entire design considered>
+           Ruledeck: default
+             Max violations: <unlimited>
+             Violations found: 33
++-----------+------------------+----------------------------+------------+
+| Rule      | Severity         | Description                | Violations |
++-----------+------------------+----------------------------+------------+
+| LUTLP-1   | Critical Warning | Combinatorial Loop Alert   | 1          |
+| DPIP-1    | Warning          | Input pipelining           | 8          |
+| DPOP-1    | Warning          | PREG Output pipelining     | 2          |
+| DPOP-2    | Warning          | MREG Output pipelining     | 4          |
+| REQP-1839 | Warning          | RAMB36 async control check | 16         |
+| RTSTAT-10 | Warning          | No routable loads          | 1          |
+| ZPS7-1    | Warning          | PS7 block required         | 1          |
++-----------+------------------+----------------------------+------------+
+
+2. REPORT DETAILS
+-----------------
+LUTLP-1#1 Critical Warning
+Combinatorial Loop Alert  
+82 LUT cells form a combinatorial loop. This can create a race condition. Timing analysis may not be accurate. The preferred resolution is to modify the design to remove combinatorial logic loops. If the loop is known and understood, this DRC can be bypassed by acknowledging the condition and setting the following XDC constraint on any one of the nets in the loop: 'set_property ALLOW_COMBINATORIAL_LOOPS TRUE [get_nets <myHier/myNet>]'. One net in the loop is u_hat/q_ok_reg_0. Please evaluate your design. The cells in the loop are: u_hat/ext_tags[31][0]_i_12, u_id_ex/inst_ff/ext_tags[31][0]_i_10,
+u_id_ex/inst_ff/ext_tags[31][2]_i_15, u_id_ex/inst_ff/fault_code_o[2]_i_10,
+u_id_ex/inst_ff/fault_code_o[2]_i_11, u_id_ex/inst_ff/fault_code_o[2]_i_12,
+u_id_ex/inst_ff/fault_code_o[2]_i_3, u_id_ex/inst_ff/fault_code_o[2]_i_4,
+u_id_ex/inst_ff/fault_code_o[2]_i_5, u_id_ex/inst_ff/fault_code_o[2]_i_6,
+u_id_ex/inst_ff/fault_code_o[2]_i_7, u_id_ex/inst_ff/fault_code_o[2]_i_8,
+u_id_ex/inst_ff/fault_code_o[2]_i_9,
+u_id_ex/reg1_sec_level_ff/ext_tags[31][2]_i_11,
+u_id_ex/reg1_tag_ff/ext_tags[31][2]_i_16 (the first 15 of 82 listed).
+Related violations: <none>
+
+DPIP-1#1 Warning
+Input pipelining  
+DSP u_ex/mul_temp0 input u_ex/mul_temp0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#2 Warning
+Input pipelining  
+DSP u_ex/mul_temp0 input u_ex/mul_temp0/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#3 Warning
+Input pipelining  
+DSP u_ex/mul_temp0__0 input u_ex/mul_temp0__0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#4 Warning
+Input pipelining  
+DSP u_ex/mul_temp0__0 input u_ex/mul_temp0__0/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#5 Warning
+Input pipelining  
+DSP u_ex/mul_temp_reg input u_ex/mul_temp_reg/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#6 Warning
+Input pipelining  
+DSP u_ex/mul_temp_reg input u_ex/mul_temp_reg/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#7 Warning
+Input pipelining  
+DSP u_ex/mul_temp_reg__0 input u_ex/mul_temp_reg__0/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-1#8 Warning
+Input pipelining  
+DSP u_ex/mul_temp_reg__0 input u_ex/mul_temp_reg__0/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPOP-1#1 Warning
+PREG Output pipelining  
+DSP u_ex/mul_temp0 output u_ex/mul_temp0/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-1#2 Warning
+PREG Output pipelining  
+DSP u_ex/mul_temp0__0 output u_ex/mul_temp0__0/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-2#1 Warning
+MREG Output pipelining  
+DSP u_ex/mul_temp0 multiplier stage u_ex/mul_temp0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-2#2 Warning
+MREG Output pipelining  
+DSP u_ex/mul_temp0__0 multiplier stage u_ex/mul_temp0__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-2#3 Warning
+MREG Output pipelining  
+DSP u_ex/mul_temp_reg multiplier stage u_ex/mul_temp_reg/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-2#4 Warning
+MREG Output pipelining  
+DSP u_ex/mul_temp_reg__0 multiplier stage u_ex/mul_temp_reg__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+REQP-1839#1 Warning
+RAMB36 async control check  
+The RAMB36E1 u_hat/entries_reg has an input control pin u_hat/entries_reg/ADDRARDADDR[10] (net: u_hat/rd[4]) which is driven by a register (bridge/security_addr_o_reg[10]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#2 Warning
+RAMB36 async control check  
+The RAMB36E1 u_hat/entries_reg has an input control pin u_hat/entries_reg/ADDRARDADDR[10] (net: u_hat/rd[4]) which is driven by a register (bridge/security_enable_o_reg) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#3 Warning
+RAMB36 async control check  
+The RAMB36E1 u_hat/entries_reg has an input control pin u_hat/entries_reg/ADDRARDADDR[11] (net: u_hat/rd[5]) which is driven by a register (bridge/security_addr_o_reg[11]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#4 Warning
+RAMB36 async control check  
+The RAMB36E1 u_hat/entries_reg has an input control pin u_hat/entries_reg/ADDRARDADDR[11] (net: u_hat/rd[5]) which is driven by a register (bridge/security_enable_o_reg) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#5 Warning
+RAMB36 async control check  
+The RAMB36E1 u_hat/entries_reg has an input control pin u_hat/entries_reg/ADDRARDADDR[12] (net: u_hat/rd[6]) which is driven by a register (bridge/security_addr_o_reg[12]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#6 Warning
+RAMB36 async control check  
+The RAMB36E1 u_hat/entries_reg has an input control pin u_hat/entries_reg/ADDRARDADDR[12] (net: u_hat/rd[6]) which is driven by a register (bridge/security_enable_o_reg) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#7 Warning
+RAMB36 async control check  
+The RAMB36E1 u_hat/entries_reg has an input control pin u_hat/entries_reg/ADDRARDADDR[13] (net: u_hat/ADDRARDADDR[0]) which is driven by a register (bridge/security_addr_o_reg[13]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#8 Warning
+RAMB36 async control check  
+The RAMB36E1 u_hat/entries_reg has an input control pin u_hat/entries_reg/ADDRARDADDR[13] (net: u_hat/ADDRARDADDR[0]) which is driven by a register (bridge/security_enable_o_reg) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#9 Warning
+RAMB36 async control check  
+The RAMB36E1 u_hat/entries_reg has an input control pin u_hat/entries_reg/ADDRARDADDR[6] (net: u_hat/rd[0]) which is driven by a register (bridge/security_addr_o_reg[6]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#10 Warning
+RAMB36 async control check  
+The RAMB36E1 u_hat/entries_reg has an input control pin u_hat/entries_reg/ADDRARDADDR[6] (net: u_hat/rd[0]) which is driven by a register (bridge/security_enable_o_reg) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#11 Warning
+RAMB36 async control check  
+The RAMB36E1 u_hat/entries_reg has an input control pin u_hat/entries_reg/ADDRARDADDR[7] (net: u_hat/rd[1]) which is driven by a register (bridge/security_addr_o_reg[7]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#12 Warning
+RAMB36 async control check  
+The RAMB36E1 u_hat/entries_reg has an input control pin u_hat/entries_reg/ADDRARDADDR[7] (net: u_hat/rd[1]) which is driven by a register (bridge/security_enable_o_reg) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#13 Warning
+RAMB36 async control check  
+The RAMB36E1 u_hat/entries_reg has an input control pin u_hat/entries_reg/ADDRARDADDR[8] (net: u_hat/rd[2]) which is driven by a register (bridge/security_addr_o_reg[8]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#14 Warning
+RAMB36 async control check  
+The RAMB36E1 u_hat/entries_reg has an input control pin u_hat/entries_reg/ADDRARDADDR[8] (net: u_hat/rd[2]) which is driven by a register (bridge/security_enable_o_reg) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#15 Warning
+RAMB36 async control check  
+The RAMB36E1 u_hat/entries_reg has an input control pin u_hat/entries_reg/ADDRARDADDR[9] (net: u_hat/rd[3]) which is driven by a register (bridge/security_addr_o_reg[9]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-1839#16 Warning
+RAMB36 async control check  
+The RAMB36E1 u_hat/entries_reg has an input control pin u_hat/entries_reg/ADDRARDADDR[9] (net: u_hat/rd[3]) which is driven by a register (bridge/security_enable_o_reg) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+RTSTAT-10#1 Warning
+No routable loads  
+136 net(s) have no routable loads. The problem bus(es) and/or net(s) are fault_code_o[3:0], fault_o, fault_pc_o[31:0], u_fnld/rib_ex_data_o[23:0],
+u_fnst/rib_ex_addr_o[20:0], u_fnst/rib_ex_tag_we_o,
+u_id_ex/inst_ff/rib_ex_addr_o[10:0], u_id_ex/inst_ff/rib_ex_data_o[7:0],
+u_id_ex/inst_ff/rib_ex_req_o, u_id_ex/inst_ff/rib_ex_we_o
+u_regs/jtag_reg_data_o[31:0].
+Related violations: <none>
+
+ZPS7-1#1 Warning
+PS7 block required  
+The PS7 cell must be used in this Zynq design in order to enable correct default configuration.
+Related violations: <none>
+
+
