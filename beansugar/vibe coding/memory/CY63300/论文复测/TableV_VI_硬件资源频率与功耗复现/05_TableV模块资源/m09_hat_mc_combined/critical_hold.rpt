@@ -1,0 +1,300 @@
+----------------
+; Command Info ;
+----------------
+Report Timing: Found 3 hold paths (0 violated).  Worst case slack is 0.363 
+
+Tcl Command:
+    report_timing -hold -file critical_hold.rpt -npaths 3 -detail full_path
+
+Options:
+    -hold 
+    -npaths 3 
+    -detail full_path 
+    -file {critical_hold.rpt} 
+
+Delay Model:
+    Slow 1100mV 85C Model
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Summary of Paths                                                                                                                          ;
++-------+------------------------------+------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                    ; To Node                      ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+------------------------------+------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.363 ; metacache_t4:cache|age[3][1] ; metacache_t4:cache|age[3][1] ; clk          ; clk         ; 0.000        ; 0.084      ; 0.447      ;
+; 0.372 ; metacache_t4:cache|age[3][3] ; metacache_t4:cache|age[3][3] ; clk          ; clk         ; 0.000        ; 0.076      ; 0.448      ;
+; 0.373 ; metacache_t4:cache|age[5][3] ; metacache_t4:cache|age[5][3] ; clk          ; clk         ; 0.000        ; 0.075      ; 0.448      ;
++-------+------------------------------+------------------------------+--------------+-------------+--------------+------------+------------+
+
+Path #1: Hold slack is 0.363 
+===============================================================================
++---------------------------------------------------+
+; Path Summary                                      ;
++--------------------+------------------------------+
+; Property           ; Value                        ;
++--------------------+------------------------------+
+; From Node          ; metacache_t4:cache|age[3][1] ;
+; To Node            ; metacache_t4:cache|age[3][1] ;
+; Launch Clock       ; clk                          ;
+; Latch Clock        ; clk                          ;
+; Data Arrival Time  ; 4.356                        ;
+; Data Required Time ; 3.993                        ;
+; Slack              ; 0.363                        ;
++--------------------+------------------------------+
+
++-----------------------------------------------------------------------------------+
+; Statistics                                                                        ;
++------------------------+-------+-------+-------------+------------+-------+-------+
+; Property               ; Value ; Count ; Total Delay ; % of Total ; Min   ; Max   ;
++------------------------+-------+-------+-------------+------------+-------+-------+
+; Hold Relationship      ; 0.000 ;       ;             ;            ;       ;       ;
+; Clock Skew             ; 0.084 ;       ;             ;            ;       ;       ;
+; Data Delay             ; 0.447 ;       ;             ;            ;       ;       ;
+; Number of Logic Levels ;       ; 1     ;             ;            ;       ;       ;
+; Physical Delays        ;       ;       ;             ;            ;       ;       ;
+;  Arrival Path          ;       ;       ;             ;            ;       ;       ;
+;   Clock                ;       ;       ;             ;            ;       ;       ;
+;    IC                  ;       ; 3     ; 2.508       ; 64         ; 0.000 ; 2.043 ;
+;    Cell                ;       ; 3     ; 1.401       ; 35         ; 0.356 ; 0.650 ;
+;   Data                 ;       ;       ;             ;            ;       ;       ;
+;    IC                  ;       ; 2     ; 0.000       ; 0          ; 0.000 ; 0.000 ;
+;    Cell                ;       ; 3     ; 0.447       ; 100        ; 0.000 ; 0.390 ;
+;    uTco                ;       ; 1     ; 0.000       ; 0          ; 0.000 ; 0.000 ;
+;  Required Path         ;       ;       ;             ;            ;       ;       ;
+;   Clock                ;       ;       ;             ;            ;       ;       ;
+;    IC                  ;       ; 3     ; 2.637       ; 63         ; 0.000 ; 2.142 ;
+;    Cell                ;       ; 3     ; 1.485       ; 36         ; 0.382 ; 0.650 ;
++------------------------+-------+-------+-------------+------------+-------+-------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++----------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                            ;
++---------+---------+----+------+--------+----------------------+------------------------------+
+; Total   ; Incr    ; RF ; Type ; Fanout ; Location             ; Element                      ;
++---------+---------+----+------+--------+----------------------+------------------------------+
+; 0.000   ; 0.000   ;    ;      ;        ;                      ; launch edge time             ;
+; 3.909   ; 3.909   ;    ;      ;        ;                      ; clock path                   ;
+;   0.000 ;   0.000 ;    ;      ;        ;                      ; source latency               ;
+;   0.000 ;   0.000 ;    ;      ; 1      ; PIN_AB27             ; clk                          ;
+;   0.000 ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X89_Y23_N21   ; clk~input|i                  ;
+;   0.650 ;   0.650 ; RR ; CELL ; 1      ; IOIBUF_X89_Y23_N21   ; clk~input|o                  ;
+;   1.115 ;   0.465 ; RR ; IC   ; 1      ; CLKCTRL_G11          ; clk~inputCLKENA0|inclk       ;
+;   1.471 ;   0.356 ; RR ; CELL ; 910    ; CLKCTRL_G11          ; clk~inputCLKENA0|outclk      ;
+;   3.514 ;   2.043 ; RR ; IC   ; 1      ; FF_X28_Y54_N38       ; cache|age[3][1]|clk          ;
+;   3.909 ;   0.395 ; RR ; CELL ; 1      ; FF_X28_Y54_N38       ; metacache_t4:cache|age[3][1] ;
+; 4.356   ; 0.447   ;    ;      ;        ;                      ; data path                    ;
+;   3.909 ;   0.000 ;    ; uTco ; 1      ; FF_X28_Y54_N38       ; metacache_t4:cache|age[3][1] ;
+;   3.909 ;   0.000 ; FF ; CELL ; 7      ; FF_X28_Y54_N38       ; cache|age[3][1]|q            ;
+;   3.909 ;   0.000 ; FF ; IC   ; 1      ; MLABCELL_X28_Y54_N36 ; cache|age~27|datae           ;
+;   4.299 ;   0.390 ; FF ; CELL ; 1      ; MLABCELL_X28_Y54_N36 ; cache|age~27|combout         ;
+;   4.299 ;   0.000 ; FF ; IC   ; 1      ; FF_X28_Y54_N38       ; cache|age[3][1]|d            ;
+;   4.356 ;   0.057 ; FF ; CELL ; 1      ; FF_X28_Y54_N38       ; metacache_t4:cache|age[3][1] ;
++---------+---------+----+------+--------+----------------------+------------------------------+
+
++---------------------------------------------------------------------------------------------+
+; Data Required Path                                                                          ;
++---------+----------+----+------+--------+--------------------+------------------------------+
+; Total   ; Incr     ; RF ; Type ; Fanout ; Location           ; Element                      ;
++---------+----------+----+------+--------+--------------------+------------------------------+
+; 0.000   ; 0.000    ;    ;      ;        ;                    ; latch edge time              ;
+; 3.993   ; 3.993    ;    ;      ;        ;                    ; clock path                   ;
+;   0.000 ;   0.000  ;    ;      ;        ;                    ; source latency               ;
+;   0.000 ;   0.000  ;    ;      ; 1      ; PIN_AB27           ; clk                          ;
+;   0.000 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X89_Y23_N21 ; clk~input|i                  ;
+;   0.650 ;   0.650  ; RR ; CELL ; 1      ; IOIBUF_X89_Y23_N21 ; clk~input|o                  ;
+;   1.145 ;   0.495  ; RR ; IC   ; 1      ; CLKCTRL_G11        ; clk~inputCLKENA0|inclk       ;
+;   1.527 ;   0.382  ; RR ; CELL ; 910    ; CLKCTRL_G11        ; clk~inputCLKENA0|outclk      ;
+;   3.669 ;   2.142  ; RR ; IC   ; 1      ; FF_X28_Y54_N38     ; cache|age[3][1]|clk          ;
+;   4.122 ;   0.453  ; RR ; CELL ; 1      ; FF_X28_Y54_N38     ; metacache_t4:cache|age[3][1] ;
+;   3.993 ;   -0.129 ;    ;      ;        ;                    ; clock pessimism removed      ;
+; 3.993   ; 0.000    ;    ;      ;        ;                    ; clock uncertainty            ;
+; 3.993   ; 0.000    ;    ; uTh  ; 1      ; FF_X28_Y54_N38     ; metacache_t4:cache|age[3][1] ;
++---------+----------+----+------+--------+--------------------+------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #2: Hold slack is 0.372 
+===============================================================================
++---------------------------------------------------+
+; Path Summary                                      ;
++--------------------+------------------------------+
+; Property           ; Value                        ;
++--------------------+------------------------------+
+; From Node          ; metacache_t4:cache|age[3][3] ;
+; To Node            ; metacache_t4:cache|age[3][3] ;
+; Launch Clock       ; clk                          ;
+; Latch Clock        ; clk                          ;
+; Data Arrival Time  ; 4.390                        ;
+; Data Required Time ; 4.018                        ;
+; Slack              ; 0.372                        ;
++--------------------+------------------------------+
+
++-----------------------------------------------------------------------------------+
+; Statistics                                                                        ;
++------------------------+-------+-------+-------------+------------+-------+-------+
+; Property               ; Value ; Count ; Total Delay ; % of Total ; Min   ; Max   ;
++------------------------+-------+-------+-------------+------------+-------+-------+
+; Hold Relationship      ; 0.000 ;       ;             ;            ;       ;       ;
+; Clock Skew             ; 0.076 ;       ;             ;            ;       ;       ;
+; Data Delay             ; 0.448 ;       ;             ;            ;       ;       ;
+; Number of Logic Levels ;       ; 1     ;             ;            ;       ;       ;
+; Physical Delays        ;       ;       ;             ;            ;       ;       ;
+;  Arrival Path          ;       ;       ;             ;            ;       ;       ;
+;   Clock                ;       ;       ;             ;            ;       ;       ;
+;    IC                  ;       ; 3     ; 2.509       ; 63         ; 0.000 ; 2.044 ;
+;    Cell                ;       ; 3     ; 1.433       ; 36         ; 0.356 ; 0.650 ;
+;   Data                 ;       ;       ;             ;            ;       ;       ;
+;    IC                  ;       ; 2     ; 0.000       ; 0          ; 0.000 ; 0.000 ;
+;    Cell                ;       ; 3     ; 0.448       ; 100        ; 0.000 ; 0.391 ;
+;    uTco                ;       ; 1     ; 0.000       ; 0          ; 0.000 ; 0.000 ;
+;  Required Path         ;       ;       ;             ;            ;       ;       ;
+;   Clock                ;       ;       ;             ;            ;       ;       ;
+;    IC                  ;       ; 3     ; 2.639       ; 63         ; 0.000 ; 2.144 ;
+;    Cell                ;       ; 3     ; 1.508       ; 36         ; 0.382 ; 0.650 ;
++------------------------+-------+-------+-------------+------------+-------+-------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++----------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                            ;
++---------+---------+----+------+--------+----------------------+------------------------------+
+; Total   ; Incr    ; RF ; Type ; Fanout ; Location             ; Element                      ;
++---------+---------+----+------+--------+----------------------+------------------------------+
+; 0.000   ; 0.000   ;    ;      ;        ;                      ; launch edge time             ;
+; 3.942   ; 3.942   ;    ;      ;        ;                      ; clock path                   ;
+;   0.000 ;   0.000 ;    ;      ;        ;                      ; source latency               ;
+;   0.000 ;   0.000 ;    ;      ; 1      ; PIN_AB27             ; clk                          ;
+;   0.000 ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X89_Y23_N21   ; clk~input|i                  ;
+;   0.650 ;   0.650 ; RR ; CELL ; 1      ; IOIBUF_X89_Y23_N21   ; clk~input|o                  ;
+;   1.115 ;   0.465 ; RR ; IC   ; 1      ; CLKCTRL_G11          ; clk~inputCLKENA0|inclk       ;
+;   1.471 ;   0.356 ; RR ; CELL ; 910    ; CLKCTRL_G11          ; clk~inputCLKENA0|outclk      ;
+;   3.515 ;   2.044 ; RR ; IC   ; 1      ; FF_X25_Y54_N14       ; cache|age[3][3]|clk          ;
+;   3.942 ;   0.427 ; RR ; CELL ; 1      ; FF_X25_Y54_N14       ; metacache_t4:cache|age[3][3] ;
+; 4.390   ; 0.448   ;    ;      ;        ;                      ; data path                    ;
+;   3.942 ;   0.000 ;    ; uTco ; 1      ; FF_X25_Y54_N14       ; metacache_t4:cache|age[3][3] ;
+;   3.942 ;   0.000 ; FF ; CELL ; 7      ; FF_X25_Y54_N14       ; cache|age[3][3]|q            ;
+;   3.942 ;   0.000 ; FF ; IC   ; 1      ; MLABCELL_X25_Y54_N12 ; cache|age[3][3]~49|datae     ;
+;   4.333 ;   0.391 ; FF ; CELL ; 1      ; MLABCELL_X25_Y54_N12 ; cache|age[3][3]~49|combout   ;
+;   4.333 ;   0.000 ; FF ; IC   ; 1      ; FF_X25_Y54_N14       ; cache|age[3][3]|d            ;
+;   4.390 ;   0.057 ; FF ; CELL ; 1      ; FF_X25_Y54_N14       ; metacache_t4:cache|age[3][3] ;
++---------+---------+----+------+--------+----------------------+------------------------------+
+
++---------------------------------------------------------------------------------------------+
+; Data Required Path                                                                          ;
++---------+----------+----+------+--------+--------------------+------------------------------+
+; Total   ; Incr     ; RF ; Type ; Fanout ; Location           ; Element                      ;
++---------+----------+----+------+--------+--------------------+------------------------------+
+; 0.000   ; 0.000    ;    ;      ;        ;                    ; latch edge time              ;
+; 4.018   ; 4.018    ;    ;      ;        ;                    ; clock path                   ;
+;   0.000 ;   0.000  ;    ;      ;        ;                    ; source latency               ;
+;   0.000 ;   0.000  ;    ;      ; 1      ; PIN_AB27           ; clk                          ;
+;   0.000 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X89_Y23_N21 ; clk~input|i                  ;
+;   0.650 ;   0.650  ; RR ; CELL ; 1      ; IOIBUF_X89_Y23_N21 ; clk~input|o                  ;
+;   1.145 ;   0.495  ; RR ; IC   ; 1      ; CLKCTRL_G11        ; clk~inputCLKENA0|inclk       ;
+;   1.527 ;   0.382  ; RR ; CELL ; 910    ; CLKCTRL_G11        ; clk~inputCLKENA0|outclk      ;
+;   3.671 ;   2.144  ; RR ; IC   ; 1      ; FF_X25_Y54_N14     ; cache|age[3][3]|clk          ;
+;   4.147 ;   0.476  ; RR ; CELL ; 1      ; FF_X25_Y54_N14     ; metacache_t4:cache|age[3][3] ;
+;   4.018 ;   -0.129 ;    ;      ;        ;                    ; clock pessimism removed      ;
+; 4.018   ; 0.000    ;    ;      ;        ;                    ; clock uncertainty            ;
+; 4.018   ; 0.000    ;    ; uTh  ; 1      ; FF_X25_Y54_N14     ; metacache_t4:cache|age[3][3] ;
++---------+----------+----+------+--------+--------------------+------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #3: Hold slack is 0.373 
+===============================================================================
++---------------------------------------------------+
+; Path Summary                                      ;
++--------------------+------------------------------+
+; Property           ; Value                        ;
++--------------------+------------------------------+
+; From Node          ; metacache_t4:cache|age[5][3] ;
+; To Node            ; metacache_t4:cache|age[5][3] ;
+; Launch Clock       ; clk                          ;
+; Latch Clock        ; clk                          ;
+; Data Arrival Time  ; 4.390                        ;
+; Data Required Time ; 4.017                        ;
+; Slack              ; 0.373                        ;
++--------------------+------------------------------+
+
++-----------------------------------------------------------------------------------+
+; Statistics                                                                        ;
++------------------------+-------+-------+-------------+------------+-------+-------+
+; Property               ; Value ; Count ; Total Delay ; % of Total ; Min   ; Max   ;
++------------------------+-------+-------+-------------+------------+-------+-------+
+; Hold Relationship      ; 0.000 ;       ;             ;            ;       ;       ;
+; Clock Skew             ; 0.075 ;       ;             ;            ;       ;       ;
+; Data Delay             ; 0.448 ;       ;             ;            ;       ;       ;
+; Number of Logic Levels ;       ; 1     ;             ;            ;       ;       ;
+; Physical Delays        ;       ;       ;             ;            ;       ;       ;
+;  Arrival Path          ;       ;       ;             ;            ;       ;       ;
+;   Clock                ;       ;       ;             ;            ;       ;       ;
+;    IC                  ;       ; 3     ; 2.509       ; 63         ; 0.000 ; 2.044 ;
+;    Cell                ;       ; 3     ; 1.433       ; 36         ; 0.356 ; 0.650 ;
+;   Data                 ;       ;       ;             ;            ;       ;       ;
+;    IC                  ;       ; 2     ; 0.000       ; 0          ; 0.000 ; 0.000 ;
+;    Cell                ;       ; 3     ; 0.448       ; 100        ; 0.000 ; 0.391 ;
+;    uTco                ;       ; 1     ; 0.000       ; 0          ; 0.000 ; 0.000 ;
+;  Required Path         ;       ;       ;             ;            ;       ;       ;
+;   Clock                ;       ;       ;             ;            ;       ;       ;
+;    IC                  ;       ; 3     ; 2.638       ; 63         ; 0.000 ; 2.143 ;
+;    Cell                ;       ; 3     ; 1.508       ; 36         ; 0.382 ; 0.650 ;
++------------------------+-------+-------+-------------+------------+-------+-------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++---------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                           ;
++---------+---------+----+------+--------+---------------------+------------------------------+
+; Total   ; Incr    ; RF ; Type ; Fanout ; Location            ; Element                      ;
++---------+---------+----+------+--------+---------------------+------------------------------+
+; 0.000   ; 0.000   ;    ;      ;        ;                     ; launch edge time             ;
+; 3.942   ; 3.942   ;    ;      ;        ;                     ; clock path                   ;
+;   0.000 ;   0.000 ;    ;      ;        ;                     ; source latency               ;
+;   0.000 ;   0.000 ;    ;      ; 1      ; PIN_AB27            ; clk                          ;
+;   0.000 ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X89_Y23_N21  ; clk~input|i                  ;
+;   0.650 ;   0.650 ; RR ; CELL ; 1      ; IOIBUF_X89_Y23_N21  ; clk~input|o                  ;
+;   1.115 ;   0.465 ; RR ; IC   ; 1      ; CLKCTRL_G11         ; clk~inputCLKENA0|inclk       ;
+;   1.471 ;   0.356 ; RR ; CELL ; 910    ; CLKCTRL_G11         ; clk~inputCLKENA0|outclk      ;
+;   3.515 ;   2.044 ; RR ; IC   ; 1      ; FF_X25_Y53_N8       ; cache|age[5][3]|clk          ;
+;   3.942 ;   0.427 ; RR ; CELL ; 1      ; FF_X25_Y53_N8       ; metacache_t4:cache|age[5][3] ;
+; 4.390   ; 0.448   ;    ;      ;        ;                     ; data path                    ;
+;   3.942 ;   0.000 ;    ; uTco ; 1      ; FF_X25_Y53_N8       ; metacache_t4:cache|age[5][3] ;
+;   3.942 ;   0.000 ; FF ; CELL ; 7      ; FF_X25_Y53_N8       ; cache|age[5][3]|q            ;
+;   3.942 ;   0.000 ; FF ; IC   ; 1      ; MLABCELL_X25_Y53_N6 ; cache|age[5][3]~43|datae     ;
+;   4.333 ;   0.391 ; FF ; CELL ; 1      ; MLABCELL_X25_Y53_N6 ; cache|age[5][3]~43|combout   ;
+;   4.333 ;   0.000 ; FF ; IC   ; 1      ; FF_X25_Y53_N8       ; cache|age[5][3]|d            ;
+;   4.390 ;   0.057 ; FF ; CELL ; 1      ; FF_X25_Y53_N8       ; metacache_t4:cache|age[5][3] ;
++---------+---------+----+------+--------+---------------------+------------------------------+
+
++---------------------------------------------------------------------------------------------+
+; Data Required Path                                                                          ;
++---------+----------+----+------+--------+--------------------+------------------------------+
+; Total   ; Incr     ; RF ; Type ; Fanout ; Location           ; Element                      ;
++---------+----------+----+------+--------+--------------------+------------------------------+
+; 0.000   ; 0.000    ;    ;      ;        ;                    ; latch edge time              ;
+; 4.017   ; 4.017    ;    ;      ;        ;                    ; clock path                   ;
+;   0.000 ;   0.000  ;    ;      ;        ;                    ; source latency               ;
+;   0.000 ;   0.000  ;    ;      ; 1      ; PIN_AB27           ; clk                          ;
+;   0.000 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X89_Y23_N21 ; clk~input|i                  ;
+;   0.650 ;   0.650  ; RR ; CELL ; 1      ; IOIBUF_X89_Y23_N21 ; clk~input|o                  ;
+;   1.145 ;   0.495  ; RR ; IC   ; 1      ; CLKCTRL_G11        ; clk~inputCLKENA0|inclk       ;
+;   1.527 ;   0.382  ; RR ; CELL ; 910    ; CLKCTRL_G11        ; clk~inputCLKENA0|outclk      ;
+;   3.670 ;   2.143  ; RR ; IC   ; 1      ; FF_X25_Y53_N8      ; cache|age[5][3]|clk          ;
+;   4.146 ;   0.476  ; RR ; CELL ; 1      ; FF_X25_Y53_N8      ; metacache_t4:cache|age[5][3] ;
+;   4.017 ;   -0.129 ;    ;      ;        ;                    ; clock pessimism removed      ;
+; 4.017   ; 0.000    ;    ;      ;        ;                    ; clock uncertainty            ;
+; 4.017   ; 0.000    ;    ; uTh  ; 1      ; FF_X25_Y53_N8      ; metacache_t4:cache|age[5][3] ;
++---------+----------+----+------+--------+--------------------+------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
