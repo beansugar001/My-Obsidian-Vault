@@ -1,0 +1,60 @@
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD C:\Users\24796\AppData\Local\Temp\ccm7pZoY.o
+LOAD C:\Users\24796\AppData\Local\Temp\ccHpBnkX.o
+LOAD d:/project/tools/xpack-riscv-none-embed-gcc-8.3.0-2.3/bin/../lib/gcc/riscv-none-embed/8.3.0/rv32im/ilp32\libgcc.a
+                0x0000000000000000                . = 0x0
+
+.text           0x0000000000000000      0x328
+ *(.init)
+ .init          0x0000000000000000       0x70 C:\Users\24796\AppData\Local\Temp\ccm7pZoY.o
+                0x0000000000000000                _start
+ *(.text*)
+ .text          0x0000000000000070        0x0 C:\Users\24796\AppData\Local\Temp\ccm7pZoY.o
+ .text          0x0000000000000070        0x0 C:\Users\24796\AppData\Local\Temp\ccHpBnkX.o
+ .text.startup  0x0000000000000070      0x2b8 C:\Users\24796\AppData\Local\Temp\ccHpBnkX.o
+                0x0000000000000070                main
+
+.rodata         0x0000000000000328        0x0
+ *(.rodata*)
+                0x0000000000000328                . = ALIGN (0x4)
+                0x0000000000000328                _data_lma = .
+
+.data           0x0000000020004000        0x8 load address 0x0000000000000328
+                0x0000000020004000                _data_start = .
+ *(.data*)
+ .data          0x0000000020004000        0x0 C:\Users\24796\AppData\Local\Temp\ccm7pZoY.o
+ .data          0x0000000020004000        0x8 C:\Users\24796\AppData\Local\Temp\ccHpBnkX.o
+ *(.sdata*)
+                0x0000000020004008                . = ALIGN (0x4)
+                0x0000000020004008                _data_end = .
+
+.bss            0x0000000020004008        0x4 load address 0x0000000000000330
+                0x0000000020004008                _bss_start = .
+ *(.bss*)
+ .bss           0x0000000020004008        0x0 C:\Users\24796\AppData\Local\Temp\ccm7pZoY.o
+ .bss           0x0000000020004008        0x4 C:\Users\24796\AppData\Local\Temp\ccHpBnkX.o
+ *(.sbss*)
+ *(COMMON)
+                0x000000002000400c                . = ALIGN (0x4)
+                0x000000002000400c                _bss_end = .
+                0x0000000000000001                ASSERT ((_bss_end <= 0x2000c000), insufficient stack reserve)
+
+.end            0x00000000000003f0       0x10
+ *(.end)
+ .end           0x00000000000003f0       0x10 C:\Users\24796\AppData\Local\Temp\ccm7pZoY.o
+                0x00000000000003f4                park
+OUTPUT(10\board.elf elf32-littleriscv)
+
+.rela.dyn       0x0000000000000400        0x0
+ .rela.init     0x0000000000000400        0x0 C:\Users\24796\AppData\Local\Temp\ccm7pZoY.o
+
+.comment        0x0000000000000000       0x33
+ .comment       0x0000000000000000       0x33 C:\Users\24796\AppData\Local\Temp\ccHpBnkX.o
+                                         0x34 (size before relaxing)

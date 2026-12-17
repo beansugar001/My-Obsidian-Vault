@@ -1,0 +1,15 @@
+tinyriscv.v sha256=1034b63f1e92c5c7e35a9ee1ce1db69f92a6ad618e8acbfad0e1379084374bb6
+1461:      // Security pipeline stall counter: counts EVERY real frozen cycle (HAT FSM / MetaCache refill)
+1462:      // plus 2 pipeline flush cycles on hardware trap entry (if TRAP_HANDLER enabled)
+1463:      if (freeze) begin
+1464:        sec_stall_cnt <= sec_stall_cnt + 32'd1;
+1465:      end else if (trap_take) begin
+1466:        sec_stall_cnt <= sec_stall_cnt + 32'd1;
+1467:        trap_flush_rem <= 2'd2;
+1468:      end else if (trap_flush_rem != 2'd0) begin
+1469:        sec_stall_cnt <= sec_stall_cnt + 32'd1;
+1470:        trap_flush_rem <= trap_flush_rem - 2'd1;
+1471:      end else if (ex_jump_flag_o || rib_hold_flag_i) begin
+1472:        non_sec_stall_cnt <= non_sec_stall_cnt + 32'd1;
+1473:      end
+1474: 
