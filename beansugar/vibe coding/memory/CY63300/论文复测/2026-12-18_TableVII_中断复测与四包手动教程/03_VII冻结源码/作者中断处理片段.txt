@@ -1,0 +1,19 @@
+void timer_isr(void) {
+    uint64_t enter = read_mcycle();
+    uint32_t n = samples;
+    uint64_t asserted = platform_irq_assert_cycle();
+    if (n < LOG_N) {
+        irq_log[n].assert_cycle = asserted;
+        irq_log[n].entry_cycle = enter;
+    }
+    int32_t x = platform_sensor_read();
+    uint32_t next = (head + 1u) % RB_SIZE;
+    if (next != tail) { ring[head] = x; head = next; }
+    else { overflow_count++; deadline_miss++; }
+    platform_timer_ack();
+    samples = n + 1u;
+    if (n < LOG_N) {
+        irq_log[n].exit_cycle = read_mcycle();
+        irq_log[n].occupancy = ring_occupancy();
+    }
+}

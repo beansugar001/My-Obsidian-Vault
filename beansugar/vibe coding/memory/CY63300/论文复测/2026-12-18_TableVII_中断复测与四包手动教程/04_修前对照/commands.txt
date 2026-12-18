@@ -1,0 +1,18 @@
+iverilog -V
+vvp -V
+riscv-none-embed-gcc --version
+riscv-none-embed-objcopy --version
+riscv-none-embed-objdump --version
+riscv-none-embed-nm --version
+iverilog -g2012 -Irtl -DCAP=8 -DPOL=4 -DHAT_ALLOC_MODE=3 -DHAT_MATCH_MODE=2 -DHAT_MATCH_WIDTH=16 -DFREE_PIPE=1 -DBASE_MODE -s tb_table7_joint -o BASE.sim tb.v rtl/bnbcache.v rtl/clint.v rtl/combined.v rtl/csr_reg.v rtl/ctrl.v rtl/div.v rtl/ex.v rtl/fnld.v rtl/fnst.v rtl/gen_dff.v rtl/id.v rtl/id_ex.v rtl/if_id.v rtl/ldptr.v rtl/mcu_memory_security.v rtl/mcu_security_system.v rtl/memory_security_instruction_handler.v rtl/metacache_t4.v rtl/pc_reg.v rtl/ram.v rtl/regs.v rtl/rib.v rtl/seu.v rtl/tcu.v rtl/tinyriscv.v
+riscv-none-embed-gcc -nostdlib -march=rv32im -mabi=ilp32 -Wl,-Ttext=0,-e,_start,--no-relax -DBASE_MODE -o BASE.elf normal.S
+riscv-none-embed-objdump -d BASE.elf
+riscv-none-embed-nm BASE.elf
+riscv-none-embed-objcopy -O binary BASE.elf BASE.bin
+vvp -n BASE.sim +ROM=BASE.hex +CSV=BASE.csv +CFG=BASE +SCENE=normal +TARGET_IRQS=70 +JITTER=0 +PERIOD=512 +DEADLINE_CYC=512 +MAXCYC=55840 +ISR_ENTRY=00000160 +ISR_BODY=0000018c +ISR_MRET=00000210 +FAULT_HAT_ENTRY=00000214 +FAULT_TCU_ENTRY=00000258
+iverilog -g2012 -Irtl -DCAP=8 -DPOL=4 -DHAT_ALLOC_MODE=3 -DHAT_MATCH_MODE=2 -DHAT_MATCH_WIDTH=16 -DFREE_PIPE=1 -DTRAP_HANDLER -s tb_table7_joint -o SEHTAG.sim tb.v rtl/bnbcache.v rtl/clint.v rtl/combined.v rtl/csr_reg.v rtl/ctrl.v rtl/div.v rtl/ex.v rtl/fnld.v rtl/fnst.v rtl/gen_dff.v rtl/id.v rtl/id_ex.v rtl/if_id.v rtl/ldptr.v rtl/mcu_memory_security.v rtl/mcu_security_system.v rtl/memory_security_instruction_handler.v rtl/metacache_t4.v rtl/pc_reg.v rtl/ram.v rtl/regs.v rtl/rib.v rtl/seu.v rtl/tcu.v rtl/tinyriscv.v
+riscv-none-embed-gcc -nostdlib -march=rv32im -mabi=ilp32 -Wl,-Ttext=0,-e,_start,--no-relax -o SEHTAG.elf normal.S
+riscv-none-embed-objdump -d SEHTAG.elf
+riscv-none-embed-nm SEHTAG.elf
+riscv-none-embed-objcopy -O binary SEHTAG.elf SEHTAG.bin
+vvp -n SEHTAG.sim +ROM=SEHTAG.hex +CSV=SEHTAG.csv +CFG=SEHTAG +SCENE=normal +TARGET_IRQS=70 +JITTER=0 +PERIOD=512 +DEADLINE_CYC=512 +MAXCYC=55840 +ISR_ENTRY=00000180 +ISR_BODY=000001b8 +ISR_MRET=0000023c +FAULT_HAT_ENTRY=00000240 +FAULT_TCU_ENTRY=00000284
