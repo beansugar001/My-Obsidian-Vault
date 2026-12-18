@@ -1,0 +1,9 @@
+iverilog -g2012 -Irtl -DCAP=8 -DPOL=4 -DHAT_ENTRIES=256 -DHAT_BLOCK_SIZE=64 -DHAT_POOL_SHIFT=6 -DHAT_ALLOC_MODE=0 -DHAT_PARALLEL_WIDTH=8 -DHAT_MATCH_MODE=0 -s d3 -o SEHTAG.sim rtl/bnbcache.v rtl/clint.v rtl/combined.v rtl/csr_reg.v rtl/ctrl.v rtl/div.v rtl/ex.v rtl/fnld.v rtl/fnst.v rtl/gen_dff.v rtl/hat_core_param.v rtl/id.v rtl/id_ex.v rtl/if_id.v rtl/ldptr.v rtl/mcu_memory_security.v rtl/mcu_security_system.v rtl/memory_security_instruction_handler.v rtl/metacache_t4.v rtl/pc_reg.v rtl/ram.v rtl/regs.v rtl/seu.v rtl/tcu.v rtl/tinyriscv.v rtl/rib.v tb.v
+riscv-none-embed-gcc -O2 -march=rv32im -mabi=ilp32 -nostdlib -fno-builtin -msmall-data-limit=0 -Wl,-T,link.ld,--no-relax -DBENCH_SCENARIO=0 -DITERATIONS=1000 -DWARMUP=1000 start.S bench.c -o SEHTAGLWhit.elf
+riscv-none-embed-objdump -d SEHTAGLWhit.elf
+riscv-none-embed-objcopy -O binary SEHTAGLWhit.elf SEHTAGLWhit.bin
+vvp -n SEHTAG.sim +ROM=../../read1000/SEHTAGLWhit.hex +LIMIT=3000000 +E0=140 +E1=144 +M0=178 +M1=180
+riscv-none-embed-gcc -O2 -march=rv32im -mabi=ilp32 -nostdlib -fno-builtin -msmall-data-limit=0 -Wl,-T,link.ld,--no-relax -DBENCH_SCENARIO=0 -DITERATIONS=1000 -DWARMUP=1000 start.S bench.c -o SEHTAGLWhit.elf
+riscv-none-embed-objdump -d SEHTAGLWhit.elf
+riscv-none-embed-objcopy -O binary SEHTAGLWhit.elf SEHTAGLWhit.bin
+vvp -n SEHTAG.sim +ROM=../../orig1000/SEHTAGLWhit.hex +LIMIT=3000000 +E0=140 +E1=144 +M0=178 +M1=18c
