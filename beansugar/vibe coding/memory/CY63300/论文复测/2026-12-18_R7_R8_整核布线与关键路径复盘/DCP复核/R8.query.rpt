@@ -1,0 +1,239 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Fri Dec 18 21:47:49 2026
+| Host         : beansugar running 64-bit major release  (build 9200)
+| Command      : report_timing -through [get_nets -quiet -hier -filter {NAME =~ *query_target*}] -max_paths 2 -file R8.query.rpt
+| Design       : tinyriscv
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+---------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -27.904ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by core  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_id_ex/csr_rdata_ff/qout_reg[9]/D
+                            (rising edge-triggered cell FDRE clocked by core  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             core
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (core rise@10.000ns - core rise@0.000ns)
+  Data Path Delay:        37.849ns  (logic 7.011ns (18.523%)  route 30.838ns (81.477%))
+  Logic Levels:           39  (CARRY4=5 LUT1=1 LUT2=3 LUT3=4 LUT4=3 LUT5=2 LUT6=21)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=17521, unset)        0.973     0.973    u_id_ex/inst_ff/clk
+    SLICE_X51Y67         FDRE                                         r  u_id_ex/inst_ff/qout_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y67         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  u_id_ex/inst_ff/qout_reg[0]/Q
+                         net (fo=79, routed)          0.716     2.145    u_id_ex/inst_ff/ie_inst_o[0]
+    SLICE_X51Y68         LUT5 (Prop_lut5_I4_O)        0.124     2.269 r  u_id_ex/inst_ff/rib_ex_addr_o[31]_INST_0_i_11/O
+                         net (fo=6, routed)           0.646     2.915    u_id_ex/inst_ff/rib_ex_addr_o[31]_INST_0_i_11_n_0
+    SLICE_X51Y69         LUT6 (Prop_lut6_I0_O)        0.124     3.039 f  u_id_ex/inst_ff/rib_ex_addr_o[31]_INST_0_i_10/O
+                         net (fo=62, routed)          1.166     4.205    u_id_ex/inst_ff/qout_reg[12]_rep__0_1
+    SLICE_X48Y63         LUT6 (Prop_lut6_I1_O)        0.124     4.329 r  u_id_ex/inst_ff/query_bank[3].copy[8].drv_i_1/O
+                         net (fo=48, routed)          3.049     7.379    u_hat/u_hat_par/query_target[8]
+    SLICE_X74Y41         LUT1 (Prop_lut1_I0_O)        0.124     7.503 r  u_hat/u_hat_par/query_bank[3].copy[8].drv/O
+                         net (fo=48, routed)          2.207     9.710    u_hat/u_hat_par/bank_addr[3]_0[8]
+    SLICE_X95Y28         LUT4 (Prop_lut4_I3_O)        0.124     9.834 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_8336/O
+                         net (fo=1, routed)           0.000     9.834    u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_8336_n_0
+    SLICE_X95Y28         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.398    10.232 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_4989/CO[3]
+                         net (fo=1, routed)           0.000    10.232    u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_4989_n_0
+    SLICE_X95Y29         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    10.566 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_4988/O[1]
+                         net (fo=2, routed)           0.573    11.139    u_hat/u_hat_par/range_decode[56].delta56_out[11]
+    SLICE_X94Y31         LUT4 (Prop_lut4_I0_O)        0.303    11.442 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_2293/O
+                         net (fo=1, routed)           0.000    11.442    u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_2293_n_0
+    SLICE_X94Y31         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533    11.975 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_1033/CO[3]
+                         net (fo=1, routed)           0.000    11.975    u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_1033_n_0
+    SLICE_X94Y32         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.254    12.229 f  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_516/CO[0]
+                         net (fo=1, routed)           2.241    14.470    u_hat/u_hat_par/ranges_560
+    SLICE_X93Y71         LUT3 (Prop_lut3_I2_O)        0.367    14.837 f  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_198/O
+                         net (fo=5, routed)           0.689    15.526    u_hat/u_hat_par/ranges[56]
+    SLICE_X89Y72         LUT6 (Prop_lut6_I1_O)        0.124    15.650 f  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_87/O
+                         net (fo=2, routed)           0.911    16.561    u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_87_n_0
+    SLICE_X91Y72         LUT6 (Prop_lut6_I1_O)        0.124    16.685 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_49/O
+                         net (fo=7, routed)           0.614    17.299    u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_49_n_0
+    SLICE_X90Y74         LUT5 (Prop_lut5_I4_O)        0.124    17.423 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_11/O
+                         net (fo=9, routed)           1.086    18.509    u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_11_n_0
+    SLICE_X80Y74         LUT6 (Prop_lut6_I3_O)        0.124    18.633 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_352/O
+                         net (fo=1, routed)           0.796    19.429    u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_352_n_0
+    SLICE_X81Y80         LUT6 (Prop_lut6_I4_O)        0.124    19.553 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_107/O
+                         net (fo=1, routed)           0.433    19.986    u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_107_n_0
+    SLICE_X81Y80         LUT6 (Prop_lut6_I3_O)        0.124    20.110 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_30/O
+                         net (fo=31, routed)          0.575    20.685    u_id_ex/inst_ff/saved[37]_i_67_1
+    SLICE_X81Y86         LUT3 (Prop_lut3_I2_O)        0.124    20.809 r  u_id_ex/inst_ff/saved[0]_i_304/O
+                         net (fo=100, routed)         1.578    22.386    u_hat/u_hat_par/saved[0]_i_71_0
+    SLICE_X87Y101        LUT6 (Prop_lut6_I4_O)        0.124    22.510 f  u_hat/u_hat_par/saved[0]_i_193/O
+                         net (fo=2, routed)           0.958    23.469    u_hat/u_hat_par/saved[0]_i_193_n_0
+    SLICE_X82Y100        LUT6 (Prop_lut6_I4_O)        0.124    23.593 f  u_hat/u_hat_par/saved[0]_i_76/O
+                         net (fo=1, routed)           0.804    24.397    u_hat/u_hat_par/saved[0]_i_76_n_0
+    SLICE_X80Y100        LUT6 (Prop_lut6_I4_O)        0.124    24.521 f  u_hat/u_hat_par/saved[0]_i_18/O
+                         net (fo=1, routed)           1.033    25.554    u_hat/u_hat_par/saved[0]_i_18_n_0
+    SLICE_X66Y99         LUT6 (Prop_lut6_I4_O)        0.124    25.678 f  u_hat/u_hat_par/saved[0]_i_4/O
+                         net (fo=1, routed)           0.982    26.660    u_hat/u_hat_par/saved[0]_i_4_n_0
+    SLICE_X59Y89         LUT6 (Prop_lut6_I4_O)        0.124    26.784 r  u_hat/u_hat_par/saved[0]_i_1/O
+                         net (fo=18, routed)          0.191    26.975    u_id_ex/reg2_trust_ff/ext_tags[31][2]_i_27[0]
+    SLICE_X59Y89         LUT4 (Prop_lut4_I0_O)        0.124    27.099 r  u_id_ex/reg2_trust_ff/ext_tags[31][2]_i_30/O
+                         net (fo=1, routed)           0.692    27.791    u_id_ex/reg2_sec_level_ff/ext_tags[31][2]_i_21
+    SLICE_X57Y77         LUT6 (Prop_lut6_I2_O)        0.124    27.915 f  u_id_ex/reg2_sec_level_ff/ext_tags[31][2]_i_27/O
+                         net (fo=1, routed)           0.292    28.207    u_id_ex/inst_ff/ext_tags[31][2]_i_15_0
+    SLICE_X57Y76         LUT3 (Prop_lut3_I0_O)        0.124    28.331 f  u_id_ex/inst_ff/ext_tags[31][2]_i_21/O
+                         net (fo=2, routed)           0.162    28.493    u_id_ex/inst_ff/ext_tags[31][2]_i_21_n_0
+    SLICE_X57Y76         LUT6 (Prop_lut6_I5_O)        0.124    28.617 f  u_id_ex/inst_ff/ext_tags[31][2]_i_15/O
+                         net (fo=1, routed)           0.300    28.917    u_id_ex/inst_ff/ext_tags[31][2]_i_15_n_0
+    SLICE_X56Y75         LUT6 (Prop_lut6_I5_O)        0.124    29.041 r  u_id_ex/inst_ff/ext_tags[31][2]_i_9/O
+                         net (fo=17, routed)          0.445    29.486    u_id_ex/inst_ff/tcu_illegal_op
+    SLICE_X56Y76         LUT6 (Prop_lut6_I0_O)        0.124    29.610 f  u_id_ex/inst_ff/rib_ex_addr_o[31]_INST_0_i_16/O
+                         net (fo=36, routed)          0.208    29.818    u_clint/pc_o[2]_i_3
+    SLICE_X56Y76         LUT2 (Prop_lut2_I1_O)        0.124    29.942 r  u_clint/mstatus[31]_i_12/O
+                         net (fo=16, routed)          0.880    30.822    u_id_ex/csr_waddr_ff/safety_ctrl_reg[31]
+    SLICE_X63Y73         LUT2 (Prop_lut2_I1_O)        0.124    30.946 r  u_id_ex/csr_waddr_ff/mstatus[31]_i_25/O
+                         net (fo=1, routed)           0.582    31.528    u_id_ex/csr_waddr_ff/ex_csr_waddr_o[6]
+    SLICE_X64Y73         LUT6 (Prop_lut6_I0_O)        0.124    31.652 r  u_id_ex/csr_waddr_ff/mstatus[31]_i_11/O
+                         net (fo=5, routed)           0.912    32.564    u_if_id/inst_ff/csr_waddr_o[6]
+    SLICE_X64Y79         LUT6 (Prop_lut6_I4_O)        0.124    32.688 r  u_if_id/inst_ff/qout[31]_i_26/O
+                         net (fo=1, routed)           0.000    32.688    u_if_id/inst_ff/qout[31]_i_26_n_0
+    SLICE_X64Y79         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.398    33.086 f  u_if_id/inst_ff/qout_reg[31]_i_14/CO[3]
+                         net (fo=3, routed)           1.152    34.238    u_if_id/inst_ff/u_csr_reg/data_o2
+    SLICE_X64Y80         LUT2 (Prop_lut2_I0_O)        0.124    34.362 r  u_if_id/inst_ff/qout[31]_i_5__3/O
+                         net (fo=34, routed)          0.884    35.246    u_if_id/inst_ff/qout[31]_i_5__3_n_0
+    SLICE_X64Y80         LUT6 (Prop_lut6_I5_O)        0.124    35.370 r  u_if_id/inst_ff/qout[31]_i_15/O
+                         net (fo=32, routed)          1.430    36.800    u_if_id/inst_ff/qout[31]_i_15_n_0
+    SLICE_X65Y86         LUT6 (Prop_lut6_I0_O)        0.124    36.924 r  u_if_id/inst_ff/qout[9]_i_5/O
+                         net (fo=1, routed)           1.211    38.135    u_if_id/inst_ff/qout[9]_i_5_n_0
+    SLICE_X81Y85         LUT6 (Prop_lut6_I4_O)        0.124    38.259 r  u_if_id/inst_ff/qout[9]_i_2__3/O
+                         net (fo=1, routed)           0.439    38.698    u_id_ex/inst_ff/csr_data_o[9]
+    SLICE_X85Y86         LUT3 (Prop_lut3_I2_O)        0.124    38.822 r  u_id_ex/inst_ff/qout[9]_i_1__4/O
+                         net (fo=1, routed)           0.000    38.822    u_id_ex/csr_rdata_ff/qout_reg[9]_0
+    SLICE_X85Y86         FDRE                                         r  u_id_ex/csr_rdata_ff/qout_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core rise edge)      10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=17521, unset)        0.924    10.924    u_id_ex/csr_rdata_ff/clk
+    SLICE_X85Y86         FDRE                                         r  u_id_ex/csr_rdata_ff/qout_reg[9]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X85Y86         FDRE (Setup_fdre_C_D)        0.029    10.918    u_id_ex/csr_rdata_ff/qout_reg[9]
+  -------------------------------------------------------------------
+                         required time                         10.918    
+                         arrival time                         -38.822    
+  -------------------------------------------------------------------
+                         slack                                -27.904    
+
+Slack (VIOLATED) :        -27.768ns  (required time - arrival time)
+  Source:                 u_id_ex/inst_ff/qout_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by core  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            extent_reg[31][3]/D
+                            (rising edge-triggered cell FDRE clocked by core  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             core
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (core rise@10.000ns - core rise@0.000ns)
+  Data Path Delay:        37.626ns  (logic 4.829ns (12.834%)  route 32.797ns (87.166%))
+  Logic Levels:           23  (CARRY4=4 LUT1=1 LUT3=1 LUT4=2 LUT5=2 LUT6=13)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=17521, unset)        0.973     0.973    u_id_ex/inst_ff/clk
+    SLICE_X51Y67         FDRE                                         r  u_id_ex/inst_ff/qout_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y67         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  u_id_ex/inst_ff/qout_reg[0]/Q
+                         net (fo=79, routed)          0.716     2.145    u_id_ex/inst_ff/ie_inst_o[0]
+    SLICE_X51Y68         LUT5 (Prop_lut5_I4_O)        0.124     2.269 r  u_id_ex/inst_ff/rib_ex_addr_o[31]_INST_0_i_11/O
+                         net (fo=6, routed)           0.646     2.915    u_id_ex/inst_ff/rib_ex_addr_o[31]_INST_0_i_11_n_0
+    SLICE_X51Y69         LUT6 (Prop_lut6_I0_O)        0.124     3.039 f  u_id_ex/inst_ff/rib_ex_addr_o[31]_INST_0_i_10/O
+                         net (fo=62, routed)          1.037     4.076    u_id_ex/inst_ff/qout_reg[12]_rep__0_1
+    SLICE_X47Y63         LUT6 (Prop_lut6_I1_O)        0.124     4.200 r  u_id_ex/inst_ff/query_bank[14].copy[7].drv_i_1/O
+                         net (fo=48, routed)          0.960     5.161    u_hat/u_hat_par/query_target[7]
+    SLICE_X49Y57         LUT1 (Prop_lut1_I0_O)        0.124     5.285 r  u_hat/u_hat_par/query_bank[7].copy[7].drv/O
+                         net (fo=48, routed)          3.290     8.575    u_hat/u_hat_par/bank_addr[7]_3[7]
+    SLICE_X27Y25         LUT4 (Prop_lut4_I3_O)        0.124     8.699 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_7015/O
+                         net (fo=1, routed)           0.000     8.699    u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_7015_n_0
+    SLICE_X27Y25         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     9.249 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_3729/CO[3]
+                         net (fo=1, routed)           0.000     9.249    u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_3729_n_0
+    SLICE_X27Y26         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     9.471 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_3728/O[0]
+                         net (fo=2, routed)           0.818    10.288    u_hat/u_hat_par/range_decode[116].delta116_out[10]
+    SLICE_X28Y26         LUT4 (Prop_lut4_I2_O)        0.299    10.587 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_1556/O
+                         net (fo=1, routed)           0.000    10.587    u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_1556_n_0
+    SLICE_X28Y26         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    11.137 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_790/CO[3]
+                         net (fo=1, routed)           0.000    11.137    u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_790_n_0
+    SLICE_X28Y27         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271    11.408 f  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_397/CO[0]
+                         net (fo=3, routed)           3.294    14.702    u_hat/u_hat_par/ranges_1160
+    SLICE_X62Y63         LUT6 (Prop_lut6_I0_O)        0.373    15.075 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_125/O
+                         net (fo=5, routed)           0.840    15.915    u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_125_n_0
+    SLICE_X66Y65         LUT6 (Prop_lut6_I5_O)        0.124    16.039 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_159/O
+                         net (fo=1, routed)           0.821    16.860    u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_159_n_0
+    SLICE_X81Y67         LUT6 (Prop_lut6_I2_O)        0.124    16.984 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_44/O
+                         net (fo=5, routed)           0.853    17.837    u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_44_n_0
+    SLICE_X85Y76         LUT6 (Prop_lut6_I5_O)        0.124    17.961 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_10/O
+                         net (fo=16, routed)          1.403    19.364    u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_10_n_0
+    SLICE_X91Y92         LUT6 (Prop_lut6_I3_O)        0.124    19.488 r  u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_27/O
+                         net (fo=32, routed)          4.562    24.050    u_hat/u_hat_par/ptr_free_count_reg_r2_0_63_0_2_i_27_n_0
+    SLICE_X35Y9          LUT6 (Prop_lut6_I3_O)        0.124    24.174 r  u_hat/u_hat_par/saved[25]_i_87/O
+                         net (fo=64, routed)          3.042    27.216    u_hat/u_hat_par/saved[25]_i_87_n_0
+    SLICE_X63Y14         LUT6 (Prop_lut6_I2_O)        0.124    27.340 r  u_hat/u_hat_par/saved[25]_i_62/O
+                         net (fo=1, routed)           0.634    27.974    u_hat/u_hat_par/saved[25]_i_62_n_0
+    SLICE_X63Y13         LUT6 (Prop_lut6_I5_O)        0.124    28.098 r  u_hat/u_hat_par/saved[25]_i_16/O
+                         net (fo=1, routed)           2.049    30.148    u_hat/u_hat_par/saved[25]_i_16_n_0
+    SLICE_X34Y10         LUT6 (Prop_lut6_I1_O)        0.124    30.272 r  u_hat/u_hat_par/saved[25]_i_5/O
+                         net (fo=1, routed)           1.314    31.585    u_hat/u_hat_par/saved[25]_i_5_n_0
+    SLICE_X22Y11         LUT6 (Prop_lut6_I4_O)        0.124    31.709 r  u_hat/u_hat_par/saved[25]_i_2/O
+                         net (fo=1, routed)           1.608    33.317    u_hat/u_hat_par/hat_table__2[13]
+    SLICE_X12Y47         LUT3 (Prop_lut3_I2_O)        0.124    33.441 r  u_hat/u_hat_par/saved[25]_i_1/O
+                         net (fo=2, routed)           0.652    34.093    u_mc_t4/saved_reg[67]_0[21]
+    SLICE_X9Y49          LUT5 (Prop_lut5_I4_O)        0.124    34.217 r  u_mc_t4/extent[1][3]_i_2/O
+                         net (fo=1, routed)           2.772    36.989    u_id_ex/inst_ff/mc_size[3]
+    SLICE_X45Y115        LUT6 (Prop_lut6_I2_O)        0.124    37.113 r  u_id_ex/inst_ff/extent[1][3]_i_1/O
+                         net (fo=31, routed)          1.486    38.599    extent1_out[3]
+    SLICE_X48Y129        FDRE                                         r  extent_reg[31][3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core rise edge)      10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=17521, unset)        0.924    10.924    clk
+    SLICE_X48Y129        FDRE                                         r  extent_reg[31][3]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X48Y129        FDRE (Setup_fdre_C_D)       -0.058    10.831    extent_reg[31][3]
+  -------------------------------------------------------------------
+                         required time                         10.831    
+                         arrival time                         -38.599    
+  -------------------------------------------------------------------
+                         slack                                -27.768    
+
+
+
+
