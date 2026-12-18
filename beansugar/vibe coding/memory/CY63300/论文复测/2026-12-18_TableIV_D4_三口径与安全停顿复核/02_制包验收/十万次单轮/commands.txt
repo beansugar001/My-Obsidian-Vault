@@ -1,0 +1,14 @@
+D:\Xilinx\Vivado\2022.2\bin\xvlog.bat -f SEHTAG_xvlog.f
+D:\Xilinx\Vivado\2022.2\bin\xelab.bat -f SEHTAG_xelab.f
+riscv-none-embed-gcc -O2 -march=rv32im -mabi=ilp32 -nostdlib -fno-builtin -msmall-data-limit=0 -Wl,-T,link.ld,--no-relax -DBENCH_SCENARIO=0 -DITERATIONS=100000 -DWARMUP=1000 start.S SEHTAGLWhit_C.c -o SEHTAGLWhit_C.elf
+riscv-none-embed-objdump -d SEHTAGLWhit_C.elf
+riscv-none-embed-objcopy -O binary SEHTAGLWhit_C.elf SEHTAGLWhit_C.bin
+D:\Xilinx\Vivado\2022.2\bin\xsim.bat -f SEHTAG_SEHTAGLWhit_C_xsim.f
+riscv-none-embed-gcc -O2 -march=rv32im -mabi=ilp32 -nostdlib -fno-builtin -msmall-data-limit=0 -Wl,-T,link.ld,--no-relax -DBENCH_SCENARIO=0 -DITERATIONS=100000 -DWARMUP=1000 start.S SEHTAGLWhit_ctrl.c -o SEHTAGLWhit_ctrl.elf
+riscv-none-embed-objdump -d SEHTAGLWhit_ctrl.elf
+riscv-none-embed-objcopy -O binary SEHTAGLWhit_ctrl.elf SEHTAGLWhit_ctrl.bin
+D:\Xilinx\Vivado\2022.2\bin\xsim.bat -f SEHTAG_SEHTAGLWhit_ctrl_xsim.f
+riscv-none-embed-gcc -O2 -march=rv32im -mabi=ilp32 -nostdlib -fno-builtin -msmall-data-limit=0 -Wl,-T,link.ld,--no-relax -DBENCH_SCENARIO=0 -DITERATIONS=100000 -DWARMUP=1000 start.S SEHTAGLWhit_solo.c -o SEHTAGLWhit_solo.elf
+riscv-none-embed-objdump -d SEHTAGLWhit_solo.elf
+riscv-none-embed-objcopy -O binary SEHTAGLWhit_solo.elf SEHTAGLWhit_solo.bin
+D:\Xilinx\Vivado\2022.2\bin\xsim.bat -f SEHTAG_SEHTAGLWhit_solo_xsim.f
