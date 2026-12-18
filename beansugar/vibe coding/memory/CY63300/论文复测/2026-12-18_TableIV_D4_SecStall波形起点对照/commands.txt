@@ -1,0 +1,37 @@
+iverilog -g2012 -Irtl -DCAP=8 -DPOL=3 -DHAT_ENTRIES=256 -DHAT_BLOCK_SIZE=64 -DHAT_POOL_SHIFT=6 -DHAT_ALLOC_MODE=0 -DHAT_PARALLEL_WIDTH=8 -DHAT_MATCH_MODE=0 -s d3 -o SEHTAG.sim rtl/bnbcache.v rtl/clint.v rtl/combined.v rtl/csr_reg.v rtl/ctrl.v rtl/div.v rtl/ex.v rtl/fnld.v rtl/fnst.v rtl/gen_dff.v rtl/hat_core_param.v rtl/id.v rtl/id_ex.v rtl/if_id.v rtl/ldptr.v rtl/mcu_memory_security.v rtl/mcu_security_system.v rtl/memory_security_instruction_handler.v rtl/metacache_t4.v rtl/pc_reg.v rtl/ram.v rtl/regs.v rtl/seu.v rtl/tcu.v rtl/tinyriscv.v rtl/rib.v tb.v
+riscv-none-embed-gcc -O2 -march=rv32im -mabi=ilp32 -nostdlib -fno-builtin -msmall-data-limit=0 -Wl,-T,link.ld,--no-relax -DBENCH_SCENARIO=0 -DITERATIONS=100 -DWARMUP=10 start.S SEHTAGLWhit_C.c -o SEHTAGLWhit_C.elf
+riscv-none-embed-objdump -d SEHTAGLWhit_C.elf
+riscv-none-embed-objcopy -O binary SEHTAGLWhit_C.elf SEHTAGLWhit_C.bin
+vvp -n SEHTAG.sim +ROM=SEHTAGLWhit_C.hex +LIMIT=2000000 +TRACE
+riscv-none-embed-gcc -O2 -march=rv32im -mabi=ilp32 -nostdlib -fno-builtin -msmall-data-limit=0 -Wl,-T,link.ld,--no-relax -DBENCH_SCENARIO=2 -DITERATIONS=100 -DWARMUP=10 start.S SEHTAGLDMetahit_C.c -o SEHTAGLDMetahit_C.elf
+riscv-none-embed-objdump -d SEHTAGLDMetahit_C.elf
+riscv-none-embed-objcopy -O binary SEHTAGLDMetahit_C.elf SEHTAGLDMetahit_C.bin
+vvp -n SEHTAG.sim +ROM=SEHTAGLDMetahit_C.hex +LIMIT=2000000 +TRACE
+riscv-none-embed-gcc -O2 -march=rv32im -mabi=ilp32 -nostdlib -fno-builtin -msmall-data-limit=0 -Wl,-T,link.ld,--no-relax -DBENCH_SCENARIO=6 -DITERATIONS=100 -DWARMUP=10 start.S SEHTAGSWhit_C.c -o SEHTAGSWhit_C.elf
+riscv-none-embed-objdump -d SEHTAGSWhit_C.elf
+riscv-none-embed-objcopy -O binary SEHTAGSWhit_C.elf SEHTAGSWhit_C.bin
+vvp -n SEHTAG.sim +ROM=SEHTAGSWhit_C.hex +LIMIT=2000000 +TRACE
+riscv-none-embed-gcc -O2 -march=rv32im -mabi=ilp32 -nostdlib -fno-builtin -msmall-data-limit=0 -Wl,-T,link.ld,--no-relax -DBENCH_SCENARIO=1 -DITERATIONS=100 -DWARMUP=10 start.S SEHTAGLWmiss_C.c -o SEHTAGLWmiss_C.elf
+riscv-none-embed-objdump -d SEHTAGLWmiss_C.elf
+riscv-none-embed-objcopy -O binary SEHTAGLWmiss_C.elf SEHTAGLWmiss_C.bin
+vvp -n SEHTAG.sim +ROM=SEHTAGLWmiss_C.hex +LIMIT=2000000 +TRACE
+riscv-none-embed-gcc -O2 -march=rv32im -mabi=ilp32 -nostdlib -fno-builtin -msmall-data-limit=0 -Wl,-T,link.ld,--no-relax -DBENCH_SCENARIO=3 -DITERATIONS=100 -DWARMUP=10 start.S SEHTAGLDMetamiss_C.c -o SEHTAGLDMetamiss_C.elf
+riscv-none-embed-objdump -d SEHTAGLDMetamiss_C.elf
+riscv-none-embed-objcopy -O binary SEHTAGLDMetamiss_C.elf SEHTAGLDMetamiss_C.bin
+vvp -n SEHTAG.sim +ROM=SEHTAGLDMetamiss_C.hex +LIMIT=2000000 +TRACE
+riscv-none-embed-gcc -O2 -march=rv32im -mabi=ilp32 -nostdlib -fno-builtin -msmall-data-limit=0 -Wl,-T,link.ld,--no-relax -DBENCH_SCENARIO=7 -DITERATIONS=100 -DWARMUP=10 start.S SEHTAGSWmiss_C.c -o SEHTAGSWmiss_C.elf
+riscv-none-embed-objdump -d SEHTAGSWmiss_C.elf
+riscv-none-embed-objcopy -O binary SEHTAGSWmiss_C.elf SEHTAGSWmiss_C.bin
+vvp -n SEHTAG.sim +ROM=SEHTAGSWmiss_C.hex +LIMIT=2000000 +TRACE
+riscv-none-embed-gcc -O2 -march=rv32im -mabi=ilp32 -nostdlib -fno-builtin -msmall-data-limit=0 -Wl,-T,link.ld,--no-relax -DBENCH_SCENARIO=4 -DITERATIONS=100 -DWARMUP=10 start.S SEHTAGpair_C.c -o SEHTAGpair_C.elf
+riscv-none-embed-objdump -d SEHTAGpair_C.elf
+riscv-none-embed-objcopy -O binary SEHTAGpair_C.elf SEHTAGpair_C.bin
+vvp -n SEHTAG.sim +ROM=SEHTAGpair_C.hex +LIMIT=2000000 +TRACE
+riscv-none-embed-gcc -O2 -march=rv32im -mabi=ilp32 -nostdlib -fno-builtin -msmall-data-limit=0 -Wl,-T,link.ld,--no-relax -DBENCH_SCENARIO=0 -DITERATIONS=1000 -DWARMUP=10 start.S SEHTAGLWhit_C.c -o SEHTAGLWhit_C.elf
+riscv-none-embed-objdump -d SEHTAGLWhit_C.elf
+riscv-none-embed-objcopy -O binary SEHTAGLWhit_C.elf SEHTAGLWhit_C.bin
+vvp -n SEHTAG.sim +ROM=SEHTAGLWhit_C.hex +LIMIT=2000000 +TRACE
+riscv-none-embed-gcc -O2 -march=rv32im -mabi=ilp32 -nostdlib -fno-builtin -msmall-data-limit=0 -Wl,-T,link.ld,--no-relax -DBENCH_SCENARIO=2 -DITERATIONS=1000 -DWARMUP=10 start.S SEHTAGLDMetahit_C.c -o SEHTAGLDMetahit_C.elf
+riscv-none-embed-objdump -d SEHTAGLDMetahit_C.elf
+riscv-none-embed-objcopy -O binary SEHTAGLDMetahit_C.elf SEHTAGLDMetahit_C.bin
+vvp -n SEHTAG.sim +ROM=SEHTAGLDMetahit_C.hex +LIMIT=2000000 +TRACE
