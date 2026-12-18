@@ -1,0 +1,13 @@
+iverilog -g2012 -Ibase -DCAP=8 -DPOL=3 -DHAT_ENTRIES=256 -DHAT_BLOCK_SIZE=64 -DHAT_POOL_SHIFT=6 -DHAT_ALLOC_MODE=0 -DHAT_PARALLEL_WIDTH=8 -DHAT_MATCH_MODE=0 -DBASE_MODE -s d3 -o BASE.sim base/clint.v base/csr_reg.v base/ctrl.v base/div.v base/ex.v base/gen_dff.v base/id.v base/id_ex.v base/if_id.v base/pc_reg.v base/ram.v base/regs.v base/tinyriscv.v base/rib.v tb.v
+riscv-none-embed-gcc -O2 -march=rv32im -mabi=ilp32 -nostdlib -fno-builtin -msmall-data-limit=0 -Wl,-T,link.ld,--no-relax -DBENCH_SCENARIO=4 -DITERATIONS=37 -DWARMUP=12 -DBASE_MODE start.S BASEpair_C.c -o BASEpair_C.elf
+riscv-none-embed-objdump -d BASEpair_C.elf
+riscv-none-embed-objcopy -O binary BASEpair_C.elf BASEpair_C.bin
+vvp -n BASE.sim +ROM=BASEpair_C.hex +LIMIT=300000000
+riscv-none-embed-gcc -O2 -march=rv32im -mabi=ilp32 -nostdlib -fno-builtin -msmall-data-limit=0 -Wl,-T,link.ld,--no-relax -DBENCH_SCENARIO=9 -DITERATIONS=37 -DWARMUP=12 -DBASE_MODE start.S BASEnear245_C.c -o BASEnear245_C.elf
+riscv-none-embed-objdump -d BASEnear245_C.elf
+riscv-none-embed-objcopy -O binary BASEnear245_C.elf BASEnear245_C.bin
+vvp -n BASE.sim +ROM=BASEnear245_C.hex +LIMIT=300000000
+riscv-none-embed-gcc -O2 -march=rv32im -mabi=ilp32 -nostdlib -fno-builtin -msmall-data-limit=0 -Wl,-T,link.ld,--no-relax -DBENCH_SCENARIO=13 -DITERATIONS=1 -DWARMUP=0 -DBASE_MODE start.S BASElive253_C.c -o BASElive253_C.elf
+riscv-none-embed-objdump -d BASElive253_C.elf
+riscv-none-embed-objcopy -O binary BASElive253_C.elf BASElive253_C.bin
+vvp -n BASE.sim +ROM=BASElive253_C.hex +LIMIT=300000000
