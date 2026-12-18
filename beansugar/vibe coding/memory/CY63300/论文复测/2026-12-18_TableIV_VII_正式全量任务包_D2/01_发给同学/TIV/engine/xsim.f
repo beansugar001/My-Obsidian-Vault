@@ -1,0 +1,1 @@
+ivdemo -testplusarg ROM=SEHTAGLWhit.hex -testplusarg BENCH=SEHTAGLWhit -testplusarg CFG=SEHTAG -runall
