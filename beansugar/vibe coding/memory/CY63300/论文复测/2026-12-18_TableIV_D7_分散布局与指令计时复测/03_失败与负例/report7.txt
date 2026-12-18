@@ -1,0 +1,21 @@
+def report7(root,entries,n,R):
+ lookup={(t['mode'],t['scenario'],t['trial'],t['kind']):t for t in entries}
+ paired=[];near=[];cache=[]
+ for t in entries:
+  m,s,r=t['mode'],t['scenario'],t['trial']
+  if m=='BASE' or t['kind']!='C':continue
+  b=lookup.get(('BASE',s,r,'C'))
+  if b:
+   check(b['n']==t['n']==n and t['warmup']==b['warmup'],s)
+   paired.append(dict(mode=m,scene=s,trial=r,unit=t['unit'],base=b['net']/n,protected=t['net']/n,extra=(t['net']-b['net'])/n,csr=t['stalls']/n,base_log=b['log'],test_log=t['log']))
+  if s in ('near245','scatter'):
+   check(t['near5']==t['ordered']==t['req5']==n and t['slot5']==t['pred7'],s)
+   ref=lookup['SEHTAG',s,r,'C']
+   check(t['xorptr']==ref['xorptr'],s)
+   near.append(dict(mode=m,layout=s,trial=r,N=n,live=245,queued=8,search=t['slot5']/n,accept_to_pool=t['pool5']/n,alloc_service=t['done5']/n,release_service=t['ftotal5']/n,freeze_alloc=t['alloc_wait']/n,freeze_release=t['free_wait']/n,log=t['log']))
+  if s in ('LDMetahit','LDpaper','LWhit','LWpaper','SWhit','SWpaper'):
+   ctrl=lookup[m,s,r,'ctrl'];solo=lookup[m,s,r,'solo']
+   check(solo['hits']==t['hits'] and solo['misses']==t['misses'],s)
+   cache.append(dict(scene=s,trial=r,N=n,C=t['net']/n,control=ctrl['net']/n,marginal=(t['net']-ctrl['net'])/n,unroll9=solo['net']/n,hit=t['hits'],miss=t['misses'],stall=t['stalls']/n,refill=t['refill_wait']/n,allow_inclusive=t['memspan']/n,test=t['log'],control_log=ctrl['log'],solo_log=solo['log']))
+ check(len(near)==6*R and len(cache)==6*R,'D7 coverage')
+ save(root/'aligned.csv',paired);save(root/'near.csv',near);save(root/'cache.csv',cache)
