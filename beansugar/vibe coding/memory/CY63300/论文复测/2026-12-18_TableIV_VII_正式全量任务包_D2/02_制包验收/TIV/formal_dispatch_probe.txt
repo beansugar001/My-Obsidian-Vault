@@ -1,0 +1,73 @@
+CONTROLLED STOP BEFORE FIRST FORMAL VVP ('vvp', '-n', 'sim', '+ROM=SEHTAGLDMetahit.hex', '+BENCH=SEHTAGLDMetahit', '+CFG=SEHTAG')
+Traceback (most recent call last):
+  File "<string>", line 11, in <module>
+  File "D:\python\lib\runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "D:\python\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "D:\python\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "main.py", line 64, in <module>
+    iv.test(run,save,job=='run')
+  File "D:\Temp\probex31qeyyy\TIV\engine\out\run_1797568726206106500\iv.py", line 32, in test
+    run('vvp','-n','sim','+ROM='+k+'.hex','+BENCH='+k,'+CFG='+mode,*([] if full else ['+VCD='+k+'.vcd','+VCD_LITE=1']),log=f)
+  File "main.py", line 34, in run
+    with open(log,'wb' if log!='tools.log' else 'ab') as f:sp.run(cmd,stdout=f,stderr=sp.STDOUT,check=True)
+  File "<string>", line 6, in gate
+RuntimeError: INTENTIONAL PROBE ONLY
+
+.section .text
+.globl _start
+.macro HALLOC rd, rs1, rs2
+    .insn r 0x0b, 1, 0, \rd, \rs1, \rs2
+.endm
+.macro HFREE rs1
+    .insn r 0x0b, 2, 0, x0, \rs1, x0
+.endm
+.macro LDMETA rd, rs1
+    .insn r 0x0b, 3, 0, \rd, \rs1, x0
+.endm
+
+_start:
+    /* Wait 270 cycles for 256-entry HAT INIT FSM to reach IDLE */
+    li t0, 70
+1:  addi t0, t0, -1
+    bnez t0, 1b
+
+    li a0, 32
+    li a1, 3
+    HALLOC s0, a0, a1
+
+    /* Warm-up (1000 LDMeta iterations -> guaranteed MetaCache hit) */
+    li   t0, 1000
+11: LDMETA t2, s0
+    addi t0, t0, -1
+    bnez t0, 11b
+
+
+    /* Empty loop (N=100000) */
+    li   t0, 100000
+    li   x31, 1
+10: addi t0, t0, -1
+    bnez t0, 10b
+    li   x31, 2
+
+
+    /* Measured N=100000 LDMeta hits */
+    li   t0, 100000
+ csrr x25,0x7c3
+    li   x31, 3
+20: LDMETA t2, s0
+    addi t0, t0, -1
+    bnez t0, 20b
+    li   x31, 4
+ csrr x26,0x7c3
+
+    li   x29, 0
+    bne  t2, s0, 28f
+    li   x29, 1
+28: li   x28, 100000
+    mv   x27, t2
+
+    li x31, 5
+99: j 99b

@@ -1,0 +1,61 @@
+AUDIT ONLY | reused=8 | invalidated=BASE.log | summary identical
+iverilog -V
+vvp -V
+riscv-none-embed-gcc --version
+riscv-none-embed-objcopy --version
+riscv-none-embed-objdump --version
+riscv-none-embed-nm --version
+iverilog -g2012 -Irtl -DCAP=8 -DPOL=4 -DHAT_ALLOC_MODE=3 -DHAT_MATCH_MODE=2 -DHAT_MATCH_WIDTH=16 -DFREE_PIPE=1 -DBASE_MODE -s tb_table7_joint -o BASE.sim tb.v rtl/bnbcache.v rtl/clint.v rtl/combined.v rtl/csr_reg.v rtl/ctrl.v rtl/div.v rtl/ex.v rtl/fnld.v rtl/fnst.v rtl/gen_dff.v rtl/id.v rtl/id_ex.v rtl/if_id.v rtl/ldptr.v rtl/mcu_memory_security.v rtl/mcu_security_system.v rtl/memory_security_instruction_handler.v rtl/metacache_t4.v rtl/pc_reg.v rtl/ram.v rtl/regs.v rtl/rib.v rtl/seu.v rtl/tcu.v rtl/tinyriscv.v
+riscv-none-embed-gcc -DFAULT_CASE=0 -DHANDLER_MODE=2 -nostdlib -march=rv32im -mabi=ilp32 -Wl,-Ttext=0,-e,_start,--no-relax -DBASE_MODE -o BASE.elf normal.S
+riscv-none-embed-objdump -d BASE.elf
+riscv-none-embed-nm BASE.elf
+riscv-none-embed-objcopy -O binary BASE.elf BASE.bin
+vvp -n BASE.sim +ROM=BASE.hex +CSV=BASE.csv +CFG=BASE +SCENE=normal +TARGET_IRQS=14 +JITTER=0 +PERIOD=640 +DEADLINE_CYC=640 +MAXCYC=28960 +ISR_ENTRY=00000160 +ISR_BODY=0000018c +ISR_MRET=00000210 +FAULT_HAT_ENTRY=00000214 +FAULT_TCU_ENTRY=00000258
+iverilog -g2012 -Irtl -DCAP=8 -DPOL=4 -DHAT_ALLOC_MODE=3 -DHAT_MATCH_MODE=2 -DHAT_MATCH_WIDTH=16 -DFREE_PIPE=1 -DTRAP_HANDLER -s tb_table7_joint -o SEHTAG.sim tb.v rtl/bnbcache.v rtl/clint.v rtl/combined.v rtl/csr_reg.v rtl/ctrl.v rtl/div.v rtl/ex.v rtl/fnld.v rtl/fnst.v rtl/gen_dff.v rtl/id.v rtl/id_ex.v rtl/if_id.v rtl/ldptr.v rtl/mcu_memory_security.v rtl/mcu_security_system.v rtl/memory_security_instruction_handler.v rtl/metacache_t4.v rtl/pc_reg.v rtl/ram.v rtl/regs.v rtl/rib.v rtl/seu.v rtl/tcu.v rtl/tinyriscv.v
+riscv-none-embed-gcc -DFAULT_CASE=0 -DHANDLER_MODE=2 -nostdlib -march=rv32im -mabi=ilp32 -Wl,-Ttext=0,-e,_start,--no-relax -o SEHTAG.elf normal.S
+riscv-none-embed-objdump -d SEHTAG.elf
+riscv-none-embed-nm SEHTAG.elf
+riscv-none-embed-objcopy -O binary SEHTAG.elf SEHTAG.bin
+REUSE D:\Temp\reusejxkwphy0\TVII\engine\out\audit_1797568465662919600\SEHTAG.ok
+iverilog -g2012 -Irtl -DCAP=8 -DPOL=4 -DHAT_ALLOC_MODE=3 -DHAT_MATCH_MODE=2 -DHAT_MATCH_WIDTH=16 -DFREE_PIPE=1 -DTRAP_HANDLER -s tb_table7_joint -o BND.sim tb.v rtl/bnbcache.v rtl/clint.v rtl/combined.v rtl/csr_reg.v rtl/ctrl.v rtl/div.v rtl/ex.v rtl/fnld.v rtl/fnst.v rtl/gen_dff.v rtl/id.v rtl/id_ex.v rtl/if_id.v rtl/ldptr.v rtl/mcu_memory_security.v rtl/mcu_security_system.v rtl/memory_security_instruction_handler.v rtl/metacache_t4.v rtl/pc_reg.v rtl/ram.v rtl/regs.v rtl/rib.v rtl/seu.v rtl/tcu.v rtl/tinyriscv.v
+riscv-none-embed-gcc -DFAULT_CASE=1 -DHANDLER_MODE=2 -nostdlib -march=rv32im -mabi=ilp32 -Wl,-Ttext=0,-e,_start,--no-relax -o BND.elf normal.S
+riscv-none-embed-objdump -d BND.elf
+riscv-none-embed-nm BND.elf
+riscv-none-embed-objcopy -O binary BND.elf BND.bin
+REUSE D:\Temp\reusejxkwphy0\TVII\engine\out\audit_1797568465662919600\BND.ok
+iverilog -g2012 -Irtl -DCAP=8 -DPOL=4 -DHAT_ALLOC_MODE=3 -DHAT_MATCH_MODE=2 -DHAT_MATCH_WIDTH=16 -DFREE_PIPE=1 -DTRAP_HANDLER -s tb_table7_joint -o UAF.sim tb.v rtl/bnbcache.v rtl/clint.v rtl/combined.v rtl/csr_reg.v rtl/ctrl.v rtl/div.v rtl/ex.v rtl/fnld.v rtl/fnst.v rtl/gen_dff.v rtl/id.v rtl/id_ex.v rtl/if_id.v rtl/ldptr.v rtl/mcu_memory_security.v rtl/mcu_security_system.v rtl/memory_security_instruction_handler.v rtl/metacache_t4.v rtl/pc_reg.v rtl/ram.v rtl/regs.v rtl/rib.v rtl/seu.v rtl/tcu.v rtl/tinyriscv.v
+riscv-none-embed-gcc -DFAULT_CASE=2 -DHANDLER_MODE=2 -nostdlib -march=rv32im -mabi=ilp32 -Wl,-Ttext=0,-e,_start,--no-relax -o UAF.elf normal.S
+riscv-none-embed-objdump -d UAF.elf
+riscv-none-embed-nm UAF.elf
+riscv-none-embed-objcopy -O binary UAF.elf UAF.bin
+REUSE D:\Temp\reusejxkwphy0\TVII\engine\out\audit_1797568465662919600\UAF.ok
+iverilog -g2012 -Irtl -DCAP=8 -DPOL=4 -DHAT_ALLOC_MODE=3 -DHAT_MATCH_MODE=2 -DHAT_MATCH_WIDTH=16 -DFREE_PIPE=1 -DTRAP_HANDLER -s tb_table7_joint -o DF.sim tb.v rtl/bnbcache.v rtl/clint.v rtl/combined.v rtl/csr_reg.v rtl/ctrl.v rtl/div.v rtl/ex.v rtl/fnld.v rtl/fnst.v rtl/gen_dff.v rtl/id.v rtl/id_ex.v rtl/if_id.v rtl/ldptr.v rtl/mcu_memory_security.v rtl/mcu_security_system.v rtl/memory_security_instruction_handler.v rtl/metacache_t4.v rtl/pc_reg.v rtl/ram.v rtl/regs.v rtl/rib.v rtl/seu.v rtl/tcu.v rtl/tinyriscv.v
+riscv-none-embed-gcc -DFAULT_CASE=3 -DHANDLER_MODE=2 -nostdlib -march=rv32im -mabi=ilp32 -Wl,-Ttext=0,-e,_start,--no-relax -o DF.elf normal.S
+riscv-none-embed-objdump -d DF.elf
+riscv-none-embed-nm DF.elf
+riscv-none-embed-objcopy -O binary DF.elf DF.bin
+REUSE D:\Temp\reusejxkwphy0\TVII\engine\out\audit_1797568465662919600\DF.ok
+iverilog -g2012 -Irtl -DCAP=8 -DPOL=4 -DHAT_ALLOC_MODE=3 -DHAT_MATCH_MODE=2 -DHAT_MATCH_WIDTH=16 -DFREE_PIPE=1 -DTRAP_HANDLER -s tb_table7_joint -o PROV.sim tb.v rtl/bnbcache.v rtl/clint.v rtl/combined.v rtl/csr_reg.v rtl/ctrl.v rtl/div.v rtl/ex.v rtl/fnld.v rtl/fnst.v rtl/gen_dff.v rtl/id.v rtl/id_ex.v rtl/if_id.v rtl/ldptr.v rtl/mcu_memory_security.v rtl/mcu_security_system.v rtl/memory_security_instruction_handler.v rtl/metacache_t4.v rtl/pc_reg.v rtl/ram.v rtl/regs.v rtl/rib.v rtl/seu.v rtl/tcu.v rtl/tinyriscv.v
+riscv-none-embed-gcc -DFAULT_CASE=4 -DHANDLER_MODE=2 -nostdlib -march=rv32im -mabi=ilp32 -Wl,-Ttext=0,-e,_start,--no-relax -o PROV.elf normal.S
+riscv-none-embed-objdump -d PROV.elf
+riscv-none-embed-nm PROV.elf
+riscv-none-embed-objcopy -O binary PROV.elf PROV.bin
+REUSE D:\Temp\reusejxkwphy0\TVII\engine\out\audit_1797568465662919600\PROV.ok
+iverilog -g2012 -Irtl -DCAP=8 -DPOL=4 -DHAT_ALLOC_MODE=3 -DHAT_MATCH_MODE=2 -DHAT_MATCH_WIDTH=16 -DFREE_PIPE=1 -DTRAP_HANDLER -s tb_table7_joint -o ILLOP.sim tb.v rtl/bnbcache.v rtl/clint.v rtl/combined.v rtl/csr_reg.v rtl/ctrl.v rtl/div.v rtl/ex.v rtl/fnld.v rtl/fnst.v rtl/gen_dff.v rtl/id.v rtl/id_ex.v rtl/if_id.v rtl/ldptr.v rtl/mcu_memory_security.v rtl/mcu_security_system.v rtl/memory_security_instruction_handler.v rtl/metacache_t4.v rtl/pc_reg.v rtl/ram.v rtl/regs.v rtl/rib.v rtl/seu.v rtl/tcu.v rtl/tinyriscv.v
+riscv-none-embed-gcc -DFAULT_CASE=5 -DHANDLER_MODE=2 -nostdlib -march=rv32im -mabi=ilp32 -Wl,-Ttext=0,-e,_start,--no-relax -o ILLOP.elf normal.S
+riscv-none-embed-objdump -d ILLOP.elf
+riscv-none-embed-nm ILLOP.elf
+riscv-none-embed-objcopy -O binary ILLOP.elf ILLOP.bin
+REUSE D:\Temp\reusejxkwphy0\TVII\engine\out\audit_1797568465662919600\ILLOP.ok
+iverilog -g2012 -Irtl -DCAP=8 -DPOL=4 -DHAT_ALLOC_MODE=3 -DHAT_MATCH_MODE=2 -DHAT_MATCH_WIDTH=16 -DFREE_PIPE=1 -DTRAP_HANDLER -s tb_table7_joint -o FLOW.sim tb.v rtl/bnbcache.v rtl/clint.v rtl/combined.v rtl/csr_reg.v rtl/ctrl.v rtl/div.v rtl/ex.v rtl/fnld.v rtl/fnst.v rtl/gen_dff.v rtl/id.v rtl/id_ex.v rtl/if_id.v rtl/ldptr.v rtl/mcu_memory_security.v rtl/mcu_security_system.v rtl/memory_security_instruction_handler.v rtl/metacache_t4.v rtl/pc_reg.v rtl/ram.v rtl/regs.v rtl/rib.v rtl/seu.v rtl/tcu.v rtl/tinyriscv.v
+riscv-none-embed-gcc -DFAULT_CASE=6 -DHANDLER_MODE=2 -nostdlib -march=rv32im -mabi=ilp32 -Wl,-Ttext=0,-e,_start,--no-relax -o FLOW.elf normal.S
+riscv-none-embed-objdump -d FLOW.elf
+riscv-none-embed-nm FLOW.elf
+riscv-none-embed-objcopy -O binary FLOW.elf FLOW.bin
+REUSE D:\Temp\reusejxkwphy0\TVII\engine\out\audit_1797568465662919600\FLOW.ok
+iverilog -g2012 -Irtl -DCAP=8 -DPOL=4 -DHAT_ALLOC_MODE=3 -DHAT_MATCH_MODE=2 -DHAT_MATCH_WIDTH=16 -DFREE_PIPE=1 -DTRAP_HANDLER -s tb_table7_joint -o GEN.sim tb.v rtl/bnbcache.v rtl/clint.v rtl/combined.v rtl/csr_reg.v rtl/ctrl.v rtl/div.v rtl/ex.v rtl/fnld.v rtl/fnst.v rtl/gen_dff.v rtl/id.v rtl/id_ex.v rtl/if_id.v rtl/ldptr.v rtl/mcu_memory_security.v rtl/mcu_security_system.v rtl/memory_security_instruction_handler.v rtl/metacache_t4.v rtl/pc_reg.v rtl/ram.v rtl/regs.v rtl/rib.v rtl/seu.v rtl/tcu.v rtl/tinyriscv.v
+riscv-none-embed-gcc -DFAULT_CASE=7 -DHANDLER_MODE=2 -nostdlib -march=rv32im -mabi=ilp32 -Wl,-Ttext=0,-e,_start,--no-relax -o GEN.elf normal.S
+riscv-none-embed-objdump -d GEN.elf
+riscv-none-embed-nm GEN.elf
+riscv-none-embed-objcopy -O binary GEN.elf GEN.bin
+REUSE D:\Temp\reusejxkwphy0\TVII\engine\out\audit_1797568465662919600\GEN.ok
