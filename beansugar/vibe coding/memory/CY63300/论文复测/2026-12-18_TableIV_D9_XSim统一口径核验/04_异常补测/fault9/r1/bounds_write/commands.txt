@@ -1,0 +1,6 @@
+riscv-none-embed-gcc -march=rv32im -mabi=ilp32 -O2 -nostdlib -Wl,-T,link.ld,--no-relax -DMODE=10 -DSTORE=1 test.S -o test.elf
+riscv-none-embed-objdump -d test.elf
+riscv-none-embed-objcopy -O binary test.elf test.bin
+xvlog.bat -f compile.f
+xelab.bat d3 -debug typical -relax -s T
+xsim.bat -f run.f

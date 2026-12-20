@@ -1,0 +1,536 @@
+
+****** Vivado v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source build.tcl
+# set_param general.maxThreads 4
+# lassign $argv id task
+# set part xc7z020clg400-1
+# proc loadtxt {p} {set f [open $p];set s [string trim [read $f]];close $f;return $s}
+# if {![llength [get_parts -quiet $part]]} {error PART}
+# puts "VERSION [version -short]"
+VERSION 2022.2
+# if {$task eq "probe"} {puts "DEVICE_OK";exit}
+# create_project -in_memory -part $part
+create_project: Time (s): cpu = 00:00:04 ; elapsed = 00:00:09 . Memory (MB): peak = 374.508 ; gain = 66.445
+# set dir [expr {[string match BASE* $id]?"base":"rtl"}]
+# set top [expr {[string match *SOC $id]?"soc_top":"tinyriscv"}]
+# set defs [loadtxt config.txt]
+# set_property include_dirs [list [file normalize $dir]] [current_fileset]
+# set_property verilog_define $defs [current_fileset]
+# foreach f [loadtxt $id.lst] {read_verilog $f}
+# set args [list -top $top -part $part -mode out_of_context -verilog_define $defs -include_dirs [list [file normalize $dir]]]
+# if {$task eq "elab"} {synth_design -rtl {*}$args} else {
+# read_xdc core.xdc
+# synth_design {*}$args
+# set black [get_cells -quiet -hier -filter {IS_BLACKBOX == 1}]
+# puts "BLACKBOX_COUNT [llength $black]"
+# if {[llength $black]} {error "black box $black"}
+# report_utilization -file synth.rpt
+# report_utilization -hierarchical -file synth_h.rpt
+# if {$task eq "route"} {
+# write_checkpoint synth.dcp
+# opt_design
+# place_design -directive AltSpreadLogic_high
+# write_checkpoint placed.dcp
+# report_design_analysis -congestion -file congestion.rpt
+# phys_opt_design -directive AggressiveFanoutOpt
+# report_high_fanout_nets -max_nets 100 -file fanout.rpt
+# write_checkpoint phys.dcp
+# route_design -directive Explore
+# report_route_status -file route.rpt
+# report_utilization -file routed.rpt
+# report_utilization -hierarchical -file hierarchy.rpt
+# report_timing_summary -report_unconstrained -file timing.rpt
+# report_timing -max_paths 10 -file paths.rpt
+# check_timing -verbose -file check.rpt
+# report_drc -file drc.rpt
+# report_power -file vectorless.rpt
+# write_checkpoint core.dcp
+# }}
+Command: synth_design -top soc_top -part xc7z020clg400-1 -mode out_of_context -verilog_define {CAP=8 POL=3 HAT_ENTRIES=256 HAT_BLOCK_SIZE=64 HAT_POOL_SHIFT=6 HAT_ALLOC_MODE=0 HAT_PARALLEL_WIDTH=8 HAT_MATCH_MODE=0} -include_dirs D:/CYV19/fixexpand_SEHTAG_SOC/rtl
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 35148
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [D:/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+INFO: [Synth 8-11241] undeclared symbol 'reg3_tag', assumed default net type 'wire' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tinyriscv.v:651]
+INFO: [Synth 8-11241] undeclared symbol 'tx_idle', assumed default net type 'wire' [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_dm.v:310]
+WARNING: [Synth 8-11065] parameter 'DM_RESP_BITS' becomes localparam in 'jtag_dm' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_dm.v:45]
+WARNING: [Synth 8-11065] parameter 'DTM_REQ_BITS' becomes localparam in 'jtag_dm' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_dm.v:46]
+WARNING: [Synth 8-11065] parameter 'SHIFT_REG_BITS' becomes localparam in 'jtag_dm' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_dm.v:47]
+WARNING: [Synth 8-11065] parameter 'IDCODE_VERSION' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:32]
+WARNING: [Synth 8-11065] parameter 'IDCODE_PART_NUMBER' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:33]
+WARNING: [Synth 8-11065] parameter 'IDCODE_MANUFLD' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:34]
+WARNING: [Synth 8-11065] parameter 'DTM_VERSION' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:36]
+WARNING: [Synth 8-11065] parameter 'IR_BITS' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:37]
+WARNING: [Synth 8-11065] parameter 'DM_RESP_BITS' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:39]
+WARNING: [Synth 8-11065] parameter 'DTM_REQ_BITS' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:40]
+WARNING: [Synth 8-11065] parameter 'SHIFT_REG_BITS' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:41]
+WARNING: [Synth 8-11065] parameter 'TEST_LOGIC_RESET' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:57]
+WARNING: [Synth 8-11065] parameter 'RUN_TEST_IDLE' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:58]
+WARNING: [Synth 8-11065] parameter 'SELECT_DR' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:59]
+WARNING: [Synth 8-11065] parameter 'CAPTURE_DR' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:60]
+WARNING: [Synth 8-11065] parameter 'SHIFT_DR' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:61]
+WARNING: [Synth 8-11065] parameter 'EXIT1_DR' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:62]
+WARNING: [Synth 8-11065] parameter 'PAUSE_DR' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:63]
+WARNING: [Synth 8-11065] parameter 'EXIT2_DR' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:64]
+WARNING: [Synth 8-11065] parameter 'UPDATE_DR' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:65]
+WARNING: [Synth 8-11065] parameter 'SELECT_IR' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:66]
+WARNING: [Synth 8-11065] parameter 'CAPTURE_IR' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:67]
+WARNING: [Synth 8-11065] parameter 'SHIFT_IR' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:68]
+WARNING: [Synth 8-11065] parameter 'EXIT1_IR' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:69]
+WARNING: [Synth 8-11065] parameter 'PAUSE_IR' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:70]
+WARNING: [Synth 8-11065] parameter 'EXIT2_IR' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:71]
+WARNING: [Synth 8-11065] parameter 'UPDATE_IR' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:72]
+WARNING: [Synth 8-11065] parameter 'REG_BYPASS' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:75]
+WARNING: [Synth 8-11065] parameter 'REG_IDCODE' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:76]
+WARNING: [Synth 8-11065] parameter 'REG_DMI' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:77]
+WARNING: [Synth 8-11065] parameter 'REG_DTMCS' becomes localparam in 'jtag_driver' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:78]
+WARNING: [Synth 8-11065] parameter 'DM_RESP_BITS' becomes localparam in 'jtag_top' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_top.v:33]
+WARNING: [Synth 8-11065] parameter 'DTM_REQ_BITS' becomes localparam in 'jtag_top' with formal parameter declaration list [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_top.v:34]
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:09 . Memory (MB): peak = 1210.152 ; gain = 406.844
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'soc_top' [D:/CYV19/fixexpand_SEHTAG_SOC/soc/full.v:5]
+INFO: [Synth 8-6157] synthesizing module 'tinyriscv' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tinyriscv.v:5]
+INFO: [Synth 8-6157] synthesizing module 'pc_reg' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/pc_reg.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'pc_reg' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/pc_reg.v:5]
+INFO: [Synth 8-6157] synthesizing module 'ctrl' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/ctrl.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'ctrl' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/ctrl.v:5]
+INFO: [Synth 8-6157] synthesizing module 'regs' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/regs.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'regs' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/regs.v:3]
+INFO: [Synth 8-6157] synthesizing module 'csr_reg' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/csr_reg.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'csr_reg' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/csr_reg.v:5]
+INFO: [Synth 8-6157] synthesizing module 'if_id' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/if_id.v:5]
+INFO: [Synth 8-6157] synthesizing module 'held_dff' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/gen_dff.v:135]
+	Parameter DW bound to: 32 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'held_dff' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/gen_dff.v:135]
+INFO: [Synth 8-6157] synthesizing module 'held_dff__parameterized0' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/gen_dff.v:135]
+	Parameter DW bound to: 8 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'held_dff__parameterized0' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/gen_dff.v:135]
+INFO: [Synth 8-6155] done synthesizing module 'if_id' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/if_id.v:5]
+INFO: [Synth 8-6157] synthesizing module 'id' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/id.v:5]
+INFO: [Synth 8-226] default block is never used [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/id.v:126]
+INFO: [Synth 8-226] default block is never used [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/id.v:145]
+INFO: [Synth 8-226] default block is never used [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/id.v:162]
+INFO: [Synth 8-6155] done synthesizing module 'id' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/id.v:5]
+INFO: [Synth 8-6157] synthesizing module 'id_ex' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/id_ex.v:5]
+INFO: [Synth 8-6157] synthesizing module 'held_dff__parameterized1' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/gen_dff.v:135]
+	Parameter DW bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'held_dff__parameterized1' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/gen_dff.v:135]
+INFO: [Synth 8-6157] synthesizing module 'held_dff__parameterized2' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/gen_dff.v:135]
+	Parameter DW bound to: 5 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'held_dff__parameterized2' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/gen_dff.v:135]
+INFO: [Synth 8-6157] synthesizing module 'held_dff__parameterized3' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/gen_dff.v:135]
+	Parameter DW bound to: 2 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'held_dff__parameterized3' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/gen_dff.v:135]
+INFO: [Synth 8-6157] synthesizing module 'held_dff__parameterized4' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/gen_dff.v:135]
+	Parameter DW bound to: 4 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'held_dff__parameterized4' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/gen_dff.v:135]
+INFO: [Synth 8-6155] done synthesizing module 'id_ex' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/id_ex.v:5]
+INFO: [Synth 8-6157] synthesizing module 'ex' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/ex.v:5]
+INFO: [Synth 8-226] default block is never used [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/ex.v:340]
+INFO: [Synth 8-226] default block is never used [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/ex.v:439]
+INFO: [Synth 8-6155] done synthesizing module 'ex' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/ex.v:5]
+WARNING: [Synth 8-7071] port 'reg_sec_level_o' of module 'ex' is unconnected for instance 'u_ex' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tinyriscv.v:822]
+WARNING: [Synth 8-7071] port 'reg_trust_o' of module 'ex' is unconnected for instance 'u_ex' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tinyriscv.v:822]
+WARNING: [Synth 8-7023] instance 'u_ex' of module 'ex' has 64 connections declared, but only 62 given [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tinyriscv.v:822]
+INFO: [Synth 8-6157] synthesizing module 'div' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/div.v:5]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/div.v:70]
+INFO: [Synth 8-6155] done synthesizing module 'div' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/div.v:5]
+INFO: [Synth 8-6157] synthesizing module 'clint' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/clint.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'clint' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/clint.v:5]
+INFO: [Synth 8-6157] synthesizing module 'bnbcache' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/bnbcache.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'bnbcache' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/bnbcache.v:3]
+INFO: [Synth 8-6157] synthesizing module 'seu' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/seu.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'seu' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/seu.v:3]
+INFO: [Synth 8-6157] synthesizing module 'ldptr' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/ldptr.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'ldptr' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/ldptr.v:4]
+INFO: [Synth 8-6157] synthesizing module 'fnst' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/fnst.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'fnst' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/fnst.v:4]
+INFO: [Synth 8-6157] synthesizing module 'fnld' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/fnld.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'fnld' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/fnld.v:4]
+INFO: [Synth 8-6157] synthesizing module 'tcu' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tcu.v:3]
+WARNING: [Synth 8-151] case item 3'b101 is unreachable [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tcu.v:154]
+WARNING: [Synth 8-151] case item 3'b101 is unreachable [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tcu.v:206]
+INFO: [Synth 8-6155] done synthesizing module 'tcu' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tcu.v:3]
+INFO: [Synth 8-6157] synthesizing module 'memory_security_instruction_handler' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/memory_security_instruction_handler.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'memory_security_instruction_handler' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/memory_security_instruction_handler.v:3]
+WARNING: [Synth 8-7071] port 'result_tag_o' of module 'memory_security_instruction_handler' is unconnected for instance 'bridge' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tinyriscv.v:1321]
+WARNING: [Synth 8-7071] port 'exception_code_o' of module 'memory_security_instruction_handler' is unconnected for instance 'bridge' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tinyriscv.v:1321]
+WARNING: [Synth 8-7023] instance 'bridge' of module 'memory_security_instruction_handler' has 21 connections declared, but only 19 given [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tinyriscv.v:1321]
+INFO: [Synth 8-6157] synthesizing module 'metacache_t4' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:10]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:90]
+INFO: [Synth 8-6155] done synthesizing module 'metacache_t4' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:10]
+INFO: [Synth 8-6157] synthesizing module 'mcu_memory_security' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/mcu_memory_security.v:40]
+INFO: [Synth 8-6157] synthesizing module 'hat_core_param' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:26]
+	Parameter HAT_ENTRIES bound to: 256 - type: integer 
+	Parameter POOL_BLOCK_SIZE bound to: 64 - type: integer 
+	Parameter POOL_SHIFT bound to: 6 - type: integer 
+	Parameter ALLOC_MODE bound to: 0 - type: integer 
+	Parameter PARALLEL_WIDTH bound to: 8 - type: integer 
+	Parameter GROUP_SIZE bound to: 16 - type: integer 
+	Parameter PIPE_STAGE bound to: 0 - type: integer 
+	Parameter MATCH_MODE bound to: 0 - type: integer 
+	Parameter MATCH_WIDTH bound to: 16 - type: integer 
+	Parameter ENABLE_COMB_QUERY bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'hat_core_param' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:26]
+INFO: [Synth 8-6155] done synthesizing module 'mcu_memory_security' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/mcu_memory_security.v:40]
+INFO: [Synth 8-6155] done synthesizing module 'tinyriscv' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tinyriscv.v:5]
+INFO: [Synth 8-6157] synthesizing module 'rom' [D:/CYV19/fixexpand_SEHTAG_SOC/extra/rom.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'rom' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/extra/rom.v:5]
+INFO: [Synth 8-6157] synthesizing module 'ram' [D:/CYV19/fixexpand_SEHTAG_SOC/extra/ram.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'ram' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/extra/ram.v:4]
+INFO: [Synth 8-6157] synthesizing module 'timer' [D:/CYV19/fixexpand_SEHTAG_SOC/soc/timer.v:22]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/soc/timer.v:80]
+INFO: [Synth 8-6155] done synthesizing module 'timer' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/soc/timer.v:22]
+INFO: [Synth 8-6157] synthesizing module 'uart' [D:/CYV19/fixexpand_SEHTAG_SOC/soc/uart.v:20]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/soc/uart.v:103]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/soc/uart.v:184]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/soc/uart.v:308]
+INFO: [Synth 8-6155] done synthesizing module 'uart' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/soc/uart.v:20]
+INFO: [Synth 8-6157] synthesizing module 'gpio' [D:/CYV19/fixexpand_SEHTAG_SOC/soc/gpio.v:20]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/soc/gpio.v:61]
+INFO: [Synth 8-6155] done synthesizing module 'gpio' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/soc/gpio.v:20]
+INFO: [Synth 8-6157] synthesizing module 'spi' [D:/CYV19/fixexpand_SEHTAG_SOC/soc/spi.v:20]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/soc/spi.v:141]
+INFO: [Synth 8-6155] done synthesizing module 'spi' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/soc/spi.v:20]
+INFO: [Synth 8-6157] synthesizing module 'plm' [D:/CYV19/fixexpand_SEHTAG_SOC/extra/plm.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'plm' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/extra/plm.v:3]
+INFO: [Synth 8-6157] synthesizing module 'rib' [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/rib.v:5]
+	Parameter slave_1 bound to: 4'b0010 
+	Parameter slave_2 bound to: 4'b0001 
+INFO: [Synth 8-226] default block is never used [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/rib.v:166]
+INFO: [Synth 8-6155] done synthesizing module 'rib' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/rib.v:5]
+INFO: [Synth 8-6157] synthesizing module 'uart_debug' [D:/CYV19/fixexpand_SEHTAG_SOC/extra/uart_debug.v:26]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/extra/uart_debug.v:88]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/extra/uart_debug.v:200]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/extra/uart_debug.v:216]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/extra/uart_debug.v:236]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/extra/uart_debug.v:249]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/extra/uart_debug.v:268]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/extra/uart_debug.v:286]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/extra/uart_debug.v:304]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/extra/uart_debug.v:322]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/extra/uart_debug.v:340]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/extra/uart_debug.v:359]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/extra/uart_debug.v:384]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/extra/uart_debug.v:403]
+INFO: [Synth 8-6155] done synthesizing module 'uart_debug' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/extra/uart_debug.v:26]
+INFO: [Synth 8-6157] synthesizing module 'jtag_top' [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_top.v:5]
+	Parameter DMI_ADDR_BITS bound to: 6 - type: integer 
+	Parameter DMI_DATA_BITS bound to: 32 - type: integer 
+	Parameter DMI_OP_BITS bound to: 2 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'jtag_driver' [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:8]
+	Parameter DMI_ADDR_BITS bound to: 6 - type: integer 
+	Parameter DMI_DATA_BITS bound to: 32 - type: integer 
+	Parameter DMI_OP_BITS bound to: 2 - type: integer 
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:147]
+INFO: [Synth 8-6157] synthesizing module 'full_handshake_tx' [D:/CYV19/fixexpand_SEHTAG_SOC/extra/full_handshake_tx.v:2]
+	Parameter DW bound to: 40 - type: integer 
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/extra/full_handshake_tx.v:93]
+INFO: [Synth 8-6155] done synthesizing module 'full_handshake_tx' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/extra/full_handshake_tx.v:2]
+INFO: [Synth 8-6157] synthesizing module 'full_handshake_rx' [D:/CYV19/fixexpand_SEHTAG_SOC/extra/full_handshake_rx.v:2]
+	Parameter DW bound to: 40 - type: integer 
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/extra/full_handshake_rx.v:84]
+INFO: [Synth 8-6155] done synthesizing module 'full_handshake_rx' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/extra/full_handshake_rx.v:2]
+INFO: [Synth 8-6155] done synthesizing module 'jtag_driver' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_driver.v:8]
+INFO: [Synth 8-6157] synthesizing module 'jtag_dm' [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_dm.v:12]
+	Parameter DMI_ADDR_BITS bound to: 6 - type: integer 
+	Parameter DMI_DATA_BITS bound to: 32 - type: integer 
+	Parameter DMI_OP_BITS bound to: 2 - type: integer 
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_dm.v:189]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_dm.v:146]
+INFO: [Synth 8-6155] done synthesizing module 'jtag_dm' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_dm.v:12]
+INFO: [Synth 8-6155] done synthesizing module 'jtag_top' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_top.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'soc_top' (0#1) [D:/CYV19/fixexpand_SEHTAG_SOC/soc/full.v:5]
+WARNING: [Synth 8-6014] Unused sequential element ptr_id_counter_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/csr_reg.v:89]
+WARNING: [Synth 8-6014] Unused sequential element saved_rs2_data_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/fnst.v:73]
+WARNING: [Synth 8-6014] Unused sequential element saved_imm_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/fnst.v:74]
+WARNING: [Synth 8-6014] Unused sequential element loaded_data_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/fnld.v:101]
+WARNING: [Synth 8-6014] Unused sequential element rr_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:78]
+WARNING: [Synth 8-6014] Unused sequential element idle_reg[0] was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element idle_reg[1] was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element idle_reg[2] was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element idle_reg[3] was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element idle_reg[4] was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element idle_reg[5] was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element idle_reg[6] was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element idle_reg[7] was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element tag_reg[0] was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element tag_reg[1] was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element tag_reg[2] was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element tag_reg[3] was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element tag_reg[4] was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element tag_reg[5] was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element tag_reg[6] was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element tag_reg[7] was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element group_cursor_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:537]
+WARNING: [Synth 8-6014] Unused sequential element avail_bitmap_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:540]
+WARNING: [Synth 8-6014] Unused sequential element group_avail_reg_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:541]
+WARNING: [Synth 8-6014] Unused sequential element global_alloc_counter_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:543]
+WARNING: [Synth 8-6014] Unused sequential element fl_head_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:548]
+WARNING: [Synth 8-6014] Unused sequential element fl_tail_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:549]
+WARNING: [Synth 8-6014] Unused sequential element fl_count_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:550]
+WARNING: [Synth 8-6014] Unused sequential element req_oid_valid_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:554]
+WARNING: [Synth 8-6014] Unused sequential element pipe_v3_valid_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:559]
+WARNING: [Synth 8-6014] Unused sequential element fl_next_reg was removed. 
+WARNING: [Synth 8-6014] Unused sequential element chosen_blk_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:752]
+WARNING: [Synth 8-6014] Unused sequential element chosen_blk_ok_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:753]
+WARNING: [Synth 8-6014] Unused sequential element alloc_addr_tmp_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:757]
+WARNING: [Synth 8-6014] Unused sequential element hit_free_found_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:798]
+WARNING: [Synth 8-6014] Unused sequential element hit_free_idx_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:799]
+WARNING: [Synth 8-6014] Unused sequential element hit_free_df_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:800]
+WARNING: [Synth 8-6014] Unused sequential element ev_addr_tmp_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:859]
+WARNING: [Synth 8-6014] Unused sequential element ev_slot_tmp_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:860]
+WARNING: [Synth 8-6014] Unused sequential element ev_blk_tmp_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:861]
+WARNING: [Synth 8-6014] Unused sequential element hit_val_found_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:909]
+WARNING: [Synth 8-6014] Unused sequential element hit_val_idx_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:910]
+WARNING: [Synth 8-6014] Unused sequential element req_oid_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/hat_core_param.v:482]
+WARNING: [Synth 8-6014] Unused sequential element sec_stall_cnt_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tinyriscv.v:1434]
+WARNING: [Synth 8-6014] Unused sequential element non_sec_stall_cnt_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tinyriscv.v:1434]
+WARNING: [Synth 8-6014] Unused sequential element fault_cnt_r_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tinyriscv.v:1434]
+WARNING: [Synth 8-6014] Unused sequential element commit_ls_cnt_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tinyriscv.v:1435]
+WARNING: [Synth 8-6014] Unused sequential element ldmeta_cnt_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tinyriscv.v:1435]
+WARNING: [Synth 8-6014] Unused sequential element trap_flush_rem_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/rtl/tinyriscv.v:1435]
+WARNING: [Synth 8-6014] Unused sequential element sbdata0_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_dm.v:135]
+WARNING: [Synth 8-6014] Unused sequential element command_reg was removed.  [D:/CYV19/fixexpand_SEHTAG_SOC/extra/jtag_dm.v:136]
+WARNING: [Synth 8-7129] Port clk in module rib is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rst in module rib is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m1_req_i in module rib is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[31] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[30] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[29] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[28] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[27] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[26] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[25] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[24] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[23] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[22] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[21] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[20] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[19] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[18] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[17] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[16] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[15] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[14] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[13] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[12] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[11] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[10] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[9] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[8] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[7] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[6] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[5] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[4] in module spi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[31] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[30] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[29] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[28] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[27] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[26] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[25] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[24] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[23] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[22] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[21] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[20] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[19] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[18] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[17] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[16] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[15] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[14] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[13] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[12] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[11] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[10] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[9] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[8] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[7] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[6] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[5] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[4] in module gpio is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[31] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[30] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[29] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[28] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[27] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[26] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[25] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[24] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[23] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[22] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[21] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[20] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[19] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[18] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[17] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[16] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[15] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[14] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[13] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[12] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[11] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[10] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[9] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[8] in module uart is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[31] in module timer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[30] in module timer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[29] in module timer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[28] in module timer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[27] in module timer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[26] in module timer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[25] in module timer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[24] in module timer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[23] in module timer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[22] in module timer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[21] in module timer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[20] in module timer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[19] in module timer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[18] in module timer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[17] in module timer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[16] in module timer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr_i[15] in module timer is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:18 ; elapsed = 00:00:36 . Memory (MB): peak = 1716.887 ; gain = 913.578
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:20 ; elapsed = 00:00:38 . Memory (MB): peak = 1716.887 ; gain = 913.578
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:20 ; elapsed = 00:00:38 . Memory (MB): peak = 1716.887 ; gain = 913.578
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1716.887 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [D:/CYV19/fixexpand_SEHTAG_SOC/core.xdc]
+Finished Parsing XDC File [D:/CYV19/fixexpand_SEHTAG_SOC/core.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.022 . Memory (MB): peak = 1879.453 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.903 . Memory (MB): peak = 1879.453 ; gain = 0.000
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [D:/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:53 ; elapsed = 00:01:31 . Memory (MB): peak = 1879.453 ; gain = 1076.145
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:53 ; elapsed = 00:01:31 . Memory (MB): peak = 1879.453 ; gain = 1076.145
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'uart_debug'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'full_handshake_tx'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'full_handshake_rx'
+INFO: [Synth 8-802] inferred FSM for state register 'jtag_state_reg' in module 'jtag_driver'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+              STATE_IDLE |                             0001 |                             0001
+             STATE_START |                             0010 |                             0010
+              STATE_CALC |                             0100 |                             0100
+               STATE_END |                             1000 |                             1000
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3898] No Re-encoding of one hot register 'state_reg' in module 'div'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+              S_CSR_IDLE |                            00001 |                            00001
+              S_CSR_MEPC |                            00100 |                            00100
+           S_CSR_MSTATUS |                            00010 |                            00010
+            S_CSR_MCAUSE |                            10000 |                            10000
+      S_CSR_MSTATUS_MRET |                            01000 |                            01000
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3898] No Re-encoding of one hot register 'csr_state_reg' in module 'clint'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+              LDPTR_IDLE |                    0000000000001 |                             0001
+          LDPTR_READ_PTR |                    0000000000010 |                             0010
+          LDPTR_WAIT_PTR |                    0000000000100 |                             0011
+           LDPTR_READ_ID |                    0000000001000 |                             0100
+           LDPTR_WAIT_ID |                    0000000010000 |                             0101
+       LDPTR_ALLOC_ENTRY |                    0000000100000 |                             0110
+         LDPTR_READ_BASE |                    0000001000000 |                             0111
+         LDPTR_WAIT_BASE |                    0000010000000 |                             1000
+        LDPTR_READ_BOUND |                    0000100000000 |                             1001
+        LDPTR_WAIT_BOUND |                    0001000000000 |                             1010
+          LDPTR_SET_BASE |                    0010000000000 |                             1011
+         LDPTR_SET_BOUND |                    0100000000000 |                             1100
+            LDPTR_FINISH |                    1000000000000 |                             1101
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'ldptr_state_reg' using encoding 'one-hot' in module 'ldptr'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+               FNST_IDLE |                               00 |                              001
+         FNST_STORE_DATA |                               01 |                              010
+       FNST_UPDATE_BNBSP |                               10 |                              100
+         FNST_WAIT_STACK |                               11 |                              101
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'fnst_state_reg' using encoding 'sequential' in module 'fnst'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+               FNLD_IDLE |                             0000 |                             0001
+          FNLD_READ_DATA |                             0001 |                             0010
+          FNLD_WAIT_DATA |                             0010 |                             0011
+          FNLD_READ_PSTK |                             0011 |                             0100
+          FNLD_WAIT_PSTK |                             0100 |                             0101
+        FNLD_ALLOC_ENTRY |                             0101 |                             0110
+          FNLD_READ_BASE |                             0110 |                             0111
+          FNLD_WAIT_BASE |                             0111 |                             1000
+         FNLD_READ_BOUND |                             1000 |                             1001
+         FNLD_WAIT_BOUND |                             1001 |                             1010
+           FNLD_SET_BASE |                             1010 |                             1011
+          FNLD_SET_BOUND |                             1011 |                             1100
+       FNLD_UPDATE_BNBSP |                             1100 |                             1101
+             FNLD_FINISH |                             1101 |                             1110
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'fnld_state_reg' using encoding 'sequential' in module 'fnld'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                            00001 |                              000
+                  DECODE |                            00010 |                              001
+                 EXECUTE |                            00100 |                              010
+             WAIT_RESULT |                            01000 |                              011
+                COMPLETE |                            10000 |                              100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'memory_security_instruction_handler'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  iSTATE |                              001 |                               00
+                 iSTATE0 |                              010 |                               01
+                 iSTATE1 |                              100 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'metacache_t4'
+
+out of memory allocating 8388640 bytes
+TclStackFree: incorrect freePtr. Call out of sequence?

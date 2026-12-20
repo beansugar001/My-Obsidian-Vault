@@ -1,0 +1,579 @@
+
+****** Vivado v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source build.tcl
+# set_param general.maxThreads 4
+# lassign $argv id task
+# set part xc7z020clg400-1
+# proc loadtxt {p} {set f [open $p];set s [string trim [read $f]];close $f;return $s}
+# if {![llength [get_parts -quiet $part]]} {error PART}
+# puts "VERSION [version -short]"
+VERSION 2022.2
+# if {$task eq "probe"} {puts "DEVICE_OK";exit}
+# create_project -in_memory -part $part
+create_project: Time (s): cpu = 00:00:02 ; elapsed = 00:00:06 . Memory (MB): peak = 374.043 ; gain = 71.691
+# set dir [expr {[string match BASE* $id]?"base":"rtl"}]
+# set top [expr {[string match *SOC $id]?"soc_top":"tinyriscv"}]
+# set defs [loadtxt config.txt]
+# set_property include_dirs [list [file normalize $dir]] [current_fileset]
+# set_property verilog_define $defs [current_fileset]
+# foreach f [loadtxt $id.lst] {read_verilog $f}
+# set args [list -top $top -part $part -mode out_of_context -verilog_define $defs -include_dirs [list [file normalize $dir]]]
+# if {$task eq "elab"} {synth_design -rtl {*}$args} else {
+# read_xdc core.xdc
+# synth_design {*}$args
+# set black [get_cells -quiet -hier -filter {IS_BLACKBOX == 1}]
+# puts "BLACKBOX_COUNT [llength $black]"
+# if {[llength $black]} {error "black box $black"}
+# report_utilization -file synth.rpt
+# report_utilization -hierarchical -file synth_h.rpt
+# if {$task eq "route"} {
+# write_checkpoint synth.dcp
+# opt_design
+# place_design -directive AltSpreadLogic_high
+# write_checkpoint placed.dcp
+# report_design_analysis -congestion -file congestion.rpt
+# phys_opt_design -directive AggressiveFanoutOpt
+# report_high_fanout_nets -max_nets 100 -file fanout.rpt
+# write_checkpoint phys.dcp
+# route_design -directive Explore
+# report_route_status -file route.rpt
+# report_utilization -file routed.rpt
+# report_utilization -hierarchical -file hierarchy.rpt
+# report_timing_summary -report_unconstrained -file timing.rpt
+# report_timing -max_paths 10 -file paths.rpt
+# check_timing -verbose -file check.rpt
+# report_drc -file drc.rpt
+# report_power -file vectorless.rpt
+# write_checkpoint core.dcp
+# }}
+Command: synth_design -top tinyriscv -part xc7z020clg400-1 -mode out_of_context -verilog_define {CAP=8 POL=3 HAT_ENTRIES=256 HAT_BLOCK_SIZE=64 HAT_POOL_SHIFT=6 HAT_ALLOC_MODE=0 HAT_PARALLEL_WIDTH=8 HAT_MATCH_MODE=0} -include_dirs D:/CYV19/original_BASE_CORE/base
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 42296
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [D:/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+WARNING: [Synth 8-9535] ignoring re-definition of command line macro 'HAT_ENTRIES' [D:/CYV19/original_BASE_CORE/base/defines.v:214]
+WARNING: [Synth 8-9535] ignoring re-definition of command line macro 'HAT_ENTRIES' [D:/CYV19/original_BASE_CORE/base/defines.v:214]
+WARNING: [Synth 8-9535] ignoring re-definition of command line macro 'HAT_ENTRIES' [D:/CYV19/original_BASE_CORE/base/defines.v:214]
+WARNING: [Synth 8-9535] ignoring re-definition of command line macro 'HAT_ENTRIES' [D:/CYV19/original_BASE_CORE/base/defines.v:214]
+WARNING: [Synth 8-9535] ignoring re-definition of command line macro 'HAT_ENTRIES' [D:/CYV19/original_BASE_CORE/base/defines.v:214]
+WARNING: [Synth 8-9535] ignoring re-definition of command line macro 'HAT_ENTRIES' [D:/CYV19/original_BASE_CORE/base/defines.v:214]
+WARNING: [Synth 8-9535] ignoring re-definition of command line macro 'HAT_ENTRIES' [D:/CYV19/original_BASE_CORE/base/defines.v:214]
+WARNING: [Synth 8-9535] ignoring re-definition of command line macro 'HAT_ENTRIES' [D:/CYV19/original_BASE_CORE/base/defines.v:214]
+WARNING: [Synth 8-9535] ignoring re-definition of command line macro 'HAT_ENTRIES' [D:/CYV19/original_BASE_CORE/base/defines.v:214]
+WARNING: [Synth 8-9535] ignoring re-definition of command line macro 'HAT_ENTRIES' [D:/CYV19/original_BASE_CORE/base/defines.v:214]
+WARNING: [Synth 8-9535] ignoring re-definition of command line macro 'HAT_ENTRIES' [D:/CYV19/original_BASE_CORE/base/defines.v:214]
+WARNING: [Synth 8-9535] ignoring re-definition of command line macro 'HAT_ENTRIES' [D:/CYV19/original_BASE_CORE/base/defines.v:214]
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:06 . Memory (MB): peak = 1210.039 ; gain = 407.492
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'tinyriscv' [D:/CYV19/original_BASE_CORE/base/tinyriscv.v:5]
+INFO: [Synth 8-6157] synthesizing module 'pc_reg' [D:/CYV19/original_BASE_CORE/base/pc_reg.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'pc_reg' (0#1) [D:/CYV19/original_BASE_CORE/base/pc_reg.v:5]
+INFO: [Synth 8-6157] synthesizing module 'ctrl' [D:/CYV19/original_BASE_CORE/base/ctrl.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'ctrl' (0#1) [D:/CYV19/original_BASE_CORE/base/ctrl.v:5]
+INFO: [Synth 8-6157] synthesizing module 'regs' [D:/CYV19/original_BASE_CORE/base/regs.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'regs' (0#1) [D:/CYV19/original_BASE_CORE/base/regs.v:3]
+INFO: [Synth 8-6157] synthesizing module 'csr_reg' [D:/CYV19/original_BASE_CORE/base/csr_reg.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'csr_reg' (0#1) [D:/CYV19/original_BASE_CORE/base/csr_reg.v:5]
+INFO: [Synth 8-6157] synthesizing module 'if_id' [D:/CYV19/original_BASE_CORE/base/if_id.v:5]
+INFO: [Synth 8-6157] synthesizing module 'held_dff' [D:/CYV19/original_BASE_CORE/base/gen_dff.v:135]
+	Parameter DW bound to: 32 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'held_dff' (0#1) [D:/CYV19/original_BASE_CORE/base/gen_dff.v:135]
+INFO: [Synth 8-6157] synthesizing module 'held_dff__parameterized0' [D:/CYV19/original_BASE_CORE/base/gen_dff.v:135]
+	Parameter DW bound to: 8 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'held_dff__parameterized0' (0#1) [D:/CYV19/original_BASE_CORE/base/gen_dff.v:135]
+INFO: [Synth 8-6155] done synthesizing module 'if_id' (0#1) [D:/CYV19/original_BASE_CORE/base/if_id.v:5]
+INFO: [Synth 8-6157] synthesizing module 'id' [D:/CYV19/original_BASE_CORE/base/id.v:5]
+INFO: [Synth 8-226] default block is never used [D:/CYV19/original_BASE_CORE/base/id.v:126]
+INFO: [Synth 8-226] default block is never used [D:/CYV19/original_BASE_CORE/base/id.v:145]
+INFO: [Synth 8-226] default block is never used [D:/CYV19/original_BASE_CORE/base/id.v:162]
+INFO: [Synth 8-6155] done synthesizing module 'id' (0#1) [D:/CYV19/original_BASE_CORE/base/id.v:5]
+INFO: [Synth 8-6157] synthesizing module 'id_ex' [D:/CYV19/original_BASE_CORE/base/id_ex.v:5]
+INFO: [Synth 8-6157] synthesizing module 'held_dff__parameterized1' [D:/CYV19/original_BASE_CORE/base/gen_dff.v:135]
+	Parameter DW bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'held_dff__parameterized1' (0#1) [D:/CYV19/original_BASE_CORE/base/gen_dff.v:135]
+INFO: [Synth 8-6157] synthesizing module 'held_dff__parameterized2' [D:/CYV19/original_BASE_CORE/base/gen_dff.v:135]
+	Parameter DW bound to: 5 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'held_dff__parameterized2' (0#1) [D:/CYV19/original_BASE_CORE/base/gen_dff.v:135]
+INFO: [Synth 8-6157] synthesizing module 'held_dff__parameterized3' [D:/CYV19/original_BASE_CORE/base/gen_dff.v:135]
+	Parameter DW bound to: 2 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'held_dff__parameterized3' (0#1) [D:/CYV19/original_BASE_CORE/base/gen_dff.v:135]
+INFO: [Synth 8-6157] synthesizing module 'held_dff__parameterized4' [D:/CYV19/original_BASE_CORE/base/gen_dff.v:135]
+	Parameter DW bound to: 4 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'held_dff__parameterized4' (0#1) [D:/CYV19/original_BASE_CORE/base/gen_dff.v:135]
+INFO: [Synth 8-6155] done synthesizing module 'id_ex' (0#1) [D:/CYV19/original_BASE_CORE/base/id_ex.v:5]
+INFO: [Synth 8-6157] synthesizing module 'ex' [D:/CYV19/original_BASE_CORE/base/ex.v:5]
+INFO: [Synth 8-226] default block is never used [D:/CYV19/original_BASE_CORE/base/ex.v:340]
+INFO: [Synth 8-226] default block is never used [D:/CYV19/original_BASE_CORE/base/ex.v:439]
+INFO: [Synth 8-6155] done synthesizing module 'ex' (0#1) [D:/CYV19/original_BASE_CORE/base/ex.v:5]
+WARNING: [Synth 8-7071] port 'reg_sec_level_o' of module 'ex' is unconnected for instance 'u_ex' [D:/CYV19/original_BASE_CORE/base/tinyriscv.v:203]
+WARNING: [Synth 8-7071] port 'reg_trust_o' of module 'ex' is unconnected for instance 'u_ex' [D:/CYV19/original_BASE_CORE/base/tinyriscv.v:203]
+WARNING: [Synth 8-7023] instance 'u_ex' of module 'ex' has 64 connections declared, but only 62 given [D:/CYV19/original_BASE_CORE/base/tinyriscv.v:203]
+INFO: [Synth 8-6157] synthesizing module 'div' [D:/CYV19/original_BASE_CORE/base/div.v:5]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/original_BASE_CORE/base/div.v:70]
+INFO: [Synth 8-6155] done synthesizing module 'div' (0#1) [D:/CYV19/original_BASE_CORE/base/div.v:5]
+INFO: [Synth 8-6157] synthesizing module 'clint' [D:/CYV19/original_BASE_CORE/base/clint.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'clint' (0#1) [D:/CYV19/original_BASE_CORE/base/clint.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'tinyriscv' (0#1) [D:/CYV19/original_BASE_CORE/base/tinyriscv.v:5]
+WARNING: [Synth 8-6014] Unused sequential element ptr_id_counter_reg was removed.  [D:/CYV19/original_BASE_CORE/base/csr_reg.v:89]
+WARNING: [Synth 8-3848] Net raddr_o in module/entity clint does not have driver. [D:/CYV19/original_BASE_CORE/base/clint.v:39]
+WARNING: [Synth 8-3917] design tinyriscv has port rib_ex_tag_o[3] driven by constant 0
+WARNING: [Synth 8-3917] design tinyriscv has port rib_ex_tag_o[2] driven by constant 0
+WARNING: [Synth 8-3917] design tinyriscv has port rib_ex_tag_o[1] driven by constant 0
+WARNING: [Synth 8-3917] design tinyriscv has port rib_ex_tag_o[0] driven by constant 0
+WARNING: [Synth 8-3917] design tinyriscv has port rib_ex_tag_we_o driven by constant 0
+WARNING: [Synth 8-7129] Port raddr_o[31] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[30] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[29] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[28] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[27] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[26] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[25] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[24] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[23] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[22] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[21] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[20] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[19] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[18] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[17] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[16] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[15] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[14] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[13] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[12] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[11] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[10] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[9] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[8] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[7] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[6] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[5] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[4] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[3] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[2] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[1] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port raddr_o[0] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port hold_flag_i[2] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port hold_flag_i[1] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port hold_flag_i[0] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[31] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[30] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[29] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[28] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[27] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[26] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[25] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[24] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[23] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[22] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[21] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[20] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[19] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[18] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[17] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[16] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[15] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[14] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[13] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[12] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[11] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[10] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[9] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[8] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[7] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[6] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[5] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[4] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[3] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[2] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[1] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port data_i[0] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port csr_mstatus[3] in module clint is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rst in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[11] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[10] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[9] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[31] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[30] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[29] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[28] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[27] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[26] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[25] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[24] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[23] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[22] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[21] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[20] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[19] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[18] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[17] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[16] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[15] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[14] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[13] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[12] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[11] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[10] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[9] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[8] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[7] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[6] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[5] in module ex is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_addr_i[4] in module ex is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:09 . Memory (MB): peak = 1320.660 ; gain = 518.113
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:09 . Memory (MB): peak = 1320.660 ; gain = 518.113
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:09 . Memory (MB): peak = 1320.660 ; gain = 518.113
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.078 . Memory (MB): peak = 1320.660 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [D:/CYV19/original_BASE_CORE/core.xdc]
+Finished Parsing XDC File [D:/CYV19/original_BASE_CORE/core.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1395.219 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.030 . Memory (MB): peak = 1395.219 ; gain = 0.000
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [D:/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:12 ; elapsed = 00:00:17 . Memory (MB): peak = 1395.219 ; gain = 592.672
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:12 ; elapsed = 00:00:17 . Memory (MB): peak = 1395.219 ; gain = 592.672
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:12 ; elapsed = 00:00:17 . Memory (MB): peak = 1395.219 ; gain = 592.672
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'div'
+INFO: [Synth 8-802] inferred FSM for state register 'csr_state_reg' in module 'clint'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+              STATE_IDLE |                             0001 |                             0001
+             STATE_START |                             0010 |                             0010
+              STATE_CALC |                             0100 |                             0100
+               STATE_END |                             1000 |                             1000
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3898] No Re-encoding of one hot register 'state_reg' in module 'div'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+              S_CSR_IDLE |                            00001 |                            00001
+              S_CSR_MEPC |                            00100 |                            00100
+           S_CSR_MSTATUS |                            00010 |                            00010
+            S_CSR_MCAUSE |                            10000 |                            10000
+      S_CSR_MSTATUS_MRET |                            01000 |                            01000
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3898] No Re-encoding of one hot register 'csr_state_reg' in module 'clint'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:13 ; elapsed = 00:00:19 . Memory (MB): peak = 1395.219 ; gain = 592.672
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   64 Bit       Adders := 1     
+	   2 Input   32 Bit       Adders := 10    
+	   3 Input   32 Bit       Adders := 2     
+	   2 Input    2 Bit       Adders := 2     
++---XORs : 
+	   2 Input     32 Bit         XORs := 1     
+	   2 Input      1 Bit         XORs := 1     
++---Registers : 
+	               32 Bit    Registers := 36    
+	                8 Bit    Registers := 1     
+	                5 Bit    Registers := 3     
+	                4 Bit    Registers := 34    
+	                3 Bit    Registers := 1     
+	                2 Bit    Registers := 3     
+	                1 Bit    Registers := 16    
++---Muxes : 
+	   2 Input   32 Bit        Muxes := 112   
+	   9 Input   32 Bit        Muxes := 2     
+	  12 Input   32 Bit        Muxes := 1     
+	   8 Input   32 Bit        Muxes := 1     
+	  24 Input   32 Bit        Muxes := 1     
+	   6 Input   32 Bit        Muxes := 3     
+	   4 Input   32 Bit        Muxes := 8     
+	  11 Input   32 Bit        Muxes := 4     
+	   7 Input   32 Bit        Muxes := 1     
+	   5 Input   32 Bit        Muxes := 8     
+	   3 Input   32 Bit        Muxes := 1     
+	   2 Input   31 Bit        Muxes := 1     
+	   2 Input   16 Bit        Muxes := 1     
+	  24 Input   12 Bit        Muxes := 1     
+	   5 Input   10 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 2     
+	   4 Input    8 Bit        Muxes := 1     
+	   2 Input    5 Bit        Muxes := 23    
+	   3 Input    5 Bit        Muxes := 2     
+	   7 Input    5 Bit        Muxes := 1     
+	  24 Input    5 Bit        Muxes := 2     
+	   5 Input    5 Bit        Muxes := 1     
+	   6 Input    5 Bit        Muxes := 1     
+	   9 Input    4 Bit        Muxes := 1     
+	  12 Input    4 Bit        Muxes := 1     
+	  24 Input    4 Bit        Muxes := 2     
+	   2 Input    4 Bit        Muxes := 5     
+	   5 Input    4 Bit        Muxes := 1     
+	   4 Input    4 Bit        Muxes := 1     
+	   3 Input    4 Bit        Muxes := 2     
+	  24 Input    3 Bit        Muxes := 4     
+	   2 Input    3 Bit        Muxes := 5     
+	  11 Input    3 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 16    
+	   3 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 123   
+	   7 Input    1 Bit        Muxes := 6     
+	  11 Input    1 Bit        Muxes := 9     
+	   3 Input    1 Bit        Muxes := 3     
+	  24 Input    1 Bit        Muxes := 4     
+	   4 Input    1 Bit        Muxes := 2     
+	   6 Input    1 Bit        Muxes := 3     
+	   5 Input    1 Bit        Muxes := 14    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+DSP Report: Generating DSP mul_temp, operation Mode is: A*B.
+DSP Report: operator mul_temp is absorbed into DSP mul_temp.
+DSP Report: operator mul_temp is absorbed into DSP mul_temp.
+DSP Report: Generating DSP mul_temp, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator mul_temp is absorbed into DSP mul_temp.
+DSP Report: operator mul_temp is absorbed into DSP mul_temp.
+DSP Report: Generating DSP mul_temp, operation Mode is: A*B.
+DSP Report: operator mul_temp is absorbed into DSP mul_temp.
+DSP Report: operator mul_temp is absorbed into DSP mul_temp.
+DSP Report: Generating DSP mul_temp, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator mul_temp is absorbed into DSP mul_temp.
+DSP Report: operator mul_temp is absorbed into DSP mul_temp.
+WARNING: [Synth 8-3917] design tinyriscv has port rib_ex_tag_o[3] driven by constant 0
+WARNING: [Synth 8-3917] design tinyriscv has port rib_ex_tag_o[2] driven by constant 0
+WARNING: [Synth 8-3917] design tinyriscv has port rib_ex_tag_o[1] driven by constant 0
+WARNING: [Synth 8-3917] design tinyriscv has port rib_ex_tag_o[0] driven by constant 0
+WARNING: [Synth 8-3917] design tinyriscv has port rib_ex_tag_we_o driven by constant 0
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:26 ; elapsed = 00:00:37 . Memory (MB): peak = 1395.219 ; gain = 592.672
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++------------+------------+-----------+----------------------+--------------+
+|Module Name | RTL Object | Inference | Size (Depth x Width) | Primitives   | 
++------------+------------+-----------+----------------------+--------------+
+|u_regs      | regs_reg   | Implied   | 32 x 32              | RAM32M x 24  | 
++------------+------------+-----------+----------------------+--------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping    | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|ex          | A*B            | 18     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|ex          | (PCIN>>17)+A*B | 16     | 16     | -      | -      | 30     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|ex          | A*B            | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|ex          | (PCIN>>17)+A*B | 18     | 16     | -      | -      | 47     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:32 ; elapsed = 00:00:45 . Memory (MB): peak = 1395.219 ; gain = 592.672
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:43 ; elapsed = 00:01:06 . Memory (MB): peak = 1528.621 ; gain = 726.074
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++------------+------------+-----------+----------------------+--------------+
+|Module Name | RTL Object | Inference | Size (Depth x Width) | Primitives   | 
++------------+------------+-----------+----------------------+--------------+
+|u_regs      | regs_reg   | Implied   | 32 x 32              | RAM32M x 24  | 
++------------+------------+-----------+----------------------+--------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:44 ; elapsed = 00:01:09 . Memory (MB): peak = 1537.590 ; gain = 735.043
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:48 ; elapsed = 00:01:14 . Memory (MB): peak = 1537.590 ; gain = 735.043
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:48 ; elapsed = 00:01:14 . Memory (MB): peak = 1537.590 ; gain = 735.043
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:48 ; elapsed = 00:01:14 . Memory (MB): peak = 1537.590 ; gain = 735.043
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:48 ; elapsed = 00:01:14 . Memory (MB): peak = 1537.590 ; gain = 735.043
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:48 ; elapsed = 00:01:14 . Memory (MB): peak = 1537.590 ; gain = 735.043
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:48 ; elapsed = 00:01:14 . Memory (MB): peak = 1537.590 ; gain = 735.043
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping  | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|ex          | A*B          | 17     | 15     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|ex          | PCIN>>17+A*B | 15     | 15     | -      | -      | 30     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|ex          | A*B          | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|ex          | PCIN>>17+A*B | 17     | 15     | -      | -      | 47     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |CARRY4   |   164|
+|2     |DSP48E1  |     4|
+|3     |LUT1     |   258|
+|4     |LUT2     |   545|
+|5     |LUT3     |   279|
+|6     |LUT4     |   459|
+|7     |LUT5     |   389|
+|8     |LUT6     |  1273|
+|9     |MUXF7    |     2|
+|10    |RAM32M   |    15|
+|11    |RAM32X1D |     6|
+|12    |FDRE     |  1062|
+|13    |FDSE     |     6|
++------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:48 ; elapsed = 00:01:14 . Memory (MB): peak = 1537.590 ; gain = 735.043
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 236 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:42 ; elapsed = 00:01:12 . Memory (MB): peak = 1537.590 ; gain = 660.484
+Synthesis Optimization Complete : Time (s): cpu = 00:00:49 ; elapsed = 00:01:15 . Memory (MB): peak = 1537.590 ; gain = 735.043
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.077 . Memory (MB): peak = 1540.484 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 191 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [D:/CYV19/original_BASE_CORE/core.xdc]
+Finished Parsing XDC File [D:/CYV19/original_BASE_CORE/core.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1544.242 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 21 instances were transformed.
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 15 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 6 instances
+
+Synth Design complete, checksum: e0da7ca0
+INFO: [Common 17-83] Releasing license: Synthesis
+61 Infos, 128 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:52 ; elapsed = 00:01:33 . Memory (MB): peak = 1544.242 ; gain = 1170.199
+INFO: [Common 17-600] The following parameters have non-default value.
+general.maxThreads
+BLACKBOX_COUNT 0
+# puts "SUCCESS $id $task"
+SUCCESS BASE_CORE synth
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 19 11:50:07 2026...

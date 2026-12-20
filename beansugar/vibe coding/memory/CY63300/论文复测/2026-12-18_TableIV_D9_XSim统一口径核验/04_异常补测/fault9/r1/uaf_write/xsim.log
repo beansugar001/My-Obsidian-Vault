@@ -1,0 +1,31 @@
+#-----------------------------------------------------------
+# xsim v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Fri Dec 18 23:18:30 2026
+# Process ID: 47076
+# Current directory: C:/Users/24796/Documents/组/IV9audit/TIV_D8/fault9/r1/uaf_write
+# Command line: xsim.exe -mode tcl -source {xsim.dir/T/xsim_script.tcl}
+# Log file: C:/Users/24796/Documents/组/IV9audit/TIV_D8/fault9/r1/uaf_write/xsim.log
+# Journal file: C:/Users/24796/Documents/组/IV9audit/TIV_D8/fault9/r1/uaf_write\xsim.jou
+# Running On: beansugar, OS: Windows, CPU Frequency: 3194 MHz, CPU Physical cores: 16, Host memory: 16487 MB
+#-----------------------------------------------------------
+source xsim.dir/T/xsim_script.tcl
+# xsim {T} -testplusarg ROM=test.hex -testplusarg MODE=9 -autoloadwcfg -tclbatch {go.tcl}
+Time resolution is 1 ps
+source go.tcl
+## open_vcd first.vcd
+## log_vcd [get_objects {/d3/clk /d3/dut/ie_inst_addr_o /d3/dut/fault_now /d3/fault_o /d3/fault_code_o /d3/dut/trap_take /d3/dut/freeze /d3/m0_req /d3/s2_we /d3/dut/final_reg_waddr /d3/dut/sec_stall_cnt}]
+## run 10 us
+EVENT n=          0 request=        309 detect=        309 handler=        312
+EVENT n=          1 request=        320 detect=        320 handler=        323
+## close_vcd
+## run all
+EVENT n=       1000 request=      11309 detect=      11309 handler=      11312
+EVENT n=     100999 request=    1111298 detect=    1111298 handler=    1111301
+VERIFIED code=          9 flags=     101000 N=100000 wait=          0 response=     300000 whole=     300000 csr=    300000 held=          0
+$finish called at time : 11113135 ns : File "C:/Users/24796/Documents/组/IV9audit/TIV_D8/fault9/r1/uaf_write/tb.v" Line 109
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:36 . Memory (MB): peak = 239.344 ; gain = 0.000
+## quit
+INFO: xsimkernel Simulation Memory Usage: 14184 KB (Peak: 14184 KB), Simulation CPU Usage: 20265 ms
+INFO: [Common 17-206] Exiting xsim at Fri Dec 18 23:19:09 2026...

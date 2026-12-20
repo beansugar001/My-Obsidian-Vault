@@ -1,0 +1,1 @@
+call xsim.bat irq -testplusarg "ROM=fw.hex" -testplusarg "CSV=irq.csv" -testplusarg "CFG=sehtag_v7" -testplusarg "SCENE=normal" -testplusarg "PERIOD=100000" -testplusarg "JITTER=0" -testplusarg "SEED=10001" -testplusarg "TARGET_IRQS=3" -testplusarg "ISR_ENTRY=00000180" -testplusarg "ISR_BODY=00000194" -testplusarg "ISR_MRET=000001bc" -runall

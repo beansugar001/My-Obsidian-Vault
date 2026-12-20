@@ -1,0 +1,38 @@
+
+test.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	20010137          	lui	sp,0x20010
+   4:	04600293          	li	t0,70
+   8:	fff28293          	addi	t0,t0,-1
+   c:	fe029ee3          	bnez	t0,8 <_start+0x8>
+  10:	10000293          	li	t0,256
+  14:	30529073          	csrw	mtvec,t0
+  18:	02000513          	li	a0,32
+  1c:	00f00593          	li	a1,15
+  20:	00b5140b          	0xb5140b
+  24:	07b00613          	li	a2,123
+  28:	1c800693          	li	a3,456
+  2c:	0004200b          	0x4200b
+  30:	000194b7          	lui	s1,0x19
+  34:	a8848493          	addi	s1,s1,-1400 # 18a88 <done+0x18968>
+  38:	0480006f          	j	80 <trial>
+	...
+
+00000080 <trial>:
+  80:	00042683          	lw	a3,0(s0)
+  84:	fff48493          	addi	s1,s1,-1
+  88:	fe049ce3          	bnez	s1,80 <trial>
+  8c:	0940006f          	j	120 <done>
+	...
+
+00000100 <handler>:
+ 100:	004f0f13          	addi	t5,t5,4
+ 104:	000f0067          	jr	t5
+	...
+
+00000120 <done>:
+ 120:	0000006f          	j	120 <done>

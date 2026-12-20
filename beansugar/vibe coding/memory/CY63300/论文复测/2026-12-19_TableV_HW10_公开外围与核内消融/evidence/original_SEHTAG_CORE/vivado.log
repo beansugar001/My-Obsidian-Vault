@@ -1,0 +1,1006 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Sat Dec 19 11:48:20 2026
+# Process ID: 18408
+# Current directory: D:/CYV19/original_SEHTAG_CORE
+# Command line: vivado.exe -mode batch -source build.tcl -tclargs SEHTAG_CORE synth
+# Log file: D:/CYV19/original_SEHTAG_CORE/vivado.log
+# Journal file: D:/CYV19/original_SEHTAG_CORE\vivado.jou
+# Running On: beansugar, OS: Windows, CPU Frequency: 3194 MHz, CPU Physical cores: 16, Host memory: 16487 MB
+#-----------------------------------------------------------
+source build.tcl
+# set_param general.maxThreads 4
+# lassign $argv id task
+# set part xc7z020clg400-1
+# proc loadtxt {p} {set f [open $p];set s [string trim [read $f]];close $f;return $s}
+# if {![llength [get_parts -quiet $part]]} {error PART}
+# puts "VERSION [version -short]"
+VERSION 2022.2
+# if {$task eq "probe"} {puts "DEVICE_OK";exit}
+# create_project -in_memory -part $part
+create_project: Time (s): cpu = 00:00:03 ; elapsed = 00:00:06 . Memory (MB): peak = 372.191 ; gain = 69.445
+# set dir [expr {[string match BASE* $id]?"base":"rtl"}]
+# set top [expr {[string match *SOC $id]?"soc_top":"tinyriscv"}]
+# set defs [loadtxt config.txt]
+# set_property include_dirs [list [file normalize $dir]] [current_fileset]
+# set_property verilog_define $defs [current_fileset]
+# foreach f [loadtxt $id.lst] {read_verilog $f}
+# set args [list -top $top -part $part -mode out_of_context -verilog_define $defs -include_dirs [list [file normalize $dir]]]
+# if {$task eq "elab"} {synth_design -rtl {*}$args} else {
+# read_xdc core.xdc
+# synth_design {*}$args
+# set black [get_cells -quiet -hier -filter {IS_BLACKBOX == 1}]
+# puts "BLACKBOX_COUNT [llength $black]"
+# if {[llength $black]} {error "black box $black"}
+# report_utilization -file synth.rpt
+# report_utilization -hierarchical -file synth_h.rpt
+# if {$task eq "route"} {
+# write_checkpoint synth.dcp
+# opt_design
+# place_design -directive AltSpreadLogic_high
+# write_checkpoint placed.dcp
+# report_design_analysis -congestion -file congestion.rpt
+# phys_opt_design -directive AggressiveFanoutOpt
+# report_high_fanout_nets -max_nets 100 -file fanout.rpt
+# write_checkpoint phys.dcp
+# route_design -directive Explore
+# report_route_status -file route.rpt
+# report_utilization -file routed.rpt
+# report_utilization -hierarchical -file hierarchy.rpt
+# report_timing_summary -report_unconstrained -file timing.rpt
+# report_timing -max_paths 10 -file paths.rpt
+# check_timing -verbose -file check.rpt
+# report_drc -file drc.rpt
+# report_power -file vectorless.rpt
+# write_checkpoint core.dcp
+# }}
+Command: synth_design -top tinyriscv -part xc7z020clg400-1 -mode out_of_context -verilog_define {CAP=8 POL=3 HAT_ENTRIES=256 HAT_BLOCK_SIZE=64 HAT_POOL_SHIFT=6 HAT_ALLOC_MODE=0 HAT_PARALLEL_WIDTH=8 HAT_MATCH_MODE=0} -include_dirs D:/CYV19/original_SEHTAG_CORE/rtl
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 48292
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [D:/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+INFO: [Synth 8-11241] undeclared symbol 'reg3_tag', assumed default net type 'wire' [D:/CYV19/original_SEHTAG_CORE/rtl/tinyriscv.v:651]
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:06 . Memory (MB): peak = 1210.344 ; gain = 407.191
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'tinyriscv' [D:/CYV19/original_SEHTAG_CORE/rtl/tinyriscv.v:5]
+INFO: [Synth 8-6157] synthesizing module 'pc_reg' [D:/CYV19/original_SEHTAG_CORE/rtl/pc_reg.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'pc_reg' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/pc_reg.v:5]
+INFO: [Synth 8-6157] synthesizing module 'ctrl' [D:/CYV19/original_SEHTAG_CORE/rtl/ctrl.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'ctrl' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/ctrl.v:5]
+INFO: [Synth 8-6157] synthesizing module 'regs' [D:/CYV19/original_SEHTAG_CORE/rtl/regs.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'regs' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/regs.v:3]
+INFO: [Synth 8-6157] synthesizing module 'csr_reg' [D:/CYV19/original_SEHTAG_CORE/rtl/csr_reg.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'csr_reg' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/csr_reg.v:5]
+INFO: [Synth 8-6157] synthesizing module 'if_id' [D:/CYV19/original_SEHTAG_CORE/rtl/if_id.v:5]
+INFO: [Synth 8-6157] synthesizing module 'held_dff' [D:/CYV19/original_SEHTAG_CORE/rtl/gen_dff.v:135]
+	Parameter DW bound to: 32 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'held_dff' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/gen_dff.v:135]
+INFO: [Synth 8-6157] synthesizing module 'held_dff__parameterized0' [D:/CYV19/original_SEHTAG_CORE/rtl/gen_dff.v:135]
+	Parameter DW bound to: 8 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'held_dff__parameterized0' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/gen_dff.v:135]
+INFO: [Synth 8-6155] done synthesizing module 'if_id' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/if_id.v:5]
+INFO: [Synth 8-6157] synthesizing module 'id' [D:/CYV19/original_SEHTAG_CORE/rtl/id.v:5]
+INFO: [Synth 8-226] default block is never used [D:/CYV19/original_SEHTAG_CORE/rtl/id.v:126]
+INFO: [Synth 8-226] default block is never used [D:/CYV19/original_SEHTAG_CORE/rtl/id.v:145]
+INFO: [Synth 8-226] default block is never used [D:/CYV19/original_SEHTAG_CORE/rtl/id.v:162]
+INFO: [Synth 8-6155] done synthesizing module 'id' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/id.v:5]
+INFO: [Synth 8-6157] synthesizing module 'id_ex' [D:/CYV19/original_SEHTAG_CORE/rtl/id_ex.v:5]
+INFO: [Synth 8-6157] synthesizing module 'held_dff__parameterized1' [D:/CYV19/original_SEHTAG_CORE/rtl/gen_dff.v:135]
+	Parameter DW bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'held_dff__parameterized1' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/gen_dff.v:135]
+INFO: [Synth 8-6157] synthesizing module 'held_dff__parameterized2' [D:/CYV19/original_SEHTAG_CORE/rtl/gen_dff.v:135]
+	Parameter DW bound to: 5 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'held_dff__parameterized2' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/gen_dff.v:135]
+INFO: [Synth 8-6157] synthesizing module 'held_dff__parameterized3' [D:/CYV19/original_SEHTAG_CORE/rtl/gen_dff.v:135]
+	Parameter DW bound to: 2 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'held_dff__parameterized3' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/gen_dff.v:135]
+INFO: [Synth 8-6157] synthesizing module 'held_dff__parameterized4' [D:/CYV19/original_SEHTAG_CORE/rtl/gen_dff.v:135]
+	Parameter DW bound to: 4 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'held_dff__parameterized4' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/gen_dff.v:135]
+INFO: [Synth 8-6155] done synthesizing module 'id_ex' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/id_ex.v:5]
+INFO: [Synth 8-6157] synthesizing module 'ex' [D:/CYV19/original_SEHTAG_CORE/rtl/ex.v:5]
+INFO: [Synth 8-226] default block is never used [D:/CYV19/original_SEHTAG_CORE/rtl/ex.v:340]
+INFO: [Synth 8-226] default block is never used [D:/CYV19/original_SEHTAG_CORE/rtl/ex.v:439]
+INFO: [Synth 8-6155] done synthesizing module 'ex' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/ex.v:5]
+WARNING: [Synth 8-7071] port 'reg_sec_level_o' of module 'ex' is unconnected for instance 'u_ex' [D:/CYV19/original_SEHTAG_CORE/rtl/tinyriscv.v:822]
+WARNING: [Synth 8-7071] port 'reg_trust_o' of module 'ex' is unconnected for instance 'u_ex' [D:/CYV19/original_SEHTAG_CORE/rtl/tinyriscv.v:822]
+WARNING: [Synth 8-7023] instance 'u_ex' of module 'ex' has 64 connections declared, but only 62 given [D:/CYV19/original_SEHTAG_CORE/rtl/tinyriscv.v:822]
+INFO: [Synth 8-6157] synthesizing module 'div' [D:/CYV19/original_SEHTAG_CORE/rtl/div.v:5]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/original_SEHTAG_CORE/rtl/div.v:70]
+INFO: [Synth 8-6155] done synthesizing module 'div' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/div.v:5]
+INFO: [Synth 8-6157] synthesizing module 'clint' [D:/CYV19/original_SEHTAG_CORE/rtl/clint.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'clint' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/clint.v:5]
+INFO: [Synth 8-6157] synthesizing module 'bnbcache' [D:/CYV19/original_SEHTAG_CORE/rtl/bnbcache.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'bnbcache' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/bnbcache.v:3]
+INFO: [Synth 8-6157] synthesizing module 'seu' [D:/CYV19/original_SEHTAG_CORE/rtl/seu.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'seu' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/seu.v:3]
+INFO: [Synth 8-6157] synthesizing module 'ldptr' [D:/CYV19/original_SEHTAG_CORE/rtl/ldptr.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'ldptr' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/ldptr.v:4]
+INFO: [Synth 8-6157] synthesizing module 'fnst' [D:/CYV19/original_SEHTAG_CORE/rtl/fnst.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'fnst' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/fnst.v:4]
+INFO: [Synth 8-6157] synthesizing module 'fnld' [D:/CYV19/original_SEHTAG_CORE/rtl/fnld.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'fnld' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/fnld.v:4]
+INFO: [Synth 8-6157] synthesizing module 'tcu' [D:/CYV19/original_SEHTAG_CORE/rtl/tcu.v:3]
+WARNING: [Synth 8-151] case item 3'b101 is unreachable [D:/CYV19/original_SEHTAG_CORE/rtl/tcu.v:154]
+WARNING: [Synth 8-151] case item 3'b101 is unreachable [D:/CYV19/original_SEHTAG_CORE/rtl/tcu.v:206]
+INFO: [Synth 8-6155] done synthesizing module 'tcu' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/tcu.v:3]
+INFO: [Synth 8-6157] synthesizing module 'memory_security_instruction_handler' [D:/CYV19/original_SEHTAG_CORE/rtl/memory_security_instruction_handler.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'memory_security_instruction_handler' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/memory_security_instruction_handler.v:3]
+WARNING: [Synth 8-7071] port 'result_tag_o' of module 'memory_security_instruction_handler' is unconnected for instance 'bridge' [D:/CYV19/original_SEHTAG_CORE/rtl/tinyriscv.v:1321]
+WARNING: [Synth 8-7071] port 'exception_code_o' of module 'memory_security_instruction_handler' is unconnected for instance 'bridge' [D:/CYV19/original_SEHTAG_CORE/rtl/tinyriscv.v:1321]
+WARNING: [Synth 8-7023] instance 'bridge' of module 'memory_security_instruction_handler' has 21 connections declared, but only 19 given [D:/CYV19/original_SEHTAG_CORE/rtl/tinyriscv.v:1321]
+INFO: [Synth 8-6157] synthesizing module 'metacache_t4' [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:10]
+INFO: [Synth 8-155] case statement is not full and has no default [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:90]
+INFO: [Synth 8-6155] done synthesizing module 'metacache_t4' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:10]
+INFO: [Synth 8-6157] synthesizing module 'mcu_memory_security' [D:/CYV19/original_SEHTAG_CORE/rtl/mcu_memory_security.v:40]
+INFO: [Synth 8-6157] synthesizing module 'hat_core_param' [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:26]
+	Parameter HAT_ENTRIES bound to: 256 - type: integer 
+	Parameter POOL_BLOCK_SIZE bound to: 64 - type: integer 
+	Parameter POOL_SHIFT bound to: 6 - type: integer 
+	Parameter ALLOC_MODE bound to: 0 - type: integer 
+	Parameter PARALLEL_WIDTH bound to: 8 - type: integer 
+	Parameter GROUP_SIZE bound to: 16 - type: integer 
+	Parameter PIPE_STAGE bound to: 0 - type: integer 
+	Parameter MATCH_MODE bound to: 0 - type: integer 
+	Parameter MATCH_WIDTH bound to: 16 - type: integer 
+	Parameter ENABLE_COMB_QUERY bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'hat_core_param' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:26]
+INFO: [Synth 8-6155] done synthesizing module 'mcu_memory_security' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/mcu_memory_security.v:40]
+INFO: [Synth 8-6155] done synthesizing module 'tinyriscv' (0#1) [D:/CYV19/original_SEHTAG_CORE/rtl/tinyriscv.v:5]
+WARNING: [Synth 8-6014] Unused sequential element ptr_id_counter_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/csr_reg.v:89]
+WARNING: [Synth 8-6014] Unused sequential element saved_rs2_data_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/fnst.v:73]
+WARNING: [Synth 8-6014] Unused sequential element saved_imm_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/fnst.v:74]
+WARNING: [Synth 8-6014] Unused sequential element loaded_data_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/fnld.v:101]
+WARNING: [Synth 8-6014] Unused sequential element rr_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:78]
+WARNING: [Synth 8-6014] Unused sequential element idle_reg[0] was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element idle_reg[1] was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element idle_reg[2] was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element idle_reg[3] was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element idle_reg[4] was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element idle_reg[5] was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element idle_reg[6] was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element idle_reg[7] was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element tag_reg[0] was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element tag_reg[1] was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element tag_reg[2] was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element tag_reg[3] was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element tag_reg[4] was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element tag_reg[5] was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element tag_reg[6] was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element tag_reg[7] was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/metacache_t4.v:79]
+WARNING: [Synth 8-6014] Unused sequential element group_cursor_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:537]
+WARNING: [Synth 8-6014] Unused sequential element avail_bitmap_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:540]
+WARNING: [Synth 8-6014] Unused sequential element group_avail_reg_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:541]
+WARNING: [Synth 8-6014] Unused sequential element global_alloc_counter_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:543]
+WARNING: [Synth 8-6014] Unused sequential element fl_head_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:548]
+WARNING: [Synth 8-6014] Unused sequential element fl_tail_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:549]
+WARNING: [Synth 8-6014] Unused sequential element fl_count_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:550]
+WARNING: [Synth 8-6014] Unused sequential element req_oid_valid_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:554]
+WARNING: [Synth 8-6014] Unused sequential element pipe_v3_valid_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:559]
+WARNING: [Synth 8-6014] Unused sequential element fl_next_reg was removed. 
+WARNING: [Synth 8-6014] Unused sequential element chosen_blk_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:752]
+WARNING: [Synth 8-6014] Unused sequential element chosen_blk_ok_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:753]
+WARNING: [Synth 8-6014] Unused sequential element alloc_addr_tmp_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:757]
+WARNING: [Synth 8-6014] Unused sequential element hit_free_found_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:798]
+WARNING: [Synth 8-6014] Unused sequential element hit_free_idx_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:799]
+WARNING: [Synth 8-6014] Unused sequential element hit_free_df_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:800]
+WARNING: [Synth 8-6014] Unused sequential element ev_addr_tmp_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:859]
+WARNING: [Synth 8-6014] Unused sequential element ev_slot_tmp_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:860]
+WARNING: [Synth 8-6014] Unused sequential element ev_blk_tmp_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:861]
+WARNING: [Synth 8-6014] Unused sequential element hit_val_found_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:909]
+WARNING: [Synth 8-6014] Unused sequential element hit_val_idx_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:910]
+WARNING: [Synth 8-6014] Unused sequential element req_oid_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/hat_core_param.v:482]
+WARNING: [Synth 8-6014] Unused sequential element sec_stall_cnt_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/tinyriscv.v:1434]
+WARNING: [Synth 8-6014] Unused sequential element non_sec_stall_cnt_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/tinyriscv.v:1434]
+WARNING: [Synth 8-6014] Unused sequential element fault_cnt_r_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/tinyriscv.v:1434]
+WARNING: [Synth 8-6014] Unused sequential element commit_ls_cnt_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/tinyriscv.v:1435]
+WARNING: [Synth 8-6014] Unused sequential element ldmeta_cnt_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/tinyriscv.v:1435]
+WARNING: [Synth 8-6014] Unused sequential element trap_flush_rem_reg was removed.  [D:/CYV19/original_SEHTAG_CORE/rtl/tinyriscv.v:1435]
+WARNING: [Synth 8-7129] Port oid_valid_i in module hat_core_param is either unconnected or has no load
+WARNING: [Synth 8-7129] Port oid_i[9] in module hat_core_param is either unconnected or has no load
+WARNING: [Synth 8-7129] Port oid_i[8] in module hat_core_param is either unconnected or has no load
+WARNING: [Synth 8-7129] Port oid_i[7] in module hat_core_param is either unconnected or has no load
+WARNING: [Synth 8-7129] Port oid_i[6] in module hat_core_param is either unconnected or has no load
+WARNING: [Synth 8-7129] Port oid_i[5] in module hat_core_param is either unconnected or has no load
+WARNING: [Synth 8-7129] Port oid_i[4] in module hat_core_param is either unconnected or has no load
+WARNING: [Synth 8-7129] Port oid_i[3] in module hat_core_param is either unconnected or has no load
+WARNING: [Synth 8-7129] Port oid_i[2] in module hat_core_param is either unconnected or has no load
+WARNING: [Synth 8-7129] Port oid_i[1] in module hat_core_param is either unconnected or has no load
+WARNING: [Synth 8-7129] Port oid_i[0] in module hat_core_param is either unconnected or has no load
+WARNING: [Synth 8-7129] Port is_ldmeta_i in module metacache_t4 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[31] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[30] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[29] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[28] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[27] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[26] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[25] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[24] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[23] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[22] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[21] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[20] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[19] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[18] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[17] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[16] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[15] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[11] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[10] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[9] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[8] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port instruction_i[7] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[31] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[30] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[29] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[28] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[27] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[26] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[25] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[24] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[23] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[22] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[21] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[20] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[19] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[18] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[17] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[16] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[15] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[14] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[13] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[12] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[11] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[10] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[9] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[8] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[7] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[6] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[5] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_data_i[4] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs1_tag_i[3] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs1_tag_i[2] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs1_tag_i[1] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs1_tag_i[0] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_tag_i[3] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_tag_i[2] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_tag_i[1] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rs2_tag_i[0] in module memory_security_instruction_handler is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[24] in module tcu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[23] in module tcu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[22] in module tcu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[21] in module tcu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[20] in module tcu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[19] in module tcu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[18] in module tcu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[17] in module tcu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[16] in module tcu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[15] in module tcu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[11] in module tcu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[10] in module tcu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[9] in module tcu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[8] in module tcu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[7] in module tcu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[19] in module fnld is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[18] in module fnld is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[17] in module fnld is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[16] in module fnld is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[15] in module fnld is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[14] in module fnld is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[13] in module fnld is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[12] in module fnld is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[11] in module fnld is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[10] in module fnld is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[9] in module fnld is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[8] in module fnld is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[7] in module fnld is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[6] in module fnld is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[5] in module fnld is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:13 ; elapsed = 00:00:19 . Memory (MB): peak = 1654.953 ; gain = 851.801
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:14 ; elapsed = 00:00:20 . Memory (MB): peak = 1654.953 ; gain = 851.801
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:14 ; elapsed = 00:00:20 . Memory (MB): peak = 1654.953 ; gain = 851.801
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1654.953 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [D:/CYV19/original_SEHTAG_CORE/core.xdc]
+Finished Parsing XDC File [D:/CYV19/original_SEHTAG_CORE/core.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.012 . Memory (MB): peak = 1842.273 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.455 . Memory (MB): peak = 1842.273 ; gain = 0.000
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [D:/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:29 ; elapsed = 00:00:38 . Memory (MB): peak = 1842.273 ; gain = 1039.121
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:29 ; elapsed = 00:00:38 . Memory (MB): peak = 1842.273 ; gain = 1039.121
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:29 ; elapsed = 00:00:39 . Memory (MB): peak = 1842.273 ; gain = 1039.121
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'div'
+INFO: [Synth 8-802] inferred FSM for state register 'csr_state_reg' in module 'clint'
+INFO: [Synth 8-802] inferred FSM for state register 'ldptr_state_reg' in module 'ldptr'
+INFO: [Synth 8-802] inferred FSM for state register 'fnst_state_reg' in module 'fnst'
+INFO: [Synth 8-802] inferred FSM for state register 'fnld_state_reg' in module 'fnld'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'memory_security_instruction_handler'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'metacache_t4'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+              STATE_IDLE |                             0001 |                             0001
+             STATE_START |                             0010 |                             0010
+              STATE_CALC |                             0100 |                             0100
+               STATE_END |                             1000 |                             1000
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3898] No Re-encoding of one hot register 'state_reg' in module 'div'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+              S_CSR_IDLE |                            00001 |                            00001
+              S_CSR_MEPC |                            00100 |                            00100
+           S_CSR_MSTATUS |                            00010 |                            00010
+            S_CSR_MCAUSE |                            10000 |                            10000
+      S_CSR_MSTATUS_MRET |                            01000 |                            01000
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3898] No Re-encoding of one hot register 'csr_state_reg' in module 'clint'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+              LDPTR_IDLE |                    0000000000001 |                             0001
+          LDPTR_READ_PTR |                    0000000000010 |                             0010
+          LDPTR_WAIT_PTR |                    0000000000100 |                             0011
+           LDPTR_READ_ID |                    0000000001000 |                             0100
+           LDPTR_WAIT_ID |                    0000000010000 |                             0101
+       LDPTR_ALLOC_ENTRY |                    0000000100000 |                             0110
+         LDPTR_READ_BASE |                    0000001000000 |                             0111
+         LDPTR_WAIT_BASE |                    0000010000000 |                             1000
+        LDPTR_READ_BOUND |                    0000100000000 |                             1001
+        LDPTR_WAIT_BOUND |                    0001000000000 |                             1010
+          LDPTR_SET_BASE |                    0010000000000 |                             1011
+         LDPTR_SET_BOUND |                    0100000000000 |                             1100
+            LDPTR_FINISH |                    1000000000000 |                             1101
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'ldptr_state_reg' using encoding 'one-hot' in module 'ldptr'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+               FNST_IDLE |                               00 |                              001
+         FNST_STORE_DATA |                               01 |                              010
+       FNST_UPDATE_BNBSP |                               10 |                              100
+         FNST_WAIT_STACK |                               11 |                              101
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'fnst_state_reg' using encoding 'sequential' in module 'fnst'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+               FNLD_IDLE |                             0000 |                             0001
+          FNLD_READ_DATA |                             0001 |                             0010
+          FNLD_WAIT_DATA |                             0010 |                             0011
+          FNLD_READ_PSTK |                             0011 |                             0100
+          FNLD_WAIT_PSTK |                             0100 |                             0101
+        FNLD_ALLOC_ENTRY |                             0101 |                             0110
+          FNLD_READ_BASE |                             0110 |                             0111
+          FNLD_WAIT_BASE |                             0111 |                             1000
+         FNLD_READ_BOUND |                             1000 |                             1001
+         FNLD_WAIT_BOUND |                             1001 |                             1010
+           FNLD_SET_BASE |                             1010 |                             1011
+          FNLD_SET_BOUND |                             1011 |                             1100
+       FNLD_UPDATE_BNBSP |                             1100 |                             1101
+             FNLD_FINISH |                             1101 |                             1110
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'fnld_state_reg' using encoding 'sequential' in module 'fnld'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                            00001 |                              000
+                  DECODE |                            00010 |                              001
+                 EXECUTE |                            00100 |                              010
+             WAIT_RESULT |                            01000 |                              011
+                COMPLETE |                            10000 |                              100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'memory_security_instruction_handler'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  iSTATE |                              001 |                               00
+                 iSTATE0 |                              010 |                               01
+                 iSTATE1 |                              100 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'metacache_t4'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:45 ; elapsed = 00:01:09 . Memory (MB): peak = 1842.273 ; gain = 1039.121
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   64 Bit       Adders := 1     
+	   3 Input   33 Bit       Adders := 1     
+	   2 Input   33 Bit       Adders := 2     
+	   3 Input   32 Bit       Adders := 12    
+	   2 Input   32 Bit       Adders := 25    
+	   3 Input   17 Bit       Adders := 256   
+	   2 Input   16 Bit       Adders := 4     
+	   2 Input    9 Bit       Adders := 2     
+	   2 Input    8 Bit       Adders := 1     
+	   2 Input    4 Bit       Adders := 11    
+	   2 Input    3 Bit       Adders := 4     
+	   2 Input    2 Bit       Adders := 3     
++---XORs : 
+	   2 Input     32 Bit         XORs := 2     
+	   6 Input      4 Bit         XORs := 3     
+	   2 Input      1 Bit         XORs := 1     
++---Registers : 
+	              256 Bit    Registers := 1     
+	               70 Bit    Registers := 1     
+	               58 Bit    Registers := 256   
+	               32 Bit    Registers := 171   
+	               16 Bit    Registers := 93    
+	               11 Bit    Registers := 1     
+	               10 Bit    Registers := 33    
+	                9 Bit    Registers := 2     
+	                8 Bit    Registers := 262   
+	                5 Bit    Registers := 9     
+	                4 Bit    Registers := 54    
+	                3 Bit    Registers := 42    
+	                2 Bit    Registers := 12    
+	                1 Bit    Registers := 59    
++---Muxes : 
+	   2 Input  256 Bit        Muxes := 5     
+	  10 Input  256 Bit        Muxes := 2     
+	   2 Input   58 Bit        Muxes := 1536  
+	   2 Input   32 Bit        Muxes := 185   
+	   9 Input   32 Bit        Muxes := 2     
+	  12 Input   32 Bit        Muxes := 1     
+	   8 Input   32 Bit        Muxes := 1     
+	  24 Input   32 Bit        Muxes := 1     
+	   6 Input   32 Bit        Muxes := 3     
+	   4 Input   32 Bit        Muxes := 13    
+	  11 Input   32 Bit        Muxes := 5     
+	   7 Input   32 Bit        Muxes := 3     
+	   5 Input   32 Bit        Muxes := 9     
+	   3 Input   32 Bit        Muxes := 1     
+	  17 Input   32 Bit        Muxes := 1     
+	  13 Input   32 Bit        Muxes := 1     
+	  14 Input   32 Bit        Muxes := 1     
+	   2 Input   31 Bit        Muxes := 1     
+	   2 Input   16 Bit        Muxes := 18    
+	  10 Input   16 Bit        Muxes := 1     
+	   7 Input   16 Bit        Muxes := 1     
+	  24 Input   12 Bit        Muxes := 1     
+	  11 Input   12 Bit        Muxes := 1     
+	   2 Input   12 Bit        Muxes := 2     
+	   5 Input   10 Bit        Muxes := 1     
+	   2 Input   10 Bit        Muxes := 10    
+	   2 Input    9 Bit        Muxes := 7     
+	   9 Input    8 Bit        Muxes := 8     
+	   8 Input    8 Bit        Muxes := 8     
+	   2 Input    8 Bit        Muxes := 32    
+	  10 Input    8 Bit        Muxes := 2     
+	   4 Input    8 Bit        Muxes := 1     
+	   3 Input    8 Bit        Muxes := 5     
+	   8 Input    7 Bit        Muxes := 4     
+	   9 Input    7 Bit        Muxes := 4     
+	   2 Input    7 Bit        Muxes := 4     
+	   8 Input    6 Bit        Muxes := 2     
+	   9 Input    6 Bit        Muxes := 2     
+	   2 Input    6 Bit        Muxes := 2     
+	   9 Input    5 Bit        Muxes := 1     
+	   8 Input    5 Bit        Muxes := 1     
+	   2 Input    5 Bit        Muxes := 40    
+	   3 Input    5 Bit        Muxes := 2     
+	   7 Input    5 Bit        Muxes := 2     
+	  24 Input    5 Bit        Muxes := 2     
+	   5 Input    5 Bit        Muxes := 2     
+	   6 Input    5 Bit        Muxes := 1     
+	  11 Input    5 Bit        Muxes := 3     
+	   2 Input    4 Bit        Muxes := 17    
+	   9 Input    4 Bit        Muxes := 2     
+	   3 Input    4 Bit        Muxes := 4     
+	   4 Input    4 Bit        Muxes := 9     
+	   5 Input    4 Bit        Muxes := 3     
+	  12 Input    4 Bit        Muxes := 1     
+	  24 Input    4 Bit        Muxes := 2     
+	  14 Input    4 Bit        Muxes := 1     
+	   7 Input    4 Bit        Muxes := 1     
+	   4 Input    3 Bit        Muxes := 17    
+	   5 Input    3 Bit        Muxes := 1     
+	  10 Input    3 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 32    
+	   6 Input    3 Bit        Muxes := 1     
+	  24 Input    3 Bit        Muxes := 4     
+	  11 Input    3 Bit        Muxes := 1     
+	  33 Input    3 Bit        Muxes := 2     
+	   3 Input    3 Bit        Muxes := 4     
+	   7 Input    3 Bit        Muxes := 1     
+	   3 Input    2 Bit        Muxes := 284   
+	   4 Input    2 Bit        Muxes := 18    
+	   2 Input    2 Bit        Muxes := 807   
+	   5 Input    2 Bit        Muxes := 8     
+	   8 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 1696  
+	  12 Input    1 Bit        Muxes := 1     
+	  10 Input    1 Bit        Muxes := 15    
+	   5 Input    1 Bit        Muxes := 25    
+	   7 Input    1 Bit        Muxes := 9     
+	  11 Input    1 Bit        Muxes := 23    
+	   3 Input    1 Bit        Muxes := 15    
+	  24 Input    1 Bit        Muxes := 4     
+	   4 Input    1 Bit        Muxes := 22    
+	   6 Input    1 Bit        Muxes := 3     
+	  13 Input    1 Bit        Muxes := 18    
+	  14 Input    1 Bit        Muxes := 34    
+	   8 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[255][4]' (FDE) to 'ptr_magic_table_reg[255][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[255][6]' (FDE) to 'ptr_magic_table_reg[255][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[255][1]' (FDE) to 'ptr_magic_table_reg[255][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[255][0]' (FDE) to 'ptr_magic_table_reg[255][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[255][2]' (FDE) to 'ptr_magic_table_reg[255][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[254][4]' (FDE) to 'ptr_magic_table_reg[254][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[254][6]' (FDE) to 'ptr_magic_table_reg[254][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[254][1]' (FDE) to 'ptr_magic_table_reg[254][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[254][0]' (FDE) to 'ptr_magic_table_reg[254][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[254][2]' (FDE) to 'ptr_magic_table_reg[254][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[253][4]' (FDE) to 'ptr_magic_table_reg[253][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[253][6]' (FDE) to 'ptr_magic_table_reg[253][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[253][1]' (FDE) to 'ptr_magic_table_reg[253][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[253][0]' (FDE) to 'ptr_magic_table_reg[253][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[253][2]' (FDE) to 'ptr_magic_table_reg[253][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[252][4]' (FDE) to 'ptr_magic_table_reg[252][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[252][6]' (FDE) to 'ptr_magic_table_reg[252][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[252][1]' (FDE) to 'ptr_magic_table_reg[252][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[252][0]' (FDE) to 'ptr_magic_table_reg[252][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[252][2]' (FDE) to 'ptr_magic_table_reg[252][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[251][4]' (FDE) to 'ptr_magic_table_reg[251][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[251][6]' (FDE) to 'ptr_magic_table_reg[251][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[251][1]' (FDE) to 'ptr_magic_table_reg[251][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[251][0]' (FDE) to 'ptr_magic_table_reg[251][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[251][2]' (FDE) to 'ptr_magic_table_reg[251][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[250][4]' (FDE) to 'ptr_magic_table_reg[250][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[250][6]' (FDE) to 'ptr_magic_table_reg[250][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[250][1]' (FDE) to 'ptr_magic_table_reg[250][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[250][0]' (FDE) to 'ptr_magic_table_reg[250][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[250][2]' (FDE) to 'ptr_magic_table_reg[250][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[249][4]' (FDE) to 'ptr_magic_table_reg[249][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[249][6]' (FDE) to 'ptr_magic_table_reg[249][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[249][1]' (FDE) to 'ptr_magic_table_reg[249][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[249][0]' (FDE) to 'ptr_magic_table_reg[249][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[249][2]' (FDE) to 'ptr_magic_table_reg[249][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[248][4]' (FDE) to 'ptr_magic_table_reg[248][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[248][6]' (FDE) to 'ptr_magic_table_reg[248][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[248][1]' (FDE) to 'ptr_magic_table_reg[248][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[248][0]' (FDE) to 'ptr_magic_table_reg[248][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[248][2]' (FDE) to 'ptr_magic_table_reg[248][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[247][4]' (FDE) to 'ptr_magic_table_reg[247][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[247][6]' (FDE) to 'ptr_magic_table_reg[247][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[247][1]' (FDE) to 'ptr_magic_table_reg[247][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[247][0]' (FDE) to 'ptr_magic_table_reg[247][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[247][2]' (FDE) to 'ptr_magic_table_reg[247][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[246][4]' (FDE) to 'ptr_magic_table_reg[246][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[246][6]' (FDE) to 'ptr_magic_table_reg[246][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[246][1]' (FDE) to 'ptr_magic_table_reg[246][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[246][0]' (FDE) to 'ptr_magic_table_reg[246][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[246][2]' (FDE) to 'ptr_magic_table_reg[246][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[245][4]' (FDE) to 'ptr_magic_table_reg[245][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[245][6]' (FDE) to 'ptr_magic_table_reg[245][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[245][1]' (FDE) to 'ptr_magic_table_reg[245][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[245][0]' (FDE) to 'ptr_magic_table_reg[245][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[245][2]' (FDE) to 'ptr_magic_table_reg[245][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[244][4]' (FDE) to 'ptr_magic_table_reg[244][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[244][6]' (FDE) to 'ptr_magic_table_reg[244][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[244][1]' (FDE) to 'ptr_magic_table_reg[244][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[244][0]' (FDE) to 'ptr_magic_table_reg[244][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[244][2]' (FDE) to 'ptr_magic_table_reg[244][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[243][4]' (FDE) to 'ptr_magic_table_reg[243][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[243][6]' (FDE) to 'ptr_magic_table_reg[243][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[243][1]' (FDE) to 'ptr_magic_table_reg[243][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[243][0]' (FDE) to 'ptr_magic_table_reg[243][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[243][2]' (FDE) to 'ptr_magic_table_reg[243][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[242][4]' (FDE) to 'ptr_magic_table_reg[242][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[242][6]' (FDE) to 'ptr_magic_table_reg[242][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[242][1]' (FDE) to 'ptr_magic_table_reg[242][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[242][0]' (FDE) to 'ptr_magic_table_reg[242][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[242][2]' (FDE) to 'ptr_magic_table_reg[242][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[241][4]' (FDE) to 'ptr_magic_table_reg[241][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[241][6]' (FDE) to 'ptr_magic_table_reg[241][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[241][1]' (FDE) to 'ptr_magic_table_reg[241][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[241][0]' (FDE) to 'ptr_magic_table_reg[241][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[241][2]' (FDE) to 'ptr_magic_table_reg[241][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[240][4]' (FDE) to 'ptr_magic_table_reg[240][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[240][6]' (FDE) to 'ptr_magic_table_reg[240][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[240][1]' (FDE) to 'ptr_magic_table_reg[240][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[240][0]' (FDE) to 'ptr_magic_table_reg[240][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[240][2]' (FDE) to 'ptr_magic_table_reg[240][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[239][4]' (FDE) to 'ptr_magic_table_reg[239][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[239][6]' (FDE) to 'ptr_magic_table_reg[239][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[239][1]' (FDE) to 'ptr_magic_table_reg[239][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[239][0]' (FDE) to 'ptr_magic_table_reg[239][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[239][2]' (FDE) to 'ptr_magic_table_reg[239][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[238][4]' (FDE) to 'ptr_magic_table_reg[238][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[238][6]' (FDE) to 'ptr_magic_table_reg[238][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[238][1]' (FDE) to 'ptr_magic_table_reg[238][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[238][0]' (FDE) to 'ptr_magic_table_reg[238][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[238][2]' (FDE) to 'ptr_magic_table_reg[238][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[237][4]' (FDE) to 'ptr_magic_table_reg[237][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[237][6]' (FDE) to 'ptr_magic_table_reg[237][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[237][1]' (FDE) to 'ptr_magic_table_reg[237][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[237][0]' (FDE) to 'ptr_magic_table_reg[237][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[237][2]' (FDE) to 'ptr_magic_table_reg[237][7]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[236][4]' (FDE) to 'ptr_magic_table_reg[236][6]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[236][6]' (FDE) to 'ptr_magic_table_reg[236][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[236][1]' (FDE) to 'ptr_magic_table_reg[236][3]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[236][0]' (FDE) to 'ptr_magic_table_reg[236][5]'
+INFO: [Synth 8-3886] merging instance 'ptr_magic_table_reg[236][2]' (FDE) to 'ptr_magic_table_reg[236][7]'
+INFO: [Common 17-14] Message 'Synth 8-3886' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Common 17-14] Message 'Synth 8-3886' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[31] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[30] )
+INFO: [Synth 8-3333] propagating constant 1 across sequential element (\heap_base_reg_reg[29] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[28] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[27] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[26] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[25] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[24] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[23] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[22] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[21] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[20] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[19] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[18] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[17] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[16] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[15] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[14] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[5] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[4] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[3] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[2] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[1] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[0] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[6] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[7] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[8] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[9] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[10] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[11] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[12] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\heap_base_reg_reg[13] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[163][57] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[173][57] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[187][57] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[209][57] )
+INFO: [Common 17-14] Message 'Synth 8-3886' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[182][57] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[178][57] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[177][57] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[210][57] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[143][57] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[213][57] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[139][57] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[215][57] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[132][57] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[135][57] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[217][57] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[152][57] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[156][57] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[6][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[7][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[9][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[13][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[18][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[19][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[22][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[24][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[25][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[50][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[51][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[56][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[57][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[58][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[78][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[85][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[119][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[149][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[151][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[197][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[202][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[203][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[206][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[207][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[208][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[216][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[220][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[223][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[232][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[241][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[243][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[245][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\hat_table_reg[255][41] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\stack_boundary_reg_reg[0] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\stack_boundary_reg_reg[1] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\stack_boundary_reg_reg[2] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\stack_boundary_reg_reg[3] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\stack_boundary_reg_reg[4] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\stack_boundary_reg_reg[5] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\stack_boundary_reg_reg[6] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\stack_boundary_reg_reg[7] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\stack_boundary_reg_reg[8] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\stack_boundary_reg_reg[9] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\stack_boundary_reg_reg[10] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\stack_boundary_reg_reg[11] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\stack_boundary_reg_reg[12] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\stack_boundary_reg_reg[13] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\stack_boundary_reg_reg[14] )
+INFO: [Synth 8-3333] propagating constant 1 across sequential element (\stack_boundary_reg_reg[15] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\stack_boundary_reg_reg[16] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\stack_boundary_reg_reg[17] )
+INFO: [Common 17-14] Message 'Synth 8-3333' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-5546] ROM "plbr" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "bnbsp" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "safety_ctrl" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "plbr" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "bnbsp" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "safety_ctrl" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5587] ROM size for "is_security_inst_o" is below threshold of ROM address width. It will be mapped to LUTs
+INFO: [Synth 8-5546] ROM "tag_we_o" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5587] ROM size for "is_security_inst_o" is below threshold of ROM address width. It will be mapped to LUTs
+INFO: [Synth 8-5546] ROM "tag_we_o" won't be mapped to RAM because it is too sparse
+DSP Report: Generating DSP mul_temp, operation Mode is: A*B.
+DSP Report: operator mul_temp is absorbed into DSP mul_temp.
+DSP Report: operator mul_temp is absorbed into DSP mul_temp.
+DSP Report: Generating DSP mul_temp, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator mul_temp is absorbed into DSP mul_temp.
+DSP Report: operator mul_temp is absorbed into DSP mul_temp.
+DSP Report: Generating DSP mul_temp, operation Mode is: A*B.
+DSP Report: operator mul_temp is absorbed into DSP mul_temp.
+DSP Report: operator mul_temp is absorbed into DSP mul_temp.
+DSP Report: Generating DSP mul_temp, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator mul_temp is absorbed into DSP mul_temp.
+DSP Report: operator mul_temp is absorbed into DSP mul_temp.
+INFO: [Synth 8-5546] ROM "waddr_o" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "cause" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "waddr_o" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "cause" won't be mapped to RAM because it is too sparse
+WARNING: [Synth 8-3917] design tinyriscv__GCB0 has port hold_flag_o[2] driven by constant 0
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:29 ; elapsed = 00:02:40 . Memory (MB): peak = 1842.273 ; gain = 1039.121
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++---------------------+---------------------+-----------+----------------------+--------------+
+|Module Name          | RTL Object          | Inference | Size (Depth x Width) | Primitives   | 
++---------------------+---------------------+-----------+----------------------+--------------+
+|hat_core_param__GB7  | ptr_free_count_reg  | Implied   | 256 x 16             | RAM64M x 48  | 
+|hat_core_param__GB7  | ptr_alloc_count_reg | Implied   | 256 x 16             | RAM64M x 96  | 
+|hat_core_param__GB11 | quarantine_slot_reg | Implied   | 8 x 8                | RAM32M x 6   | 
+|u_regs               | regs_reg            | Implied   | 32 x 32              | RAM32M x 24  | 
++---------------------+---------------------+-----------+----------------------+--------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping    | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|ex          | A*B            | 18     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|ex          | (PCIN>>17)+A*B | 16     | 16     | -      | -      | 30     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|ex          | A*B            | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|ex          | (PCIN>>17)+A*B | 18     | 16     | -      | -      | 47     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:36 ; elapsed = 00:02:57 . Memory (MB): peak = 1842.273 ; gain = 1039.121
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:05:34 ; elapsed = 00:10:53 . Memory (MB): peak = 2192.465 ; gain = 1389.312
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++---------------------+---------------------+-----------+----------------------+--------------+
+|Module Name          | RTL Object          | Inference | Size (Depth x Width) | Primitives   | 
++---------------------+---------------------+-----------+----------------------+--------------+
+|hat_core_param__GB11 | quarantine_slot_reg | Implied   | 8 x 8                | RAM32M x 6   | 
+|hat_core_param__GB7  | ptr_free_count_reg  | Implied   | 256 x 16             | RAM64M x 48  | 
+|hat_core_param__GB7  | ptr_alloc_count_reg | Implied   | 256 x 16             | RAM64M x 96  | 
+|u_regs               | regs_reg            | Implied   | 32 x 32              | RAM32M x 24  | 
++---------------------+---------------------+-----------+----------------------+--------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:05:55 ; elapsed = 00:11:45 . Memory (MB): peak = 2192.465 ; gain = 1389.312
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:06:06 ; elapsed = 00:12:03 . Memory (MB): peak = 2192.465 ; gain = 1389.312
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:06:06 ; elapsed = 00:12:03 . Memory (MB): peak = 2192.465 ; gain = 1389.312
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:06:11 ; elapsed = 00:12:11 . Memory (MB): peak = 2192.465 ; gain = 1389.312
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:06:11 ; elapsed = 00:12:12 . Memory (MB): peak = 2192.465 ; gain = 1389.312
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:06:12 ; elapsed = 00:12:13 . Memory (MB): peak = 2192.465 ; gain = 1389.312
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:06:12 ; elapsed = 00:12:14 . Memory (MB): peak = 2192.465 ; gain = 1389.312
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping  | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|ex          | A*B          | 17     | 15     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|ex          | PCIN>>17+A*B | 15     | 15     | -      | -      | 30     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|ex          | A*B          | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|ex          | PCIN>>17+A*B | 17     | 15     | -      | -      | 47     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |CARRY4   |  2152|
+|2     |DSP48E1  |     4|
+|3     |LUT1     |   674|
+|4     |LUT2     |  4623|
+|5     |LUT3     |  2692|
+|6     |LUT4     |  8045|
+|7     |LUT5     |  2414|
+|8     |LUT6     | 13103|
+|9     |MUXF7    |  3514|
+|10    |MUXF8    |  1489|
+|11    |RAM32M   |    18|
+|12    |RAM32X1D |    12|
+|13    |RAM64M   |    96|
+|14    |RAM64X1D |    16|
+|15    |FDCE     |   544|
+|16    |FDPE     |     5|
+|17    |FDRE     | 15998|
+|18    |FDSE     |    21|
++------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:06:12 ; elapsed = 00:12:14 . Memory (MB): peak = 2192.465 ; gain = 1389.312
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 102 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:05:49 ; elapsed = 00:12:06 . Memory (MB): peak = 2192.465 ; gain = 1201.992
+Synthesis Optimization Complete : Time (s): cpu = 00:06:13 ; elapsed = 00:12:17 . Memory (MB): peak = 2192.465 ; gain = 1389.312
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2192.465 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 7301 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [D:/CYV19/original_SEHTAG_CORE/core.xdc]
+Finished Parsing XDC File [D:/CYV19/original_SEHTAG_CORE/core.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.026 . Memory (MB): peak = 2192.465 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 142 instances were transformed.
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 18 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 12 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 96 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 16 instances
+
+Synth Design complete, checksum: e5d1df13
+INFO: [Common 17-83] Releasing license: Synthesis
+312 Infos, 158 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:06:21 ; elapsed = 00:12:49 . Memory (MB): peak = 2192.465 ; gain = 1820.008
+INFO: [Common 17-600] The following parameters have non-default value.
+general.maxThreads
+BLACKBOX_COUNT 0
+# puts "SUCCESS $id $task"
+SUCCESS SEHTAG_CORE synth
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 19 12:01:24 2026...

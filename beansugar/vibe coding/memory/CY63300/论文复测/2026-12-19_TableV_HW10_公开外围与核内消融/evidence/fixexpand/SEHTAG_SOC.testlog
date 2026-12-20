@@ -1,0 +1,19 @@
+riscv-none-embed-gcc -march=rv32im -mabi=ilp32 -nostdlib -Wl,-T,link.ld,--no-relax SEHTAG.S -o SEHTAG.elf
+riscv-none-embed-objcopy -O binary SEHTAG.elf SEHTAG.bin
+iverilog -g2012 -s cpu_test -I rtl -DCAP=8 -DPOL=3 -DHAT_ENTRIES=256 -DHAT_BLOCK_SIZE=64 -DHAT_POOL_SHIFT=6 -DHAT_ALLOC_MODE=0 -DHAT_PARALLEL_WIDTH=8 -DHAT_MATCH_MODE=0 -o SEHTAG.vvp rtl/bnbcache.v rtl/clint.v rtl/combined.v rtl/csr_reg.v rtl/ctrl.v rtl/div.v rtl/ex.v rtl/fnld.v rtl/fnst.v rtl/gen_dff.v rtl/hat_core_param.v rtl/id.v rtl/id_ex.v rtl/if_id.v rtl/ldptr.v rtl/mcu_memory_security.v rtl/mcu_security_system.v rtl/memory_security_instruction_handler.v rtl/metacache_t4.v rtl/pc_reg.v rtl/regs.v rtl/rib.v rtl/seu.v rtl/tcu.v rtl/tinyriscv.v soc/full.v soc/gpio.v soc/spi.v soc/timer.v soc/uart.v extra/full_handshake_rx.v extra/full_handshake_tx.v extra/gen_buf.v extra/jtag_dm.v extra/jtag_driver.v extra/jtag_top.v extra/plm.v extra/ram.v extra/rom.v extra/uart_debug.v cpu_test.v
+vvp -n SEHTAG.vvp
+WARNING: cpu_test.v:8: $readmemh(SEHTAG.hex): Not enough words in the file for the requested range [0:4095].
+BUS 40000000 we=1 w=00000005 r=00000000
+BUS 40000000 we=0 w=00000000 r=00000005
+BUS 30000008 we=1 w=000001b0 r=000001b8
+BUS 30000008 we=0 w=00000000 r=000001b0
+BUS 50000000 we=1 w=00000010 r=00000000
+BUS 50000000 we=0 w=00000000 r=00000010
+BUS 10000008 we=1 w=00000138 r=00000000
+BUS 10000008 we=0 w=00000000 r=00000138
+BUS 70000000 we=1 w=000000af r=00000000
+BUS 70000000 we=0 w=00000000 r=000000af
+BUS 20000000 we=1 w=00000051 r=xxxxxxxx
+BUS 20000000 we=0 w=00000000 r=00000051
+PASS SIX DEVICES
+cpu_test.v:19: $finish called at 3915000 (1ps)
