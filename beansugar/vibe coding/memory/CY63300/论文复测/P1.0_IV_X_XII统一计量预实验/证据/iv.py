@@ -1,0 +1,27 @@
+from pathlib import Path as P
+import sys,os,shutil,traceback,re
+root=P(__file__).resolve().parent
+sys.path.insert(0,str(root/'engine'))
+from build import design,compile_c,sim
+for name,w in [('BASE',1),('W4',4),('W16',16),('W32',32),('B16',0),('W8',8),('S',1)]:
+ if shutil.disk_usage('C:/').free<900000000 or shutil.disk_usage(root).free<5e9:break
+ dst=root/('IV_'+name)
+ if dst.exists():continue
+ shutil.copytree(root/'engine',dst);os.chdir(dst)
+ mode='BASE' if name=='BASE' else 'SEHTAG'
+ print(name,flush=True)
+ try:
+  cfg=P('config.txt');cfg.write_text(cfg.read_text().replace('ALLOC_MODE=0','ALLOC_MODE='+str(3 if not w else int(w>1))).replace('PARALLEL_WIDTH=8','PARALLEL_WIDTH='+str(w or 16)))
+  design(mode,True)
+  for i,l in [(4,'pair'),(9,'near245'),(8,'warmPair')]+([(0,'LWhit'),(10,'LWpaper'),(6,'SWhit'),(12,'SWpaper')]+([] if name=='BASE' else [(2,'LDhit'),(11,'LDmiss')]) if name in ['BASE','W4'] else []):
+   print(l,flush=True)
+   try:
+    k=compile_c(name=='BASE',i,1024,1000)
+    log=l+'.log'
+    sim(mode,k,log,True)
+    t=P(log).read_text(errors='replace')
+    assert 'D3 n=1024' in t and 'ok=1 faults=0' in t and 'FATAL' not in t and 'ERROR:' not in t
+    if P('event.csv').exists():P('event.csv').rename(l+'.csv')
+    P(l+'.ok').write_text('simulation finished; separate audit required')
+   except Exception:traceback.print_exc()
+ except Exception:traceback.print_exc()

@@ -1,0 +1,22 @@
+riscv-none-embed-gcc -nostdlib -march=rv32im -mabi=ilp32 -Wl,-Ttext=0,-e,_start -o fw.elf fw.S
+riscv-none-embed-objcopy -O binary fw.elf fw.bin
+xsim.bat cpu -tclbatch run.tcl
+
+****** xsim v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/cpu/xsim_script.tcl
+# xsim {cpu} -autoloadwcfg -tclbatch {run.tcl}
+Time resolution is 1 ps
+source run.tcl
+## log_wave /tb_table_x_fullcpu/clk /tb_table_x_fullcpu/ticks /tb_table_x_fullcpu/pc /tb_table_x_fullcpu/mark /tb_table_x_fullcpu/s2_we /tb_table_x_fullcpu/fault* /tb_table_x_fullcpu/dut/hat_* /tb_table_x_fullcpu/dut/mc_* /tb_table_x_fullcpu/dut/finish_op /tb_table_x_fullcpu/dut/u_hat/u_hat_par/quarantine*
+## log_wave /tb_table_x_fullcpu/dut/start /tb_table_x_fullcpu/dut/freeze /tb_table_x_fullcpu/dut/sec_stall_cnt /tb_table_x_fullcpu/dut/u_hat/u_hat_par/state
+## run 5 us
+## if {[current_time] ne ""} {catch {close_wave_database}}
+## run all
+PASS rounds=          1 ops=        512 loads=          0 faults=          0
+$finish called at time : 111925 ns : File "D:/CY_SIM/P12/src/end.vh" Line 138
+## quit
+INFO: [Common 17-206] Exiting xsim at Sun Dec 20 23:33:45 2026...

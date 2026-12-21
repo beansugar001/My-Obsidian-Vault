@@ -1,0 +1,1 @@
+-i base -d CAP=8 -d POL=3 -d HAT_ENTRIES=256 -d HAT_BLOCK_SIZE=64 -d HAT_POOL_SHIFT=6 -d HAT_ALLOC_MODE=0 -d HAT_PARALLEL_WIDTH=1 -d HAT_MATCH_MODE=0 -d BASE_MODE tb.v base/clint.v base/csr_reg.v base/ctrl.v base/div.v base/ex.v base/gen_dff.v base/id.v base/id_ex.v base/if_id.v base/pc_reg.v base/ram.v base/regs.v base/tinyriscv.v base/rib.v
