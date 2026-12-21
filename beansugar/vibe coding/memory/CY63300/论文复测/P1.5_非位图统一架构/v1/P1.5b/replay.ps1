@@ -1,0 +1,2 @@
+Set-Location $PSScriptRoot;$w=$PSScriptRoot;$env:TEMP=$w;$env:TMP=$w;$bin='D:/Xilinx/Vivado/2022.2/bin'; & "$bin/xvlog.bat" -i rtl -i . all.v *> compile.txt;if($LASTEXITCODE){Get-Content compile.txt -Tail 6;exit 1}; & "$bin/xelab.bat" tb_table_x_fullcpu -s cpu -debug typical -mt 2 *> elab.txt;if($LASTEXITCODE){Get-Content elab.txt -Tail 8;exit 1}; & "$bin/xsim.bat" cpu -tclbatch run.tcl *> sim.txt;Get-Content sim.txt -Tail 12
+if(!(Select-String -Path sim.txt -Pattern '^PASS 128')){throw 'simulation failed'}
