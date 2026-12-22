@@ -1,0 +1,51 @@
+--- L0/hat_core_param.v
++++ M3_HAT_G0/hat_core_param.v
+@@ -389,9 +389,15 @@
+     /* Atomic Commit Signals */
+     wire commit_alloc_std    = (state == ST_ALLOCATE) && can_pop &&
+                                eligible(chain_reuse_head, candidate_base, hat_table[free_index]);
++    wire commit_alloc_j04_g0 = (ALLOC_ARCH == 2) && (state == ST_IDLE) && enable_i &&
++                               (operation_i == `OP_HALLOC) && (size_i != 0) && (size_i <= POOL_BLOCK_SIZE) &&
++                               can_pop && g0_found;
+     wire commit_alloc_j04_s  = (ALLOC_ARCH == 2) && (state == ST_SEARCH) && found && can_pop;
+-    wire commit_alloc        = commit_alloc_std || commit_alloc_j04_s;
+-    wire [HAT_IDX_W-1:0] commit_slot = commit_alloc_j04_s ? winner : free_index;
++    wire commit_alloc        = commit_alloc_std || commit_alloc_j04_g0 || commit_alloc_j04_s;
++    wire [HAT_IDX_W-1:0] commit_slot = commit_alloc_j04_g0 ? g0_winner :
++                                       (commit_alloc_j04_s ? winner : free_index);
++    wire [`SIZE_WIDTH-1:0] commit_size = commit_alloc_j04_g0 ? size_i : req_size;
++    wire [`TAG_WIDTH-1:0]  commit_tag  = commit_alloc_j04_g0 ? tag_i  : req_tag;
+ 
+     wire [31:0] wr_addr = heap_base_reg + ({{(32-HAT_IDX_W){1'b0}}, wr_blk} << POOL_SHIFT);
+     wire [15:0] next_gen = (ALLOC_ARCH == 0) ? (ptr_alloc_count[commit_slot] + 16'd1)
+@@ -432,10 +438,10 @@
+         end else if (commit_alloc) begin
+             hat_table[commit_slot] <= {
+                 wr_addr,
+-                req_size,
++                commit_size,
+                 `MEM_ALLOC,
+-                req_tag,
+-                calc_checksum(wr_addr, req_size, req_tag, next_gen)
++                commit_tag,
++                calc_checksum(wr_addr, commit_size, commit_tag, next_gen)
+             };
+             ptr_magic_table[commit_slot] <= `PTR_MAGIC;
+             ptr_alloc_count[commit_slot] <= next_gen;
+@@ -565,8 +571,14 @@
+                                     /* J04_PARALLEL: concurrent group-0 check in IDLE */
+                                     search_groups_o <= 16'd1;
+                                     if (g0_found) begin
+-                                        free_index <= g0_winner;
+-                                        state      <= ST_ALLOCATE;
++                                        /* M3_HAT_G0_COMMIT: atomic commit directly in ST_IDLE (eliminates 1-cycle ST_ALLOCATE bubble) */
++                                        alloc_addr_o         <= wr_addr;
++                                        last_slot_o          <= {{(10-HAT_IDX_W){1'b0}}, g0_winner};
++                                        global_alloc_counter <= global_alloc_counter + 16'd1;
++                                        issued               <= next_gen;
++                                        live_count           <= live_count + 1'b1;
++                                        valid_o              <= 1'b1;
++                                        state                <= ST_IDLE;
+                                     end else if (NUM_PGROUPS > 1) begin
+                                         group_cursor <= 10'd1;
+                                         state        <= ST_SEARCH;
