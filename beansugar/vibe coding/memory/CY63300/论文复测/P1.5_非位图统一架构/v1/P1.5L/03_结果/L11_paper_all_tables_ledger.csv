@@ -1,0 +1,17 @@
+编号,名称,分类,验证状态,当前结论,备注与依赖
+Table I,Comparison of Existing Memory Safety Solutions,综述对比,不适用（综述）,不计达标,论文综述表，外部方案未部署
+Table II,SEHTAG Custom ISA Extensions & Semantics,指令语义,本组已验证,功能通过,HALLOC/HFREE/LDMeta/LDBNB/WRTAG/SETRUST 已在整核/实硅核验
+Table III,Hardware Configuration & System Parameters,架构说明,本组已对齐,已冻结,"HAT=256, TAG=4, MC=8, Q=8, recent-free=4, RV32IM"
+Table IV,Instruction-Level Latency (10 rows),定量实验,本轮新测 (P1.5k+L04),4/10 <=5% (7/10 <=10%),"L0 B1_J04_BRIDGE_FIX, 100k XSim, 同构空窗 + 分离 Sec.stalls + 三轨迹"
+Table V,FPGA Resource Utilization (Core vs Whole System),定量实验,历史复核 (HW12.1),待服务器确认,"both.SEHTAG_SOC: LUT 14858(-6.73%), FF 6771(+3.47%), 1 BRAM; 新整核待服务器 PnR"
+Table VI,"Module-Level Resource, Timing & Power",定量实验,历史复核 (HW12.1),待服务器确认,需服务器 3 种子 100 MHz PnR + SAIF 功耗
+Table VII,Real-Time IRQ Latency & 7 Fault Injection Scenarios,定量实验,历史复核 + 服务器包,待服务器执行,9x10^10 拍完整长测需服务器分片执行
+Table VIII,MiBench 18 Benchmarks on CY63300,定量实验,冻结实物 + L08 XSim,实物 1/18; L08 新增 CRC32/ADPCM XSim,L08 在整核 XSim 实跑 CRC32 与 ADPCM 编解码并逐字节校验通过
+Table IX,Code Size (.text) & Dynamic Retired Instructions,定量实验,历史复核,保留历史,缺完整 SPEC 源码与 minstret 硬件计数器，CRC32 已建 ELF 证据链
+Table X,"Quarantine Saturation, Reuse & Generation Check",定量实验,本轮新测 (L03),功能 10/10 (9 UAF + 1 GEN),"故障沿锁存实测 code=9(UAF)x9 + code=12(GEN)x1, snap=1/hat=2; L0=7/7/7, L1=9/10/7"
+Table XI,HAT Capacity Resource Scaling (64/128/256/512),定量实验,历史复核,待服务器确认,需服务器同约束 4 容量综合/布线
+Table XII,HAT Capacity Lookup & Allocation Latency,定量实验,本轮新测 (P1.5k+L05),"甲 0/16, 乙 16 布局, 丙 1/16 (256@90% +0.07%)",严分甲(空隔离首笔)/乙(16布局多初态)/丙(100k稳态); Lookup 同构 5.00
+Table XIII,MetaCache Capacity Resource Scaling (4/8/16),定量实验,历史复核,待服务器确认,需服务器同约束 3 容量综合/布线
+Table XIV,MetaCache Hit Rate & Avg Cycles (WS4–32),定量实验,本轮新测 (P1.5k+L06),WS16 净值 4/6 <=5%; 模型 0 误差,修正 Python 模型与 RTL metacache_t4.v 逐事件 0 误差对齐
+Fig. 6,Runtime Overhead on 9 Workloads,定量实验,历史复核,保留历史,9 项精简负载历史记录保留；ASan--/PTAuth/PACMem 标未测
+Fig. 7,Static Instruction Expansion on 9 Workloads,定量实验,历史复核,保留历史,基于最终 ELF 机器指令统计，保留历史归档
