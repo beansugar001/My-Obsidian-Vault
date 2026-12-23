@@ -1,0 +1,164 @@
+{
+  "zip_sha256": "9c3c6c79557a31d16a066a180b44fc38120c104e8a791ab244a800aa8622704a",
+  "extracted_root": "D:\\CY_SIM\\P15N_R4_20261223_1108\\final_extract_test\\R4 Final Extract With Space\\CY63300_P15N_SERVER_R4",
+  "checks": {
+    "0_package_inventory": {
+      "status": "PASS",
+      "sha_checked": 526,
+      "tasks": 94,
+      "smoke": 16,
+      "hex_bin": 95,
+      "archive_refs": 54
+    },
+    "1_t4_unknown_rejection": {
+      "status": "PASS",
+      "cases_verified": 19,
+      "sample": {
+        "BASE_R1_m1=x_m4=0": "FAIL",
+        "BASE_R1_m1=0_m4=x": "FAIL",
+        "BASE_R1_m1=0_m4=1": "FAIL",
+        "BASE_R1_m1=0_m4=0": "PASS",
+        "missing_mbox1": "Region 0 field mbox1 invalid (MISSING: None) at line 1",
+        "empty_mbox1": "Region 0 field mbox1 invalid (EMPTY: '') at line 1",
+        "upper_X": "Region 0 field mbox1 invalid (UNKNOWN_XZ: 'X') at line 1",
+        "lower_z": "Region 0 field mbox1 invalid (UNKNOWN_XZ: 'z') at line 1",
+        "upper_Z": "Region 0 field mbox1 invalid (UNKNOWN_XZ: 'Z') at line 1",
+        "mixed_bit_x": "Region 0 field mbox1 invalid (UNKNOWN_XZ: '12x4') at line 1",
+        "alpha_text": "Region 0 field mbox1 invalid (INVALID: 'abc') at line 1",
+        "mbox0_zero": "Region 0 mbox0=0<=0 at line 1",
+        "mbox1_gt_mbox0": "Region 0 mbox1=200001 out of [0, mbox0=200000] at line 1",
+        "mbox1_neg": "Region 0 mbox1=-1 out of [0, mbox0=200000] at line 1",
+        "mbox2_below_min": "Region 0 mbox2=99999<min_ops(100000) at line 1",
+        "truncated_no_sim_pass": "Missing SIM_PASS",
+        "R8_region1_bad_x": "Region 1 field d_sec_stall invalid (UNKNOWN_XZ: 'x') at line 2",
+        "R9_region1_bad_x": "Region 1 field d_sec_stall invalid (UNKNOWN_XZ: 'x') at line 2",
+        "R10_region1_bad_x": "Region 1 field d_sec_stall invalid (UNKNOWN_XZ: 'x') at line 2"
+      }
+    },
+    "2_t4_metric_separation": {
+      "status": "PASS",
+      "base_ex_lat": null,
+      "r6_ex_lat": null,
+      "hist_r1_stalls_readonly": [
+        8.76,
+        10.76,
+        19.4
+      ],
+      "formal_elf_ops_verified": {
+        "t4_r03_seh.elf": 100002,
+        "t4_r04_seh.elf": 100096,
+        "t4_r07_seh.elf": 100008,
+        "t4_r09_seh.elf": 100008
+      }
+    },
+    "3_t9_add_and_dot_text": {
+      "status": "PASS",
+      "FW01": [
+        239,
+        972,
+        956,
+        6
+      ],
+      "FW02": [
+        257,
+        1536,
+        1536,
+        25
+      ],
+      "FW13": [
+        252,
+        1024,
+        1008,
+        9
+      ],
+      "all_14_elves_analyzed": 14
+    },
+    "4_fig7_paired_interface": {
+      "status": "PASS",
+      "same_elf_pct": 0.0,
+      "fw01_vs_fw02_pct": 7.5314,
+      "full9_geomean": 0.0
+    },
+    "5_exact_5pct_boundary": {
+      "status": "PASS",
+      "cases": {
+        "4.2_vs_4.0": {
+          "disp": 5.0,
+          "within_5pct": true
+        },
+        "3.8_vs_4.0": {
+          "disp": -5.0,
+          "within_5pct": true
+        },
+        "4.2001_vs_4.0": {
+          "disp": 5.0025,
+          "within_5pct": false
+        },
+        "3.7999_vs_4.0": {
+          "disp": -5.0025,
+          "within_5pct": false
+        },
+        "4.1999_vs_4.0": {
+          "disp": 4.9975,
+          "within_5pct": true
+        },
+        "3.8001_vs_4.0": {
+          "disp": -4.9975,
+          "within_5pct": true
+        },
+        "10.5_vs_10.0": {
+          "disp": 5.0,
+          "within_5pct": true
+        },
+        "9.5_vs_10.0": {
+          "disp": -5.0,
+          "within_5pct": true
+        }
+      }
+    },
+    "6_concurrency_override_and_sha": {
+      "status": "PASS",
+      "default": {
+        "default_max_workers": 4,
+        "requested_max_workers": 4,
+        "effective_max_workers": 4,
+        "cpu_limit": 8,
+        "ram_limit": 16,
+        "throttle_reason": "none",
+        "config_source": "config/server.json"
+      },
+      "env_2": {
+        "default_max_workers": 4,
+        "requested_max_workers": 2,
+        "effective_max_workers": 2,
+        "cpu_limit": 8,
+        "ram_limit": 16,
+        "throttle_reason": "none",
+        "config_source": "env:CY63300_MAX_WORKERS"
+      },
+      "throttled": {
+        "default_max_workers": 4,
+        "requested_max_workers": 8,
+        "effective_max_workers": 2,
+        "cpu_limit": 2,
+        "ram_limit": 16,
+        "throttle_reason": "cpu_limit(2)",
+        "config_source": "cli:--max-workers"
+      },
+      "invalid_cli_rc": 5
+    },
+    "7_regression_and_extracted_entries": {
+      "status": "PASS",
+      "empty_collect_status": "NO_DATA",
+      "table_shapes_unit_only": {
+        "table04_summary.csv": 10,
+        "table08_18items.csv": 18,
+        "table10_summary.csv": 3,
+        "table12_summary.csv": 20,
+        "table14_summary.csv": 33
+      },
+      "atomic_zip_cleanup": true,
+      "concurrency_in_return_json": true
+    }
+  }
+}

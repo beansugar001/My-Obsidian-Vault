@@ -1,0 +1,12 @@
+同学你好，这是离线验收通过的 CY63300 / SEHTAG 论文全表 Vivado 复测服务器任务包（CY63300_P15N_SERVER_R4.zip，替代 R1/R2/R3）。
+请按以下四步操作：
+1. 将 ZIP 完整解压到空间充足（>=20 GB）的英文短路径（例如 Windows D:\CY_SIM\P15N_RUN 或 Linux /data/p15n_run），先看 00_先读我.txt；
+2. 确认 Vivado 2022.2（xvlog/xelab/xsim）和 Python 3.8+ 在 PATH 中（或设置 VIVADO_BIN），无需芯片、无需开发板、无需联网；
+3. 建议先运行短测验证环境，确认后再启动正式全量：
+   - 短测：Windows 运行 02_SMOKE.cmd，Linux 运行 bash 02_SMOKE.sh（产物 RETURN/RETURN_P15N_R4_SMOKE_*.zip）
+   - 正式：Windows 运行 01_START.cmd，Linux 运行 bash 01_START.sh（自动短测通过后进入正式全量，产物 RETURN/RETURN_P15N_R4_FULL_*.zip）
+   - 续跑：意外中断后运行 03_RECOVER.cmd / bash 03_RECOVER.sh；查看进度运行 05_STATUS.cmd / bash 05_STATUS.sh
+   - 调整并发数（默认 4，切勿直接编辑 config/server.json！）：请用环境变量 CY63300_MAX_WORKERS=2 或命令行 --max-workers 2
+     * Windows CMD: set CY63300_MAX_WORKERS=2 && 02_SMOKE.cmd  或  02_SMOKE.cmd --max-workers 2
+     * Linux bash : CY63300_MAX_WORKERS=2 bash 02_SMOKE.sh     或  bash 02_SMOKE.sh --max-workers 2
+4. 结束后请把 RETURN/ 文件夹里最新生成的 RETURN_P15N_R4_*.zip 原样发给我，并保留 work/ 目录和控制台输出（部分完成或报错包也请发回，不要只发截图）。感谢！
