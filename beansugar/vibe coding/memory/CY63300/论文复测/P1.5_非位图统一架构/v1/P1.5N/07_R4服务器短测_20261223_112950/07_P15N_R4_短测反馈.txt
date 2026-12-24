@@ -1,0 +1,10 @@
+P1.5N SERVER R4 短测反馈（2026-12-23）
+
+使用 Linux、Vivado XSim 2025.1、Python 3.10.10 进行兼容性复测，现场未找到任务书指定的 Vivado 2022.2。输入清单 526 项 SHA-256 全部一致，未改动包内源文件、配置、固件或验收条件。
+
+请查看 RETURN_P15N_R4_SMOKE_FAILED_20261223_112950.zip。16 项短测通过 15 项，X_NORMAL_FIFO 失败，01_START.sh 以退出码 3 停止，未运行正式队列。
+
+1. 首次并发运行时，5 个用例的 go.f 指定 ROM 与 run.txt 中 XSim 实际加载的 ROM 不同，其中两项被记录为 PASS。多个任务共用快照下的 SNAP/xsim_script.tcl。建议让每个任务使用独立的可写快照目录，并核对实际 testplusarg 参数。
+2. 本次回传采用每项独立快照，15 项 XSim 的实际参数全部与 go.f 一致，另有 1 项表 IX 静态分析通过。X_NORMAL_FIFO 第一轮已输出 3 个 REGION_END，最后一段 mbox2 和 mbox3 均为 536870912，随后出现 UNEXPECTED_FAULT cyc=2811 code=12 pc=00000140。包内 t10_normal.dis 显示该地址对应复用后写入校验值的 sw 指令。未禁用故障检查。
+3. 使用全新目录、原版 XSim 和包内 execute_task 单独串行复测 X_NORMAL_FIFO，故障周期、代码、PC 均一致，ops.csv 逐字节一致。请在 2022.2 下复核该用例，确认后提供修订包。
+4. 表 VII 正式中断长测还需留意 86400 秒单项上限。按短测的运行速度估算，两项可能超时。本次未更改超时设置。
