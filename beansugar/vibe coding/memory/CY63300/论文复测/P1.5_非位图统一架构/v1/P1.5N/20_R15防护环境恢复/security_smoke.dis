@@ -1,0 +1,28 @@
+
+C:\Users\24796\Documents\?\R15\R15_0_1\security_smoke.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .init:
+
+00000000 <_start>:
+   0:	04000513          	li	a0,64
+   4:	00000593          	li	a1,0
+   8:	00b5110b          	0xb5110b
+   c:	04010113          	addi	sp,sp,64
+  10:	123452b7          	lui	t0,0x12345
+  14:	67828293          	addi	t0,t0,1656 # 12345678 <fail+0x12345644>
+  18:	fe512e23          	sw	t0,-4(sp)
+  1c:	ffc12303          	lw	t1,-4(sp)
+  20:	00629a63          	bne	t0,t1,34 <fail>
+  24:	00512023          	sw	t0,0(sp)
+  28:	ffc12383          	lw	t2,-4(sp)
+  2c:	00729463          	bne	t0,t2,34 <fail>
+
+00000030 <pass>:
+  30:	0000006f          	j	30 <pass>
+
+00000034 <fail>:
+  34:	0000ee37          	lui	t3,0xe
+  38:	eade0e13          	addi	t3,t3,-339 # dead <fail+0xde79>
+  3c:	01c12023          	sw	t3,0(sp)
+  40:	ff5ff06f          	j	34 <fail>
