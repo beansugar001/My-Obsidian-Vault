@@ -1,0 +1,30 @@
+group,case_id,scenario,mode,expected,observed,status
+A,A1_RESET_CSR0,Reset CSR 0x803 readback == 0,sehtag,M6=0x00000000,M6=0x00000000,PASS
+A,A2_ENABLE_LOCK,Write CSR 0x803=3 (en+lock) and readback,sehtag,M7=0x00000003; saf=1; lck=1,M7=0x00000003; WIN_CYCLES=1629; drops=0,PASS
+A,A3_LOCK_IMMUTABLE,Attempt csrw 0x803 zero after lock,sehtag,M8=0x00000003; saf=1; lck=1,M8=0x00000003; saf=1; lck=1,PASS
+A,A4_LOCK_REGOBJ_DENY,Attempt REGOBJ after lock,sehtag,ERR_INVALID_OP(1); a5 intact; M9=3,fault=1; a5=0xCAFE00A4; M9=0x00000003,PASS
+A,A5_RE_RESET,Hardware re-reset clears saf & lck,sehtag,RERESET_SAF=0; RERESET_LCK=0,RERESET_SAF=0; RERESET_LCK=0,PASS
+B,B1_STACK_FIRST_WRITE,First stack write + nested call + frame adjust,sehtag+base,a0=0xB1C0FFEE; slot intact,PASS in core_sehtag & core_base,PASS
+B,B2_STATIC_AND_HEAP_RW,Static RW + halloc(64) heap R/W,sehtag+base,readback match,PASS in core_sehtag & core_base,PASS
+B,B3_BOUNDARY_FIRST_LAST,Heap first/last word & byte/halfword (0/60/62/63),sehtag+base,all readbacks match; 0 fault,PASS in core_sehtag & core_base,PASS
+B,B4_CONSECUTIVE_DUAL_STORE,Back-to-back legal stores (4(s3) & 60(s3)),sehtag+base,both committed; 0 false positive,4(s3)=0x41414141; 60(s3)=0x44444444; fp=0,PASS
+B,B5_ALTERNATE_OBJECTS,Alternate static/stack/heap0/heap1 R/W,sehtag+base,M10=0xB5000004,M10=0xB5000004 (sehtag & base identical),PASS
+C,C1_OOB_UPPER_WORD,First OOB word write at s3+64 (0x20000040),sehtag,ERR_INVALID_PTR(10); req=0 we=0; sentinel 0xBEEF0040 intact,fault=10; req=0 we=0; ram[16]=0xBEEF0040,PASS
+C,C2_OOB_LOWER_BYTE,Lower OOB byte load at s4-1,sehtag,ERR_INVALID_PTR(10); a5=0xCAFE00C2 intact,fault=10; bad_commit=0; a5 intact,PASS
+C,C3_CROSS_BOUNDARY_SW,Aligned 4B sw at +60 of 62B object,sehtag,ERR_INVALID_PTR(10); +60..+61=0x1234 intact,fault=10; req=0 we=0; halfword intact,PASS
+C,C4_MISALIGNED_DISTINCTION,Unaligned sh +17 & lw +18 inside bounds,sehtag,2x ERR_MISALIGNED(7); zero side effect,2x fault=7; mem & a5 intact,PASS
+C,C5_UNTAGGED_PTR_DENY,Untagged raw ptr 0x20008100 sw & lw,sehtag,2x ERR_INVALID_PTR(10); 0xFEED00C5 & a5 intact,2x fault=10; sentinel & a5 intact,PASS
+C,C6_RO_WRITE_DENY,RO region legal lw + illegal sw,sehtag+base,lw=0x55AA1234; sw->ERR_RO_WRITE(13); mem intact,fault=13; RO_WORD0=0x55AA1234 intact,PASS
+D,D1_REG_COPY_ADDI_ADD_SUB,mv/addi/add/sub pointer propagation,sehtag+base,legal R/W via derived ptrs,PASS in core_sehtag & core_base,PASS
+D,D2_SPILL_RELOAD_STACK,Spill heap & static ptrs to stack & reload,sehtag+base,restored ptrs retain full metadata,PASS in core_sehtag & core_base,PASS
+D,D3_OVERWRITE_CLEAR_PID,Plain logic op & ptr-ptr diff clear pid,sehtag,lw via ori-derived reg -> ERR_INVALID_PTR(10),fault=10; a5=0xCAFE00D3 intact,PASS
+D,D4_ALTERNATE_PTR_SWAP,Swap two object ptrs via stack spill/reload,sehtag+base,independent metadata preserved,PASS in core_sehtag & core_base,PASS
+E,E1_ALLOC_FREE_UAF,hfree(s3) then UAF lw & sw,sehtag,2x ERR_USE_AFTER_FREE(9); zero side effect,2x fault=9; a5 & mem intact,PASS
+E,E2_DOUBLE_FREE,Second hfree(s3) while quarantined,sehtag,ERR_DOUBLE_FREE(8),fault=8,PASS
+E,E3_QUARANTINE_FIFO_REUSE,8 alloc+free evict FIFO -> reuse 0x20000000; new PASS old GEN_MISMATCH,sehtag,M11=0x20000000; new PASS; old 2x ERR_GEN_MISMATCH(12),M11=0x20000000; new=0xE3998877; old 2x fault=12,PASS
+F,F1_MC_HIT_AND_EVICT,10 heap objects > 8-entry MetaCache rotate 2 passes,sehtag,hit>0 miss>0 refill>0; all reads match,M12(hit)=77; M13(miss)=22; M14(refill)=22,PASS
+F,F2_ALTERNATE_LEGAL_REJECT,Alternate legal sw -> OOB sw -> legal lw -> OOB lw,sehtag,2 legal PASS + 2 ERR_INVALID_PTR(10),PASS; a5=0xCAFE00F2 intact,PASS
+F,F3_BRANCH_FLUSH_NO_SIDE_EFFECT,Flushed sw after unconditional jump,sehtag+base,FLUSH_F3 0x20008200 == 0xFACEF300,0x20008200 == 0xFACEF300,PASS
+F,F4_STALL_RETRY_DEDUP,MetaCache refill freeze retries deduplicated,sehtag,retry_dedup==mc_stalls==69; 1 commit per op,retry_dedup=69; mc_stalls=69; missed=0,PASS
+G,G1_G5_S14_CROSS_REGION,S14 32KiB input (low/high 16K) + output + RO mask + stack + mailbox,sehtag+base,48/48 checked; 7/7 rejects (3 RO + 4 OOB); base PASS,48/48 checked; 7/7 rejects; WIN_CYCLES=238 drops=0; base PASS,PASS
+H,H1_H3_VERIFIER_SELFTEST,Isolated negative tests: bad_commit / missing_done / missing_cov,selftest,verifier rejects all 3 (rc!=0),3/3 rejected (BAD COMMIT / DONE_SEEN / UNCOVERED),PASS

@@ -1,0 +1,373 @@
+--- proto_orig/csr_reg.v
++++ rtl/csr_reg.v
+@@ -36,5 +36,6 @@
+     input wire alloc_new_ptr_i,
+ 
+-    output wire safety_check_en_o
++    output wire safety_check_en_o,
++    output wire safety_lock_o
+ 
+     );
+@@ -64,4 +65,5 @@
+ 
+     assign safety_check_en_o = safety_ctrl[`SAFETY_CHECK_ENABLE_BIT];
++    assign safety_lock_o     = safety_ctrl[`SAFETY_LOCK_BIT];
+ 
+ 
+@@ -121,5 +123,7 @@
+ 
+                     `CSR_SAFETY_CTRL: begin
+-                        safety_ctrl <= data_i;
++                        if (!safety_ctrl[`SAFETY_LOCK_BIT]) begin
++                            safety_ctrl <= data_i;
++                        end
+                     end
+                     default: begin
+@@ -162,5 +166,6 @@
+ 
+     always @ (*) begin
+-        if ((waddr_i[11:0] == raddr_i[11:0]) && (we_i == `WriteEnable)) begin
++        if ((waddr_i[11:0] == raddr_i[11:0]) && (we_i == `WriteEnable) &&
++            !(waddr_i[11:0] == `CSR_SAFETY_CTRL && safety_ctrl[`SAFETY_LOCK_BIT])) begin
+             data_o = data_i;
+         end else begin
+--- proto_orig/defines.v
++++ rtl/defines.v
+@@ -196,4 +196,5 @@
+ `define CSR_SAFETY_CTRL 12'h803
+ `define SAFETY_CHECK_ENABLE_BIT 0
++`define SAFETY_LOCK_BIT         1
+ 
+ 
+@@ -243,4 +244,5 @@
+ `define ERR_ADDR_NOT_FOUND    4'b0101
+ `define ERR_STACK_OVERFLOW    4'b0110
++`define ERR_MISALIGNED        4'b0111
+ `define ERR_DOUBLE_FREE       4'b1000
+ `define ERR_USE_AFTER_FREE    4'b1001
+@@ -248,4 +250,5 @@
+ `define ERR_MAGIC_MISMATCH    4'b1011
+ `define ERR_GEN_MISMATCH      4'b1100
++`define ERR_RO_WRITE          4'b1101
+ 
+ 
+--- proto_orig/tinyriscv.v
++++ rtl/tinyriscv.v
+@@ -408,4 +408,6 @@
+ 
+     wire safety_check_en;
++    wire safety_lock;
++    wire regobj_ex, regobj_illegal;
+ 
+ 
+@@ -572,13 +574,13 @@
+ 
+ 
+-    assign final_reg_we = trap_take ? 1'b1 : (reject || mc_stall) ? 1'b0 : lifecycle ? (finish_op && alloc_ex && !hfailed) : ldmeta_ex ? 1'b1 : (fnld_busy && fnld_reg_we) ? fnld_reg_we :
++    assign final_reg_we = trap_take ? 1'b1 : (reject || mc_stall || regobj_illegal) ? 1'b0 : regobj_ex ? 1'b1 : lifecycle ? (finish_op && alloc_ex && !hfailed) : ldmeta_ex ? 1'b1 : (fnld_busy && fnld_reg_we) ? fnld_reg_we :
+                           (ldptr_busy && ldptr_reg_we) ? ldptr_reg_we :
+                           (ie_is_security_inst ? seu_reg_we : ex_reg_we_o);
+ 
+-    assign final_reg_waddr = trap_take ? 5'd30 : (lifecycle || ldmeta_ex) ? ie_inst_o[11:7] : (fnld_busy && fnld_reg_we) ? fnld_reg_waddr :
++    assign final_reg_waddr = trap_take ? 5'd30 : (lifecycle || ldmeta_ex || regobj_ex) ? ie_inst_o[11:7] : (fnld_busy && fnld_reg_we) ? fnld_reg_waddr :
+                              (ldptr_busy && ldptr_reg_we) ? ldptr_reg_waddr :
+                              (ie_is_security_inst ? seu_reg_waddr : ex_reg_waddr_o);
+ 
+-    assign final_reg_wdata = trap_take ? ie_inst_addr_o : lifecycle ? hresult : ldmeta_ex ? mc_base : (fnld_busy && fnld_reg_we) ? fnld_reg_wdata :
++    assign final_reg_wdata = trap_take ? ie_inst_addr_o : regobj_ex ? ie_reg1_rdata_o : lifecycle ? hresult : ldmeta_ex ? mc_base : (fnld_busy && fnld_reg_we) ? fnld_reg_wdata :
+                          (ldptr_busy && ldptr_reg_we) ? ldptr_reg_wdata :
+                          (ie_is_security_inst ? seu_result : ex_reg_wdata_o);
+@@ -684,5 +686,6 @@
+         .bnbsp_o(csr_bnbsp),
+         .alloc_new_ptr_i(alloc_new_ptr),
+-        .safety_check_en_o(safety_check_en)
++        .safety_check_en_o(safety_check_en),
++        .safety_lock_o(safety_lock)
+     );
+ 
+@@ -878,5 +881,5 @@
+         .tag_we_o(ex_tag_we_o),
+         .tag_addr_o(ex_tag_addr_o),
+-        .safety_check_en_i(safety_check_en),
++        .safety_check_en_i(1'b0),
+ 
+         .reg1_sec_level_i(ie_reg1_sec_level_o),
+@@ -1268,4 +1271,6 @@
+  assign alloc_ex      = 1'b0;
+  assign ldmeta_ex     = 1'b0;
++ assign regobj_ex     = (ie_inst_o[6:0]==7'h0b && ie_inst_o[14:12]==3'd4);
++ assign regobj_illegal = 1'b0;
+  assign hfailed       = 1'b0;
+  assign hresult       = 32'h0;
+@@ -1276,4 +1281,5 @@
+  assign trap_pc_target = 32'h0;
+  reg  [31:0] non_sec_stall_cnt, fault_cnt_r, commit_ls_cnt, ldmeta_cnt;
++ reg  [3:0]  last_fault_code;
+  wire [31:0] mc_hit_cnt  = 32'h0;
+  wire [31:0] mc_miss_cnt = 32'h0;
+@@ -1291,5 +1297,5 @@
+  always @(posedge clk) begin
+    if (!rst) begin
+-     fault_o <= 0; fault_code_o <= 0; fault_pc_o <= 0;
++     fault_o <= 0; fault_code_o <= 0; fault_pc_o <= 0; last_fault_code <= 0;
+      sec_stall_cnt <= 0; non_sec_stall_cnt <= 0; fault_cnt_r <= 0;
+      commit_ls_cnt <= 0; ldmeta_cnt <= 0;
+@@ -1303,4 +1309,6 @@
+  wire   free_ex   = (ie_inst_o[6:0]==7'h0b && ie_inst_o[14:12]==3'd2);
+  assign ldmeta_ex = (ie_inst_o[6:0]==7'h0b && ie_inst_o[14:12]==3'd3);
++ assign regobj_ex = (ie_inst_o[6:0]==7'h0b && ie_inst_o[14:12]==3'd4);
++ assign regobj_illegal = regobj_ex && safety_lock;
+  assign lifecycle = alloc_ex || free_ex;
+ 
+@@ -1335,16 +1343,27 @@
+  `endif
+ 
+- // Per-register shadow metadata (origin, extent, generation snapshot)
++ // Per-register shadow metadata (origin, extent, generation snapshot, static/perm)
+  reg [31:0] has_pid;
++ reg [31:0] is_static;
++ reg [31:0] perm_w;
+  reg [15:0] version [0:31];
+  reg [31:0] origin  [0:31];
+- reg [15:0] extent  [0:31];
++ reg [16:0] extent  [0:31];
+  reg [9:0]  slot_id [0:31];
+  wire [9:0] hat_last_slot;
+- wire       src_has_oid = has_pid[source_reg];
++ wire       src_has_oid = has_pid[source_reg] && !is_static[source_reg];
+  wire [9:0] src_oid     = slot_id[source_reg];
+ 
+- wire [15:0] snap      = version[source_reg];
+- wire copy_pid = (ie_inst_o[6:0]==7'h13 && ie_inst_o[14:12]==3'd0 && has_pid[source_reg]);
++ wire [4:0]  source_reg2 = ie_inst_o[24:20];
++ wire [15:0] snap        = version[source_reg];
++ wire is_addi_op = (ie_inst_o[6:0]==7'h13 && ie_inst_o[14:12]==3'd0);
++ wire is_add_op  = (ie_inst_o[6:0]==7'h33 && ie_inst_o[14:12]==3'd0 && ie_inst_o[31:25]==7'h00);
++ wire is_sub_op  = (ie_inst_o[6:0]==7'h33 && ie_inst_o[14:12]==3'd0 && ie_inst_o[31:25]==7'h20);
++ wire copy_from_rs1 = (is_addi_op && has_pid[source_reg]) ||
++                      (is_add_op  && has_pid[source_reg] && !has_pid[source_reg2]) ||
++                      (is_sub_op  && has_pid[source_reg] && !has_pid[source_reg2]);
++ wire copy_from_rs2 = (is_add_op  && !has_pid[source_reg] && has_pid[source_reg2]);
++ wire copy_pid      = copy_from_rs1 || copy_from_rs2;
++ wire [4:0] copy_src = copy_from_rs2 ? source_reg2 : source_reg;
+ 
+  // Real 8-entry LRU Hardware MetaCache
+@@ -1356,12 +1375,25 @@
+  wire [15:0] mc_size, mc_gen;
+ 
+- wire is_ls = (ie_inst_o[6:0]==7'h03 || ie_inst_o[6:0]==7'h23);
+- wire heap_address = (check_addr >= 32'h20000000 && check_addr < (32'h20000000 + (`HAT_ENTRIES << `HAT_POOL_SHIFT)));
+- wire checked_access = is_ls && (has_pid[source_reg] || heap_address);
++ wire is_load  = (ie_inst_o[6:0]==7'h03);
++ wire is_store = (ie_inst_o[6:0]==7'h23);
++ wire is_ls    = is_load || is_store;
++ wire [1:0]  ls_wcode = ie_inst_o[13:12];
++ wire [32:0] ls_width = (ls_wcode==2'b00) ? 33'd1 : (ls_wcode==2'b01) ? 33'd2 : 33'd4;
++ wire        ls_misaligned = (ls_wcode==2'b01 && check_addr[0]!=1'b0) ||
++                             (ls_wcode==2'b10 && check_addr[1:0]!=2'b00);
++ wire [32:0] last_exclusive = {1'b0, check_addr} + ls_width;
++ wire        bounds_ok = has_pid[source_reg] &&
++                         (check_addr >= origin[source_reg]) &&
++                         (last_exclusive <= ({1'b0, origin[source_reg]} + {16'd0, extent[source_reg]}));
++ wire        perm_ok   = !is_store || perm_w[source_reg];
++
++ // R15 Unified Protection: when CSR 0x803 bit0 (safety_check_en) == 1, ALL load/store are checked.
++ wire checked_access = safety_check_en && is_ls;
++ wire dyn_checked    = checked_access && has_pid[source_reg] && !is_static[source_reg] &&
++                       !ls_misaligned && bounds_ok && perm_ok;
+  wire [31:0] query_target = ldmeta_ex ? ie_reg1_rdata_o : check_addr;
+- wire mc_access_en = (ldmeta_ex || checked_access) && ready;
+-
+- assign hat_query_en = ldmeta_ex || checked_access ||
+-                       (safety_check_en && (ie_inst_o[6:0]==`INST_WRTAG || ie_inst_o[6:0]==`INST_LDPTR));
++ wire mc_access_en = (ldmeta_ex || dyn_checked) && ready;
++
++ assign hat_query_en = ldmeta_ex || dyn_checked;
+ 
+  metacache_t4 u_mc_t4 (
+@@ -1399,28 +1431,26 @@
+  assign freeze = (lifecycle && !finish_op) || mc_stall;
+ 
+- // Effective bounds/UAF/generation validation using real MetaCache + HAT state (Paper Eq. 9)
++ // Effective bounds/permission/UAF/generation validation using real MetaCache + HAT state (Paper Eq. 9)
+  wire        eff_freed = mc_hit ? mc_freed : hat_ptr_freed;
+  wire        eff_life  = mc_hit ? mc_life  : life;
+  wire [15:0] eff_gen   = mc_hit ? mc_gen   : hat_ptr_gen;
+  wire        mismatch  = (snap != eff_gen);
+- wire [32:0] last_exclusive = {1'b0, check_addr} + (33'd1 << ie_inst_o[13:12]);
+- wire        bounds_ok = has_pid[source_reg] &&
+-                         (check_addr >= origin[source_reg]) &&
+-                         (last_exclusive <= ({1'b0, origin[source_reg]} + extent[source_reg]));
+- wire [3:0]  reason    = !bounds_ok ? `ERR_INVALID_PTR :
+-                         (eff_freed || !eff_life) ? `ERR_USE_AFTER_FREE :
+-                         mismatch ? `ERR_GEN_MISMATCH : 4'h0;
++ wire [3:0]  reason    = !has_pid[source_reg] ? `ERR_INVALID_PTR :
++                         ls_misaligned        ? `ERR_MISALIGNED  :
++                         !bounds_ok           ? `ERR_INVALID_PTR :
++                         !perm_ok             ? `ERR_RO_WRITE    :
++                         (!is_static[source_reg] && (eff_freed || !eff_life)) ? `ERR_USE_AFTER_FREE :
++                         (!is_static[source_reg] && mismatch)                 ? `ERR_GEN_MISMATCH   :
++                         4'h0;
+  // Only reject once MetaCache refill (if any) has resolved!
+  assign reject = checked_access && !mc_stall && (reason != 4'h0);
+ 
+- // Optional hardware trap entry (mtvec) for Exp 10 (Bounds/UAF) & Exp 5 (double-free)
+- // When trap_take fires, hardware writes faulting PC into x30 (t5) so minimal trap handler
+- // can execute real RV32I recovery (addi x30, x30, 4; jalr x0, 0(x30)) and return cleanly!
++ // Optional hardware trap entry (mtvec) for bounds/UAF/double-free/locked-REGOBJ recovery
+  `ifdef TRAP_HANDLER
+- wire fault_now = reject || (finish_op && hfailed);
++ wire fault_now = reject || (finish_op && hfailed) || regobj_illegal;
+  assign trap_take = fault_now && (csr_mtvec_val != 32'h0);
+  assign trap_pc_target = csr_mtvec_val;
+  `else
+- wire fault_now = reject || (finish_op && hfailed);
++ wire fault_now = reject || (finish_op && hfailed) || regobj_illegal;
+  assign trap_take = 1'b0;
+  assign trap_pc_target = 32'h0;
+@@ -1429,29 +1459,31 @@
+  // Real hardware stall & event counters (strictly separated security vs non-security!)
+  reg [31:0] non_sec_stall_cnt, fault_cnt_r, commit_ls_cnt, ldmeta_cnt;
++ reg [3:0]  last_fault_code;
+  reg [1:0]  trap_flush_rem;
+  integer jpid;
+-  // Simulation-only, aligned SW/LW of metadata-bearing pointers in non-heap RAM.
+- reg [73:0] d3_meta[0:8191];
+- reg [8191:0] d3_valid;
+- wire [12:0] d3_idx=check_addr[14:2];
+- wire [4:0] d3_rs2=ie_inst_o[24:20];
+- wire d3_mem=check_addr[31:15]==17'h4001;
+- wire d3_word=ie_inst_o[14:12]==3'b010 && check_addr[1:0]==0;
++  // Shadow metadata for aligned SW/LW of metadata-bearing pointers across full 64 KiB SRAM (0x20000000..0x2000FFFF).
++ reg [76:0] d3_meta[0:16383];
++ reg [16383:0] d3_valid;
++ wire [13:0] d3_idx = check_addr[15:2];
++ wire [4:0]  d3_rs2 = ie_inst_o[24:20];
++ wire        d3_mem = (check_addr[31:16]==16'h2000);
++ wire        d3_word = (ie_inst_o[14:12]==3'b010) && (check_addr[1:0]==2'b00);
+  always @(posedge clk) begin
+- if(!rst)d3_valid<=0;
+- else if(!freeze && !reject && d3_mem && ie_inst_o[6:0]==7'h23) begin
+- d3_valid[d3_idx]<=d3_word && has_pid[d3_rs2] && d3_rs2!=0;
+- d3_meta[d3_idx]<={version[d3_rs2],origin[d3_rs2],extent[d3_rs2],slot_id[d3_rs2]};
+- end end
+- wire d3_restore=d3_mem && d3_word && ie_inst_o[6:0]==7'h03 && d3_valid[d3_idx];
+- 
++   if(!rst) d3_valid <= 0;
++   else if(!freeze && !reject && d3_mem && ie_inst_o[6:0]==7'h23) begin
++     d3_valid[d3_idx] <= d3_word && has_pid[d3_rs2] && (d3_rs2!=5'd0);
++     d3_meta[d3_idx]  <= {is_static[d3_rs2],perm_w[d3_rs2],version[d3_rs2],origin[d3_rs2],extent[d3_rs2],slot_id[d3_rs2]};
++   end
++ end
++ wire d3_restore = d3_mem && d3_word && ie_inst_o[6:0]==7'h03 && d3_valid[d3_idx];
++
+ always @(posedge clk) begin
+    if (!rst) begin
+      pending <= 0; init_count <= 0;
+-     has_pid <= 0;
++     has_pid <= 0; is_static <= 0; perm_w <= 0;
+      for (jpid = 0; jpid < 32; jpid = jpid + 1) begin
+        version[jpid] <= 0; origin[jpid] <= 0; extent[jpid] <= 0; slot_id[jpid] <= 10'd0;
+      end
+-     fault_o <= 0; fault_code_o <= 0; fault_pc_o <= 0;
++     fault_o <= 0; fault_code_o <= 0; fault_pc_o <= 0; last_fault_code <= 0;
+      sec_stall_cnt <= 0; non_sec_stall_cnt <= 0; fault_cnt_r <= 0;
+      commit_ls_cnt <= 0; ldmeta_cnt <= 0; trap_flush_rem <= 0;
+@@ -1462,39 +1494,64 @@
+ 
+      if (final_reg_we && final_reg_waddr != 5'd0) begin
+-       if (alloc_ex && finish_op && !hfailed) begin
++       if (trap_take) begin
++         has_pid[final_reg_waddr]   <= 1'b0;
++         is_static[final_reg_waddr] <= 1'b0;
++         perm_w[final_reg_waddr]    <= 1'b0;
++         version[final_reg_waddr]   <= 16'h0;
++         origin[final_reg_waddr]    <= 32'h0;
++         extent[final_reg_waddr]    <= 17'h0;
++         slot_id[final_reg_waddr]   <= 10'd0;
++       end else if (regobj_ex && !regobj_illegal) begin
++         has_pid[final_reg_waddr]   <= 1'b1;
++         is_static[final_reg_waddr] <= 1'b1;
++         perm_w[final_reg_waddr]    <= ie_inst_o[25];
++         version[final_reg_waddr]   <= 16'h0;
++         origin[final_reg_waddr]    <= ie_reg1_rdata_o;
++         extent[final_reg_waddr]    <= ie_reg2_rdata_o[16:0];
++         slot_id[final_reg_waddr]   <= 10'd0;
++       end else if (alloc_ex && finish_op && !hfailed) begin
++         has_pid[final_reg_waddr]   <= 1'b1;
++         is_static[final_reg_waddr] <= 1'b0;
++         perm_w[final_reg_waddr]    <= 1'b1;
++         version[final_reg_waddr]   <= issued;
++         origin[final_reg_waddr]    <= hresult;
++         extent[final_reg_waddr]    <= {1'b0, ie_reg1_rdata_o[15:0]};
++         slot_id[final_reg_waddr]   <= hat_last_slot;
++       end else if (ldmeta_ex && !mc_stall) begin
++         has_pid[final_reg_waddr]   <= hat_q_found || mc_hit;
++         is_static[final_reg_waddr] <= 1'b0;
++         perm_w[final_reg_waddr]    <= 1'b1;
++         version[final_reg_waddr]   <= mc_gen;
++         origin[final_reg_waddr]    <= mc_base;
++         extent[final_reg_waddr]    <= {1'b0, mc_size};
++         slot_id[final_reg_waddr]   <= src_oid;
++       end else if (d3_restore) begin
++         {is_static[final_reg_waddr],perm_w[final_reg_waddr],version[final_reg_waddr],origin[final_reg_waddr],extent[final_reg_waddr],slot_id[final_reg_waddr]} <= d3_meta[d3_idx];
+          has_pid[final_reg_waddr] <= 1'b1;
+-         version[final_reg_waddr] <= issued;
+-         origin[final_reg_waddr]  <= hresult;
+-         extent[final_reg_waddr]  <= ie_reg1_rdata_o[15:0];
+-         slot_id[final_reg_waddr] <= hat_last_slot;
+-       end else if (ldmeta_ex && !mc_stall) begin
+-         has_pid[final_reg_waddr] <= hat_q_found || mc_hit;
+-         version[final_reg_waddr] <= mc_gen;
+-         origin[final_reg_waddr]  <= mc_base;
+-         extent[final_reg_waddr]  <= mc_size;
+-         slot_id[final_reg_waddr] <= src_oid;
+-       end else if (d3_restore) begin
+-         {version[final_reg_waddr],origin[final_reg_waddr],extent[final_reg_waddr],slot_id[final_reg_waddr]} <= d3_meta[d3_idx];
+-         has_pid[final_reg_waddr]<=1;
+        end else if (copy_pid) begin
+-         has_pid[final_reg_waddr] <= 1'b1;
+-         version[final_reg_waddr] <= snap;
+-         origin[final_reg_waddr]  <= origin[source_reg];
+-         extent[final_reg_waddr]  <= extent[source_reg];
+-         slot_id[final_reg_waddr] <= slot_id[source_reg];
++         has_pid[final_reg_waddr]   <= 1'b1;
++         is_static[final_reg_waddr] <= is_static[copy_src];
++         perm_w[final_reg_waddr]    <= perm_w[copy_src];
++         version[final_reg_waddr]   <= version[copy_src];
++         origin[final_reg_waddr]    <= origin[copy_src];
++         extent[final_reg_waddr]    <= extent[copy_src];
++         slot_id[final_reg_waddr]   <= slot_id[copy_src];
+        end else begin
+-         has_pid[final_reg_waddr] <= 1'b0;
+-         version[final_reg_waddr] <= 16'h0;
+-         origin[final_reg_waddr]  <= 32'h0;
+-         extent[final_reg_waddr]  <= 16'h0;
+-         slot_id[final_reg_waddr] <= 10'd0;
++         has_pid[final_reg_waddr]   <= 1'b0;
++         is_static[final_reg_waddr] <= 1'b0;
++         perm_w[final_reg_waddr]    <= 1'b0;
++         version[final_reg_waddr]   <= 16'h0;
++         origin[final_reg_waddr]    <= 32'h0;
++         extent[final_reg_waddr]    <= 17'h0;
++         slot_id[final_reg_waddr]   <= 10'd0;
+        end
+      end
+ 
+      fault_o <= fault_now;
+-     fault_code_o <= reject ? reason : (finish_op && hfailed) ? hat_error_type : 4'h0;
++     fault_code_o <= reject ? reason : (finish_op && hfailed) ? hat_error_type : regobj_illegal ? `ERR_INVALID_OP : 4'h0;
+      if (fault_now) begin
+-       fault_pc_o  <= ie_inst_addr_o;
+-       fault_cnt_r <= fault_cnt_r + 32'd1;
++       fault_pc_o      <= ie_inst_addr_o;
++       fault_cnt_r     <= fault_cnt_r + 32'd1;
++       last_fault_code <= reject ? reason : (finish_op && hfailed) ? hat_error_type : regobj_illegal ? `ERR_INVALID_OP : 4'h0;
+      end
+ 
+@@ -1562,4 +1619,5 @@
+  d3_addr==12'h7c5 ? u_hat.u_hat_par.live_count :
+  d3_addr==12'h7c6 ? u_hat.u_hat_par.quarantine_count :
++ d3_addr==12'h7c7 ? {28'h0, last_fault_code} :
+  
+  (d3_addr[11:4]==8'h7c || d3_addr==12'hb02 || d3_addr==12'hb82) ? 0 : csr_data_o;
