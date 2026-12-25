@@ -1,0 +1,67 @@
+--- r15_2_rtl/tinyriscv.v
++++ r15_3_rtl/tinyriscv.v
+@@ -410,4 +410,5 @@
+     wire safety_lock;
+     wire regobj_ex, regobj_illegal;
++    wire tcu_op1_tag, tcu_op2_tag, tcu_fault;
+ 
+ 
+@@ -574,5 +575,5 @@
+ 
+ 
+-    assign final_reg_we = trap_take ? 1'b1 : (reject || mc_stall || regobj_illegal) ? 1'b0 : regobj_ex ? 1'b1 : lifecycle ? (finish_op && alloc_ex && !hfailed) : ldmeta_ex ? 1'b1 : (fnld_busy && fnld_reg_we) ? fnld_reg_we :
++    assign final_reg_we = trap_take ? 1'b1 : (reject || mc_stall || regobj_illegal || tcu_fault) ? 1'b0 : regobj_ex ? 1'b1 : lifecycle ? (finish_op && alloc_ex && !hfailed) : ldmeta_ex ? 1'b1 : (fnld_busy && fnld_reg_we) ? fnld_reg_we :
+                           (ldptr_busy && ldptr_reg_we) ? ldptr_reg_we :
+                           (ie_is_security_inst ? seu_reg_we : ex_reg_we_o);
+@@ -1229,6 +1230,6 @@
+         .op1_i(ie_reg1_rdata_o),
+         .op2_i(ie_reg2_rdata_o),
+-        .op1_tag_i(ie_reg1_tag_o),
+-        .op2_tag_i(ie_reg2_tag_o),
++        .op1_tag_i(tcu_op1_tag),
++        .op2_tag_i(tcu_op2_tag),
+         .op1_sec_level_i(ie_reg1_sec_level_o),
+         .op2_sec_level_i(ie_reg2_sec_level_o),
+@@ -1273,4 +1274,7 @@
+  assign regobj_ex     = (ie_inst_o[6:0]==7'h0b && ie_inst_o[14:12]==3'd4);
+  assign regobj_illegal = 1'b0;
++ assign tcu_op1_tag   = 1'b0;
++ assign tcu_op2_tag   = 1'b0;
++ assign tcu_fault     = 1'b0;
+  assign hfailed       = 1'b0;
+  assign hresult       = 32'h0;
+@@ -1356,4 +1360,7 @@
+ 
+  wire [4:0]  source_reg2 = ie_inst_o[24:20];
++ assign tcu_op1_tag = has_pid[source_reg];
++ assign tcu_op2_tag = (ie_inst_o[6:0]==7'h33) ? has_pid[source_reg2] : 1'b0;
++ assign tcu_fault   = safety_check_en && (ie_inst_o[6:0]==7'h33) && tcu_illegal_op;
+  wire [15:0] snap        = version[source_reg];
+  wire is_addi_op = (ie_inst_o[6:0]==7'h13 && ie_inst_o[14:12]==3'd0);
+@@ -1446,11 +1453,11 @@
+  assign reject = checked_access && !mc_stall && (reason != 4'h0);
+ 
+- // Optional hardware trap entry (mtvec) for bounds/UAF/double-free/locked-REGOBJ recovery
++ // Optional hardware trap entry (mtvec) for bounds/UAF/double-free/locked-REGOBJ/TCU recovery
+  `ifdef TRAP_HANDLER
+- wire fault_now = reject || (finish_op && hfailed) || regobj_illegal;
++ wire fault_now = reject || (finish_op && hfailed) || regobj_illegal || tcu_fault;
+  assign trap_take = fault_now && (csr_mtvec_val != 32'h0);
+  assign trap_pc_target = csr_mtvec_val;
+  `else
+- wire fault_now = reject || (finish_op && hfailed) || regobj_illegal;
++ wire fault_now = reject || (finish_op && hfailed) || regobj_illegal || tcu_fault;
+  assign trap_take = 1'b0;
+  assign trap_pc_target = 32'h0;
+@@ -1549,9 +1556,9 @@
+ 
+      fault_o <= fault_now;
+-     fault_code_o <= reject ? reason : (finish_op && hfailed) ? hat_error_type : regobj_illegal ? `ERR_INVALID_OP : 4'h0;
++     fault_code_o <= reject ? reason : (finish_op && hfailed) ? hat_error_type : (regobj_illegal || tcu_fault) ? `ERR_INVALID_OP : 4'h0;
+      if (fault_now) begin
+        fault_pc_o      <= ie_inst_addr_o;
+        fault_cnt_r     <= fault_cnt_r + 32'd1;
+-       last_fault_code <= reject ? reason : (finish_op && hfailed) ? hat_error_type : regobj_illegal ? `ERR_INVALID_OP : 4'h0;
++       last_fault_code <= reject ? reason : (finish_op && hfailed) ? hat_error_type : (regobj_illegal || tcu_fault) ? `ERR_INVALID_OP : 4'h0;
+      end
+ 

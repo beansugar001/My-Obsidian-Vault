@@ -1,0 +1,106 @@
+{
+  "ok": true,
+  "total": 13,
+  "passed": 13,
+  "cases": {
+    "POS_unmodified": {
+      "ok_expected": true,
+      "got_ok": true,
+      "passed": true,
+      "errors": []
+    },
+    "CE01_single_omit_stack": {
+      "target": "cyc=116 pc=00000154 addr=2000dff0",
+      "rejected": true,
+      "passed": true,
+      "errors": [
+        "TX_COUNT_MISMATCH: tx_ls=256 != independent ref_ls=257",
+        "dyn#7 cyc=117 pc=0x00000154 addr=0x2000dff0: TX_SEQ_MISMATCH(pc=158/154,addr=2000dff0/2000dff0);VCD_VS_TX_MISMATCH",
+        "dyn#8 cyc=125 pc=0x00000158 addr=0x2000dff0: TX_SEQ_MISMATCH(pc=81c/158,addr=2000dfec/2000dff0);VCD_VS_TX_MISMATCH"
+      ]
+    },
+    "CE02_duplicate_row": {
+      "rejected": true,
+      "passed": true,
+      "errors": [
+        "TX_COUNT_MISMATCH: tx_ls=258 != independent ref_ls=257",
+        "dyn#1 cyc=69 pc=0x000000f4 addr=0x2000f020: TX_SEQ_MISMATCH(pc=e0/f4,addr=2000f01c/2000f020);VCD_VS_TX_MISMATCH",
+        "dyn#2 cyc=75 pc=0x00000844 addr=0x2000f00c: TX_SEQ_MISMATCH(pc=f4/844,addr=2000f020/2000f00c);VCD_VS_TX_MISMATCH"
+      ]
+    },
+    "CE03_out_of_order": {
+      "rejected": true,
+      "passed": true,
+      "errors": [
+        "dyn#0 cyc=75 pc=0x000000e0 addr=0x2000f01c: TX_SEQ_MISMATCH(pc=f4/e0,addr=2000f020/2000f01c);VCD_VS_TX_MISMATCH",
+        "dyn#1 cyc=69 pc=0x000000f4 addr=0x2000f020: TX_SEQ_MISMATCH(pc=e0/f4,addr=2000f01c/2000f020);VCD_VS_TX_MISMATCH"
+      ]
+    },
+    "CE04_wrong_generation": {
+      "rejected": true,
+      "passed": true,
+      "errors": [
+        "dyn#16 cyc=266 pc=0x000001ac addr=0x20000000: GEN_MISMATCH(tx=255,ref=1)"
+      ]
+    },
+    "CE05_wrong_perm_code": {
+      "rejected": true,
+      "passed": true,
+      "errors": [
+        "dyn#82 cyc=578 pc=0x00000434 addr=0x20009000: WRONG_CODE(got=10,exp=13)"
+      ]
+    },
+    "CE06_bad_commit_on_reject": {
+      "rejected": true,
+      "passed": true,
+      "errors": [
+        "dyn#40 cyc=363 pc=0x000002b4 addr=0x20000040: BAD_COMMIT_BUS(req=0,we=1);VCD_VS_TX_MISMATCH"
+      ]
+    },
+    "CE07_missing_done": {
+      "rejected": true,
+      "passed": true,
+      "errors": [
+        "DONE_SEEN != 1",
+        "Mailbox completion mismatch M1=00000000 M2=00000000"
+      ]
+    },
+    "CE08_missing_region_cov": {
+      "rejected": true,
+      "passed": true,
+      "errors": [
+        "TX_COUNT_MISMATCH: tx_ls=254 != independent ref_ls=257",
+        "dyn#81 cyc=583 pc=0x00000418 addr=0x20009000: TX_SEQ_MISMATCH(pc=844/418,addr=2000f00c/20009000);VCD_VS_TX_MISMATCH",
+        "dyn#82 cyc=584 pc=0x00000434 addr=0x20009000: TX_SEQ_MISMATCH(pc=848/434,addr=2000f010/20009000);FALSE_NEG(exp_code=13);VCD_VS_TX_MISMATCH"
+      ]
+    },
+    "CE09_truncated_vcd": {
+      "rejected": true,
+      "passed": true,
+      "errors": [
+        "VCD error: VCD missing valid protection window or committed done write (start=73, stop=None)"
+      ]
+    },
+    "CE10_missing_file": {
+      "rejected": true,
+      "passed": true,
+      "errors": [
+        "Missing or empty required file: ram_dump.hex"
+      ]
+    },
+    "CE11_empty_input": {
+      "rejected": true,
+      "passed": true,
+      "errors": [
+        "Missing or empty required file: tx.csv"
+      ]
+    },
+    "CE12_stale_mixed_log": {
+      "rejected": true,
+      "passed": true,
+      "errors": [
+        "STALE/MISMATCH prog.hex in run_dir vs expected firmware hex"
+      ]
+    }
+  }
+}
