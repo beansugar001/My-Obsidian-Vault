@@ -1,0 +1,104 @@
+('D:/git/Git/bin/bash.exe', '-n', '01_START.sh') 0 
+('D:/git/Git/bin/bash.exe', '-n', '02_SMOKE.sh') 0 
+('D:/git/Git/bin/bash.exe', '-n', '03_RECOVER.sh') 0 
+('D:/git/Git/bin/bash.exe', '-n', '04_COLLECT.sh') 0 
+('D:/git/Git/bin/bash.exe', '-n', '05_STATUS.sh') 0 
+('D:\\python\\python.exe', '-B', 'rebuild.py') 0 identical S3_T2_diag
+identical S3_T2
+identical S13_T2_diag
+identical S13_T2
+identical S14_T2_diag
+identical S14_T2
+identical S15_T2_diag
+identical S15_T2
+identical S3_T1_diag
+identical S3_T1
+identical S13_T1_diag
+identical S13_T1
+identical S14_T1_diag
+identical S14_T1
+identical S15_T1_diag
+identical S15_T1
+identical S13_T3_diag
+identical S13_T3
+identical S14_T3_diag
+identical S14_T3
+
+('D:\\python\\python.exe', '-B', 'engine/common/dispatch.py', '--mode', 'prepare', '--task', 'S3_T2') 0 D:\sim\R14check\release1\qa2\R14C\work\manual\formal\S3_T2
+
+('D:\\python\\python.exe', '-B', 'engine/common/dispatch.py', '--mode', 'prepare', '--task', 'S13_T2') 0 D:\sim\R14check\release1\qa2\R14C\work\manual\formal\S13_T2
+
+('D:\\python\\python.exe', '-B', 'engine/common/dispatch.py', '--mode', 'prepare', '--task', 'S14_T2') 0 D:\sim\R14check\release1\qa2\R14C\work\manual\formal\S14_T2
+
+('D:\\python\\python.exe', '-B', 'engine/common/dispatch.py', '--mode', 'prepare', '--task', 'S15_T2') 0 D:\sim\R14check\release1\qa2\R14C\work\manual\formal\S15_T2
+
+('D:\\python\\python.exe', '-B', 'engine/common/dispatch.py', '--mode', 'prepare', '--task', 'S3_T1') 0 D:\sim\R14check\release1\qa2\R14C\work\manual\formal\S3_T1
+
+('D:\\python\\python.exe', '-B', 'engine/common/dispatch.py', '--mode', 'prepare', '--task', 'S13_T1') 0 D:\sim\R14check\release1\qa2\R14C\work\manual\formal\S13_T1
+
+('D:\\python\\python.exe', '-B', 'engine/common/dispatch.py', '--mode', 'prepare', '--task', 'S14_T1') 0 D:\sim\R14check\release1\qa2\R14C\work\manual\formal\S14_T1
+
+('D:\\python\\python.exe', '-B', 'engine/common/dispatch.py', '--mode', 'prepare', '--task', 'S15_T1') 0 D:\sim\R14check\release1\qa2\R14C\work\manual\formal\S15_T1
+
+('D:\\python\\python.exe', '-B', 'engine/common/dispatch.py', '--mode', 'prepare', '--task', 'S13_T3') 0 D:\sim\R14check\release1\qa2\R14C\work\manual\formal\S13_T3
+
+('D:\\python\\python.exe', '-B', 'engine/common/dispatch.py', '--mode', 'prepare', '--task', 'S14_T3') 0 D:\sim\R14check\release1\qa2\R14C\work\manual\formal\S14_T3
+
+('cmd', '/d', '/c', '05_STATUS.cmd') 0 smoke S3_T2 PENDING 
+smoke S13_T2 PENDING 
+smoke S14_T2 PENDING 
+smoke S15_T2 PENDING 
+smoke S3_T1 PENDING 
+smoke S13_T1 PENDING 
+smoke S14_T1 PENDING 
+smoke S15_T1 PENDING 
+smoke S13_T3 PENDING 
+smoke S14_T3 PENDING 
+formal S3_T2 PENDING 
+formal S13_T2 PENDING 
+formal S14_T2 PENDING 
+formal S15_T2 PENDING 
+formal S3_T1 PENDING 
+formal S13_T1 PENDING 
+formal S14_T1 PENDING 
+formal S15_T1 PENDING 
+formal S13_T3 PENDING 
+formal S14_T3 PENDING 
+
+[EXIT CODE: 0]
+
+('cmd', '/d', '/c', '04_COLLECT.cmd') 0 SEND THIS ZIP: D:\sim\R14check\release1\qa2\R14C\RETURN\RETURN_R14C_INCOMPLETE_20261225_105053_709258.zip
+
+[EXIT CODE: 0]
+
+('D:\\python\\python.exe', '-B', 'review.py', 'D:\\sim\\R14check\\release1\\qa2\\R14C\\RETURN\\RETURN_R14C_INCOMPLETE_20261225_105053_709258.zip') 1 Traceback (most recent call last):
+  File "D:\sim\R14check\release1\qa2\R14C\review.py", line 55, in <module>
+    replay(args.zip,args.smoke)
+  File "D:\sim\R14check\release1\qa2\R14C\review.py", line 25, in replay
+    require(s['status']==('SMOKE_ONLY' if diagnostic else 'FULL_DONE') and not s['error'],'not requested completion type')
+  File "D:\sim\R14check\release1\qa2\R14C\engine\common\audit.py", line 10, in require
+    raise ValueError(reason)
+ValueError: not requested completion type
+
+('cmd', '/d', '/c', '01_START.cmd') 2 FAILED package hash failed
+SEND THIS ZIP: D:\sim\R14check\release1\qa2\R14C\RETURN\RETURN_R14C_FAILED_20261225_105054_964437.zip
+
+[EXIT CODE: 2]
+
+('D:\\python\\python.exe', '-B', '-c', "import sys;sys.path.insert(0,'engine/common');import dispatch as r; ctx=r.lock();ctx.__enter__(); r.main()", '--mode', 'collect') 1 Traceback (most recent call last):
+  File "D:\sim\R14check\release1\qa2\R14C\engine/common\dispatch.py", line 40, in lock
+    msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
+PermissionError: [Errno 13] Permission denied
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\sim\R14check\release1\qa2\R14C\engine/common\dispatch.py", line 210, in main
+    with lock():
+  File "D:\python\lib\contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "D:\sim\R14check\release1\qa2\R14C\engine/common\dispatch.py", line 45, in lock
+    raise RuntimeError('Existing run is active. Use 05_STATUS.')
+RuntimeError: Existing run is active. Use 05_STATUS.
+

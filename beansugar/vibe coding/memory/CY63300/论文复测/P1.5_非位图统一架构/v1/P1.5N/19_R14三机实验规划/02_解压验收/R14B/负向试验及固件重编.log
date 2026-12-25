@@ -1,0 +1,85 @@
+('D:/git/Git/bin/bash.exe', '-n', '01_START.sh') 0 
+('D:/git/Git/bin/bash.exe', '-n', '02_SMOKE.sh') 0 
+('D:/git/Git/bin/bash.exe', '-n', '03_RECOVER.sh') 0 
+('D:/git/Git/bin/bash.exe', '-n', '04_COLLECT.sh') 0 
+('D:/git/Git/bin/bash.exe', '-n', '05_STATUS.sh') 0 
+('D:\\python\\python.exe', '-B', 'rebuild.py') 0 identical POP_B2_diag
+identical POP_B2
+identical POP_BF_diag
+identical POP_BF
+identical F_B1_diag
+identical F_B1
+identical F_B3_diag
+identical F_B3
+identical POP_BF_NEW_diag
+identical POP_BF_NEW
+identical F_B3_NEW_diag
+identical F_B3_NEW
+identical decode
+
+('D:\\python\\python.exe', '-B', 'engine/common/dispatch.py', '--mode', 'prepare', '--task', 'POP_B2') 0 D:\sim\R14check\release1\qa2\R14B\work\manual\formal\POP_B2
+
+('D:\\python\\python.exe', '-B', 'engine/common/dispatch.py', '--mode', 'prepare', '--task', 'POP_BF') 0 D:\sim\R14check\release1\qa2\R14B\work\manual\formal\POP_BF
+
+('D:\\python\\python.exe', '-B', 'engine/common/dispatch.py', '--mode', 'prepare', '--task', 'F_B1') 0 D:\sim\R14check\release1\qa2\R14B\work\manual\formal\F_B1
+
+('D:\\python\\python.exe', '-B', 'engine/common/dispatch.py', '--mode', 'prepare', '--task', 'F_B3') 0 D:\sim\R14check\release1\qa2\R14B\work\manual\formal\F_B3
+
+('D:\\python\\python.exe', '-B', 'engine/common/dispatch.py', '--mode', 'prepare', '--task', 'POP_BF_NEW') 0 D:\sim\R14check\release1\qa2\R14B\work\manual\formal\POP_BF_NEW
+
+('D:\\python\\python.exe', '-B', 'engine/common/dispatch.py', '--mode', 'prepare', '--task', 'F_B3_NEW') 0 D:\sim\R14check\release1\qa2\R14B\work\manual\formal\F_B3_NEW
+
+('cmd', '/d', '/c', '05_STATUS.cmd') 0 smoke POP_B2 PENDING 
+smoke POP_BF PENDING 
+smoke F_B1 PENDING 
+smoke F_B3 PENDING 
+smoke POP_BF_NEW PENDING 
+smoke F_B3_NEW PENDING 
+smoke DECODE_BASE PENDING 
+smoke DECODE_BF PENDING 
+smoke DECODE_IDX PENDING 
+smoke DECODE_DUAL PENDING 
+formal POP_B2 PENDING 
+formal POP_BF PENDING 
+formal F_B1 PENDING 
+formal F_B3 PENDING 
+formal POP_BF_NEW PENDING 
+formal F_B3_NEW PENDING 
+
+[EXIT CODE: 0]
+
+('cmd', '/d', '/c', '04_COLLECT.cmd') 0 SEND THIS ZIP: D:\sim\R14check\release1\qa2\R14B\RETURN\RETURN_R14B_INCOMPLETE_20261225_105035_328339.zip
+
+[EXIT CODE: 0]
+
+('D:\\python\\python.exe', '-B', 'review.py', 'D:\\sim\\R14check\\release1\\qa2\\R14B\\RETURN\\RETURN_R14B_INCOMPLETE_20261225_105035_328339.zip') 1 Traceback (most recent call last):
+  File "D:\sim\R14check\release1\qa2\R14B\review.py", line 55, in <module>
+    replay(args.zip,args.smoke)
+  File "D:\sim\R14check\release1\qa2\R14B\review.py", line 25, in replay
+    require(s['status']==('SMOKE_ONLY' if diagnostic else 'FULL_DONE') and not s['error'],'not requested completion type')
+  File "D:\sim\R14check\release1\qa2\R14B\engine\common\audit.py", line 10, in require
+    raise ValueError(reason)
+ValueError: not requested completion type
+
+('cmd', '/d', '/c', '01_START.cmd') 2 FAILED package hash failed
+SEND THIS ZIP: D:\sim\R14check\release1\qa2\R14B\RETURN\RETURN_R14B_FAILED_20261225_105036_319381.zip
+
+[EXIT CODE: 2]
+
+('D:\\python\\python.exe', '-B', '-c', "import sys;sys.path.insert(0,'engine/common');import dispatch as r; ctx=r.lock();ctx.__enter__(); r.main()", '--mode', 'collect') 1 Traceback (most recent call last):
+  File "D:\sim\R14check\release1\qa2\R14B\engine/common\dispatch.py", line 40, in lock
+    msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
+PermissionError: [Errno 13] Permission denied
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\sim\R14check\release1\qa2\R14B\engine/common\dispatch.py", line 210, in main
+    with lock():
+  File "D:\python\lib\contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "D:\sim\R14check\release1\qa2\R14B\engine/common\dispatch.py", line 45, in lock
+    raise RuntimeError('Existing run is active. Use 05_STATUS.')
+RuntimeError: Existing run is active. Use 05_STATUS.
+
